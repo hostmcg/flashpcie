@@ -1,0 +1,88 @@
+# S2 Host PCIe + NVMe front end (prototype)
+
+Status: DRAFT v0.1, Dec 11, 2026. Prototype topology from P0.3: host, then a Gen5 x16 switch on the card, then 4x Agilex 5 E-Series, each a separate NVMe controller.
+
+## 1. Topology
+
+```
+Host root port ── PCIe 5.0 x16 ──► On-card switch (upstream Gen5 x16)
+                                     ├─ Gen4 x4 ─► FPGA0  NVMe ctrl, 12 NAND ch
+                                     ├─ Gen4 x4 ─► FPGA1  NVMe ctrl, 12 NAND ch
+                                     ├─ Gen4 x4 ─► FPGA2  NVMe ctrl, 12 NAND ch
+                                     └─ Gen4 x4 ─► FPGA3  NVMe ctrl, 12 NAND ch
+```
+
+- Switch candidates (SC1): Broadcom PEX89000 Gen5 family or Microchip Switchtec Gen5 PFX family. Requirements: x16 upstream; at least 4 downstream ports, x4, that negotiate down to Gen4; on-chip refclk distribution; SMBus management.
+- Spare downstream lanes are reserved for the paid-tool upgrade (Gen5 x4/x8 per FPGA) without a host-side change.
+
+## 2. Bandwidth budget per FPGA
+
+| Item | Value |
+| --- | --- |
+| Gen4 x4 raw | 7.88 GB/s per direction |
+| Practical, MPS 256-512 B | ~7.0-7.4 GB/s |
+| Card total, 4 FPGAs | ~28-30 GB/s read |
+| Write target share | 16 GB/s / 4 = 4 GB/s per FPGA (fits) |
+| Internal datapath | 256-bit AXI4-Stream @ 400 MHz = 12.8 GB/s (1.7x headroom) |
+
+## 3. PCIe endpoint
+
+- Agilex 5 PCIe 4.0 x4 hard IP, endpoint mode.
+- DMA: Altera AXI Multichannel DMA for PCI Express. Its license is auto-fetched at no cost by Quartus Pro, so no paid IP is needed.
+- BAR0: 16 KiB, standard NVMe register map, doorbell stride 4 B (CAP.DSTRD = 0).
+- MSI-X: 64 vectors.
+- Class code 01-08-02 (NVMe).
+
+## 4. NVMe feature set
+
+| Area | v0 (first bring-up) | v1 |
+| --- | --- | --- |
+| Spec base | NVMe 2.0 base + NVM command set | |
+| Queues | Admin + up to 64 IO SQ/CQ pairs, depth up to 1024 | |
+| Data pointers | PRP (4 KiB pages, CC.MPS = 0) | SGL |
+| LBA format | 4096 B | + metadata / PI |
+| MDTS | 128 KiB | 512 KiB |
+| Namespaces | 1 per controller | |
+| Admin commands | Identify, Create/Delete IO SQ/CQ, Get/Set Features, Get Log Page (SMART, error), Abort, Async Event (stub) | Format NVM, FW download/commit |
+| IO commands | Read, Write, Flush | Dataset Management (TRIM), Write Zeroes |
+| Interrupts | MSI-X, per-CQ vector | Interrupt coalescing |
+
+## 5. RTL blocks (all vendor-neutral except the IP wrapper)
+
+| Block | Function |
+| --- | --- |
+| `pcie_wrap_agx5` | Only vendor-specific piece. Wraps PCIe hard IP + MCDMA into neutral AXI. Swap for Agilex 7 / Versal later. |
+| `nvme_regs` | Controller registers, CC/CSTS state machine, doorbells |
+| `sq_fetch` | Round-robin arbitration across SQs; fetches 64 B SQEs in bursts of up to 8 |
+| `prp_walker` | Resolves PRP1/PRP2/PRP lists into DMA descriptors |
+| `cmd_dispatch` | Admin commands to firmware mailbox; IO commands to scheduler (I3) |
+| `cq_post` | 16 B CQEs, phase tag, MSI-X trigger |
+| `dma_mux` | Shares MCDMA between PRP fetch, data and CQ writes; reads prioritized |
+
+## 6. Host view and software
+
+- On the prototype the host sees 4 NVMe controllers (4 block devices). Aggregate them with Linux md RAID0 or application-level striping, which fits KV-cache offload.
+- Single-controller presentation is an SoC requirement (S1 risk 3).
+- Stock Linux `nvme` driver; no custom driver for v0.
+- Test with fio, nvme-cli, and `gdsio` for the GPUDirect Storage path.
+
+## 7. Clocking and reset
+
+- Common refclk from the slot, fanned out by the switch. No SRIS.
+- **Risk, to verify on the datasheet:** FPGA configuration time vs PCIe enumeration. If an FPGA isn't configured when the switch's downstream port trains, the host misses it. Mitigations, in order:
+  1. Fast configuration from QSPI so the FPGA is up before PERST# deassert plus training.
+  2. Configuration via Protocol (CvP), if supported on Agilex 5.
+  3. Downstream-port hot-plug in the switch, with the host rescanning.
+
+## 8. Verification
+
+- cocotb + Verilator on the AWS VM.
+- A Python NVMe host model drives BAR writes and checks CQEs.
+- PRP corner cases: page-crossing, list chaining, MDTS boundaries.
+- On the dev kit: Linux nvme driver enumeration, then fio.
+
+## 9. Open items
+
+1. Switch part selection (SC1).
+2. Agilex 5 configuration time / CvP (risk in section 7).
+3. Whether each Agilex 5 can expose two x4 endpoints, giving ~60 GB/s on the card (P0.3).
