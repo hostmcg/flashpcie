@@ -1,0 +1,129 @@
+"""Behavioral ONFI NAND model (async interface) for cocotb.
+
+Covers what nand_seq v0 uses: RESET (FF), READ ID (90), PAGE READ (00/30),
+PAGE PROGRAM (80/10), BLOCK ERASE (60/D0), READ STATUS (70).
+Latches commands/addresses/data on WE# rising edge; drives DQ on RE# falling
+edge. Models busy time (R/B# low) and NAND program semantics (bits only go
+1 -> 0 until erased). Timing is coarse; vendor timing is cross-checked after
+the NDA datasheet arrives (S3 section 6).
+"""
+import cocotb
+from cocotb.triggers import RisingEdge, FallingEdge, Timer, First
+
+
+class NandModel:
+    ID_BYTES = [0x2C, 0xA4, 0x64, 0x32, 0xAA]   # placeholder manufacturer/device ID
+
+    def __init__(self, dut, page_size=256, pages_per_block=4, blocks=8,
+                 t_r_ns=2000, t_prog_ns=4000, t_bers_ns=6000, t_rst_ns=500):
+        self.dut = dut
+        self.page_size = page_size
+        self.ppb = pages_per_block
+        self.blocks = blocks
+        self.t = dict(r=t_r_ns, prog=t_prog_ns, bers=t_bers_ns, rst=t_rst_ns)
+        self.mem = {}                      # row -> bytearray
+        self.cmd = None
+        self.addr = []
+        self.col = 0
+        self.row = 0
+        self.cache = bytearray(page_size)  # page register
+        self.out = []                      # bytes queued for RE# reads
+        self.status = 0xE0                 # ready, write-protect off, pass
+        self.busy = False
+        self.din_started = False
+        self.log = []
+        dut.rb_n.value = 1
+        dut.dq_i.value = 0
+
+    def page(self, row):
+        return self.mem.setdefault(row, bytearray([0xFF] * self.page_size))
+
+    async def _busy(self, ns, action):
+        self.busy = True
+        self.dut.rb_n.value = 0
+        self.status &= ~0x40
+        await Timer(ns, units="ns")
+        action()
+        self.busy = False
+        self.status |= 0x40
+        self.dut.rb_n.value = 1
+
+    def _selected(self):
+        return int(self.dut.ce_n.value) & 1 == 0  # model sits on CE0
+
+    async def run(self):
+        cocotb.start_soon(self._reader())
+        while True:
+            await RisingEdge(self.dut.we_n)
+            if not self._selected():
+                continue
+            b = int(self.dut.dq_o.value)
+            cle, ale = int(self.dut.cle.value), int(self.dut.ale.value)
+            if cle:
+                await self._on_cmd(b)
+            elif ale:
+                self.addr.append(b)
+            else:
+                if self.cmd == 0x80:
+                    if not self.din_started:
+                        self.col = self.addr[0] | (self.addr[1] << 8)
+                        self.din_started = True
+                    if self.col < self.page_size:
+                        self.cache[self.col] = b
+                        self.col += 1
+
+    def _decode_addr(self, col_cycles, row_cycles):
+        a = self.addr
+        col = a[0] | (a[1] << 8) if col_cycles else 0
+        r = a[col_cycles:col_cycles + row_cycles]
+        row = r[0] | (r[1] << 8) | (r[2] << 16)
+        return col, row
+
+    async def _on_cmd(self, c):
+        self.log.append(c)
+        if c == 0xFF:
+            self.cmd, self.addr, self.out = c, [], []
+            cocotb.start_soon(self._busy(self.t["rst"], lambda: None))
+        elif c == 0x90:
+            self.cmd, self.addr, self.out = c, [], list(self.ID_BYTES)
+        elif c in (0x00, 0x80, 0x60):
+            self.cmd, self.addr = c, []
+            if c == 0x80:
+                self.cache = bytearray([0xFF] * self.page_size)
+                self.din_started = False
+        elif c == 0x30:
+            self.col, self.row = self._decode_addr(2, 3)
+            def load():
+                self.out = list(self.page(self.row)[self.col:])
+            cocotb.start_soon(self._busy(self.t["r"], load))
+        elif c == 0x10:
+            # data-in started at the column given in the address cycles
+            _, self.row = self._decode_addr(2, 3)
+            def prog():
+                p = self.page(self.row)
+                for i, v in enumerate(self.cache):
+                    p[i] &= v                 # NAND: program only clears bits
+            cocotb.start_soon(self._busy(self.t["prog"], prog))
+        elif c == 0xD0:
+            _, row = (0, self.addr[0] | (self.addr[1] << 8) | (self.addr[2] << 16))
+            blk = row // self.ppb
+            def erase():
+                for p in range(self.ppb):
+                    self.mem.pop(blk * self.ppb + p, None)
+            cocotb.start_soon(self._busy(self.t["bers"], erase))
+        elif c == 0x70:
+            self.out = [self.status]
+        self.cmd = c
+
+    async def _reader(self):
+        while True:
+            await FallingEdge(self.dut.re_n)
+            if not self._selected():
+                continue
+            if self.cmd == 0x70:
+                self.dut.dq_i.value = self.status
+            elif self.out:
+                self.dut.dq_i.value = self.out.pop(0)
+            else:
+                self.dut.dq_i.value = 0xFF
+
