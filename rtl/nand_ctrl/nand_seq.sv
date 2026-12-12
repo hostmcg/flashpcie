@@ -8,7 +8,7 @@
 // Each host op runs a short microprogram (see uop_rom). Supported ops:
 //   RESET, READ_ID, READ_PAGE, PROGRAM_PAGE, ERASE_BLOCK, READ_STATUS
 //   and split-phase ops for die interleaving: READ_ISSUE / READ_XFER,
-//   PROGRAM_ISSUE, ERASE_ISSUE. An *_ISSUE op releases the bus as soon as the
+//   PROGRAM_ISSUE, ERASE_ISSUE, and 2-plane READ_MP_ISSUE / READ_XFER_P. An *_ISSUE op releases the bus as soon as the
 //   die goes busy, so the scheduler can start work on another die; it then
 //   polls READ_STATUS (or the die's R/B#) and fetches data with READ_XFER.
 // Timing is in clk cycles and runtime-programmable (loaded from the ONFI
@@ -36,6 +36,7 @@ module nand_seq #(
   input  logic [15:0]       op_col,
   input  logic [23:0]       op_row,
   input  logic [15:0]       op_len,
+  input  logic [4:0]        op_plane_shift,  // row bit that selects plane 1 (log2 pages/block)
 
   // Program data in
   input  logic              din_valid,
@@ -74,6 +75,8 @@ module nand_seq #(
   localparam logic [3:0] OP_READ_XFER  = 4'd7;   // 05h col E0h, data out
   localparam logic [3:0] OP_PROG_ISSUE = 4'd8;   // 80h addr data 10h, no wait
   localparam logic [3:0] OP_ERASE_ISSUE= 4'd9;   // 60h row D0h, no wait
+  localparam logic [3:0] OP_READ_MP_ISSUE = 4'd10; // 2-plane: 00h row 32h, wait tDBSY, 00h row2 30h
+  localparam logic [3:0] OP_READ_XFER_P   = 4'd11; // 06h col row E0h, data out (plane by row)
 
   // ---------------- micro-ops ----------------
   typedef enum logic [3:0] {
@@ -81,6 +84,7 @@ module nand_seq #(
     U_ADDR_IMM,   // single address byte = arg
     U_COL,        // 2 column address cycles from op_col
     U_ROW,        // 3 row address cycles from op_row
+    U_ROW2,       // 3 row address cycles for the plane-1 row
     U_WAIT_WHR,   // wait t_whr
     U_WAIT_RB,    // wait t_wb, then wait for R/B# high
     U_DIN,        // op_len data-in cycles from din stream
@@ -144,6 +148,18 @@ module nand_seq #(
         0: u = '{U_CMD, 8'h60};  1: u = '{U_ROW, 8'h00};  2: u = '{U_CMD, 8'hD0};
         default: u = '{U_END, 8'h00};
       endcase
+      OP_READ_MP_ISSUE: case (pc)
+        0: u = '{U_CMD, 8'h00};  1: u = '{U_COL, 8'h00};  2: u = '{U_ROW, 8'h00};
+        3: u = '{U_CMD, 8'h32};  4: u = '{U_WAIT_RB, 8'h00};
+        5: u = '{U_CMD, 8'h00};  6: u = '{U_COL, 8'h00};  7: u = '{U_ROW2, 8'h00};
+        8: u = '{U_CMD, 8'h30};
+        default: u = '{U_END, 8'h00};
+      endcase
+      OP_READ_XFER_P: case (pc)
+        0: u = '{U_CMD, 8'h06};  1: u = '{U_COL, 8'h00};  2: u = '{U_ROW, 8'h00};
+        3: u = '{U_CMD, 8'hE0};  4: u = '{U_WAIT_WHR, 8'h00}; 5: u = '{U_DOUT, 8'h00};
+        default: u = '{U_END, 8'h00};
+      endcase
       default: u = '{U_END, 8'h00};
     endcase
     return u;
@@ -164,7 +180,7 @@ module nand_seq #(
   logic [3:0]  r_op;
   logic [$clog2(NUM_CE)-1:0] r_ce;
   logic [15:0] r_col, r_len;
-  logic [23:0] r_row;
+  logic [23:0] r_row, r_row2;
   logic        r_cle, r_ale;
   logic [7:0]  r_byte;
   logic        rb_phase;     // 0: waiting t_wb, 1: polling R/B#
@@ -181,15 +197,18 @@ module nand_seq #(
 
   // byte to send for multi-byte address micro-ops
   function automatic logic [7:0] addr_byte(input ukind_t k, input logic [15:0] i,
-                                           input logic [15:0] col, input logic [23:0] row);
+                                           input logic [15:0] col, input logic [23:0] row,
+                                           input logic [23:0] row2);
+    logic [23:0] r;
+    r = (k == U_ROW2) ? row2 : row;
     if (k == U_COL) return (i == 0) ? col[7:0] : col[15:8];
-    else            return (i == 0) ? row[7:0] : (i == 1) ? row[15:8] : row[23:16];
+    else            return (i == 0) ? r[7:0] : (i == 1) ? r[15:8] : r[23:16];
   endfunction
 
   function automatic logic [15:0] ucount(input ukind_t k, input logic [15:0] len);
     case (k)
       U_COL:         return 16'd2;
-      U_ROW:         return 16'd3;
+      U_ROW, U_ROW2: return 16'd3;
       U_DIN, U_DOUT: return len;
       default:       return 16'd1;
     endcase
@@ -198,7 +217,7 @@ module nand_seq #(
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
       st <= S_IDLE; pc <= '0; cnt <= '0; idx <= '0; cur <= '{U_END, 8'h00};
-      r_op <= '0; r_ce <= '0; r_col <= '0; r_row <= '0; r_len <= '0;
+      r_op <= '0; r_ce <= '0; r_col <= '0; r_row <= '0; r_row2 <= '0; r_len <= '0;
       r_cle <= 1'b0; r_ale <= 1'b0; r_byte <= '0; rb_phase <= 1'b0;
       we_n <= 1'b1; re_n <= 1'b1; dq_oe <= 1'b0;
       din_ready <= 1'b0; dout_valid <= 1'b0; dout_data <= '0; dout_last <= 1'b0;
@@ -212,6 +231,7 @@ module nand_seq #(
       unique case (st)
         S_IDLE: if (op_valid) begin
           r_op <= op_code; r_ce <= op_ce; r_col <= op_col; r_row <= op_row; r_len <= op_len;
+          r_row2 <= op_row | (24'd1 << op_plane_shift);
           pc <= '0; idx <= '0; done_status <= '0;
           st <= S_FETCH;
         end
@@ -227,9 +247,9 @@ module nand_seq #(
               r_cle <= 1'b0; r_ale <= 1'b1; r_byte <= uop_rom(r_op, pc).arg;
               dq_oe <= 1'b1; we_n <= 1'b0; cnt <= t_wp - 1; st <= S_WLOW;
             end
-            U_COL, U_ROW: begin
+            U_COL, U_ROW, U_ROW2: begin
               r_cle <= 1'b0; r_ale <= 1'b1;
-              r_byte <= addr_byte(uop_rom(r_op, pc).kind, idx, r_col, r_row);
+              r_byte <= addr_byte(uop_rom(r_op, pc).kind, idx, r_col, r_row, r_row2);
               dq_oe <= 1'b1; we_n <= 1'b0; cnt <= t_wp - 1; st <= S_WLOW;
             end
             U_DIN: begin
@@ -260,7 +280,7 @@ module nand_seq #(
             idx <= idx + 1;
             if (cur.kind == U_DIN) st <= S_DIN_GET;
             else begin
-              r_ale <= 1'b1; r_byte <= addr_byte(cur.kind, idx + 1, r_col, r_row);
+              r_ale <= 1'b1; r_byte <= addr_byte(cur.kind, idx + 1, r_col, r_row, r_row2);
               dq_oe <= 1'b1; we_n <= 1'b0; cnt <= t_wp - 1; st <= S_WLOW;
             end
           end else begin

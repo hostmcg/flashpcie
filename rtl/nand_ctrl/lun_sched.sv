@@ -10,7 +10,8 @@
 // R/B# returns high, and report pass/fail on the completion port. Program data
 // is pulled from the write buffer for the die named on wr_ce while wr_req is
 // high. Priority: issue (start die work) > status check > read transfer.
-// v1 scope: one outstanding request per die; multi-plane comes next.
+// Two-plane reads (req_op 3) load both planes in one tR, then send plane 0
+// and plane 1 with READ_XFER_P. One outstanding request per die.
 
 module lun_sched #(
   parameter int NUM_CE = 8
@@ -19,6 +20,7 @@ module lun_sched #(
   input  logic              rst_n,
 
   input  logic [7:0]        t_wp, t_wh, t_rp, t_reh, t_whr, t_wb,
+  input  logic [4:0]        plane_shift,  // row bit selecting plane 1 (log2 pages per block)
 
   // Read requests (one per die may be outstanding)
   input  logic              req_valid,
@@ -26,7 +28,7 @@ module lun_sched #(
   input  logic [$clog2(NUM_CE)-1:0] req_ce,
   input  logic [23:0]       req_row,
   input  logic [15:0]       req_len,
-  input  logic [1:0]        req_op,       // 0 read, 1 program, 2 erase
+  input  logic [1:0]        req_op,       // 0 read, 1 program, 2 erase, 3 two-plane read
 
   // Program data from the write buffer, for die wr_ce while wr_req is high
   output logic              wr_req,
@@ -63,7 +65,9 @@ module lun_sched #(
   localparam logic [3:0] OP_READ_XFER   = 4'd7;
   localparam logic [3:0] OP_PROG_ISSUE  = 4'd8;
   localparam logic [3:0] OP_ERASE_ISSUE = 4'd9;
-  localparam logic [1:0] RQ_READ = 2'd0, RQ_PROG = 2'd1, RQ_ERASE = 2'd2;
+  localparam logic [3:0] OP_READ_MP_ISSUE = 4'd10;
+  localparam logic [3:0] OP_READ_XFER_P   = 4'd11;
+  localparam logic [1:0] RQ_READ = 2'd0, RQ_PROG = 2'd1, RQ_ERASE = 2'd2, RQ_READ2 = 2'd3;
 
   // per-LUN state
   logic [NUM_CE-1:0] pend;      // request waiting to be issued
@@ -72,6 +76,7 @@ module lun_sched #(
   logic [NUM_CE-1:0] chk;       // program/erase finished, status not yet read
   logic [NUM_CE-1:0] occ;       // die owns a request from accept until it completes
   logic [1:0]        kind    [NUM_CE];
+  logic [NUM_CE-1:0] plane1;    // two-plane read: plane 0 sent, plane 1 next
   logic [7:0]        holdoff [NUM_CE];   // t_wb guard before trusting R/B#
   logic [23:0]       row     [NUM_CE];
   logic [15:0]       len     [NUM_CE];
@@ -88,7 +93,7 @@ module lun_sched #(
   nand_seq #(.NUM_CE(NUM_CE)) u_seq (
     .clk, .rst_n, .t_wp, .t_wh, .t_rp, .t_reh, .t_whr, .t_wb,
     .op_valid(s_op_valid), .op_ready(s_op_ready), .op_code(s_op_code), .op_ce(s_op_ce),
-    .op_col(16'd0), .op_row(s_row), .op_len(s_len),
+    .op_col(16'd0), .op_row(s_row), .op_len(s_len), .op_plane_shift(plane_shift),
     .din_valid(wr_valid), .din_ready(s_din_ready), .din_data(wr_data),
     .dout_valid, .dout_data, .dout_last,
     .done(s_done), .done_status(s_status),
@@ -123,13 +128,14 @@ module lun_sched #(
     case (k)
       RQ_PROG:  return OP_PROG_ISSUE;
       RQ_ERASE: return OP_ERASE_ISSUE;
+      RQ_READ2: return OP_READ_MP_ISSUE;
       default:  return OP_READ_ISSUE;
     endcase
   endfunction
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      pend <= '0; busy <= '0; ready <= '0; chk <= '0; occ <= '0;
+      pend <= '0; busy <= '0; ready <= '0; chk <= '0; occ <= '0; plane1 <= '0;
       for (int i = 0; i < NUM_CE; i++) begin
         holdoff[i] <= '0; row[i] <= '0; len[i] <= '0; kind[i] <= RQ_READ;
       end
@@ -153,7 +159,7 @@ module lun_sched #(
           if (holdoff[i] != 0) holdoff[i] <= holdoff[i] - 1;
           else if (rb_n[i]) begin
             busy[i] <= 1'b0;
-            if (kind[i] == RQ_READ) ready[i] <= 1'b1; else chk[i] <= 1'b1;
+            if (kind[i] == RQ_READ || kind[i] == RQ_READ2) ready[i] <= 1'b1; else chk[i] <= 1'b1;
           end
         end
       end
@@ -172,9 +178,15 @@ module lun_sched #(
           s_op_code <= OP_STATUS; s_op_ce <= pick_s[CW-1:0];
           s_row <= '0; s_len <= '0; s_op_valid <= 1'b1;
         end else if (pick_x[CW]) begin
-          cur_ce <= pick_x[CW-1:0]; cur_op <= OP_READ_XFER; running <= 1'b1;
-          s_op_code <= OP_READ_XFER; s_op_ce <= pick_x[CW-1:0];
-          s_row <= '0; s_len <= len[pick_x[CW-1:0]]; s_op_valid <= 1'b1;
+          cur_ce <= pick_x[CW-1:0]; running <= 1'b1; s_op_ce <= pick_x[CW-1:0];
+          s_len <= len[pick_x[CW-1:0]]; s_op_valid <= 1'b1;
+          if (kind[pick_x[CW-1:0]] == RQ_READ2) begin    // per-plane transfer, plane from row
+            cur_op <= OP_READ_XFER_P; s_op_code <= OP_READ_XFER_P;
+            s_row <= plane1[pick_x[CW-1:0]] ? (row[pick_x[CW-1:0]] | (24'd1 << plane_shift))
+                                            : row[pick_x[CW-1:0]];
+          end else begin
+            cur_op <= OP_READ_XFER; s_op_code <= OP_READ_XFER; s_row <= '0;
+          end
           dout_ce <= pick_x[CW-1:0];
           rr_xfer <= pick_x[CW-1:0] + 1'b1;
         end
@@ -182,9 +194,13 @@ module lun_sched #(
 
       if (running && s_done) begin
         running <= 1'b0;
-        if (cur_op == OP_READ_ISSUE || cur_op == OP_PROG_ISSUE || cur_op == OP_ERASE_ISSUE) begin
+        if (cur_op == OP_READ_ISSUE || cur_op == OP_PROG_ISSUE || cur_op == OP_ERASE_ISSUE ||
+            cur_op == OP_READ_MP_ISSUE) begin
           busy[cur_ce] <= 1'b1; holdoff[cur_ce] <= t_wb;
-        end else begin                                  // STATUS or READ_XFER: request done
+        end else if (cur_op == OP_READ_XFER_P && !plane1[cur_ce]) begin
+          plane1[cur_ce] <= 1'b1;                       // plane 0 sent; plane 1 stays ready
+        end else begin
+          plane1[cur_ce] <= 1'b0;                                  // STATUS or READ_XFER: request done
           ready[cur_ce] <= 1'b0; chk[cur_ce] <= 1'b0; occ[cur_ce] <= 1'b0;
           cpl_valid <= 1'b1; cpl_ce <= cur_ce; cpl_op <= kind[cur_ce];
           cpl_fail  <= (cur_op == OP_STATUS) ? s_status[0] : 1'b0;

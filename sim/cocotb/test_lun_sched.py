@@ -15,6 +15,7 @@ async def setup(dut, dies):
         getattr(dut, sig).value = v
     dut.req_valid.value = 0
     dut.req_op.value = 0
+    dut.plane_shift.value = 2               # 4 pages per block in the model
     dut.wr_valid.value = 0
     dut.wr_data.value = 0
     dut.rst_n.value = 0
@@ -32,7 +33,7 @@ async def setup(dut, dies):
     return models
 
 
-RD, PG, ER = 0, 1, 2
+RD, PG, ER, RD2 = 0, 1, 2, 3
 
 
 async def run_mixed(dut, reqs):
@@ -80,8 +81,8 @@ async def run_mixed(dut, reqs):
             ce = int(dut.cpl_ce.value)
             op, row = inflight.pop(ce)
             assert int(dut.cpl_op.value) == op, "completion op mismatch"
-            done.append((op, ce, row, int(dut.cpl_fail.value), cur if op == RD else None))
-            if op == RD:
+            done.append((op, ce, row, int(dut.cpl_fail.value), cur if op in (RD, RD2) else None))
+            if op in (RD, RD2):
                 cur = []
         assert cycles < 400000, "timeout"
     dut.req_valid.value = 0
@@ -148,3 +149,19 @@ async def mixed_program_erase_read(dut):
     ops = {o: sum(1 for d in done if d[0] == o) for o in (RD, PG, ER)}
     dut._log.info(f"mixed: {len(done)} requests ({ops[RD]} read, {ops[PG]} program, "
                   f"{ops[ER]} erase) in {t:.0f} ns, bus {u:.0%}")
+
+
+@cocotb.test()
+async def two_plane_reads_one_die(dut):
+    """One die: 8 single-plane reads vs 4 two-plane reads of the same pages."""
+    await setup(dut, dies=1)                       # rows 0,1,3 preloaded; row 4+ = plane 1
+    single = [(RD, 0, r, None) for r in (0, 4, 1, 5, 0, 4, 1, 5)]
+    done1, t1, _ = await run_mixed(dut, single)
+    paired = [(RD2, 0, r, None) for r in (0, 1, 0, 1)]
+    done2, t2, _ = await run_mixed(dut, paired)
+    for op, ce, row, _, data in done2:
+        assert data[:NBYTES] == expect(ce, row), f"plane 0 data wrong, row {row}"
+        assert data[NBYTES:] == [0xFF] * NBYTES, f"plane 1 data wrong, row {row + 4} (erased page)"
+    dut._log.info(f"8 single-plane reads {t1:.0f} ns, 4 two-plane reads {t2:.0f} ns, "
+                  f"speedup {t1 / t2:.2f}x")
+    assert t1 / t2 > 1.3, f"two-plane speedup only {t1 / t2:.2f}x"

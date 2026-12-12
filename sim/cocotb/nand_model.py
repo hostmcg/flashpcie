@@ -1,6 +1,7 @@
 """Behavioral ONFI NAND model (async interface) for cocotb.
 
-Covers what nand_seq v0 uses: RESET (FF), READ ID (90), PAGE READ (00/30),
+Covers what nand_seq uses: RESET (FF), READ ID (90), PAGE READ (00/30),
+two-plane READ (00/32 then 00/30), CHANGE READ COLUMN (05/E0, 06/E0),
 PAGE PROGRAM (80/10), BLOCK ERASE (60/D0), READ STATUS (70).
 Latches commands/addresses/data on WE# rising edge; drives DQ on RE# falling
 edge. Models busy time (R/B# low) and NAND program semantics (bits only go
@@ -35,7 +36,7 @@ class NandModel:
         self.page_size = page_size
         self.ppb = pages_per_block
         self.blocks = blocks
-        self.t = dict(r=t_r_ns, prog=t_prog_ns, bers=t_bers_ns, rst=t_rst_ns)
+        self.t = dict(r=t_r_ns, prog=t_prog_ns, bers=t_bers_ns, rst=t_rst_ns, dbsy=300)
         self.mem = {}                      # row -> bytearray
         self.cmd = None
         self.addr = []
@@ -48,8 +49,13 @@ class NandModel:
         self.din_started = False
         self.log = []
         self.pagereg = bytearray([0xFF] * page_size)
+        self.pregs = {0: bytearray([0xFF] * page_size), 1: bytearray([0xFF] * page_size)}
+        self.mp_rows = []
         self.rb.set(ce, 1)
         dut.dq_i.value = 0
+
+    def plane(self, row):
+        return (row // self.ppb) & 1          # plane = block address LSB
 
     def page(self, row):
         return self.mem.setdefault(row, bytearray([0xFF] * self.page_size))
@@ -102,15 +108,24 @@ class NandModel:
             cocotb.start_soon(self._busy(self.t["rst"], lambda: None))
         elif c == 0x90:
             self.cmd, self.addr, self.out = c, [], list(self.ID_BYTES)
-        elif c in (0x00, 0x80, 0x60, 0x05):
+        elif c in (0x00, 0x80, 0x60, 0x05, 0x06):
             self.cmd, self.addr = c, []
             if c == 0x80:
                 self.cache = bytearray([0xFF] * self.page_size)
                 self.din_started = False
+        elif c == 0x32:                       # multi-plane: queue this plane, short tDBSY
+            _, r = self._decode_addr(2, 3)
+            self.mp_rows.append(r)
+            cocotb.start_soon(self._busy(self.t["dbsy"], lambda: None))
         elif c == 0x30:
             self.col, self.row = self._decode_addr(2, 3)
+            rows, self.mp_rows = self.mp_rows + [self.row], []
+            planes = [self.plane(r) for r in rows]
+            assert len(set(planes)) == len(planes), "multi-plane read with two rows on one plane"
             def load():
-                self.pagereg = bytearray(self.page(self.row))
+                for r in rows:                  # every plane loads in the same tR
+                    self.pregs[self.plane(r)] = bytearray(self.page(r))
+                self.pagereg = self.pregs[self.plane(self.row)]
                 self.out = list(self.pagereg[self.col:])
             cocotb.start_soon(self._busy(self.t["r"], load))
         elif c == 0x10:
@@ -128,6 +143,9 @@ class NandModel:
                 for p in range(self.ppb):
                     self.mem.pop(blk * self.ppb + p, None)
             cocotb.start_soon(self._busy(self.t["bers"], erase))
+        elif c == 0xE0 and self.cmd == 0x06:  # change read column enhanced: plane by row
+            self.col, r = self._decode_addr(2, 3)
+            self.out = list(self.pregs[self.plane(r)][self.col:])
         elif c == 0xE0:                       # change read column
             self.col = self.addr[0] | (self.addr[1] << 8)
             self.out = list(self.pagereg[self.col:])

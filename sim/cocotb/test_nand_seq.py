@@ -9,7 +9,8 @@ from cocotb.utils import get_sim_time
 from nand_model import NandModel, RbBus
 
 (OP_RESET, OP_READ_ID, OP_READ, OP_PROGRAM, OP_ERASE, OP_STATUS,
- OP_READ_ISSUE, OP_READ_XFER, OP_PROG_ISSUE, OP_ERASE_ISSUE) = range(10)
+ OP_READ_ISSUE, OP_READ_XFER, OP_PROG_ISSUE, OP_ERASE_ISSUE,
+ OP_READ_MP_ISSUE, OP_READ_XFER_P) = range(12)
 PAGE = 256
 
 
@@ -18,6 +19,7 @@ async def setup(dut, dies=1, **kw):
     for sig, v in dict(t_wp=2, t_wh=2, t_rp=2, t_reh=2, t_whr=8, t_wb=10).items():
         getattr(dut, sig).value = v
     dut.op_valid.value = 0
+    dut.op_plane_shift.value = 2           # 4 pages per block in the model
     dut.din_valid.value = 0
     dut.din_data.value = 0
     dut.rst_n.value = 0
@@ -162,3 +164,34 @@ async def program_issue_overlaps(dut):
         assert st & 0x01 == 0
         got, _ = await run_op(dut, OP_READ, row=6, length=32, ce=ce)
         assert got == [ce + 1] * 32
+
+
+@cocotb.test()
+async def two_plane_read(dut):
+    """Two-plane read loads both planes in one tR; beats two single-plane reads."""
+    n = 64
+    await setup(dut, page=64, t_r_ns=4000)
+    await run_op(dut, OP_RESET)
+    a = [(i * 3 + 1) & 0xFF for i in range(n)]
+    b = [(i * 7 + 2) & 0xFF for i in range(n)]
+    await run_op(dut, OP_PROGRAM, row=1, length=n, data=a)    # block 0 = plane 0
+    await run_op(dut, OP_PROGRAM, row=5, length=n, data=b)    # block 1 = plane 1
+
+    t0 = get_sim_time("ns")
+    r0, _ = await run_op(dut, OP_READ, row=1, length=n)
+    r1, _ = await run_op(dut, OP_READ, row=5, length=n)
+    t_single = get_sim_time("ns") - t0
+
+    t0 = get_sim_time("ns")
+    await run_op(dut, OP_READ_MP_ISSUE, row=1)                 # plane-1 row = 1 | 1<<2 = 5
+    await wait_ready(dut, 0)
+    m0, _ = await run_op(dut, OP_READ_XFER_P, row=1, length=n)
+    m1, _ = await run_op(dut, OP_READ_XFER_P, row=5, length=n)
+    t_mp = get_sim_time("ns") - t0
+
+    assert r0 == a and r1 == b, "single-plane reads wrong"
+    assert m0 == a, "plane 0 data wrong"
+    assert m1 == b, "plane 1 data wrong"
+    dut._log.info(f"two single-plane reads {t_single:.0f} ns, one two-plane read {t_mp:.0f} ns, "
+                  f"ratio {t_mp / t_single:.2f}")
+    assert t_mp < 0.85 * t_single, "two-plane read did not overlap tR"
