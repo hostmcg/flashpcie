@@ -58,8 +58,25 @@ Typical enterprise TLC is rated around 1-3 DWPD. Options:
 
 This needs your input: what's the expected average write rate and service life? It may change the NAND choice (SC5), the capacity story, and the PR brief.
 
+### Resolution (Dec 11): 1 DWPD
+
+Mike set the endurance target at **1 drive write per day**. The service life is assumed at 5 years (the enterprise norm); to confirm.
+
+| Item | Value |
+| --- | --- |
+| Average write rate | ~0.56 GB/s (3.5% of the 16 GB/s peak) |
+| Written over 5 years | ~87.6 PB |
+| NAND P/E needed at WA 1.2 / 1.5 / 2.0 | ~2,000 / ~2,500 / ~3,300 |
+| Life at 3,000 P/E, WA 1.2 | ~7.5 years |
+
+Consequences:
+- **No pSLC tier is needed.** Plain TLC meets 1 DWPD.
+- 16 GB/s stays a burst rate; firmware tracks the wear budget and reports it via SMART.
+- NAND selection (SC5) requires **≥3,000 P/E at the vendor's retention spec**, which covers write amplification up to ~1.8.
+- FP8/LZ4 (S6) and TRIM add margin by cutting bytes written.
+
 ## 5. Open items
 
-1. **Endurance strategy** (section 4), the top priority.
+1. ~~Endurance strategy~~ Resolved: 1 DWPD, TLC, ≥3,000 P/E (5-year life to confirm).
 2. HPS SoC variant vs Nios V (section 1).
 3. RAIN in v1: accept the capacity hit or use the extra banks.
