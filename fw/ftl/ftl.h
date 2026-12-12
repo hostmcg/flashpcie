@@ -1,10 +1,11 @@
 /* ftl.h - flash translation layer core (R4 skeleton), one instance per FPGA.
  *
  * Page-mapped FTL with a 16 KiB mapping unit (S5). Superblocks span one erase
- * block on every die (S4), so writes stripe across all channels. Greedy GC
- * picks the closed superblock with the fewest valid units; allocation picks
- * the free superblock with the lowest erase count (static wear leveling comes
- * later). Pure C99, no OS, no heap after init: runs on the Agilex 5 HPS and on
+ * block on every die (S4), so writes stripe across all channels. Up to three
+ * write streams keep data of different temperature apart: host-hot (rewritten
+ * recently), host-cold, and GC relocations. GC victim choice is greedy (fewest
+ * valid units) or cost-benefit (free space x age). Allocation picks the free
+ * superblock with the lowest erase count (static wear leveling comes later). Pure C99, no OS, no heap after init: runs on the Agilex 5 HPS and on
  * the host for unit tests.
  */
 #ifndef FTL_H
@@ -20,6 +21,9 @@ typedef struct {
     uint32_t units_per_block;   /* 16 KiB units per erase block                */
     uint32_t op_permille;       /* over-provisioning, e.g. 100 = 10%           */
     uint32_t gc_free_low;       /* start GC when free superblocks drop to this */
+    uint32_t streams;           /* 1: one stream; 2: host + GC; 3: hot + cold + GC */
+    uint32_t gc_cost_benefit;   /* 0: greedy victim; 1: cost-benefit           */
+    uint32_t hot_window;        /* rewrite within this many host writes = hot  */
 } ftl_geom_t;
 
 typedef struct {
@@ -39,12 +43,15 @@ typedef struct {
     uint32_t  *valid;           /* valid units per superblock                  */
     uint32_t  *erase_count;     /* per superblock                              */
     uint8_t   *state;           /* FREE / OPEN / CLOSED / BAD                  */
-    uint32_t   open_sb, wp;     /* open superblock and write pointer           */
+    uint32_t  *closed_at;       /* host-write clock when each superblock closed */
+    uint32_t  *last_write;      /* host-write clock of each unit's last write  */
+    uint32_t   open_sb[3], wp[3]; /* per stream: open superblock, write pointer */
     uint32_t   free_sbs;
     ftl_stats_t st;
 } ftl_t;
 
 enum { SB_FREE = 0, SB_OPEN = 1, SB_CLOSED = 2, SB_BAD = 3 };
+enum { ST_HOT = 0, ST_COLD = 1, ST_GC = 2 };
 
 /* Bytes of memory ftl_init needs for this geometry (put it in DRAM). */
 size_t ftl_mem_bytes(const ftl_geom_t *g);

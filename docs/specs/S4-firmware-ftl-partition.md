@@ -75,22 +75,23 @@ Consequences:
 - NAND selection (SC5) requires **≥3,000 P/E at the vendor's retention spec**, which covers write amplification up to ~1.8.
 - FP8/LZ4 (S6) and TRIM add margin by cutting bytes written.
 
-### Measured write amplification (R4 FTL skeleton, Dec 12)
+### Measured write amplification (R4 FTL, Dec 12, updated)
 
-Greedy GC, 16 KiB units, ~10% OP, steady state (`fw/ftl`, `make test`):
+From `fw/ftl` (`make test`), at ~10% OP and steady state, with 16 KiB units. The superblock count matters, so two scales are shown. The real device has ~14,600 superblocks per FPGA; the 8,192-superblock run is the closer stand-in.
 
-| Workload | WA | P/E needed for 1 DWPD x 5 yrs |
-| --- | --- | --- |
-| Sequential overwrite | 1.00 | ~1,660 |
-| KV-cache log (write chunks, trim oldest) | 1.00 | ~1,660 |
-| 80/20 hot/cold random, no stream separation | 6.60 | ~11,000 |
-| Uniform random | 6.30 | ~10,500 |
-| Uniform random at 28% OP | 2.52 | ~4,200 |
+| Workload | 2,048 superblocks, greedy | 8,192 superblocks, greedy | 8,192 superblocks, 3 streams + cost-benefit | P/E for 1 DWPD x 5 yrs (best case) |
+| --- | --- | --- | --- | --- |
+| Sequential / KV-cache log | 1.00 | 1.00 | 1.00 | ~1,660 |
+| 80/20 hot/cold random | 5.54 | 4.52 | 3.91 | ~6,500 |
+| Uniform random | 5.28 | 4.47 | 4.47 | ~7,400 |
+| Uniform random at 28% OP | 2.36 | — | — | ~3,900 |
 
-**Finding:** 1 DWPD for 5 years holds for KV-cache and other log-structured or large-block writes. It does **not** hold for small random overwrites at 10% OP on 3,000 P/E TLC. Options:
-1. Specify 1 DWPD for sequential / large-block workloads, with a lower rating for random ones.
-2. Add hot/cold stream separation to the FTL. That's the next R4 step, and it typically cuts 80/20 WA to ~2-3.
-3. Raise OP for random-write SKUs. 28% OP gets WA to 2.5, at ~41 TB usable.
+**Finding (correcting my earlier estimate):** hot/cold stream separation with cost-benefit GC cuts 80/20 WA by ~13-15%. That's not the 2-3x drop I first expected. So for small random writes on 3,000 P/E TLC, 1 DWPD for 5 years isn't reachable at 10% OP. Options:
+1. Rate the card 1 DWPD for KV-cache / log-structured / large-block writes, and ~0.4 DWPD for random 16 KiB writes.
+2. Offer a random-write SKU at ~28% OP (~41 TB usable). Its WA ~2.4 still needs ~3,900 P/E, i.e. higher-endurance TLC.
+3. Keep the firmware gains anyway: 3 streams + cost-benefit GC are now in the FTL, and cost nothing for KV-cache.
+
+Memory note: per-unit last-write stamps add ~2.7 GiB per FPGA as 32-bit values. Use 16-bit epochs in firmware (~1.4 GiB), or keep the reverse map in NAND page metadata.
 
 ## 5. Open items
 

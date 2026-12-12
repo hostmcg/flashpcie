@@ -10,7 +10,7 @@ size_t ftl_mem_bytes(const ftl_geom_t *g) {
     uint64_t sbs = g->blocks_per_die, ups = (uint64_t)g->dies * g->units_per_block;
     uint64_t phys = sbs * ups;
     uint64_t logical = phys * 1000 / (1000 + g->op_permille);
-    return (size_t)(logical * 4 + phys * 4 + sbs * (4 + 4 + 1));
+    return (size_t)(logical * 4 + phys * 4 + sbs * (4 + 4 + 4 + 1) + logical * 4);
 }
 
 int ftl_init(ftl_t *f, const ftl_geom_t *g, void *mem, const uint8_t *bad) {
@@ -23,22 +23,27 @@ int ftl_init(ftl_t *f, const ftl_geom_t *g, void *mem, const uint8_t *bad) {
     for (uint32_t i = 0; i < f->sb_count; i++) good += !(bad && bad[i]);
     /* exported capacity comes from good superblocks only, minus OP */
     f->logical_units = (uint32_t)((uint64_t)good * f->units_per_sb * 1000 / (1000 + g->op_permille));
+    if (g->streams < 1 || g->streams > 3 || g->gc_free_low < g->streams) return -1;
     if (good < g->gc_free_low + 2) return -1;
     uint8_t *p = mem;
     f->l2p = (uint32_t *)p;          p += (size_t)(phys * 1000 / (1000 + g->op_permille)) * 4;
     f->p2l = (uint32_t *)p;          p += (size_t)phys * 4;
     f->valid = (uint32_t *)p;        p += (size_t)f->sb_count * 4;
     f->erase_count = (uint32_t *)p;  p += (size_t)f->sb_count * 4;
+    f->closed_at = (uint32_t *)p;    p += (size_t)f->sb_count * 4;
+    f->last_write = (uint32_t *)p;   p += (size_t)(phys * 1000 / (1000 + g->op_permille)) * 4;
     f->state = p;
     memset(f->l2p, 0xFF, (size_t)f->logical_units * 4);
     memset(f->p2l, 0xFF, (size_t)phys * 4);
     memset(f->valid, 0, (size_t)f->sb_count * 4);
     memset(f->erase_count, 0, (size_t)f->sb_count * 4);   /* HW: load from metadata */
+    memset(f->closed_at, 0, (size_t)f->sb_count * 4);
+    memset(f->last_write, 0, (size_t)f->logical_units * 4);
     for (uint32_t i = 0; i < f->sb_count; i++) {
         f->state[i] = (bad && bad[i]) ? SB_BAD : SB_FREE;
         f->free_sbs += f->state[i] == SB_FREE;
     }
-    f->open_sb = FTL_UNMAPPED;
+    for (int s = 0; s < 3; s++) { f->open_sb[s] = FTL_UNMAPPED; f->wp[s] = 0; }
     return 0;
 }
 
@@ -56,30 +61,55 @@ static void invalidate(ftl_t *f, uint32_t ppa) {
     f->valid[sb_of(f, ppa)]--;
 }
 
-/* place one unit (host or GC) at the write pointer; opens superblocks as needed */
-static uint32_t place(ftl_t *f, uint32_t lun) {
-    if (f->open_sb == FTL_UNMAPPED || f->wp == f->units_per_sb) {
-        if (f->open_sb != FTL_UNMAPPED) f->state[f->open_sb] = SB_CLOSED;
-        f->open_sb = pick_free(f);
-        f->state[f->open_sb] = SB_OPEN;
+/* map a logical stream to one of the configured open superblocks */
+static int stream_slot(const ftl_t *f, int st) {
+    if (f->g.streams == 1) return 0;
+    if (f->g.streams == 2) return st == ST_GC ? 1 : 0;
+    return st;
+}
+
+/* place one unit at the stream's write pointer; opens superblocks as needed */
+static uint32_t place(ftl_t *f, uint32_t lun, int st) {
+    int k = stream_slot(f, st);
+    if (f->open_sb[k] == FTL_UNMAPPED || f->wp[k] == f->units_per_sb) {
+        if (f->open_sb[k] != FTL_UNMAPPED) {
+            f->state[f->open_sb[k]] = SB_CLOSED;
+            f->closed_at[f->open_sb[k]] = (uint32_t)f->st.host_units;
+        }
+        f->open_sb[k] = pick_free(f);
+        f->state[f->open_sb[k]] = SB_OPEN;
         f->free_sbs--;
-        f->wp = 0;
+        f->wp[k] = 0;
     }
-    uint32_t ppa = f->open_sb * f->units_per_sb + f->wp++;
+    uint32_t ppa = f->open_sb[k] * f->units_per_sb + f->wp[k]++;
     f->p2l[ppa] = lun;
     f->l2p[lun] = ppa;
-    f->valid[f->open_sb]++;
+    f->valid[f->open_sb[k]]++;
     f->st.nand_units++;
     return ppa;
 }
 
-/* greedy GC: closed superblock with fewest valid units; relocate, then erase */
-static void gc_one(ftl_t *f) {
+/* GC victim: greedy (fewest valid) or cost-benefit ((1-u)/(2u) x age, as in LFS) */
+static uint32_t pick_victim(const ftl_t *f) {
     uint32_t v = FTL_UNMAPPED;
-    for (uint32_t i = 0; i < f->sb_count; i++)
-        if (f->state[i] == SB_CLOSED && (v == FTL_UNMAPPED || f->valid[i] < f->valid[v] ||
-            (f->valid[i] == f->valid[v] && f->erase_count[i] < f->erase_count[v])))
-            v = i;
+    double best = -1.0;
+    for (uint32_t i = 0; i < f->sb_count; i++) {
+        if (f->state[i] != SB_CLOSED) continue;
+        double score;
+        if (f->g.gc_cost_benefit) {
+            double u = (double)f->valid[i] / f->units_per_sb;
+            double age = (double)((uint32_t)f->st.host_units - f->closed_at[i]) + 1.0;
+            score = u >= 1.0 ? 0.0 : (1.0 - u) / (2.0 * u + 1e-9) * age;
+        } else {
+            score = (double)(f->units_per_sb - f->valid[i]);
+        }
+        if (score > best || (score == best && f->erase_count[i] < f->erase_count[v])) { best = score; v = i; }
+    }
+    return v;
+}
+
+static void gc_one(ftl_t *f) {
+    uint32_t v = pick_victim(f);
     if (v == FTL_UNMAPPED) return;
     f->st.gc_runs++;
     uint32_t base = v * f->units_per_sb;
@@ -87,7 +117,7 @@ static void gc_one(ftl_t *f) {
         uint32_t lun = f->p2l[base + u];
         if (lun == FTL_UNMAPPED) continue;
         invalidate(f, base + u);        /* HW: read unit, then program at new place */
-        place(f, lun);
+        place(f, lun, ST_GC);
     }
     f->state[v] = SB_FREE;              /* HW: erase superblock v on every die */
     f->erase_count[v]++;
@@ -103,9 +133,14 @@ int ftl_write(ftl_t *f, uint32_t lun) {
         /* no victim, or GC keeps relocating full superblocks: device is full */
         if (f->st.erases == before || tries > f->sb_count) return -2;
     }
-    if (f->l2p[lun] != FTL_UNMAPPED) invalidate(f, f->l2p[lun]);
-    place(f, lun);
+    int st = ST_COLD;
+    if (f->l2p[lun] != FTL_UNMAPPED) {
+        invalidate(f, f->l2p[lun]);
+        if ((uint32_t)f->st.host_units - f->last_write[lun] < f->g.hot_window) st = ST_HOT;
+    }
+    place(f, lun, st);
     f->st.host_units++;
+    f->last_write[lun] = (uint32_t)f->st.host_units;
     return 0;
 }
 

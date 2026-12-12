@@ -11,10 +11,14 @@ static int fails;
 static uint64_t rs = 88172645463325252ull;
 static uint32_t rnd(uint32_t n) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return (uint32_t)(rs % n); }
 
+static uint32_t g_streams = 1, g_cb = 0;
+
 static ftl_t *mk(uint32_t op_permille, const uint8_t *bad) {
     static ftl_t f; static void *mem;
-    ftl_geom_t g = { .dies = 8, .blocks_per_die = 256, .units_per_block = 64,
-                     .op_permille = op_permille, .gc_free_low = 2 };
+    ftl_geom_t g = { .dies = 8, .blocks_per_die = 2048, .units_per_block = 8,
+                     .op_permille = op_permille, .gc_free_low = 3,
+                     .streams = g_streams, .gc_cost_benefit = g_cb, .hot_window = 0 };
+    g.hot_window = (uint32_t)((uint64_t)g.dies * g.blocks_per_die * g.units_per_block / 4);
     free(mem);
     mem = malloc(ftl_mem_bytes(&g));
     CHECK(ftl_init(&f, &g, mem, bad) == 0, "init");
@@ -32,7 +36,7 @@ static double run(const char *name, uint32_t op, int kind) {
         uint32_t l;
         if (kind == 0) l = (uint32_t)(i % L);                     /* sequential overwrite */
         else if (kind == 1) l = rnd(L);                            /* uniform random       */
-        else if (kind == 2) l = rnd(10) < 8 ? rnd(L / 5) : rnd(L); /* 80/20 hot/cold       */
+        else if (kind == 2) l = rnd(10) < 8 ? rnd(L / 5) : L / 5 + rnd(L - L / 5); /* 80/20 */
         else {                                                     /* KV-cache log: write  */
             l = head++ % L;                                        /* chunks, trim oldest  */
             if (l % chunk == 0) for (uint32_t t = 0; t < chunk; t++) ftl_trim(f, (l + L / 2 + t) % L);
@@ -41,8 +45,8 @@ static double run(const char *name, uint32_t op, int kind) {
     }
     CHECK(ftl_check(f) == 0, "%s: invariants broken (code %d)", name, ftl_check(f));
     double wa = ftl_wa(f);
-    printf("  %-34s OP %4.1f%%  WA %.2f  erases %llu\n", name, op / 10.0, wa,
-           (unsigned long long)f->st.erases);
+    printf("  %-34s streams %u %-6s OP %4.1f%%  WA %.2f\n", name, g_streams,
+           g_cb ? "c-b" : "greedy", op / 10.0, wa);
     return wa;
 }
 
@@ -60,7 +64,7 @@ int main(void) {
     CHECK(ftl_check(f) == 0, "invariants after basic ops");
 
     /* 2. bad superblocks are never used and shrink capacity */
-    uint8_t bad[256] = {0}; bad[3] = bad[100] = 1;
+    uint8_t bad[2048] = {0}; bad[3] = bad[100] = 1;
     f = mk(100, bad);
     uint32_t cap = f->logical_units;
     fill(f);
@@ -78,8 +82,21 @@ int main(void) {
     double u28 = run("uniform random", 280, 1);
     CHECK(seq < 1.05, "sequential WA %.2f should be ~1", seq);
     CHECK(kv < 1.2, "KV-cache WA %.2f should stay near 1", kv);
-    CHECK(uni > hot * 0.9 || uni > 2.0, "uniform random should be the worst case");
+    CHECK(uni > 2.0 && hot > 2.0, "random workloads should show real GC cost");
     CHECK(u28 < uni, "more OP should lower WA");
+
+    /* 3b. stream separation and cost-benefit GC */
+    printf("With temperature separation:\n");
+    g_streams = 2;              double hot2 = run("80/20 hot/cold random", 100, 2);
+    g_streams = 3;              double hot3 = run("80/20 hot/cold random", 100, 2);
+    g_cb = 1;                   double hot3c = run("80/20 hot/cold random", 100, 2);
+                                double uni3c = run("uniform random", 100, 1);
+                                double kv3c = run("KV-cache log (write + trim oldest)", 100, 3);
+    g_streams = 1; g_cb = 0;
+    CHECK(hot3c < 0.95 * hot, "streams + cost-benefit should beat greedy on 80/20 (%.2f vs %.2f)", hot3c, hot);
+    CHECK(hot2 <= hot * 1.05 && hot3 <= hot * 1.05, "stream separation should not hurt 80/20");
+    CHECK(kv3c < 1.2, "KV-cache WA must stay near 1 with streams (%.2f)", kv3c);
+    (void)hot3c; (void)uni3c;
 
     /* 4. wear spread across superblocks */
     f = mk(100, NULL);
