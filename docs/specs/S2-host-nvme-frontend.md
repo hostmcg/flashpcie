@@ -13,7 +13,7 @@ Host root port ── PCIe 5.0 x16 ──► On-card switch (upstream Gen5 x16)
 ```
 
 - Switch candidates (SC1): Broadcom PEX89000 Gen5 family or Microchip Switchtec Gen5 PFX family. Requirements: x16 upstream; at least 4 downstream ports, x4, that negotiate down to Gen4; on-chip refclk distribution; SMBus management.
-- Spare downstream lanes are reserved for the paid-tool upgrade (Gen5 x4/x8 per FPGA) without a host-side change.
+- Spare lanes (16 of 48 on PEX89048): reserved for x8 per FPGA in the paid-tool upgrade, or for a second x16 upstream partition to an unpopulated MCIO cable footprint (R-HOST-2).
 
 ## 2. Bandwidth budget per FPGA
 
@@ -24,6 +24,20 @@ Host root port ── PCIe 5.0 x16 ──► On-card switch (upstream Gen5 x16)
 | Card total, 4 FPGAs | ~28-30 GB/s read |
 | Write target share | 16 GB/s / 4 = 4 GB/s per FPGA (fits) |
 | Internal datapath | 256-bit AXI4-Stream @ 400 MHz = 12.8 GB/s (1.7x headroom) |
+
+## 2a. Random-read IOPS (decided: maximum, link-bound)
+
+| Level | 4 KiB random read |
+| --- | --- |
+| Host link, Gen4 x4 per FPGA | ~1.8M IOPS per FPGA, ~7M per card |
+| NAND capability per FPGA (96 dies, independent-plane reads, ~90K IOPS per die) | ~8-9M IOPS, so NAND is not the limit |
+| Production Gen6 x16 | ~28M link-bound; target ≥25M |
+
+Design rules that follow:
+- The read path stays fully in hardware (S4).
+- SQ fetch, PRP walk and CQ post are sized for 2M commands/s per FPGA.
+- 4 KiB reads from a 16 KiB mapping unit need no read-modify-write; only writes pay that.
+- NAND must support independent plane reads (SC5 selection rule).
 
 ## 3. PCIe endpoint
 
