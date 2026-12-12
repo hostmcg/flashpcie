@@ -1,0 +1,18 @@
+Ref,Function,Qty per card,Primary candidate,Second source,Package / size,Lifecycle / stock,Notes
+U1,PCIe Gen5 switch (x16 up + 4 x4 down),1,Broadcom PEX89048 (48 lanes),Microchip Switchtec PFX Gen5 (52-lane variant),29 x 29 mm (PEX89048),Active; no distributor stock listed,~23.7 W typical. 48 lanes leave room for x8 per FPGA on the Agilex 7 upgrade. Needs Broadcom/Microchip NDA + sampling.
+U2-U5,FPGA SoC (per slice),4,Altera Agilex 5 E-Series 065A SoC (HPS) in B32A,Agilex 5 E-Series 065B; Nios V FPGA-only variant (S4 fallback),B32A (~32 mm class),To verify (SC2),"656K LE, up to 504 user I/O, PCIe Gen4 hard IP, A76+A55 HPS, DDR5. Exact OPN needs Altera CNDA. Free Quartus Pro license."
+U6-U25,DDR5 SDRAM 32 Gb x16,20,Micron DDR5 32 Gb x16,Samsung / SK hynix DDR5 32 Gb x16,x16 FBGA,To verify (SC2),5 per FPGA (64-bit + ECC). Fallback 16 Gb parts = 8 GiB/FPGA.
+NAND,TLC NAND 1 Tb dies (8-die packages),48,Kioxia BiCS / Micron G9 TLC (vendor TBD),Samsung V-NAND / SK hynix TLC,BGA-132/152 class,Needs NDA (SC5),"384 dies, ~52.8 TB raw. Interface ONFI (Micron) vs Toggle (Kioxia/Samsung) drives S3 PHY."
+VR1-VR5,Core POL regulators (FPGA cores + switch core),5,TI TPS546D24A (PMBus 40 A buck),Infineon TDA38640 (PMBus integrated POL),5 x 5 to 5 x 7 mm QFN + inductor,To verify (SC2),12-20 A per FPGA core; ~20 A switch core.
+VR6-VR25,Secondary rails (1.2 / 1.1 / 1.8 / 2.5-3.3 V / transceiver),~20,ADI LTM4686 dual 10 A PMBus uModule,TI TPS62xxx / TPS54xxx bucks,uModule / QFN,To verify (SC2),"Per slice: NAND VCC/VCCQ,  DDR5 VDD/VPP,  FPGA aux and transceiver rails."
+U26,Power sequencer / PMBus manager,2,ADI LTC2977 (8-ch power system manager),TI UCD90320 (32-rail sequencer),QFN / BGA,To verify (SC2),Sequencing per Agilex 5 / DDR5 / NAND datasheets; telemetry to MCU.
+U27-U28,12 V input hot-swap / eFuse,2,ADI LTC4282 (hot-swap controller with PMBus),TI TPS2598x integrated eFuse family,QFN + FETs,To verify (SC2),One per 12 V input (slot and aux). CEM inrush limits.
+U29,PLP backup controller,1,ADI LTC3643 (bidirectional boost/buck backup up to 40 V),TI LM5122 boost + LM5146 buck (discrete),QFN,To verify (SC2),Boosts to ~35 V storage; ~6 J design (S7).
+C-PLP,PLP storage caps,~24,Panasonic SP-Cap / OS-CON 35 V polymer,Nichicon / Kemet polymer aluminum,~10 x 10 mm radial/SMD,To verify (SC2),~11 mF total at 35 V. Primary side only (height).
+J1,12V-2x6 aux power connector,1,Amphenol Minitek Pwr 12V-2x6,Molex Micro-Fit+ 12V-2x6,Right-angle through-hole,To verify (SC2),Top edge near tail end (S9).
+U30,PCIe Gen5 refclk fanout buffer,1,Renesas 9DBL/9DML Gen5 buffer family,Skyworks Si532xx PCIe Gen5 buffer,QFN,To verify (SC2),If switch refclk outputs aren't used for the FPGAs.
+U31,Programmable clock generator,1,Skyworks Si5332,Renesas RC21008A,QFN,To verify (SC2),FPGA fabric / EMIF / HPS reference clocks per slice.
+U32,Board management MCU,1,ST STM32H5 series,NXP MCX N series,LQFP/QFN,To verify (SC2),"SMBus/NVMe-MI, PMBus, power-fail interrupt, config control (S8)."
+U33-U36,FPGA configuration QSPI flash,4,Micron MT25QU (1.8 V),Macronix MX66U,SOIC/BGA,To verify (SC2),Must be on Altera's supported config-device list.
+U37-U40,Remote temperature sensors,4,TI TMP464 (4-channel),Microchip EMC14xx,QFN,To verify (SC2),Per slice + inlet/outlet/switch (S8).
+U41,FRU / VPD EEPROM,1,Microchip AT24C series,ST M24C series,SOIC/TSSOP,To verify (SC2),
