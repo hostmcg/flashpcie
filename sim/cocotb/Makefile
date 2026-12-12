@@ -1,11 +1,13 @@
 # cocotb + Verilator testbenches for the NAND channel.
 #   make                         nand_seq tests
 #   make TOPLEVEL=lun_sched      scheduler tests
+#   make TOPLEVEL=nvme_ctrl      NVMe front-end tests
 #   ./run_all.sh                 everything
 #   make WAVES=1                 also dump an FST waveform
 SIM ?= verilator
 TOPLEVEL_LANG = verilog
-VERILOG_SOURCES = $(PWD)/../../rtl/nand_ctrl/nand_seq.sv $(PWD)/../../rtl/nand_ctrl/lun_sched.sv
+VERILOG_SOURCES = $(PWD)/../../rtl/nand_ctrl/nand_seq.sv $(PWD)/../../rtl/nand_ctrl/lun_sched.sv \
+                  $(PWD)/../../rtl/host_nvme/nvme_ctrl.sv
 TOPLEVEL ?= nand_seq
 MODULE ?= test_$(TOPLEVEL)
 SIM_BUILD = sim_build_$(TOPLEVEL)
