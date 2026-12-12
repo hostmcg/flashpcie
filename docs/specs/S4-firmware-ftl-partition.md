@@ -60,7 +60,7 @@ This needs your input: what's the expected average write rate and service life? 
 
 ### Resolution (Dec 11): 1 DWPD
 
-Mike set the endurance target at **1 drive write per day**. The service life is assumed at 5 years (the enterprise norm); to confirm.
+Mike set the endurance target at **1 drive write per day**. Service life: **5 years** (confirmed Dec 11).
 
 | Item | Value |
 | --- | --- |
@@ -77,6 +77,6 @@ Consequences:
 
 ## 5. Open items
 
-1. ~~Endurance strategy~~ Resolved: 1 DWPD, TLC, ≥3,000 P/E (5-year life to confirm).
+1. ~~Endurance strategy~~ Resolved: 1 DWPD for 5 years, TLC, ≥3,000 P/E.
 2. HPS SoC variant vs Nios V (section 1).
 3. RAIN in v1: accept the capacity hit or use the extra banks.
