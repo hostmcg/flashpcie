@@ -66,7 +66,7 @@ Common:
 | Storage | Boost to ~35 V, ½C(35² − 12²) = 6 J → C ≈ 11 mF |
 | Parts | ~24 x 470 µF 35 V polymer aluminum caps, ~2,400 mm² (matches the P0.3 area budget) |
 
-- Controller: backup-power boost/buck controller with cap health check (periodic ESR/capacitance test). It discharges back into the 12 V bus on input loss.
+- Controller: a small boost charger (ADI LTC3643 class, to 40 V) charges the bank; a separate high-current synchronous buck (TI LM5146 class) discharges it into the 12 V bus on input loss. The flush draws ~6-10 A at 12 V, beyond what an all-in-one backup controller like the LTC3643 can deliver. Cap health is checked periodically (ESR/capacitance).
 - Power-fail detect: comparator on 12 V input. The MCU interrupts all 4 FPGAs to flush.
 
 ## 6. Open items
