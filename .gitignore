@@ -2,3 +2,5 @@ sim/cocotb/sim_build/
 sim/cocotb/results.xml
 sim/cocotb/__pycache__/
 *.fst
+sim_build_*/
+results_*.xml

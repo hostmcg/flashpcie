@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run every testbench; exit non-zero if any test fails.
+set -e
+cd "$(dirname "$0")"
+fail=0
+for top in nand_seq lun_sched; do
+  make TOPLEVEL=$top COCOTB_RESULTS_FILE=results_$top.xml >/dev/null 2>&1 || true
+  n=$(grep -c "<testcase" results_$top.xml || true)
+  f=$(grep -c "<failure" results_$top.xml || true)
+  echo "$top: $n tests, $f failures"
+  [ "$f" = "0" ] && [ "$n" != "0" ] || fail=1
+done
+exit $fail
