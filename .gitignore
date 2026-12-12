@@ -4,3 +4,4 @@ sim/cocotb/__pycache__/
 *.fst
 sim_build_*/
 results_*.xml
+fw/ftl/tests/test_ftl

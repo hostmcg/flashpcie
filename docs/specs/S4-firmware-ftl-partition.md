@@ -75,8 +75,26 @@ Consequences:
 - NAND selection (SC5) requires **≥3,000 P/E at the vendor's retention spec**, which covers write amplification up to ~1.8.
 - FP8/LZ4 (S6) and TRIM add margin by cutting bytes written.
 
+### Measured write amplification (R4 FTL skeleton, Dec 12)
+
+Greedy GC, 16 KiB units, ~10% OP, steady state (`fw/ftl`, `make test`):
+
+| Workload | WA | P/E needed for 1 DWPD x 5 yrs |
+| --- | --- | --- |
+| Sequential overwrite | 1.00 | ~1,660 |
+| KV-cache log (write chunks, trim oldest) | 1.00 | ~1,660 |
+| 80/20 hot/cold random, no stream separation | 6.60 | ~11,000 |
+| Uniform random | 6.30 | ~10,500 |
+| Uniform random at 28% OP | 2.52 | ~4,200 |
+
+**Finding:** 1 DWPD for 5 years holds for KV-cache and other log-structured or large-block writes. It does **not** hold for small random overwrites at 10% OP on 3,000 P/E TLC. Options:
+1. Specify 1 DWPD for sequential / large-block workloads, with a lower rating for random ones.
+2. Add hot/cold stream separation to the FTL. That's the next R4 step, and it typically cuts 80/20 WA to ~2-3.
+3. Raise OP for random-write SKUs. 28% OP gets WA to 2.5, at ~41 TB usable.
+
 ## 5. Open items
 
 1. ~~Endurance strategy~~ Resolved: 1 DWPD for 5 years, TLC, ≥3,000 P/E.
 2. HPS SoC variant vs Nios V (section 1).
 3. RAIN in v1: accept the capacity hit or use the extra banks.
+4. Workload spec for the endurance rating: KV-cache only, or general random writes too (see measured WA).
