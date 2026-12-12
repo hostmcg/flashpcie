@@ -1,39 +1,59 @@
-"""K1: create the flash-card KiCad 7 board with outline and floorplan zones.
-Run: python3 make_board.py  (writes flash-card.kicad_pcb)"""
+"""Build flash-card.kicad_pcb from placement.json (run placement.py first).
+
+Each placed block becomes a courtyard rectangle with its reference and label
+on the matching side (F.CrtYd/F.Fab or B.CrtYd/B.Fab). Keepouts go on
+Dwgs.User. These are placement blocks, not footprints: real footprints replace
+them as vendor drawings arrive (K1).
+"""
+import json
 import pcbnew
+
 MM = pcbnew.FromMM
+P = json.load(open("placement.json"))
+L, W = P["board"]["L"], P["board"]["W"]
 b = pcbnew.BOARD()
-L, W = 312.0, 111.15   # CEM full-height full-length (approx; exact outline from CEM drawing)
 
-def rect(layer, x0, y0, x1, y1, width=0.15):
-    for (a, c) in [((x0,y0),(x1,y0)),((x1,y0),(x1,y1)),((x1,y1),(x0,y1)),((x0,y1),(x0,y0))]:
-        s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT)
-        s.SetStart(pcbnew.VECTOR2I(MM(a[0]),MM(a[1]))); s.SetEnd(pcbnew.VECTOR2I(MM(c[0]),MM(c[1])))
-        s.SetLayer(layer); s.SetWidth(MM(width)); b.Add(s)
 
-def text(layer, x, y, t, size=2.0):
-    tx = pcbnew.PCB_TEXT(b); tx.SetText(t); tx.SetPosition(pcbnew.VECTOR2I(MM(x),MM(y)))
-    tx.SetLayer(layer); tx.SetTextSize(pcbnew.VECTOR2I(MM(size),MM(size))); b.Add(tx)
+def rect(layer, x, y, w, h, width=0.12):
+    pts = [(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)]
+    for a, c in zip(pts, pts[1:]):
+        s = pcbnew.PCB_SHAPE(b)
+        s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        s.SetStart(pcbnew.VECTOR2I(MM(a[0]), MM(a[1])))
+        s.SetEnd(pcbnew.VECTOR2I(MM(c[0]), MM(c[1])))
+        s.SetLayer(layer)
+        s.SetWidth(MM(width))
+        b.Add(s)
 
-# Board outline (y=0 top edge, y=W bottom edge with gold fingers; x=0 bracket end)
+
+def text(layer, x, y, t, size, mirror=False):
+    tx = pcbnew.PCB_TEXT(b)
+    tx.SetText(t)
+    tx.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
+    tx.SetLayer(layer)
+    tx.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+    tx.SetMirrored(mirror)
+    b.Add(tx)
+
+
 rect(pcbnew.Edge_Cuts, 0, 0, L, W, 0.1)
-D, U = pcbnew.Dwgs_User, pcbnew.Cmts_User
-# Gold fingers (x16), placeholder position; exact per CEM drawing
-rect(D, 41, W-8, 130, W); text(U, 85, W-4, "PCIe x16 gold fingers (placeholder, use CEM drawing)", 1.5)
-# Keepouts and zones
-rect(D, 0, 0, 15, W); text(U, 7.5, W/2, "Bracket keepout", 1.5)
-rect(D, 15, 0, 55, W-9); text(U, 35, 10, "Switch PEX89048", 2); text(U, 35, 16, "+ clocks, MCU, debug", 1.5)
-zones = [(55,119,"Slice 0"),(119,183,"Slice 1"),(183,247,"Slice 2"),(247,311,"Slice 3")]
-for x0,x1,name in zones:
-    rect(D, x0, 0, x1, W-9)
-    cx=(x0+x1)/2
-    text(U, cx, W-15, name, 2.5)
-    rect(D, cx-16, 30, cx+16, 62); text(U, cx, 46, "Agilex 5 (B32A)", 1.5)
-    rect(D, cx-28, 66, cx+28, 80); text(U, cx, 73, "5x DDR5", 1.5)
-    rect(D, x0+2, 14, x0+20, 28); text(U, x0+11, 21, "Core VRM", 1.2)
-    text(U, cx, 87, "12x NAND on bottom side", 1.5)
-rect(D, 255, 0, 300, 10); text(U, 277, 5, "12V-2x6 aux (top edge)", 1.2)
-text(U, 150, 5, "Airflow: tail -> bracket", 1.8)
-b.SetFileName("flash-card.kicad_pcb")
+x0, sw = P["board"]["slice_x0"], P["board"]["slice_w"]
+for s in range(4):
+    rect(pcbnew.Cmts_User, x0 + s * sw, 0, sw, W - 9, 0.08)
+    text(pcbnew.Cmts_User, x0 + s * sw + sw / 2, W - 12, f"Slice {s}", 2.0)
+
+for it in P["items"]:
+    x, y, w, h = it["x"], it["y"], it["w"], it["h"]
+    size = max(0.6, min(1.4, w / max(6, len(it["ref"]) * 1.2)))
+    if it["kind"] == "keepout":
+        rect(pcbnew.Dwgs_User, x, y, w, h)
+        text(pcbnew.Dwgs_User, x + w / 2, y + h / 2, it["label"], 1.0)
+        continue
+    top = it["side"] == "top"
+    crt = pcbnew.F_CrtYd if top else pcbnew.B_CrtYd
+    fab = pcbnew.F_Fab if top else pcbnew.B_Fab
+    rect(crt, x, y, w, h)
+    text(fab, x + w / 2, y + h / 2, it["ref"], size, mirror=not top)
+
 pcbnew.SaveBoard("flash-card.kicad_pcb", b)
-print("ok")
+print("saved", len(P["items"]), "blocks")
