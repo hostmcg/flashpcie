@@ -11,12 +11,27 @@ import cocotb
 from cocotb.triggers import RisingEdge, FallingEdge, Timer, First
 
 
+class RbBus:
+    """Drives the DUT's R/B# vector; each die owns one bit (open-drain style)."""
+
+    def __init__(self, dut, n):
+        self.dut, self.bits = dut, [1] * n
+        dut.rb_n.value = (1 << n) - 1
+
+    def set(self, i, v):
+        self.bits[i] = v
+        self.dut.rb_n.value = sum(b << k for k, b in enumerate(self.bits))
+
+
 class NandModel:
     ID_BYTES = [0x2C, 0xA4, 0x64, 0x32, 0xAA]   # placeholder manufacturer/device ID
 
     def __init__(self, dut, page_size=256, pages_per_block=4, blocks=8,
-                 t_r_ns=2000, t_prog_ns=4000, t_bers_ns=6000, t_rst_ns=500):
+                 t_r_ns=2000, t_prog_ns=4000, t_bers_ns=6000, t_rst_ns=500,
+                 ce=0, rb=None):
         self.dut = dut
+        self.ce = ce                       # which CE# bit selects this die
+        self.rb = rb or RbBus(dut, 1)      # shared R/B# vector driver
         self.page_size = page_size
         self.ppb = pages_per_block
         self.blocks = blocks
@@ -32,7 +47,8 @@ class NandModel:
         self.busy = False
         self.din_started = False
         self.log = []
-        dut.rb_n.value = 1
+        self.pagereg = bytearray([0xFF] * page_size)
+        self.rb.set(ce, 1)
         dut.dq_i.value = 0
 
     def page(self, row):
@@ -40,16 +56,16 @@ class NandModel:
 
     async def _busy(self, ns, action):
         self.busy = True
-        self.dut.rb_n.value = 0
+        self.rb.set(self.ce, 0)
         self.status &= ~0x40
         await Timer(ns, units="ns")
         action()
         self.busy = False
         self.status |= 0x40
-        self.dut.rb_n.value = 1
+        self.rb.set(self.ce, 1)
 
     def _selected(self):
-        return int(self.dut.ce_n.value) & 1 == 0  # model sits on CE0
+        return (int(self.dut.ce_n.value) >> self.ce) & 1 == 0
 
     async def run(self):
         cocotb.start_soon(self._reader())
@@ -86,7 +102,7 @@ class NandModel:
             cocotb.start_soon(self._busy(self.t["rst"], lambda: None))
         elif c == 0x90:
             self.cmd, self.addr, self.out = c, [], list(self.ID_BYTES)
-        elif c in (0x00, 0x80, 0x60):
+        elif c in (0x00, 0x80, 0x60, 0x05):
             self.cmd, self.addr = c, []
             if c == 0x80:
                 self.cache = bytearray([0xFF] * self.page_size)
@@ -94,7 +110,8 @@ class NandModel:
         elif c == 0x30:
             self.col, self.row = self._decode_addr(2, 3)
             def load():
-                self.out = list(self.page(self.row)[self.col:])
+                self.pagereg = bytearray(self.page(self.row))
+                self.out = list(self.pagereg[self.col:])
             cocotb.start_soon(self._busy(self.t["r"], load))
         elif c == 0x10:
             # data-in started at the column given in the address cycles
@@ -111,6 +128,9 @@ class NandModel:
                 for p in range(self.ppb):
                     self.mem.pop(blk * self.ppb + p, None)
             cocotb.start_soon(self._busy(self.t["bers"], erase))
+        elif c == 0xE0:                       # change read column
+            self.col = self.addr[0] | (self.addr[1] << 8)
+            self.out = list(self.pagereg[self.col:])
         elif c == 0x70:
             self.out = [self.status]
         self.cmd = c

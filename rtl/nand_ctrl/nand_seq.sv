@@ -7,6 +7,10 @@
 //
 // Each host op runs a short microprogram (see uop_rom). Supported ops:
 //   RESET, READ_ID, READ_PAGE, PROGRAM_PAGE, ERASE_BLOCK, READ_STATUS
+//   and split-phase ops for die interleaving: READ_ISSUE / READ_XFER,
+//   PROGRAM_ISSUE, ERASE_ISSUE. An *_ISSUE op releases the bus as soon as the
+//   die goes busy, so the scheduler can start work on another die; it then
+//   polls READ_STATUS (or the die's R/B#) and fetches data with READ_XFER.
 // Timing is in clk cycles and runtime-programmable (loaded from the ONFI
 // parameter page or a vendor table by firmware).
 
@@ -27,7 +31,7 @@ module nand_seq #(
   // Op descriptor (from scheduler)
   input  logic              op_valid,
   output logic              op_ready,
-  input  logic [2:0]        op_code,
+  input  logic [3:0]        op_code,
   input  logic [$clog2(NUM_CE)-1:0] op_ce,
   input  logic [15:0]       op_col,
   input  logic [23:0]       op_row,
@@ -56,16 +60,20 @@ module nand_seq #(
   output logic [7:0]        dq_o,
   output logic              dq_oe,
   input  logic [7:0]        dq_i,
-  input  logic              rb_n
+  input  logic [NUM_CE-1:0] rb_n      // one R/B# per CE
 );
 
   // ---------------- op codes ----------------
-  localparam logic [2:0] OP_RESET   = 3'd0;
-  localparam logic [2:0] OP_READ_ID = 3'd1;
-  localparam logic [2:0] OP_READ    = 3'd2;
-  localparam logic [2:0] OP_PROGRAM = 3'd3;
-  localparam logic [2:0] OP_ERASE   = 3'd4;
-  localparam logic [2:0] OP_STATUS  = 3'd5;
+  localparam logic [3:0] OP_RESET      = 4'd0;
+  localparam logic [3:0] OP_READ_ID    = 4'd1;
+  localparam logic [3:0] OP_READ       = 4'd2;
+  localparam logic [3:0] OP_PROGRAM    = 4'd3;
+  localparam logic [3:0] OP_ERASE      = 4'd4;
+  localparam logic [3:0] OP_STATUS     = 4'd5;
+  localparam logic [3:0] OP_READ_ISSUE = 4'd6;   // 00h addr 30h, no wait
+  localparam logic [3:0] OP_READ_XFER  = 4'd7;   // 05h col E0h, data out
+  localparam logic [3:0] OP_PROG_ISSUE = 4'd8;   // 80h addr data 10h, no wait
+  localparam logic [3:0] OP_ERASE_ISSUE= 4'd9;   // 60h row D0h, no wait
 
   // ---------------- micro-ops ----------------
   typedef enum logic [3:0] {
@@ -83,7 +91,7 @@ module nand_seq #(
 
   typedef struct packed { ukind_t kind; logic [7:0] arg; } uop_t;
 
-  function automatic uop_t uop_rom(input logic [2:0] op, input logic [3:0] pc);
+  function automatic uop_t uop_rom(input logic [3:0] op, input logic [3:0] pc);
     uop_t u; u = '{U_END, 8'h00};
     unique case (op)
       OP_RESET: case (pc)
@@ -117,6 +125,25 @@ module nand_seq #(
         0: u = '{U_CMD, 8'h70};  1: u = '{U_WAIT_WHR, 8'h00}; 2: u = '{U_STAT, 8'h00};
         default: u = '{U_END, 8'h00};
       endcase
+      OP_READ_ISSUE: case (pc)
+        0: u = '{U_CMD, 8'h00};  1: u = '{U_COL, 8'h00};  2: u = '{U_ROW, 8'h00};
+        3: u = '{U_CMD, 8'h30};
+        default: u = '{U_END, 8'h00};
+      endcase
+      OP_READ_XFER: case (pc)
+        0: u = '{U_CMD, 8'h05};  1: u = '{U_COL, 8'h00};  2: u = '{U_CMD, 8'hE0};
+        3: u = '{U_WAIT_WHR, 8'h00}; 4: u = '{U_DOUT, 8'h00};
+        default: u = '{U_END, 8'h00};
+      endcase
+      OP_PROG_ISSUE: case (pc)
+        0: u = '{U_CMD, 8'h80};  1: u = '{U_COL, 8'h00};  2: u = '{U_ROW, 8'h00};
+        3: u = '{U_DIN, 8'h00};  4: u = '{U_CMD, 8'h10};
+        default: u = '{U_END, 8'h00};
+      endcase
+      OP_ERASE_ISSUE: case (pc)
+        0: u = '{U_CMD, 8'h60};  1: u = '{U_ROW, 8'h00};  2: u = '{U_CMD, 8'hD0};
+        default: u = '{U_END, 8'h00};
+      endcase
       default: u = '{U_END, 8'h00};
     endcase
     return u;
@@ -134,7 +161,7 @@ module nand_seq #(
   /* verilator lint_off UNUSEDSIGNAL */
   uop_t        cur;          // only .kind is used after fetch
   /* verilator lint_on UNUSEDSIGNAL */
-  logic [2:0]  r_op;
+  logic [3:0]  r_op;
   logic [$clog2(NUM_CE)-1:0] r_ce;
   logic [15:0] r_col, r_len;
   logic [23:0] r_row;
@@ -265,7 +292,7 @@ module nand_seq #(
         S_WAIT_RB: begin
           if (!rb_phase) begin
             if (cnt == 0) rb_phase <= 1'b1; else cnt <= cnt - 1;
-          end else if (rb_n) begin
+          end else if (rb_n[r_ce]) begin
             pc <= pc + 1; st <= S_FETCH;
           end
         end
