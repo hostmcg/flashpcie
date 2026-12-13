@@ -219,8 +219,10 @@ async def io_errors_and_wrap(dut):
     await make_io_queues(h)
     c = await h.cmd(0x02, 0x50, q=1, nsid=1, prp1=0x70000, cdw10=200)          # LBA beyond store
     assert c["sc"] == 0x80, f"expected LBA Out of Range: {c}"
-    c = await h.cmd(0x02, 0x51, q=1, nsid=1, prp1=0x70000, cdw10=0, cdw12=2)   # 3 blocks: needs PRP list
+    c = await h.cmd(0x02, 0x51, q=1, nsid=1, prp1=0x70000, cdw10=0, cdw12=32)  # 33 blocks > MDTS
     assert c["sc"] == 0x02, f"expected Invalid Field: {c}"
+    c = await h.cmd(0x02, 0x54, q=1, nsid=1, prp1=0x70200, cdw10=0)            # unaligned PRP1 (v1)
+    assert c["sc"] == 0x02, f"expected Invalid Field for unaligned PRP1: {c}"
     c = await h.cmd(0x02, 0x52, q=1, nsid=7, prp1=0x70000, cdw10=0)            # bad namespace
     assert c["sc"] == 0x0B, f"expected Invalid Namespace: {c}"
     c = await h.cmd(0x05, 0x53, prp1=IOCQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=0b11)
@@ -231,3 +233,29 @@ async def io_errors_and_wrap(dut):
         assert c["sc"] == 0 and c["cid"] == 0x60 + i, c
         phases.append(c["p"])
     assert 0 in phases and 1 in phases, f"I/O CQ phase never flipped: {phases}"
+
+
+@cocotb.test()
+async def io_prp_list_128k(dut):
+    """3-page and 32-page (MDTS) transfers through PRP lists with scattered pages."""
+    h = await bring_up(dut)
+    await enable(h)
+    await make_io_queues(h)
+    for n, lba in ((3, 10), (32, 20)):
+        src = [0x80000 + k * 0x2000 for k in range(n)]                  # non-contiguous pages
+        dst = [0xC0000 + k * 0x2000 for k in range(n)]
+        pat = bytes(((i * 13) ^ (i >> 7) ^ n) & 0xFF for i in range(4096 * n))
+        for k, a in enumerate(src):
+            h.mem[a:a + 4096] = pat[4096 * k:4096 * (k + 1)]
+        for lst, pages in ((0x58000, src), (0x59000, dst)):            # PRP lists: pages 1..n-1
+            for k, a in enumerate(pages[1:]):
+                h.mem[lst + 8 * k:lst + 8 * k + 8] = struct.pack("<Q", a)
+        c = await h.cmd(0x01, 0x70 + n, q=1, nsid=1, prp1=src[0], prp2=0x58000, cdw10=lba, cdw12=n - 1)
+        assert c["sc"] == 0, f"{n}-page write: {c}"
+        for a in dst:
+            h.mem[a:a + 4096] = bytes(4096)
+        c = await h.cmd(0x02, 0x90 + n, q=1, nsid=1, prp1=dst[0], prp2=0x59000, cdw10=lba, cdw12=n - 1)
+        assert c["sc"] == 0, f"{n}-page read: {c}"
+        got = b"".join(bytes(h.mem[a:a + 4096]) for a in dst)
+        assert got == pat, f"{n}-page ({n * 4} KiB) read-back mismatch"
+        dut._log.info(f"{n * 4} KiB through a PRP list: OK")

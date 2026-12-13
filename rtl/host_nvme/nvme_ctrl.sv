@@ -6,14 +6,15 @@
 //
 // v1 covers: controller enable/disable; the admin queue pair; Identify
 // (controller, namespace); Create I/O CQ / SQ for one I/O queue pair (QID 1);
-// I/O Read, Write and Flush of up to two 4 KiB blocks through PRP1/PRP2; CQ
+// I/O Read, Write and Flush of up to 32 blocks (MDTS 128 KiB) through PRP1,
+// PRP2 and PRP lists; CQ
 // posting with phase tag and an interrupt per CQ. Data lands in a small
 // on-chip store that stands in for the NAND path (lun_sched) until R6.
-// PRP lists, more I/O queues and the scheduler hand-off come next (S2).
+// More I/O queues and the scheduler hand-off come next (S2, R6).
 
 module nvme_ctrl #(
   parameter logic [63:0] NSZE         = 64'd2_929_687_500, // 4 KiB blocks reported (~12 TB per FPGA)
-  parameter int          STORE_BLOCKS = 16                 // blocks actually backed in v1
+  parameter int          STORE_BLOCKS = 64                 // blocks actually backed in v1
 ) (
   input  logic        clk,
   input  logic        rst_n,
@@ -84,13 +85,16 @@ module nvme_ctrl #(
 
   // ---------------- command engine ----------------
   typedef enum logic [3:0] {
-    E_IDLE, E_FETCH_REQ, E_FETCH, E_EXEC, E_IDDATA, E_RD_REQ, E_RD_DATA, E_WR_DATA, E_CQE, E_IRQ
+    E_IDLE, E_FETCH_REQ, E_FETCH, E_EXEC, E_IDDATA, E_PRPL_REQ, E_PRPL, E_XFER,
+    E_RD_REQ, E_RD_DATA, E_WR_DATA, E_CQE, E_IRQ
   } est_t;
   est_t        est;
   logic [31:0] sqe [16];
   logic [4:0]  widx;
   logic [10:0] didx;                     // dword index within a 4 KiB page
-  logic        pg;                       // page 0/1 of an I/O transfer
+  logic [5:0]  pg;                       // page index within an I/O transfer
+  logic [63:0] prp_list [31];            // PRP list entries (pages 1..31)
+  logic [5:0]  pl_w;                     // dwords of the list received
   logic        q;                        // queue the command came from
   logic [10:0] status;                   // {SCT[2:0], SC[7:0]}
   logic [2:0]  cq_w;
@@ -107,7 +111,13 @@ module nvme_ctrl #(
   wire  [15:0] c_cqid = sqe[11][31:16];
   wire  [63:0] slba  = {sqe[11], sqe[10]};
   wire  [15:0] nlb   = sqe[12][15:0];    // 0-based block count
-  wire  [63:0] page_addr = pg ? prp2 : prp1;
+  wire  [5:0]  npages = 6'(nlb) + 6'd1;
+  function automatic logic [63:0] page_of(input logic [5:0] i);
+    if (i == 0)           return prp1;
+    else if (npages == 2) return prp2;
+    else                  return prp_list[5'(i - 6'd1)];
+  endfunction
+  wire  [63:0] page_addr = page_of(pg);
 
   localparam logic [10:0] ST_OK        = 11'h000;
   localparam logic [10:0] ST_BAD_OPC   = 11'h001;   // generic: Invalid Command Opcode
@@ -155,7 +165,8 @@ module nvme_ctrl #(
         sq_tail[i] <= '0; sq_head[i] <= '0; cq_tail[i] <= '0; cq_head[i] <= '0;
         phase[i] <= 1'b1; cq_iv[i] <= '0; sq_ok[i] <= 1'b0; cq_ok[i] <= 1'b0;
       end
-      est <= E_IDLE; widx <= '0; didx <= '0; pg <= 1'b0; q <= 1'b0;
+      est <= E_IDLE; widx <= '0; didx <= '0; pg <= '0; q <= 1'b0; pl_w <= '0;
+      for (int i = 0; i < 31; i++) prp_list[i] <= '0;
       status <= '0; cq_w <= '0; base_dw <= '0; irq <= 1'b0; irq_vec <= '0;
       dma_rd_valid <= 1'b0; dma_rd_addr <= '0; dma_rd_len <= '0;
       dma_wr_valid <= 1'b0; dma_wr_addr <= '0; dma_wr_data <= '0;
@@ -250,18 +261,16 @@ module nvme_ctrl #(
               8'h00: ;                                         // Flush: store is not volatile
               8'h01, 8'h02: begin                              // Write / Read
                 if (nsid != 32'd1)                             status <= ST_BAD_NS;
-                else if (nlb > 16'd1)                          status <= ST_BAD_FIELD;  // >2 pages needs PRP list
+                else if (nlb > 16'd31)                         status <= ST_BAD_FIELD;  // > MDTS (128 KiB)
+                else if (prp1[11:0] != 12'd0)                  status <= ST_BAD_FIELD;  // v1: page-aligned PRP1
                 else if (slba + {48'd0, nlb} >= 64'(STORE_BLOCKS)) status <= ST_LBA_RANGE;
                 else begin
-                  pg <= 1'b0; didx <= '0; base_dw <= 32'(slba) * 32'd1024;
-                  if (opc == 8'h01) begin                      // Write: pull host page in
-                    dma_rd_valid <= 1'b1; dma_rd_addr <= prp1; dma_rd_len <= 16'd4096;
-                    est <= E_RD_REQ;
-                  end else begin                               // Read: push store out
-                    dma_wr_valid <= 1'b1; dma_wr_addr <= prp1;
-                    dma_wr_data <= store[32'(slba) * 32'd1024];
-                    est <= E_WR_DATA;
-                  end
+                  pg <= '0; didx <= '0; base_dw <= 32'(slba) * 32'd1024;
+                  if (nlb >= 16'd2) begin                      // 3+ pages: PRP2 points to a list
+                    dma_rd_valid <= 1'b1; dma_rd_addr <= prp2;
+                    dma_rd_len <= {7'd0, nlb[5:0], 3'b000};   // nlb entries x 8 bytes
+                    pl_w <= '0; est <= E_PRPL_REQ;
+                  end else est <= E_XFER;
                 end
               end
               default: status <= ST_BAD_OPC;
@@ -279,15 +288,34 @@ module nvme_ctrl #(
           end
         end
 
+        // ---------- PRP list fetch ----------
+        E_PRPL_REQ: if (dma_rd_ready) begin dma_rd_valid <= 1'b0; est <= E_PRPL; end
+        E_PRPL: if (dma_rd_dvalid) begin
+          if (!pl_w[0]) prp_list[pl_w[5:1]][31:0]  <= dma_rd_data;
+          else          prp_list[pl_w[5:1]][63:32] <= dma_rd_data;
+          pl_w <= pl_w + 1;
+          if (pl_w + 6'd1 == {nlb[4:0], 1'b0}) est <= E_XFER;    // 2*nlb dwords received
+        end
+
+        // ---------- start the first page ----------
+        E_XFER: if (opc == 8'h01) begin                          // Write: pull host page in
+          dma_rd_valid <= 1'b1; dma_rd_addr <= prp1; dma_rd_len <= 16'd4096;
+          est <= E_RD_REQ;
+        end else begin                                         // Read: push store out
+          dma_wr_valid <= 1'b1; dma_wr_addr <= prp1;
+          dma_wr_data <= store[base_dw];
+          est <= E_WR_DATA;
+        end
+
         // ---------- Write: host page -> store ----------
         E_RD_REQ: if (dma_rd_ready) begin dma_rd_valid <= 1'b0; est <= E_RD_DATA; end
         E_RD_DATA: if (dma_rd_dvalid) begin
           store[base_dw + {21'd0, didx}] <= dma_rd_data;
           if (didx == 11'd1023) begin
             didx <= '0;
-            if (!pg && nlb == 16'd1) begin                      // second block via PRP2
-              pg <= 1'b1; base_dw <= base_dw + 32'd1024;
-              dma_rd_valid <= 1'b1; dma_rd_addr <= prp2; dma_rd_len <= 16'd4096;
+            if (pg + 6'd1 < npages) begin                         // next page
+              pg <= pg + 6'd1; base_dw <= base_dw + 32'd1024;
+              dma_rd_valid <= 1'b1; dma_rd_addr <= page_of(pg + 6'd1); dma_rd_len <= 16'd4096;
               est <= E_RD_REQ;
             end else begin cq_w <= '0; est <= E_CQE; end
           end else didx <= didx + 1;
@@ -297,9 +325,9 @@ module nvme_ctrl #(
         E_WR_DATA: if (dma_wr_ready) begin
           if (didx == 11'd1023) begin
             didx <= '0;
-            if (!pg && nlb == 16'd1) begin
-              pg <= 1'b1; base_dw <= base_dw + 32'd1024;
-              dma_wr_addr <= prp2; dma_wr_data <= store[base_dw + 32'd1024];
+            if (pg + 6'd1 < npages) begin
+              pg <= pg + 6'd1; base_dw <= base_dw + 32'd1024;
+              dma_wr_addr <= page_of(pg + 6'd1); dma_wr_data <= store[base_dw + 32'd1024];
             end else begin dma_wr_valid <= 1'b0; cq_w <= '0; est <= E_CQE; end
           end else begin
             didx <= didx + 1;
@@ -334,6 +362,6 @@ module nvme_ctrl #(
   end
 
   logic unused_ok;
-  assign unused_ok = &{1'b0, cc[31:1], prp1[11:0], sqe[12][31:16]};
+  assign unused_ok = &{1'b0, cc[31:1], sqe[12][31:16], nlb[15:6]};
 
 endmodule
