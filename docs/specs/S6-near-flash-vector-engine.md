@@ -49,3 +49,25 @@ Storing KV-cache as FP8 instead of FP16, or LZ4-compressed, cuts the bytes writt
 1. Priority order of F1-F4 for your first demo (B4). I propose F3 + F4, the KV-cache story, first.
 2. FP8 format (E4M3 vs E5M2) and scale granularity, matched to the inference stack you use.
 3. Resource fit alongside NVMe + 12 NAND channels + LDPC in one Agilex 5. Check after first synthesis (R5).
+
+## 8. R5 v0 status (Dec 13, 2026)
+
+F1 filter is in RTL: `rtl/vec/vec_filter.sv`, tested by `sim/cocotb/test_vec_filter.py` against a Python reference.
+
+- 8 x 32-bit lanes per beat, one beat per clock: **12.8 GB/s at 400 MHz**, measured in simulation with no gaps (16 KiB in 513 cycles).
+- int32 and fp32 columns. Up to 4 predicates (=, !=, <, <=, >, >=, range), combined with AND or OR.
+- Two outputs: SELECT (matching records, compacted into full beats) and BITMAP (one bit per record).
+- Counters of records seen and records matched.
+- fp32 compares use an order-preserving key: -0.0 < +0.0, and NaNs sort beyond infinity. That is documented, not IEEE semantics.
+- int64 columns are v1.
+- The tests cover random gaps and backpressure, every stream length from 1 to 40 records, and the counters. A deliberately broken comparison fails them.
+
+### How it plugs into the slice
+
+`slice_top`'s read stream is 32-bit (`blk_rdata`, one dword per clock). The plan for the next step:
+
+1. A gearbox packs 8 dwords into a beat ahead of `vec_filter`.
+2. A vendor NVMe opcode (v0, S2) carries the predicate set and a host result buffer. The controller reads the LBA range through the normal per-die path, feeds the stream through the filter, and DMAs only the results plus the two counters.
+3. Plain reads bypass the engine, so there is no added latency when it's idle.
+
+On the real card the NAND side runs much wider than the 32-bit simulation path, so the filter's 12.8 GB/s is above the ~7.4 GB/s Gen4 x4 line rate per FPGA, as section 2 requires.
