@@ -14,7 +14,8 @@
 
 module nvme_ctrl #(
   parameter logic [63:0] NSZE         = 64'd2_929_687_500, // 4 KiB blocks reported (~12 TB per FPGA)
-  parameter int          STORE_BLOCKS = 64                 // blocks actually backed in v1
+  parameter int          STORE_BLOCKS = 64,                // LBA range accepted (on-chip store size when !USE_BLK)
+  parameter bit          USE_BLK      = 1'b0               // 1: data goes to the block port (NAND path), not the store
 ) (
   input  logic        clk,
   input  logic        rst_n,
@@ -41,10 +42,23 @@ module nvme_ctrl #(
   output logic [31:0] dma_wr_data,
 
   output logic        irq,               // MSI-X message
-  output logic [15:0] irq_vec            // vector of the CQ that was posted
+  output logic [15:0] irq_vec,           // vector of the CQ that was posted
+
+  // Block port (USE_BLK=1): one 4 KiB block per request, data as 1024 dwords
+  output logic        blk_req_valid,
+  input  logic        blk_req_ready,
+  output logic        blk_op,            // 1 write, 0 read
+  output logic [31:0] blk_lba,
+  output logic        blk_wvalid,        // write data, one dword per beat (no backpressure)
+  output logic [31:0] blk_wdata,
+  input  logic        blk_rvalid,        // read data
+  output logic        blk_rready,
+  input  logic [31:0] blk_rdata,
+  input  logic        blk_done,          // block finished on the media
+  input  logic        blk_fail
 );
   localparam int NQ = 2;                 // queue 0 = admin, 1 = I/O
-  localparam int SDW = STORE_BLOCKS * 1024;
+  localparam int SDW = USE_BLK ? 1024 : STORE_BLOCKS * 1024;
 
   // ---------------- registers and queue state ----------------
   logic [31:0] cc, aqa;
@@ -86,7 +100,7 @@ module nvme_ctrl #(
   // ---------------- command engine ----------------
   typedef enum logic [3:0] {
     E_IDLE, E_FETCH_REQ, E_FETCH, E_EXEC, E_IDDATA, E_PRPL_REQ, E_PRPL, E_XFER,
-    E_RD_REQ, E_RD_DATA, E_WR_DATA, E_CQE, E_IRQ
+    E_RD_REQ, E_RD_DATA, E_WR_DATA, E_BLK_REQ, E_BLK_RD, E_BLK_WAIT, E_CQE, E_IRQ
   } est_t;
   est_t        est;
   logic [31:0] sqe [16];
@@ -99,6 +113,7 @@ module nvme_ctrl #(
   logic [10:0] status;                   // {SCT[2:0], SC[7:0]}
   logic [2:0]  cq_w;
   logic [31:0] base_dw;                  // store dword offset of the current block
+  logic        blk_seen, blk_fail_r;     // block port finished the current block
 
   wire  [7:0]  opc   = sqe[0][7:0];
   wire  [15:0] cid   = sqe[0][31:16];
@@ -127,6 +142,8 @@ module nvme_ctrl #(
   localparam logic [10:0] ST_BAD_CQ    = 11'h100;   // cmd specific: Completion Queue Invalid
   localparam logic [10:0] ST_BAD_QID   = 11'h101;   // cmd specific: Invalid Queue Identifier
   localparam logic [10:0] ST_BAD_QSZ   = 11'h102;   // cmd specific: Invalid Queue Size
+  localparam logic [10:0] ST_WR_FAULT  = 11'h280;   // media: Write Fault
+  localparam logic [10:0] ST_RD_ERR    = 11'h281;   // media: Unrecovered Read Error
 
   function automatic logic [31:0] ascii4(input string s, input int i);
     logic [31:0] w; w = 32'h2020_2020;
@@ -167,12 +184,16 @@ module nvme_ctrl #(
       end
       est <= E_IDLE; widx <= '0; didx <= '0; pg <= '0; q <= 1'b0; pl_w <= '0;
       for (int i = 0; i < 31; i++) prp_list[i] <= '0;
+      blk_req_valid <= 1'b0; blk_op <= 1'b0; blk_lba <= '0; blk_wvalid <= 1'b0; blk_wdata <= '0;
+      blk_seen <= 1'b0; blk_fail_r <= 1'b0;
       status <= '0; cq_w <= '0; base_dw <= '0; irq <= 1'b0; irq_vec <= '0;
       dma_rd_valid <= 1'b0; dma_rd_addr <= '0; dma_rd_len <= '0;
       dma_wr_valid <= 1'b0; dma_wr_addr <= '0; dma_wr_data <= '0;
       for (int i = 0; i < 16; i++) sqe[i] <= '0;
     end else begin
       irq <= 1'b0;
+      blk_wvalid <= 1'b0;
+      if (blk_done) begin blk_seen <= 1'b1; blk_fail_r <= blk_fail; end
 
       // ---------- register writes ----------
       if (reg_wr) begin
@@ -298,7 +319,10 @@ module nvme_ctrl #(
         end
 
         // ---------- start the first page ----------
-        E_XFER: if (opc == 8'h01) begin                          // Write: pull host page in
+        E_XFER: if (USE_BLK) begin                               // block port: one block per request
+          blk_req_valid <= 1'b1; blk_op <= (opc == 8'h01); blk_lba <= 32'(slba) + 32'(pg);
+          blk_seen <= 1'b0; didx <= '0; est <= E_BLK_REQ;
+        end else if (opc == 8'h01) begin                       // Write: pull host page in
           dma_rd_valid <= 1'b1; dma_rd_addr <= prp1; dma_rd_len <= 16'd4096;
           est <= E_RD_REQ;
         end else begin                                         // Read: push store out
@@ -310,10 +334,12 @@ module nvme_ctrl #(
         // ---------- Write: host page -> store ----------
         E_RD_REQ: if (dma_rd_ready) begin dma_rd_valid <= 1'b0; est <= E_RD_DATA; end
         E_RD_DATA: if (dma_rd_dvalid) begin
-          store[base_dw + {21'd0, didx}] <= dma_rd_data;
+          if (USE_BLK) begin blk_wvalid <= 1'b1; blk_wdata <= dma_rd_data; end
+          else store[base_dw + {21'd0, didx}] <= dma_rd_data;
           if (didx == 11'd1023) begin
             didx <= '0;
-            if (pg + 6'd1 < npages) begin                         // next page
+            if (USE_BLK) est <= E_BLK_WAIT;                       // wait for the media
+            else if (pg + 6'd1 < npages) begin                         // next page
               pg <= pg + 6'd1; base_dw <= base_dw + 32'd1024;
               dma_rd_valid <= 1'b1; dma_rd_addr <= page_of(pg + 6'd1); dma_rd_len <= 16'd4096;
               est <= E_RD_REQ;
@@ -334,6 +360,30 @@ module nvme_ctrl #(
             dma_wr_addr <= page_addr + {51'd0, didx + 11'd1, 2'b00};
             dma_wr_data <= store[base_dw + {21'd0, didx + 11'd1}];
           end
+        end
+
+        // ---------- block port ----------
+        E_BLK_REQ: if (blk_req_ready) begin
+          blk_req_valid <= 1'b0;
+          if (blk_op) begin                                     // write: pull the host page
+            dma_rd_valid <= 1'b1; dma_rd_addr <= page_addr; dma_rd_len <= 16'd4096; est <= E_RD_REQ;
+          end else est <= E_BLK_RD;                             // read: wait for media data
+        end
+        E_BLK_RD: begin
+          if (dma_wr_valid && dma_wr_ready) dma_wr_valid <= 1'b0;
+          if (blk_rvalid && blk_rready) begin
+            dma_wr_valid <= 1'b1;
+            dma_wr_addr  <= page_addr + {51'd0, didx, 2'b00};
+            dma_wr_data  <= blk_rdata;
+            if (didx == 11'd1023) begin didx <= '0; est <= E_BLK_WAIT; end
+            else didx <= didx + 1;
+          end
+        end
+        E_BLK_WAIT: if (blk_seen && (!dma_wr_valid || dma_wr_ready)) begin
+          dma_wr_valid <= 1'b0;
+          if (blk_fail_r) begin status <= blk_op ? ST_WR_FAULT : ST_RD_ERR; cq_w <= '0; est <= E_CQE; end
+          else if (pg + 6'd1 < npages) begin pg <= pg + 6'd1; est <= E_XFER; end
+          else begin cq_w <= '0; est <= E_CQE; end
         end
 
         // ---------- completion: 4 dwords to the queue's CQ ----------
@@ -360,6 +410,8 @@ module nvme_ctrl #(
       endcase
     end
   end
+
+  assign blk_rready = (est == E_BLK_RD) && (!dma_wr_valid || dma_wr_ready);
 
   logic unused_ok;
   assign unused_ok = &{1'b0, cc[31:1], sqe[12][31:16], nlb[15:6]};
