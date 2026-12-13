@@ -261,6 +261,74 @@ async def ddr_with_slow_media(dut):
                   f"read {r:.0f} us ({32768 / r:.0f} MB/s)")
 
 
+@cocotb.test()
+async def overwrite_and_mixed(dut):
+    """Rewrite LBAs: reads return the newest data, old pages go stale (and still hold
+    the old data in NAND until firmware erases them), mapped and unmapped mixed in one read."""
+    h, models = await bring_up(dut)
+    a, b, c3 = pattern(8, 0x11), pattern(3, 0x22), pattern(1, 0x33)
+    await wr(h, 0x80, 40, a)                                   # LBAs 40-47
+    first = {lba: h.map[lba] for lba in range(40, 48)}
+    await wr(h, 0x81, 42, b)                                   # overwrite 42-44
+    await wr(h, 0x82, 44, c3)                                  # overwrite 44 again
+    want = a[:2 * PAGE] + b[:2 * PAGE] + c3 + a[5 * PAGE:]
+    assert await rd(h, 0x83, 40, 8) == want, "read after overwrite returned old data"
+    check_dies(models, h, 40, want)
+    assert sorted(h.stale[:3]) == sorted(first[l] for l in (42, 43, 44)), f"stale pages wrong: {h.stale}"
+    assert len(h.stale) == 4, f"expected 4 stale pages, got {h.stale}"     # 42, 43, 44, then 44's second copy
+    for l in (42, 43):                                          # log-structured: old copy untouched
+        d, r = first[l]
+        assert bytes(models[d].mem[r]) == a[(l - 40) * PAGE:(l - 39) * PAGE], f"old copy of LBA {l} changed"
+    # 4 blocks straddling mapped (46, 47) and never-written (48, 49)
+    assert await rd(h, 0x84, 46, 4) == a[6 * PAGE:] + b"\xff" * (2 * PAGE), "mixed mapped/unmapped read wrong"
+    dut._log.info(f"overwrite: {len(h.map)} LBAs mapped, {len(h.stale)} stale pages for firmware GC")
+
+
+@cocotb.test()
+async def gc_copy_erase_reuse(dut):
+    """Firmware GC on one die (4 pages per block). Host fills blocks 0-2, rewrites
+    make stale pages, firmware copies the valid ones into a reserve block, erases
+    blocks 0 and 1, hands them back, and the host keeps writing: 24 pages
+    programmed into 16 pages of blocks. Includes a copy that loses the race to a
+    host rewrite (must not move the LBA)."""
+    h, models = await bring_up(dut, mask=0x01, free={0: [0, 1, 2]})
+    a, b = pattern(8, 0x41), pattern(4, 0x42)
+    await wr(h, 0x90, 0, a)                                     # LBAs 0-7 -> blocks 0, 1
+    await wr(h, 0x91, 0, b[:2 * PAGE])                          # rewrite 0, 1 -> block 2
+    await wr(h, 0x92, 4, b[2 * PAGE:])                          # rewrite 4, 5 -> block 2
+    await ClockCycles(dut.clk, 2)
+    assert int(dut.die_full.value) & 1, "die 0 should be out of free blocks"
+    assert all(d == 0 for d, _ in h.map.values()), "mask should keep everything on die 0"
+
+    def valid_in(blk):                                          # firmware: LBAs still in a block
+        return sorted((r, lba) for lba, (d, r) in h.map.items() if d == 0 and r // 4 == blk)
+
+    await fw_free(dut, 0, 3)                                    # reserve block for GC
+    c = await fw_cmd(dut, h, 0, 0, 0, lba=0)                    # stale source: LBA 0 moved to block 2
+    assert c == dict(op=0, fail=0, stale=1), f"stale copy: {c}"
+    assert h.map[0][1] // 4 == 2, "a stale copy must not move the LBA"
+    for blk in (0, 1):
+        for row, lba in valid_in(blk):
+            c = await fw_cmd(dut, h, 0, 0, row, lba=lba)
+            assert c == dict(op=0, fail=0, stale=0), f"copy LBA {lba}: {c}"
+            assert h.map[lba][1] // 4 != blk, f"LBA {lba} still in victim block {blk}"
+        assert not valid_in(blk), f"block {blk} still holds valid pages"
+        c = await fw_cmd(dut, h, 1, 0, blk * 4)                 # erase
+        assert c == dict(op=1, fail=0, stale=0), f"erase block {blk}: {c}"
+        assert not any(r // 4 == blk for r in models[0].mem), f"block {blk} not erased in the model"
+        await fw_free(dut, 0, blk)
+
+    more = pattern(7, 0x43)
+    await wr(h, 0x93, 8, more)                                  # LBAs 8-14 into the reclaimed pages
+    await ClockCycles(dut.clk, 2)
+    assert int(dut.die_full.value) & 1, "7 reclaimed pages should be used up exactly"
+    want = b[:2 * PAGE] + a[2 * PAGE:4 * PAGE] + b[2 * PAGE:] + a[6 * PAGE:] + more
+    assert await rd(h, 0x94, 0, 15) == want, "data wrong after GC"
+    check_dies(models, h, 0, want)
+    dut._log.info(f"GC: 24 pages programmed into 16 pages of blocks; {len(h.stale)} stale events, "
+                  f"{sum(1 for c in h.fwcpl if c['op'] == 0)} copies, {sum(1 for c in h.fwcpl if c['op'] == 1)} erases")
+
+
 # ---------------------------------------------------------------------------
 # Sustained load: random overwrites with a background firmware GC model.
 
