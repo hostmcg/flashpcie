@@ -20,6 +20,8 @@ module lun_sched #(
   input  logic              rst_n,
 
   input  logic [7:0]        t_wp, t_wh, t_rp, t_reh, t_whr, t_wb,
+  input  logic              ddr_en,       // page data in NV-DDR mode (see nand_seq)
+  input  logic [7:0]        t_ddr,
   input  logic [4:0]        plane_shift,  // row bit selecting plane 1 (log2 pages per block)
 
   // Read requests (one per die may be outstanding)
@@ -57,7 +59,9 @@ module lun_sched #(
   output logic [7:0]        dq_o,
   output logic              dq_oe,
   input  logic [7:0]        dq_i,
-  input  logic [NUM_CE-1:0] rb_n
+  input  logic [NUM_CE-1:0] rb_n,
+  output logic              dqs_o, dqs_oe,
+  input  logic              dqs_i
 );
   localparam int CW = $clog2(NUM_CE);
   localparam logic [3:0] OP_STATUS      = 4'd5;
@@ -91,13 +95,13 @@ module lun_sched #(
   logic        s_din_ready;
 
   nand_seq #(.NUM_CE(NUM_CE)) u_seq (
-    .clk, .rst_n, .t_wp, .t_wh, .t_rp, .t_reh, .t_whr, .t_wb,
+    .clk, .rst_n, .t_wp, .t_wh, .t_rp, .t_reh, .t_whr, .t_wb, .ddr_en, .t_ddr,
     .op_valid(s_op_valid), .op_ready(s_op_ready), .op_code(s_op_code), .op_ce(s_op_ce),
     .op_col(16'd0), .op_row(s_row), .op_len(s_len), .op_plane_shift(plane_shift),
     .din_valid(wr_valid), .din_ready(s_din_ready), .din_data(wr_data),
     .dout_valid, .dout_data, .dout_last,
     .done(s_done), .done_status(s_status),
-    .ce_n, .cle, .ale, .we_n, .re_n, .dq_o, .dq_oe, .dq_i, .rb_n
+    .ce_n, .cle, .ale, .we_n, .re_n, .dq_o, .dq_oe, .dq_i, .rb_n, .dqs_o, .dqs_oe, .dqs_i
   );
 
   assign req_ready = !occ[req_ce];

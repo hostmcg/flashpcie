@@ -1,5 +1,9 @@
 """Behavioral ONFI NAND model (async interface) for cocotb.
 
+Page data can also move in NV-DDR style when the DUT's ddr_en is 1: program
+data is latched on every DQS edge from the controller, and read data is
+driven on every RE# edge with a DQS toggle back to the controller.
+
 Covers what nand_seq uses: RESET (FF), READ ID (90), PAGE READ (00/30),
 two-plane READ (00/32 then 00/30), CHANGE READ COLUMN (05/E0, 06/E0),
 PAGE PROGRAM (80/10), BLOCK ERASE (60/D0), READ STATUS (70).
@@ -9,7 +13,7 @@ edge. Models busy time (R/B# low) and NAND program semantics (bits only go
 the NDA datasheet arrives (S3 section 6).
 """
 import cocotb
-from cocotb.triggers import RisingEdge, FallingEdge, Timer, First
+from cocotb.triggers import RisingEdge, FallingEdge, Edge, Timer, First
 
 
 class RbBus:
@@ -73,8 +77,30 @@ class NandModel:
     def _selected(self):
         return (int(self.dut.ce_n.value) >> self.ce) & 1 == 0
 
+    def _ddr(self):
+        return hasattr(self.dut, "ddr_en") and int(self.dut.ddr_en.value) == 1
+
+    def _din(self, b):
+        if self.cmd == 0x80:
+            if not self.din_started:
+                self.col = self.addr[0] | (self.addr[1] << 8)
+                self.din_started = True
+            if self.col < self.page_size:
+                self.cache[self.col] = b
+                self.col += 1
+
+    async def _ddr_writer(self):
+        """NV-DDR data in: latch DQ on both DQS edges."""
+        while True:
+            await Edge(self.dut.dqs_o)
+            if self._selected() and self._ddr() and int(self.dut.dqs_oe.value) \
+                    and not int(self.dut.cle.value) and not int(self.dut.ale.value):
+                self._din(int(self.dut.dq_o.value))
+
     async def run(self):
         cocotb.start_soon(self._reader())
+        if hasattr(self.dut, "dqs_o"):
+            cocotb.start_soon(self._ddr_writer())
         while True:
             await RisingEdge(self.dut.we_n)
             if not self._selected():
@@ -85,14 +111,8 @@ class NandModel:
                 await self._on_cmd(b)
             elif ale:
                 self.addr.append(b)
-            else:
-                if self.cmd == 0x80:
-                    if not self.din_started:
-                        self.col = self.addr[0] | (self.addr[1] << 8)
-                        self.din_started = True
-                    if self.col < self.page_size:
-                        self.cache[self.col] = b
-                        self.col += 1
+            elif not self._ddr():
+                self._din(b)
 
     def _decode_addr(self, col_cycles, row_cycles):
         a = self.addr
@@ -155,8 +175,15 @@ class NandModel:
 
     async def _reader(self):
         while True:
-            await FallingEdge(self.dut.re_n)
+            await Edge(self.dut.re_n)
             if not self._selected():
+                continue
+            falling = int(self.dut.re_n.value) == 0
+            if self._ddr() and self.cmd not in (0x70, 0x90):   # NV-DDR data out: every RE# edge
+                self.dut.dq_i.value = self.out.pop(0) if self.out else 0xFF
+                self.dut.dqs_i.value = 1 - int(self.dut.dqs_i.value)
+                continue
+            if not falling:
                 continue
             if self.cmd == 0x70:
                 self.dut.dq_i.value = self.status

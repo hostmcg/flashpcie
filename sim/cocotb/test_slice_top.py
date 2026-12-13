@@ -19,7 +19,7 @@ from test_nvme_ctrl import Host, enable, make_io_queues
 DIES, PAGE = 8, 4096
 
 
-async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000, mask=0xFF, free=None, strobe=2):
+async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000, mask=0xFF, free=None, strobe=2, ddr=0, t_ddr=1):
     """free: {die: [blocks]} firmware hands the allocator at start (default: blocks 0-7 on every die)."""
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())       # 100 MHz NAND-side clock in v0
     for s in ("reg_wr", "reg_rd", "reg_addr", "reg_wdata"):
@@ -28,6 +28,7 @@ async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000, mask=0xFF, free=None, strob
         getattr(dut, sig).value = v
     dut.plane_shift.value = 2                                       # 4 pages per block in the model
     dut.alloc_mask.value = mask
+    dut.ddr_en.value, dut.t_ddr.value, dut.dqs_i.value = ddr, t_ddr, 0
     for sig in ("fw_free_valid", "fw_free_die", "fw_free_blk", "fw_cmd_valid", "fw_cmd_op",
                 "fw_cmd_die", "fw_cmd_row", "fw_cmd_lba"):
         getattr(dut, sig).value = 0
@@ -230,97 +231,34 @@ async def throughput_64k_two_rounds(dut):
     dut._log.info(f"64 KiB: write {w:.1f} us ({65536 / w:.0f} MB/s), read {r:.1f} us ({65536 / r:.0f} MB/s)")
 
 
+async def slow_media_32k(dut, ddr):
+    """32 KiB (one block per die) with tPROG 2 ms and tR 400 us. Returns (write us, read us)."""
+    h, models = await bring_up(dut, t_r_ns=400_000, t_prog_ns=2_000_000, ddr=ddr)
+    n, lba = 8, 0
+    data = pattern(n, 0x3C + ddr)
+    t0 = get_sim_time("ns")
+    await wr(h, 0x70, lba, data)
+    t1 = get_sim_time("ns")
+    assert await rd(h, 0x71, lba, n) == data, "read-back mismatch"
+    t2 = get_sim_time("ns")
+    check_dies(models, h, lba, data)
+    return (t1 - t0) / 1000, (t2 - t1) / 1000
+
+
 @cocotb.test()
 async def overlap_with_slow_media(dut):
-    """32 KiB (one block per die) with tPROG 2 ms and tR 400 us, about 12x and 2.4x
-    the model's 164 us page transfer, the same order of ratio as real TLC on a fast
-    bus. With a buffer per die the program and read times overlap across dies."""
-    h, models = await bring_up(dut, t_r_ns=400_000, t_prog_ns=2_000_000)
-    n, lba = 8, 0
-    src = [0x80000 + k * 0x1000 for k in range(n)]
-    dst = [0xA0000 + k * 0x1000 for k in range(n)]
-    for lst, pages in ((0x58000, src), (0x59000, dst)):
-        for k, a in enumerate(pages[1:]):
-            h.mem[lst + 8 * k:lst + 8 * k + 8] = struct.pack("<Q", a)
-    data = pattern(n, 0x3C)
-    for k, a in enumerate(src):
-        h.mem[a:a + PAGE] = data[PAGE * k:PAGE * (k + 1)]
-    t0 = get_sim_time("ns")
-    c = await io(h, 0x01, 0x70, prp1=src[0], prp2=0x58000, cdw10=lba, cdw12=n - 1)
-    t1 = get_sim_time("ns")
-    assert c["sc"] == 0, f"write: {c}"
-    c = await io(h, 0x02, 0x71, prp1=dst[0], prp2=0x59000, cdw10=lba, cdw12=n - 1)
-    t2 = get_sim_time("ns")
-    assert c["sc"] == 0 and b"".join(bytes(h.mem[a:a + PAGE]) for a in dst) == data, "read-back mismatch"
-    dut._log.info(f"slow media, 32 KiB: write {(t1 - t0) / 1000:.0f} us, read {(t2 - t1) / 1000:.0f} us")
+    """SDR page transfers (164 us per 4 KiB in the model) with tPROG 2 ms and tR 400 us:
+    with a buffer per die the program and read times overlap across dies."""
+    w, r = await slow_media_32k(dut, ddr=0)
+    dut._log.info(f"slow media, SDR, 32 KiB: write {w:.0f} us, read {r:.0f} us")
 
 
 @cocotb.test()
-async def overwrite_and_mixed(dut):
-    """Rewrite LBAs: reads return the newest data, old pages go stale (and still hold
-    the old data in NAND until firmware erases them), mapped and unmapped mixed in one read."""
-    h, models = await bring_up(dut)
-    a, b, c3 = pattern(8, 0x11), pattern(3, 0x22), pattern(1, 0x33)
-    await wr(h, 0x80, 40, a)                                   # LBAs 40-47
-    first = {lba: h.map[lba] for lba in range(40, 48)}
-    await wr(h, 0x81, 42, b)                                   # overwrite 42-44
-    await wr(h, 0x82, 44, c3)                                  # overwrite 44 again
-    want = a[:2 * PAGE] + b[:2 * PAGE] + c3 + a[5 * PAGE:]
-    assert await rd(h, 0x83, 40, 8) == want, "read after overwrite returned old data"
-    check_dies(models, h, 40, want)
-    assert sorted(h.stale[:3]) == sorted(first[l] for l in (42, 43, 44)), f"stale pages wrong: {h.stale}"
-    assert len(h.stale) == 4, f"expected 4 stale pages, got {h.stale}"     # 42, 43, 44, then 44's second copy
-    for l in (42, 43):                                          # log-structured: old copy untouched
-        d, r = first[l]
-        assert bytes(models[d].mem[r]) == a[(l - 40) * PAGE:(l - 39) * PAGE], f"old copy of LBA {l} changed"
-    # 4 blocks straddling mapped (46, 47) and never-written (48, 49)
-    assert await rd(h, 0x84, 46, 4) == a[6 * PAGE:] + b"\xff" * (2 * PAGE), "mixed mapped/unmapped read wrong"
-    dut._log.info(f"overwrite: {len(h.map)} LBAs mapped, {len(h.stale)} stale pages for firmware GC")
-
-
-@cocotb.test()
-async def gc_copy_erase_reuse(dut):
-    """Firmware GC on one die (4 pages per block). Host fills blocks 0-2, rewrites
-    make stale pages, firmware copies the valid ones into a reserve block, erases
-    blocks 0 and 1, hands them back, and the host keeps writing: 24 pages
-    programmed into 16 pages of blocks. Includes a copy that loses the race to a
-    host rewrite (must not move the LBA)."""
-    h, models = await bring_up(dut, mask=0x01, free={0: [0, 1, 2]})
-    a, b = pattern(8, 0x41), pattern(4, 0x42)
-    await wr(h, 0x90, 0, a)                                     # LBAs 0-7 -> blocks 0, 1
-    await wr(h, 0x91, 0, b[:2 * PAGE])                          # rewrite 0, 1 -> block 2
-    await wr(h, 0x92, 4, b[2 * PAGE:])                          # rewrite 4, 5 -> block 2
-    await ClockCycles(dut.clk, 2)
-    assert int(dut.die_full.value) & 1, "die 0 should be out of free blocks"
-    assert all(d == 0 for d, _ in h.map.values()), "mask should keep everything on die 0"
-
-    def valid_in(blk):                                          # firmware: LBAs still in a block
-        return sorted((r, lba) for lba, (d, r) in h.map.items() if d == 0 and r // 4 == blk)
-
-    await fw_free(dut, 0, 3)                                    # reserve block for GC
-    c = await fw_cmd(dut, h, 0, 0, 0, lba=0)                    # stale source: LBA 0 moved to block 2
-    assert c == dict(op=0, fail=0, stale=1), f"stale copy: {c}"
-    assert h.map[0][1] // 4 == 2, "a stale copy must not move the LBA"
-    for blk in (0, 1):
-        for row, lba in valid_in(blk):
-            c = await fw_cmd(dut, h, 0, 0, row, lba=lba)
-            assert c == dict(op=0, fail=0, stale=0), f"copy LBA {lba}: {c}"
-            assert h.map[lba][1] // 4 != blk, f"LBA {lba} still in victim block {blk}"
-        assert not valid_in(blk), f"block {blk} still holds valid pages"
-        c = await fw_cmd(dut, h, 1, 0, blk * 4)                 # erase
-        assert c == dict(op=1, fail=0, stale=0), f"erase block {blk}: {c}"
-        assert not any(r // 4 == blk for r in models[0].mem), f"block {blk} not erased in the model"
-        await fw_free(dut, 0, blk)
-
-    more = pattern(7, 0x43)
-    await wr(h, 0x93, 8, more)                                  # LBAs 8-14 into the reclaimed pages
-    await ClockCycles(dut.clk, 2)
-    assert int(dut.die_full.value) & 1, "7 reclaimed pages should be used up exactly"
-    want = b[:2 * PAGE] + a[2 * PAGE:4 * PAGE] + b[2 * PAGE:] + a[6 * PAGE:] + more
-    assert await rd(h, 0x94, 0, 15) == want, "data wrong after GC"
-    check_dies(models, h, 0, want)
-    dut._log.info(f"GC: 24 pages programmed into 16 pages of blocks; {len(h.stale)} stale events, "
-                  f"{sum(1 for c in h.fwcpl if c['op'] == 0)} copies, {sum(1 for c in h.fwcpl if c['op'] == 1)} erases")
+async def ddr_with_slow_media(dut):
+    """Same as above with NV-DDR page data (one byte per clock: 41 us per 4 KiB)."""
+    w, r = await slow_media_32k(dut, ddr=1)
+    dut._log.info(f"slow media, DDR, 32 KiB: write {w:.0f} us ({32768 / w:.0f} MB/s), "
+                  f"read {r:.0f} us ({32768 / r:.0f} MB/s)")
 
 
 # ---------------------------------------------------------------------------

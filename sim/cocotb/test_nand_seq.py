@@ -20,6 +20,9 @@ async def setup(dut, dies=1, **kw):
         getattr(dut, sig).value = v
     dut.op_valid.value = 0
     dut.op_plane_shift.value = 2           # 4 pages per block in the model
+    dut.ddr_en.value = kw.get("ddr", 0)
+    dut.t_ddr.value = kw.get("t_ddr", 1)
+    dut.dqs_i.value = 0
     dut.din_valid.value = 0
     dut.din_data.value = 0
     dut.rst_n.value = 0
@@ -195,3 +198,27 @@ async def two_plane_read(dut):
     dut._log.info(f"two single-plane reads {t_single:.0f} ns, one two-plane read {t_mp:.0f} ns, "
                   f"ratio {t_mp / t_single:.2f}")
     assert t_mp < 0.85 * t_single, "two-plane read did not overlap tR"
+
+
+@cocotb.test()
+async def ddr_program_and_read_back(dut):
+    """NV-DDR page data: same bytes land and come back, at one byte per t_ddr cycles
+    instead of t_wp+t_wh (program) or t_rp+t_reh (read)."""
+    from cocotb.utils import get_sim_time
+    timings = {}
+    for mode, t_ddr in (("sdr", 1), ("ddr", 1), ("ddr", 2)):
+        await setup(dut, ddr=int(mode == "ddr"), t_ddr=t_ddr)
+        await run_op(dut, OP_RESET)
+        random.seed(7)
+        data = [random.randrange(256) for _ in range(PAGE)]
+        t0 = get_sim_time("ns")
+        _, st = await run_op(dut, OP_PROGRAM, row=6, length=PAGE, data=data)
+        t1 = get_sim_time("ns")
+        assert st & 0x01 == 0, f"{mode}: program FAIL, status={st:#x}"
+        got, _ = await run_op(dut, OP_READ, row=6, length=PAGE)
+        t2 = get_sim_time("ns")
+        assert got == data, f"{mode} t_ddr={t_ddr}: read-back mismatch"
+        timings[(mode, t_ddr)] = (t1 - t0, t2 - t1)
+    dut._log.info("256-byte page, program / read incl. fixed overheads (ns): " +
+                  ", ".join(f"{m} t_ddr={t}: {p:.0f} / {r:.0f}" for (m, t), (p, r) in timings.items()))
+    assert timings[("ddr", 1)][0] < timings[("sdr", 1)][0] and timings[("ddr", 1)][1] < timings[("sdr", 1)][1]

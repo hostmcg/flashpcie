@@ -1,9 +1,15 @@
 // nand_seq.sv - NAND channel sequencer, v0 (R3)
 //
 // Vendor-neutral, microcoded ONFI sequencer for one NAND channel.
-// v0 drives the ONFI asynchronous (SDR) interface so the protocol layer can be
-// verified first; the NV-DDR / Toggle DDR PHY replaces the pin-level byte
-// cycles later (rtl/nand_ctrl/nand_phy_* wrappers), keeping this microcode.
+// Commands, addresses, status and ID always use the ONFI asynchronous (SDR)
+// cycles. Page data (U_DIN / U_DOUT) can instead run source-synchronous DDR
+// (ddr_en=1, NV-DDR2/3 style): program data goes out with the controller
+// toggling DQS (center-aligned: data changes on clk rise, DQS on clk fall), and
+// read data comes back with the NAND toggling DQS for each RE# edge. One byte
+// per t_ddr cycles in each direction (vs t_wp+t_wh or t_rp+t_reh for SDR).
+// This is the cycle-level behaviour; the I/O PHY on the FPGA (SERDES, DQS
+// delay training, ODT, preamble/postamble timing) sits below it and moves
+// several bytes per fabric clock at 800-1600 MT/s.
 //
 // Each host op runs a short microprogram (see uop_rom). Supported ops:
 //   RESET, READ_ID, READ_PAGE, PROGRAM_PAGE, ERASE_BLOCK, READ_STATUS
@@ -27,6 +33,8 @@ module nand_seq #(
   input  logic [7:0]        t_reh,   // RE# high
   input  logic [7:0]        t_whr,   // WE# high to RE# low (cmd/addr -> data out)
   input  logic [7:0]        t_wb,    // WE# high to R/B# low
+  input  logic              ddr_en,  // page data phases in DDR (NV-DDR) mode
+  input  logic [7:0]        t_ddr,   // cycles per DDR byte (>= 1)
 
   // Op descriptor (from scheduler)
   input  logic              op_valid,
@@ -61,7 +69,10 @@ module nand_seq #(
   output logic [7:0]        dq_o,
   output logic              dq_oe,
   input  logic [7:0]        dq_i,
-  input  logic [NUM_CE-1:0] rb_n      // one R/B# per CE
+  input  logic [NUM_CE-1:0] rb_n,     // one R/B# per CE
+  output logic              dqs_o,    // DDR data-in strobe (controller -> NAND)
+  output logic              dqs_oe,
+  input  logic              dqs_i     // DDR data-out strobe (NAND -> controller)
 );
 
   // ---------------- op codes ----------------
@@ -167,7 +178,8 @@ module nand_seq #(
 
   // ---------------- state ----------------
   typedef enum logic [3:0] {
-    S_IDLE, S_FETCH, S_WLOW, S_WHIGH, S_RLOW, S_RHIGH, S_WAIT, S_WAIT_RB, S_DIN_GET, S_END
+    S_IDLE, S_FETCH, S_WLOW, S_WHIGH, S_RLOW, S_RHIGH, S_WAIT, S_WAIT_RB, S_DIN_GET, S_END,
+    S_DDR_IN, S_DDR_OUT, S_DDR_POST
   } state_t;
 
   state_t      st;
@@ -184,6 +196,20 @@ module nand_seq #(
   logic        r_cle, r_ale;
   logic [7:0]  r_byte;
   logic        rb_phase;     // 0: waiting t_wb, 1: polling R/B#
+  logic        din_ready_r;
+  logic        dqs_req;      // toggle DQS at the next clk fall (center of the data eye)
+  logic        dqs_prev;     // last DQS level seen from the NAND
+  logic [15:0] ddr_rx;       // DDR bytes received
+  logic [7:0]  ddr_cnt;
+
+  // DDR data-in takes a byte every t_ddr cycles, so ready is combinational there
+  wire ddr_take = (st == S_DDR_IN) && (ddr_cnt == 0) && (idx < r_len) && din_valid;
+  assign din_ready = din_ready_r | ddr_take;
+
+  always_ff @(negedge clk or negedge rst_n) begin
+    if (!rst_n) dqs_o <= 1'b0;
+    else if (dqs_req) dqs_o <= ~dqs_o;
+  end
 
   assign op_ready = (st == S_IDLE);
   assign cle      = r_cle;
@@ -220,10 +246,12 @@ module nand_seq #(
       r_op <= '0; r_ce <= '0; r_col <= '0; r_row <= '0; r_row2 <= '0; r_len <= '0;
       r_cle <= 1'b0; r_ale <= 1'b0; r_byte <= '0; rb_phase <= 1'b0;
       we_n <= 1'b1; re_n <= 1'b1; dq_oe <= 1'b0;
-      din_ready <= 1'b0; dout_valid <= 1'b0; dout_data <= '0; dout_last <= 1'b0;
+      din_ready_r <= 1'b0; dqs_req <= 1'b0; dqs_oe <= 1'b0; dqs_prev <= 1'b0; ddr_rx <= '0; ddr_cnt <= '0;
+      dout_valid <= 1'b0; dout_data <= '0; dout_last <= 1'b0;
       done <= 1'b0; done_status <= '0;
     end else begin
-      din_ready  <= 1'b0;
+      din_ready_r <= 1'b0;
+      dqs_req    <= 1'b0;
       dout_valid <= 1'b0;
       dout_last  <= 1'b0;
       done       <= 1'b0;
@@ -253,9 +281,18 @@ module nand_seq #(
               dq_oe <= 1'b1; we_n <= 1'b0; cnt <= t_wp - 1; st <= S_WLOW;
             end
             U_DIN: begin
-              r_cle <= 1'b0; r_ale <= 1'b0; st <= S_DIN_GET;
+              r_cle <= 1'b0; r_ale <= 1'b0;
+              if (ddr_en) begin dq_oe <= 1'b1; dqs_oe <= 1'b1; ddr_cnt <= '0; st <= S_DDR_IN; end
+              else st <= S_DIN_GET;
             end
-            U_DOUT, U_STAT: begin
+            U_DOUT: if (ddr_en) begin
+              r_cle <= 1'b0; r_ale <= 1'b0; dq_oe <= 1'b0;
+              dqs_prev <= dqs_i; ddr_rx <= '0; ddr_cnt <= '0; st <= S_DDR_OUT;
+            end else begin
+              r_cle <= 1'b0; r_ale <= 1'b0; dq_oe <= 1'b0;
+              re_n <= 1'b0; cnt <= t_rp - 1; st <= S_RLOW;
+            end
+            U_STAT: begin
               r_cle <= 1'b0; r_ale <= 1'b0; dq_oe <= 1'b0;
               re_n <= 1'b0; cnt <= t_rp - 1; st <= S_RLOW;
             end
@@ -266,7 +303,7 @@ module nand_seq #(
         end
 
         S_DIN_GET: if (din_valid) begin
-          din_ready <= 1'b1; r_byte <= din_data;
+          din_ready_r <= 1'b1; r_byte <= din_data;
           dq_oe <= 1'b1; we_n <= 1'b0; cnt <= t_wp - 1; st <= S_WLOW;
         end
 
@@ -318,6 +355,38 @@ module nand_seq #(
         end
 
         S_END: begin done <= 1'b1; st <= S_IDLE; end
+
+        // ---- DDR data in: byte on dq at clk rise, DQS edge at clk fall ----
+        S_DDR_IN: begin
+          if (ddr_cnt != 0) ddr_cnt <= ddr_cnt - 1;
+          else if (idx < r_len) begin
+            if (din_valid) begin
+              r_byte <= din_data; dqs_req <= 1'b1; idx <= idx + 1; ddr_cnt <= t_ddr - 1;
+            end
+          end else begin                                    // postamble: let the last edge land
+            st <= S_DDR_POST;
+          end
+        end
+
+        // ---- DDR data out: toggle RE# once per byte; NAND answers with a DQS edge ----
+        S_DDR_OUT: begin
+          if (ddr_cnt != 0) ddr_cnt <= ddr_cnt - 1;
+          else if (idx < r_len) begin
+            re_n <= ~re_n; idx <= idx + 1; ddr_cnt <= t_ddr - 1;
+          end
+          if (dqs_i != dqs_prev) begin                      // a byte arrived
+            dqs_prev <= dqs_i;
+            dout_valid <= 1'b1; dout_data <= dq_i;
+            dout_last  <= (ddr_rx + 1 == r_len);
+            ddr_rx <= ddr_rx + 1;
+            if (ddr_rx + 1 == r_len) begin re_n <= 1'b1; st <= S_DDR_POST; end
+          end
+        end
+
+        S_DDR_POST: begin
+          dq_oe <= 1'b0; dqs_oe <= 1'b0; re_n <= 1'b1;
+          idx <= '0; pc <= pc + 1; st <= S_FETCH;
+        end
 
         default: st <= S_IDLE;
       endcase
