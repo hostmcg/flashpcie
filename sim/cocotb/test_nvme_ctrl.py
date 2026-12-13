@@ -13,11 +13,17 @@ ASQ, ACQ, BUF = 0x10000, 0x20000, 0x30000
 QSIZE = 8
 
 
+IOCQ, IOSQ = 0x40000, 0x50000
+
+
 class Host:
     def __init__(self, dut):
-        self.dut, self.mem, self.irqs = dut, bytearray(1 << 20), 0
-        self.sq_tail = self.cq_head = 0
-        self.phase = 1
+        self.dut, self.mem, self.irqs, self.vecs = dut, bytearray(1 << 20), 0, []
+        self.base = {0: (ASQ, ACQ), 1: (IOSQ, IOCQ)}
+        self.size = {0: QSIZE, 1: QSIZE}
+        self.sq_tail = {0: 0, 1: 0}
+        self.cq_head = {0: 0, 1: 0}
+        self.phase = {0: 1, 1: 1}
 
     # ---------- memory + DMA responder ----------
     def w32(self, a, v): self.mem[a:a + 4] = struct.pack("<I", v & 0xFFFFFFFF)
@@ -36,6 +42,7 @@ class Host:
                 queue += [self.r32(a + 4 * i) for i in range(n // 4)]
             if int(d.irq.value):
                 self.irqs += 1
+                self.vecs.append(int(d.irq_vec.value))
             if queue:
                 d.dma_rd_dvalid.value, d.dma_rd_data.value = 1, queue.pop(0)
             else:
@@ -56,30 +63,37 @@ class Host:
         await RisingEdge(d.clk)
         return int(d.reg_rdata.value)
 
-    # ---------- admin queue ----------
-    async def submit(self, opc, cid, prp1=0, cdw10=0):
-        a = ASQ + self.sq_tail * 64
+    # ---------- queues ----------
+    async def submit(self, opc, cid, prp1=0, cdw10=0, q=0, nsid=0, prp2=0, cdw11=0, cdw12=0):
+        a = self.base[q][0] + self.sq_tail[q] * 64
         self.mem[a:a + 64] = bytes(64)
         self.w32(a, opc | (cid << 16))
+        self.w32(a + 4, nsid)
         self.w32(a + 24, prp1 & 0xFFFFFFFF); self.w32(a + 28, prp1 >> 32)
-        self.w32(a + 40, cdw10)
-        self.sq_tail = (self.sq_tail + 1) % QSIZE
-        await self.wr(0x1000, self.sq_tail)
+        self.w32(a + 32, prp2 & 0xFFFFFFFF); self.w32(a + 36, prp2 >> 32)
+        self.w32(a + 40, cdw10); self.w32(a + 44, cdw11); self.w32(a + 48, cdw12)
+        self.sq_tail[q] = (self.sq_tail[q] + 1) % self.size[q]
+        await self.wr(0x1000 + 8 * q, self.sq_tail[q])
 
-    async def completion(self, timeout=20000):
-        a = ACQ + self.cq_head * 16
+    async def completion(self, q=0, timeout=40000):
+        a = self.base[q][1] + self.cq_head[q] * 16
         for _ in range(timeout):
             await RisingEdge(self.dut.clk)
             dw3 = self.r32(a + 12)
-            if (dw3 >> 16) & 1 == self.phase:
-                cqe = dict(cid=dw3 & 0xFFFF, sc=(dw3 >> 17) & 0xFF, p=(dw3 >> 16) & 1,
-                           sqhd=self.r32(a + 8) & 0xFFFF)
-                self.cq_head = (self.cq_head + 1) % QSIZE
-                if self.cq_head == 0:
-                    self.phase ^= 1
-                await self.wr(0x1004, self.cq_head)
+            if (dw3 >> 16) & 1 == self.phase[q]:
+                dw2 = self.r32(a + 8)
+                cqe = dict(cid=dw3 & 0xFFFF, sc=(dw3 >> 17) & 0xFF, sct=(dw3 >> 25) & 7,
+                           p=(dw3 >> 16) & 1, sqhd=dw2 & 0xFFFF, sqid=dw2 >> 16)
+                self.cq_head[q] = (self.cq_head[q] + 1) % self.size[q]
+                if self.cq_head[q] == 0:
+                    self.phase[q] ^= 1
+                await self.wr(0x1004 + 8 * q, self.cq_head[q])
                 return cqe
-        raise AssertionError("no completion")
+        raise AssertionError(f"no completion on queue {q}")
+
+    async def cmd(self, *a, **k):
+        await self.submit(*a, **k)
+        return await self.completion(k.get("q", 0))
 
 
 async def bring_up(dut):
@@ -163,3 +177,57 @@ async def errors_and_phase_wrap(dut):
         assert c["cid"] == 0x100 + i and c["sc"] == 0, c
         phases.append(c["p"])
     assert 0 in phases and 1 in phases, f"phase tag never flipped: {phases}"
+
+
+async def make_io_queues(h):
+    c = await h.cmd(0x05, 0x20, prp1=IOCQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=(5 << 16) | 0b11)
+    assert c["sc"] == 0 and c["sct"] == 0, f"Create I/O CQ failed: {c}"
+    c = await h.cmd(0x01, 0x21, prp1=IOSQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=(1 << 16) | 1)
+    assert c["sc"] == 0 and c["sct"] == 0, f"Create I/O SQ failed: {c}"
+
+
+@cocotb.test()
+async def io_write_read_8k(dut):
+    """Create an I/O queue pair, write 8 KiB through PRP1/PRP2, read it back."""
+    h = await bring_up(dut)
+    await enable(h)
+    c = await h.cmd(0x01, 0x30, prp1=IOSQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=(1 << 16) | 1)
+    assert (c["sct"], c["sc"]) == (1, 0x00), f"SQ before CQ should fail with CQ Invalid: {c}"
+    await make_io_queues(h)
+    src0, src1, dst0, dst1 = 0x60000, 0x62000, 0x70000, 0x73000     # PRP2 page not adjacent
+    pat = bytes((i * 7 + 3) & 0xFF for i in range(8192))
+    h.mem[src0:src0 + 4096] = pat[:4096]
+    h.mem[src1:src1 + 4096] = pat[4096:]
+    c = await h.cmd(0x01, 0x40, q=1, nsid=1, prp1=src0, prp2=src1, cdw10=3, cdw12=1)   # LBA 3-4
+    assert c["sc"] == 0 and c["sqid"] == 1 and c["cid"] == 0x40, f"write: {c}"
+    c = await h.cmd(0x02, 0x41, q=1, nsid=1, prp1=dst0, prp2=dst1, cdw10=3, cdw12=1)
+    assert c["sc"] == 0 and c["cid"] == 0x41, f"read: {c}"
+    got = bytes(h.mem[dst0:dst0 + 4096]) + bytes(h.mem[dst1:dst1 + 4096])
+    assert got == pat, "8 KiB read-back mismatch"
+    c = await h.cmd(0x02, 0x42, q=1, nsid=1, prp1=dst0, cdw10=4)               # just LBA 4
+    assert bytes(h.mem[dst0:dst0 + 4096]) == pat[4096:], "single-block read of LBA 4 wrong"
+    c = await h.cmd(0x00, 0x43, q=1, nsid=1)                                    # Flush
+    assert c["sc"] == 0, f"flush: {c}"
+    await ClockCycles(dut.clk, 4)
+    assert 5 in h.vecs, f"I/O CQ interrupt vector 5 not seen: {set(h.vecs)}"
+
+
+@cocotb.test()
+async def io_errors_and_wrap(dut):
+    h = await bring_up(dut)
+    await enable(h)
+    await make_io_queues(h)
+    c = await h.cmd(0x02, 0x50, q=1, nsid=1, prp1=0x70000, cdw10=200)          # LBA beyond store
+    assert c["sc"] == 0x80, f"expected LBA Out of Range: {c}"
+    c = await h.cmd(0x02, 0x51, q=1, nsid=1, prp1=0x70000, cdw10=0, cdw12=2)   # 3 blocks: needs PRP list
+    assert c["sc"] == 0x02, f"expected Invalid Field: {c}"
+    c = await h.cmd(0x02, 0x52, q=1, nsid=7, prp1=0x70000, cdw10=0)            # bad namespace
+    assert c["sc"] == 0x0B, f"expected Invalid Namespace: {c}"
+    c = await h.cmd(0x05, 0x53, prp1=IOCQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=0b11)
+    assert (c["sct"], c["sc"]) == (1, 0x01), f"duplicate CQ should be Invalid QID: {c}"
+    phases = []
+    for i in range(QSIZE + 2):                                                 # wrap the I/O CQ
+        c = await h.cmd(0x02, 0x60 + i, q=1, nsid=1, prp1=0x70000, cdw10=i % 16)
+        assert c["sc"] == 0 and c["cid"] == 0x60 + i, c
+        phases.append(c["p"])
+    assert 0 in phases and 1 in phases, f"I/O CQ phase never flipped: {phases}"
