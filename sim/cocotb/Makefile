@@ -5,13 +5,15 @@
 #   make TOPLEVEL=slice_top      end-to-end NVMe -> NAND slice
 #   make TOPLEVEL=vec_filter     near-flash filter (S6 F1)
 #   make TOPLEVEL=vec_fp8        FP8 KV quantize/dequantize (S6 F4)
+#   make TOPLEVEL=vec_kvgather   KV-cache gather/scatter (S6 F3)
 #   ./run_all.sh                 everything
 #   make WAVES=1                 also dump an FST waveform
 SIM ?= verilator
 TOPLEVEL_LANG = verilog
 VERILOG_SOURCES = $(PWD)/../../rtl/nand_ctrl/nand_seq.sv $(PWD)/../../rtl/nand_ctrl/lun_sched.sv \
                   $(PWD)/../../rtl/host_nvme/nvme_ctrl.sv $(PWD)/../../rtl/top/slice_top.sv \
-                  $(PWD)/../../rtl/vec/vec_filter.sv $(PWD)/../../rtl/vec/vec_fp8.sv
+                  $(PWD)/../../rtl/vec/vec_filter.sv $(PWD)/../../rtl/vec/vec_fp8.sv \
+                  $(PWD)/../../rtl/vec/vec_kvgather.sv
 TOPLEVEL ?= nand_seq
 MODULE ?= test_$(TOPLEVEL)
 SIM_BUILD = sim_build_$(TOPLEVEL)

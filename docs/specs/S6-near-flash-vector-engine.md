@@ -100,3 +100,21 @@ In RTL: `rtl/vec/vec_fp8.sv`, tested by `sim/cocotb/test_vec_fp8.py`.
 - **Open for Mike:**
   - E4M3 vs E5M2 (item 2 above). Only E4M3 is built.
   - Strict MX scale vs no-clip. No-clip proposed as the default: GPUs read the result the same way, since only the choice of scale changes.
+
+### F3 KV-cache gather / scatter (Dec 13, 2026)
+
+In RTL: `rtl/vec/vec_kvgather.sv`, tested by `sim/cocotb/test_vec_kvgather.py`.
+
+- The host loads a block table (logical page i → media LBA, up to 64 entries in v0) and issues one command.
+  - **Gather** reads the pages and DMAs page i to `base + i * PAGE`.
+  - **Scatter** does the reverse.
+- Up to 8 media requests are in flight. Read data may come back out of order and interleaved between pages. Each beat is tagged and goes straight to its host address, so no reorder buffer is needed.
+- Page size is set at run time (16 KiB = `cfg_page_shift` 9).
+- In simulation, 64 pages with a read time of 100–200 cycles gather in 2,295 cycles (0.89 beats per clock). One page at a time would take ~11,600.
+- The tests cover:
+  - out-of-order, interleaved returns and random backpressure;
+  - a scatter followed by a gather in reverse table order;
+  - error reporting;
+  - a hang guard.
+- Deliberately breaking the address calculation fails the tests.
+- **v1 / open:** FP8 inline. Running `vec_fp8` on the gather/scatter stream needs a layout for codes plus scales on the media. Proposed: one 16 KiB media page holds the FP8 codes of two FP16 KV pages, with the 512 scale bytes in a per-sequence scale page. That halves media space and writes for KV-cache. To decide together with E4M3/E5M2.
