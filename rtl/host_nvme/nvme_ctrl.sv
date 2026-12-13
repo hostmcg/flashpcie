@@ -44,7 +44,8 @@ module nvme_ctrl #(
   output logic        irq,               // MSI-X message
   output logic [15:0] irq_vec,           // vector of the CQ that was posted
 
-  // Block port (USE_BLK=1): one 4 KiB block per request, data as 1024 dwords
+  // Block port (USE_BLK=1): one 4 KiB block per request, data as 1024 dwords.
+  // Requests may run ahead of data; data moves in request order; done pulses in any order.
   output logic        blk_req_valid,
   input  logic        blk_req_ready,
   output logic        blk_op,            // 1 write, 0 read
@@ -113,7 +114,9 @@ module nvme_ctrl #(
   logic [10:0] status;                   // {SCT[2:0], SC[7:0]}
   logic [2:0]  cq_w;
   logic [31:0] base_dw;                  // store dword offset of the current block
-  logic        blk_seen, blk_fail_r;     // block port finished the current block
+  logic        rq_active, blk_fail_r;    // block requests still to issue; any block failed
+  logic [5:0]  rq_pg, blk_acc;           // block requests issued / accepted for this command
+  logic [6:0]  blk_out;                  // accepted and not yet done
 
   wire  [7:0]  opc   = sqe[0][7:0];
   wire  [15:0] cid   = sqe[0][31:16];
@@ -185,7 +188,7 @@ module nvme_ctrl #(
       est <= E_IDLE; widx <= '0; didx <= '0; pg <= '0; q <= 1'b0; pl_w <= '0;
       for (int i = 0; i < 31; i++) prp_list[i] <= '0;
       blk_req_valid <= 1'b0; blk_op <= 1'b0; blk_lba <= '0; blk_wvalid <= 1'b0; blk_wdata <= '0;
-      blk_seen <= 1'b0; blk_fail_r <= 1'b0;
+      rq_active <= 1'b0; rq_pg <= '0; blk_acc <= '0; blk_out <= '0; blk_fail_r <= 1'b0;
       status <= '0; cq_w <= '0; base_dw <= '0; irq <= 1'b0; irq_vec <= '0;
       dma_rd_valid <= 1'b0; dma_rd_addr <= '0; dma_rd_len <= '0;
       dma_wr_valid <= 1'b0; dma_wr_addr <= '0; dma_wr_data <= '0;
@@ -193,7 +196,19 @@ module nvme_ctrl #(
     end else begin
       irq <= 1'b0;
       blk_wvalid <= 1'b0;
-      if (blk_done) begin blk_seen <= 1'b1; blk_fail_r <= blk_fail; end
+      // Block-port request issuer. It runs ahead of the data, so the media side
+      // can hold several blocks in flight (one per die); done pulses may come in
+      // any order and are only counted.
+      if (blk_req_valid && blk_req_ready) begin
+        blk_req_valid <= 1'b0; blk_acc <= blk_acc + 6'd1;
+      end
+      if (rq_active && (!blk_req_valid || blk_req_ready)) begin
+        if (rq_pg < npages) begin
+          blk_req_valid <= 1'b1; blk_lba <= 32'(slba) + 32'(rq_pg); rq_pg <= rq_pg + 6'd1;
+        end else rq_active <= 1'b0;
+      end
+      blk_out <= blk_out + 7'(blk_req_valid && blk_req_ready) - 7'(blk_done);
+      if (blk_done && blk_fail) blk_fail_r <= 1'b1;
 
       // ---------- register writes ----------
       if (reg_wr) begin
@@ -319,9 +334,10 @@ module nvme_ctrl #(
         end
 
         // ---------- start the first page ----------
-        E_XFER: if (USE_BLK) begin                               // block port: one block per request
-          blk_req_valid <= 1'b1; blk_op <= (opc == 8'h01); blk_lba <= 32'(slba) + 32'(pg);
-          blk_seen <= 1'b0; didx <= '0; est <= E_BLK_REQ;
+        E_XFER: if (USE_BLK) begin                               // block port: start the issuer
+          rq_active <= 1'b1; rq_pg <= '0; blk_acc <= '0; blk_fail_r <= 1'b0;
+          blk_op <= (opc == 8'h01); didx <= '0;
+          est <= (opc == 8'h01) ? E_BLK_REQ : E_BLK_RD;
         end else if (opc == 8'h01) begin                       // Write: pull host page in
           dma_rd_valid <= 1'b1; dma_rd_addr <= prp1; dma_rd_len <= 16'd4096;
           est <= E_RD_REQ;
@@ -338,7 +354,10 @@ module nvme_ctrl #(
           else store[base_dw + {21'd0, didx}] <= dma_rd_data;
           if (didx == 11'd1023) begin
             didx <= '0;
-            if (USE_BLK) est <= E_BLK_WAIT;                       // wait for the media
+            if (USE_BLK) begin                                    // next block, media keeps working
+              if (pg + 6'd1 < npages) begin pg <= pg + 6'd1; est <= E_BLK_REQ; end
+              else est <= E_BLK_WAIT;
+            end
             else if (pg + 6'd1 < npages) begin                         // next page
               pg <= pg + 6'd1; base_dw <= base_dw + 32'd1024;
               dma_rd_valid <= 1'b1; dma_rd_addr <= page_of(pg + 6'd1); dma_rd_len <= 16'd4096;
@@ -363,11 +382,9 @@ module nvme_ctrl #(
         end
 
         // ---------- block port ----------
-        E_BLK_REQ: if (blk_req_ready) begin
-          blk_req_valid <= 1'b0;
-          if (blk_op) begin                                     // write: pull the host page
-            dma_rd_valid <= 1'b1; dma_rd_addr <= page_addr; dma_rd_len <= 16'd4096; est <= E_RD_REQ;
-          end else est <= E_BLK_RD;                             // read: wait for media data
+        E_BLK_REQ: if (blk_acc > pg) begin                      // write: block pg has a buffer,
+          dma_rd_valid <= 1'b1; dma_rd_addr <= page_addr;       // so pull its host page
+          dma_rd_len <= 16'd4096; est <= E_RD_REQ;
         end
         E_BLK_RD: begin
           if (dma_wr_valid && dma_wr_ready) dma_wr_valid <= 1'b0;
@@ -375,15 +392,16 @@ module nvme_ctrl #(
             dma_wr_valid <= 1'b1;
             dma_wr_addr  <= page_addr + {51'd0, didx, 2'b00};
             dma_wr_data  <= blk_rdata;
-            if (didx == 11'd1023) begin didx <= '0; est <= E_BLK_WAIT; end
-            else didx <= didx + 1;
+            if (didx == 11'd1023) begin                         // blocks arrive in LBA order
+              didx <= '0;
+              if (pg + 6'd1 < npages) pg <= pg + 6'd1; else est <= E_BLK_WAIT;
+            end else didx <= didx + 1;
           end
         end
-        E_BLK_WAIT: if (blk_seen && (!dma_wr_valid || dma_wr_ready)) begin
-          dma_wr_valid <= 1'b0;
-          if (blk_fail_r) begin status <= blk_op ? ST_WR_FAULT : ST_RD_ERR; cq_w <= '0; est <= E_CQE; end
-          else if (pg + 6'd1 < npages) begin pg <= pg + 6'd1; est <= E_XFER; end
-          else begin cq_w <= '0; est <= E_CQE; end
+        E_BLK_WAIT: if (!rq_active && !blk_req_valid && blk_out == 7'd0 && (!dma_wr_valid || dma_wr_ready)) begin
+          dma_wr_valid <= 1'b0;                                 // every block of the command is done
+          if (blk_fail_r) status <= blk_op ? ST_WR_FAULT : ST_RD_ERR;
+          cq_w <= '0; est <= E_CQE;
         end
 
         // ---------- completion: 4 dwords to the queue's CQ ----------

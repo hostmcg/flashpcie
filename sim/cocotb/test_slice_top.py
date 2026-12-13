@@ -17,7 +17,7 @@ from test_nvme_ctrl import Host, enable, make_io_queues
 DIES, PAGE = 8, 4096
 
 
-async def bring_up(dut):
+async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000):
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())       # 100 MHz NAND-side clock in v0
     for s in ("reg_wr", "reg_rd", "reg_addr", "reg_wdata"):
         getattr(dut, s).value = 0
@@ -28,7 +28,7 @@ async def bring_up(dut):
     rb = RbBus(dut, DIES)
     models = []
     for ce in range(DIES):
-        m = NandModel(dut, page_size=PAGE, ce=ce, rb=rb, t_r_ns=4000, t_prog_ns=8000)
+        m = NandModel(dut, page_size=PAGE, ce=ce, rb=rb, t_r_ns=t_r_ns, t_prog_ns=t_prog_ns)
         cocotb.start_soon(m.run())
         models.append(m)
     h = Host(dut)
@@ -44,7 +44,7 @@ async def bring_up(dut):
 async def io(h, *a, **k):
     """I/O command with a timeout sized for NAND transfers (~20k cycles per 4 KiB page in v0)."""
     await h.submit(*a, q=1, nsid=1, **k)
-    return await h.completion(1, timeout=1_000_000)
+    return await h.completion(1, timeout=5_000_000)
 
 
 def pattern(n, seed):
@@ -111,3 +111,55 @@ async def unaligned_stripe_and_erased_read(dut):
     c = await io(h, 0x02, 0x52, prp1=0x70000, cdw10=100)          # never written
     assert c["sc"] == 0, f"erased read: {c}"
     assert bytes(h.mem[0x70000:0x70000 + PAGE]) == b"\xff" * PAGE, "erased page should read 0xFF"
+
+
+@cocotb.test()
+async def throughput_64k_two_rounds(dut):
+    """64 KiB = 16 blocks, two per die: blocks k and k+8 share a die, so the second
+    round waits for that die's buffer while the other dies keep working."""
+    h, models = await bring_up(dut)
+    n, lba = 16, 32
+    src = [0x80000 + k * 0x1000 for k in range(n)]
+    dst = [0xA0000 + k * 0x1000 for k in range(n)]
+    for lst, pages in ((0x58000, src), (0x59000, dst)):
+        for k, a in enumerate(pages[1:]):
+            h.mem[lst + 8 * k:lst + 8 * k + 8] = struct.pack("<Q", a)
+    data = pattern(n, 0x77)
+    for k, a in enumerate(src):
+        h.mem[a:a + PAGE] = data[PAGE * k:PAGE * (k + 1)]
+    t0 = get_sim_time("ns")
+    c = await io(h, 0x01, 0x60, prp1=src[0], prp2=0x58000, cdw10=lba, cdw12=n - 1)
+    t1 = get_sim_time("ns")
+    assert c["sc"] == 0, f"write: {c}"
+    check_dies(models, lba, data)
+    c = await io(h, 0x02, 0x61, prp1=dst[0], prp2=0x59000, cdw10=lba, cdw12=n - 1)
+    t2 = get_sim_time("ns")
+    assert c["sc"] == 0, f"read: {c}"
+    assert b"".join(bytes(h.mem[a:a + PAGE]) for a in dst) == data, "64 KiB read-back mismatch"
+    w, r = (t1 - t0) / 1000, (t2 - t1) / 1000
+    dut._log.info(f"64 KiB: write {w:.1f} us ({65536 / w:.0f} MB/s), read {r:.1f} us ({65536 / r:.0f} MB/s)")
+
+
+@cocotb.test()
+async def overlap_with_slow_media(dut):
+    """32 KiB (one block per die) with tPROG 2 ms and tR 400 us, about 12x and 2.4x
+    the model's 164 us page transfer, the same order of ratio as real TLC on a fast
+    bus. With a buffer per die the program and read times overlap across dies."""
+    h, models = await bring_up(dut, t_r_ns=400_000, t_prog_ns=2_000_000)
+    n, lba = 8, 0
+    src = [0x80000 + k * 0x1000 for k in range(n)]
+    dst = [0xA0000 + k * 0x1000 for k in range(n)]
+    for lst, pages in ((0x58000, src), (0x59000, dst)):
+        for k, a in enumerate(pages[1:]):
+            h.mem[lst + 8 * k:lst + 8 * k + 8] = struct.pack("<Q", a)
+    data = pattern(n, 0x3C)
+    for k, a in enumerate(src):
+        h.mem[a:a + PAGE] = data[PAGE * k:PAGE * (k + 1)]
+    t0 = get_sim_time("ns")
+    c = await io(h, 0x01, 0x70, prp1=src[0], prp2=0x58000, cdw10=lba, cdw12=n - 1)
+    t1 = get_sim_time("ns")
+    assert c["sc"] == 0, f"write: {c}"
+    c = await io(h, 0x02, 0x71, prp1=dst[0], prp2=0x59000, cdw10=lba, cdw12=n - 1)
+    t2 = get_sim_time("ns")
+    assert c["sc"] == 0 and b"".join(bytes(h.mem[a:a + PAGE]) for a in dst) == data, "read-back mismatch"
+    dut._log.info(f"slow media, 32 KiB: write {(t1 - t0) / 1000:.0f} us, read {(t2 - t1) / 1000:.0f} us")

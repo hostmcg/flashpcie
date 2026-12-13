@@ -4,7 +4,7 @@
 // v0 mapping is FTL-less striping: LBA n lives on die (n % NUM_CE), row
 // (n / NUM_CE), so consecutive blocks land on different dies. It can program
 // each LBA once (no overwrite, no erase); the FTL (fw/ftl, R4) replaces this
-// map in the next step. One block in flight at a time.
+// map in the next step. One 4 KiB buffer per die: up to NUM_CE blocks in flight.
 
 module slice_top #(
   parameter int          NUM_CE = 8,
@@ -81,65 +81,113 @@ module slice_top #(
     .ce_n, .cle, .ale, .we_n, .re_n, .dq_o, .dq_oe, .dq_i, .rb_n
   );
 
-  // ---------------- block buffer + glue ----------------
-  typedef enum logic [2:0] {T_IDLE, T_FILL, T_ISSUE, T_FEED, T_COLLECT, T_SEND, T_DONE} tst_t;
-  tst_t        ts;
-  logic [31:0] bufm [1024];
-  logic [12:0] bidx;                      // byte index 0..4095 (dword index for fill/send)
-  logic        op_w;
-  logic [CW-1:0] ce;
-  logic [23:0] row;
-  logic        fail;
+  // ---------------- per-die block buffers ----------------
+  // Each die owns one 4 KiB buffer, so up to NUM_CE blocks are in flight.
+  // ofifo keeps request order: write data fills, and read data leaves, in
+  // that order. NAND requests issue round-robin as buffers become ready.
+  typedef enum logic [2:0] {D_FREE, D_FILL, D_PROG_PEND, D_PROG, D_RD_PEND, D_RD, D_RDY} dst_t;
+  dst_t          dst  [NUM_CE];
+  logic          dfail[NUM_CE];
+  logic [12:0]   wptr [NUM_CE];             // bytes sent to the program
+  logic [12:0]   rptr [NUM_CE];             // bytes received from the read
+  logic [7:0]    bufm [NUM_CE * 4096];
+  logic [CW-1:0] ofifo [NUM_CE];
+  logic [CW-1:0] of_rd, of_wr;
+  logic [CW:0]   of_n;
+  logic [23:0]   drow [NUM_CE];
+  logic [10:0]   sidx;                      // dword index of the fill / stream at the fifo head
+  logic          op_w;
 
-  assign blk_req_ready = (ts == T_IDLE);
-  assign ls_req_valid  = (ts == T_ISSUE);
-  assign ls_req_op     = op_w ? 2'd1 : 2'd0;   // program / read
-  assign ls_req_ce     = ce;
-  assign ls_req_row    = row;
-  assign ls_wr_valid   = (ts == T_FEED) && ls_wr_req && (ls_wr_ce == ce) && (bidx < 13'd4096);
-  assign ls_wr_data    = bufm[bidx[11:2]][bidx[1:0]*8 +: 8];
-  assign blk_rvalid    = (ts == T_SEND);
-  assign blk_rdata     = bufm[bidx[9:0]];
+  wire  [CW-1:0] in_ce = CW'(blk_lba);
+  wire  [CW-1:0] head  = ofifo[of_rd];
+  assign blk_req_ready = (dst[in_ce] == D_FREE) && (of_n < (CW+1)'(NUM_CE));
+
+  // round-robin pick of a die waiting to issue
+  logic [CW-1:0] rr, pick;
+  logic          pick_ok;
+  always_comb begin
+    pick = '0; pick_ok = 1'b0;
+    for (int k = NUM_CE - 1; k >= 0; k--) begin
+      automatic logic [CW-1:0] d = rr + CW'(k);
+      if (dst[d] == D_PROG_PEND || dst[d] == D_RD_PEND) begin pick = d; pick_ok = 1'b1; end
+    end
+  end
+  assign ls_req_valid = pick_ok;
+  assign ls_req_ce    = pick;
+  assign ls_req_row   = drow[pick];
+  assign ls_req_op    = (dst[pick] == D_PROG_PEND) ? 2'd1 : 2'd0;
+
+  // program data straight from the die's buffer
+  assign ls_wr_valid = ls_wr_req && (dst[ls_wr_ce] == D_PROG) && (wptr[ls_wr_ce] < 13'd4096);
+  assign ls_wr_data  = bufm[{ls_wr_ce, wptr[ls_wr_ce][11:0]}];
+
+  // read data to the host, in request order
+  assign blk_rvalid = !op_w && (of_n != '0) && (dst[head] == D_RDY);
+  assign blk_rdata  = {bufm[{head, sidx[9:0], 2'd3}], bufm[{head, sidx[9:0], 2'd2}],
+                       bufm[{head, sidx[9:0], 2'd1}], bufm[{head, sidx[9:0], 2'd0}]};
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      ts <= T_IDLE; bidx <= '0; op_w <= 1'b0; ce <= '0; row <= '0; fail <= 1'b0;
+      for (int i = 0; i < NUM_CE; i++) begin
+        dst[i] <= D_FREE; dfail[i] <= 1'b0; wptr[i] <= '0; rptr[i] <= '0; drow[i] <= '0; ofifo[i] <= '0;
+      end
+      of_rd <= '0; of_wr <= '0; of_n <= '0; sidx <= '0; op_w <= 1'b0; rr <= '0;
       blk_done <= 1'b0; blk_fail <= 1'b0;
     end else begin
-      blk_done <= 1'b0;
-      case (ts)
-        T_IDLE: if (blk_req_valid) begin
-          op_w <= blk_op; ce <= CW'(blk_lba); row <= 24'(blk_lba >> CW);
-          bidx <= '0; ts <= blk_op ? T_FILL : T_ISSUE;
+      automatic logic push = blk_req_valid && blk_req_ready;
+      automatic logic pop  = 1'b0;
+      blk_done <= 1'b0; blk_fail <= 1'b0;
+
+      if (push) begin                                       // reserve the die's buffer
+        dst[in_ce] <= blk_op ? D_FILL : D_RD_PEND;
+        drow[in_ce] <= 24'(blk_lba >> CW);
+        ofifo[of_wr] <= in_ce; of_wr <= of_wr + 1'b1;
+        op_w <= blk_op;
+      end
+
+      if (blk_wvalid) begin                                 // host data into the head buffer
+        bufm[{head, sidx[9:0], 2'd0}] <= blk_wdata[7:0];
+        bufm[{head, sidx[9:0], 2'd1}] <= blk_wdata[15:8];
+        bufm[{head, sidx[9:0], 2'd2}] <= blk_wdata[23:16];
+        bufm[{head, sidx[9:0], 2'd3}] <= blk_wdata[31:24];
+        if (sidx == 11'd1023) begin sidx <= '0; dst[head] <= D_PROG_PEND; pop = 1'b1; end
+        else sidx <= sidx + 1;
+      end
+
+      if (blk_rvalid && blk_rready) begin                   // head buffer out to the host
+        if (sidx == 11'd1023) begin
+          sidx <= '0; dst[head] <= D_FREE; pop = 1'b1;
+          blk_done <= 1'b1; blk_fail <= dfail[head];
+        end else sidx <= sidx + 1;
+      end
+
+      if (ls_req_valid && ls_req_ready) begin               // NAND op issued
+        dst[pick] <= (dst[pick] == D_PROG_PEND) ? D_PROG : D_RD;
+        wptr[pick] <= '0; rptr[pick] <= '0;
+        rr <= pick + 1'b1;
+      end
+
+      if (ls_wr_valid && ls_wr_ready) wptr[ls_wr_ce] <= wptr[ls_wr_ce] + 1;
+
+      if (ls_dout_valid) begin
+        bufm[{ls_dout_ce, rptr[ls_dout_ce][11:0]}] <= ls_dout_data;
+        rptr[ls_dout_ce] <= rptr[ls_dout_ce] + 1;
+      end
+
+      if (ls_cpl_valid) begin
+        if (dst[ls_cpl_ce] == D_PROG) begin                 // program done: buffer free
+          dst[ls_cpl_ce] <= D_FREE; blk_done <= 1'b1; blk_fail <= ls_cpl_fail;
+        end else begin                                      // read done: data waits for the host
+          dst[ls_cpl_ce] <= D_RDY; dfail[ls_cpl_ce] <= ls_cpl_fail;
         end
-        T_FILL: if (blk_wvalid) begin                       // host data into the buffer
-          bufm[bidx[9:0]] <= blk_wdata;
-          if (bidx == 13'd1023) begin bidx <= '0; ts <= T_ISSUE; end
-          else bidx <= bidx + 1;
-        end
-        T_ISSUE: if (ls_req_ready) ts <= op_w ? T_FEED : T_COLLECT;
-        T_FEED: begin                                       // bytes to the NAND program
-          if (ls_wr_ready) bidx <= bidx + 1;
-          if (ls_cpl_valid && ls_cpl_ce == ce) begin fail <= ls_cpl_fail; ts <= T_DONE; end
-        end
-        T_COLLECT: begin                                    // NAND read bytes into the buffer
-          if (ls_dout_valid) begin
-            bufm[bidx[11:2]][bidx[1:0]*8 +: 8] <= ls_dout_data;
-            bidx <= bidx + 1;
-          end
-          if (ls_cpl_valid && ls_cpl_ce == ce) begin fail <= ls_cpl_fail; bidx <= '0; ts <= T_SEND; end
-        end
-        T_SEND: if (blk_rready) begin                       // buffer to the host
-          if (bidx == 13'd1023) begin bidx <= '0; ts <= T_DONE; end
-          else bidx <= bidx + 1;
-        end
-        T_DONE: begin blk_done <= 1'b1; blk_fail <= fail; ts <= T_IDLE; end
-        default: ts <= T_IDLE;
-      endcase
+      end
+
+      if (pop) of_rd <= of_rd + 1'b1;
+      of_n <= of_n + (CW+1)'(push) - (CW+1)'(pop);
     end
   end
 
   logic unused_ok;
-  assign unused_ok = &{1'b0, ls_dout_last, ls_dout_ce, ls_cpl_op, ls_bus_busy};
+  assign unused_ok = &{1'b0, ls_dout_last, ls_cpl_op, ls_bus_busy};
 
 endmodule
