@@ -10,7 +10,7 @@ import struct
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles, RisingEdge
+from cocotb.triggers import ClockCycles, RisingEdge, FallingEdge, ReadOnly
 from cocotb.utils import get_sim_time
 
 from nand_model import NandModel, RbBus
@@ -19,13 +19,18 @@ from test_nvme_ctrl import Host, enable, make_io_queues
 DIES, PAGE = 8, 4096
 
 
-async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000):
+async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000, mask=0xFF, free=None):
+    """free: {die: [blocks]} firmware hands the allocator at start (default: blocks 0-7 on every die)."""
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())       # 100 MHz NAND-side clock in v0
     for s in ("reg_wr", "reg_rd", "reg_addr", "reg_wdata"):
         getattr(dut, s).value = 0
     for sig, v in dict(t_wp=2, t_wh=2, t_rp=2, t_reh=2, t_whr=8, t_wb=10).items():
         getattr(dut, sig).value = v
     dut.plane_shift.value = 2                                       # 4 pages per block in the model
+    dut.alloc_mask.value = mask
+    for sig in ("fw_free_valid", "fw_free_die", "fw_free_blk", "fw_cmd_valid", "fw_cmd_op",
+                "fw_cmd_die", "fw_cmd_row", "fw_cmd_lba"):
+        getattr(dut, sig).value = 0
     dut.rst_n.value = 0
     rb = RbBus(dut, DIES)
     models = []
@@ -35,11 +40,14 @@ async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000):
         models.append(m)
     h = Host(dut)
     cocotb.start_soon(h.dma())
-    h.map, h.stale = {}, []
+    h.map, h.stale, h.fwcpl = {}, [], []
     cocotb.start_soon(map_monitor(dut, h))
     await ClockCycles(dut.clk, 5)
     dut.rst_n.value = 1
     await ClockCycles(dut.clk, 2)
+    for die, blks in (free if free is not None else {d: range(8) for d in range(DIES)}).items():
+        for b in blks:
+            await fw_free(dut, die, b)
     await enable(h)
     await make_io_queues(h)
     return h, models
@@ -59,6 +67,9 @@ async def map_monitor(dut, h):
     """Firmware's view: L2P updates and stale pages, from slice_top's map events."""
     while True:
         await RisingEdge(dut.clk)
+        if int(dut.fw_cpl_valid.value):
+            h.fwcpl.append(dict(op=int(dut.fw_cpl_op.value), fail=int(dut.fw_cpl_fail.value),
+                                stale=int(dut.fw_cpl_stale.value)))
         if int(dut.map_upd.value):
             lba, new = int(dut.map_lba.value), (int(dut.map_die.value), int(dut.map_row.value))
             old = (int(dut.map_old_die.value), int(dut.map_old_row.value)) if int(dut.map_old_valid.value) else None
@@ -66,6 +77,38 @@ async def map_monitor(dut, h):
             if old:
                 h.stale.append(old)
             h.map[lba] = new
+
+
+async def fw_free(dut, die, blk):
+    """Firmware hands an erased block to a die's allocator."""
+    await FallingEdge(dut.clk)
+    dut.fw_free_valid.value, dut.fw_free_die.value, dut.fw_free_blk.value = 1, die, blk
+    await RisingEdge(dut.clk)
+    await FallingEdge(dut.clk)
+    dut.fw_free_valid.value = 0
+
+
+async def fw_cmd(dut, h, op, die, row, lba=0, timeout=200_000):
+    """Firmware GC command (0 copy, 1 erase); returns its completion."""
+    while True:                                                  # wait for the die's buffer
+        await FallingEdge(dut.clk)
+        dut.fw_cmd_die.value = die
+        await ReadOnly()
+        if int(dut.fw_cmd_ready.value):
+            break
+    await FallingEdge(dut.clk)
+    n = len(h.fwcpl)
+    dut.fw_cmd_valid.value, dut.fw_cmd_op.value, dut.fw_cmd_row.value, dut.fw_cmd_lba.value = 1, op, row, lba
+    await RisingEdge(dut.clk)
+    await FallingEdge(dut.clk)
+    dut.fw_cmd_valid.value = 0
+    for _ in range(timeout):
+        await RisingEdge(dut.clk)
+        if len(h.fwcpl) > n:
+            c = h.fwcpl[n]
+            assert c["op"] == op, f"completion for the wrong command: {c}"
+            return c
+    raise AssertionError(f"no firmware completion for op {op} die {die} row {row}")
 
 
 def check_dies(models, h, lba, data):
@@ -231,3 +274,48 @@ async def overwrite_and_mixed(dut):
     # 4 blocks straddling mapped (46, 47) and never-written (48, 49)
     assert await rd(h, 0x84, 46, 4) == a[6 * PAGE:] + b"\xff" * (2 * PAGE), "mixed mapped/unmapped read wrong"
     dut._log.info(f"overwrite: {len(h.map)} LBAs mapped, {len(h.stale)} stale pages for firmware GC")
+
+
+@cocotb.test()
+async def gc_copy_erase_reuse(dut):
+    """Firmware GC on one die (4 pages per block). Host fills blocks 0-2, rewrites
+    make stale pages, firmware copies the valid ones into a reserve block, erases
+    blocks 0 and 1, hands them back, and the host keeps writing: 24 pages
+    programmed into 16 pages of blocks. Includes a copy that loses the race to a
+    host rewrite (must not move the LBA)."""
+    h, models = await bring_up(dut, mask=0x01, free={0: [0, 1, 2]})
+    a, b = pattern(8, 0x41), pattern(4, 0x42)
+    await wr(h, 0x90, 0, a)                                     # LBAs 0-7 -> blocks 0, 1
+    await wr(h, 0x91, 0, b[:2 * PAGE])                          # rewrite 0, 1 -> block 2
+    await wr(h, 0x92, 4, b[2 * PAGE:])                          # rewrite 4, 5 -> block 2
+    await ClockCycles(dut.clk, 2)
+    assert int(dut.die_full.value) & 1, "die 0 should be out of free blocks"
+    assert all(d == 0 for d, _ in h.map.values()), "mask should keep everything on die 0"
+
+    def valid_in(blk):                                          # firmware: LBAs still in a block
+        return sorted((r, lba) for lba, (d, r) in h.map.items() if d == 0 and r // 4 == blk)
+
+    await fw_free(dut, 0, 3)                                    # reserve block for GC
+    c = await fw_cmd(dut, h, 0, 0, 0, lba=0)                    # stale source: LBA 0 moved to block 2
+    assert c == dict(op=0, fail=0, stale=1), f"stale copy: {c}"
+    assert h.map[0][1] // 4 == 2, "a stale copy must not move the LBA"
+    for blk in (0, 1):
+        for row, lba in valid_in(blk):
+            c = await fw_cmd(dut, h, 0, 0, row, lba=lba)
+            assert c == dict(op=0, fail=0, stale=0), f"copy LBA {lba}: {c}"
+            assert h.map[lba][1] // 4 != blk, f"LBA {lba} still in victim block {blk}"
+        assert not valid_in(blk), f"block {blk} still holds valid pages"
+        c = await fw_cmd(dut, h, 1, 0, blk * 4)                 # erase
+        assert c == dict(op=1, fail=0, stale=0), f"erase block {blk}: {c}"
+        assert not any(r // 4 == blk for r in models[0].mem), f"block {blk} not erased in the model"
+        await fw_free(dut, 0, blk)
+
+    more = pattern(7, 0x43)
+    await wr(h, 0x93, 8, more)                                  # LBAs 8-14 into the reclaimed pages
+    await ClockCycles(dut.clk, 2)
+    assert int(dut.die_full.value) & 1, "7 reclaimed pages should be used up exactly"
+    want = b[:2 * PAGE] + a[2 * PAGE:4 * PAGE] + b[2 * PAGE:] + a[6 * PAGE:] + more
+    assert await rd(h, 0x94, 0, 15) == want, "data wrong after GC"
+    check_dies(models, h, 0, want)
+    dut._log.info(f"GC: 24 pages programmed into 16 pages of blocks; {len(h.stale)} stale events, "
+                  f"{sum(1 for c in h.fwcpl if c['op'] == 0)} copies, {sum(1 for c in h.fwcpl if c['op'] == 1)} erases")
