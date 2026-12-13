@@ -71,3 +71,32 @@ F1 filter is in RTL: `rtl/vec/vec_filter.sv`, tested by `sim/cocotb/test_vec_fil
 3. Plain reads bypass the engine, so there is no added latency when it's idle.
 
 On the real card the NAND side runs much wider than the 32-bit simulation path, so the filter's 12.8 GB/s is above the ~7.4 GB/s Gen4 x4 line rate per FPGA, as section 2 requires.
+
+### F4 FP8 quantize / dequantize (Dec 13, 2026)
+
+In RTL: `rtl/vec/vec_fp8.sv`, tested by `sim/cocotb/test_vec_fp8.py`.
+
+- **Format: OCP Microscaling MXFP8 E4M3.** Each block of 32 elements shares a power-of-two E8M0 scale. This replaces the per-16 KiB-page scale in the table above, for three reasons:
+  - it quantizes in one pass at line rate;
+  - the scale is exact (it only shifts exponents);
+  - it's a published format that Blackwell-class GPUs read natively.
+- FP16 or BF16 in and out. Round to nearest even.
+- Elements saturate at ±448. Dequantized values saturate at the format's largest finite value, never Inf.
+- A block containing Inf or NaN produces a NaN scale, as the MX spec requires.
+- 16 lanes, one beat per clock in both directions (515 cycles for 512 beats).
+- Verification: bit-exact against an exact-fraction reference, on random, Gaussian, outlier and any-code inputs plus edge cases. Deliberately breaking round-to-even ties makes the tests fail.
+- **Accuracy:** relative error on elements within 64x of their block's maximum.
+
+| Input, scale rule | Mean error | Worst error | Worst error on the block's largest element |
+| --- | --- | --- | --- |
+| Gaussian FP16/BF16, MX standard | ~2.3% | 12.4% | 12.4% (13-20% of blocks clip at 448) |
+| Gaussian FP16/BF16, no-clip | ~2.25% | 5.9% | 5.9% |
+| With outliers, MX standard | ~2.3% | 12.2% | 12.2% |
+| With outliers, no-clip | ~2.2% | 5.9% | 5.9% |
+
+- **The clip issue.** The MX rule `k = floor(log2 max) - 8` puts the block maximum in [256, 512). E4M3 stops at 448, so a block maximum whose significand is above ~1.81 is clipped by up to 12.5%. In KV-cache, the block maximum is often the value that matters most.
+  - `cfg_noclip=1` raises k by one in that case. The block maximum then loses at most half a step (≤ 6.25%), at the cost of one binade of resolution for the small values in that block.
+  - Both settings are built and tested.
+- **Open for Mike:**
+  - E4M3 vs E5M2 (item 2 above). Only E4M3 is built.
+  - Strict MX scale vs no-clip. No-clip proposed as the default: GPUs read the result the same way, since only the choice of scale changes.

@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 fail=0
-for top in nand_seq lun_sched nvme_ctrl vec_filter slice_top; do
+for top in nand_seq lun_sched nvme_ctrl vec_filter vec_fp8 slice_top; do
   make TOPLEVEL=$top COCOTB_RESULTS_FILE=results_$top.xml >/dev/null 2>&1 || true
   n=$(grep -c "<testcase" results_$top.xml || true)
   f=$(grep -c "<failure" results_$top.xml || true)
