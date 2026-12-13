@@ -12,7 +12,7 @@ Status: DRAFT v0.1, Dec 12, 2026.
 
 | Zone | x (mm) | Contents |
 | --- | --- | --- |
-| Bracket | 0-15 | QSFP28 (DNP), RJ45 1GbE management, USB-C debug, status LEDs |
+| Bracket | 0-15 | RJ45 1GbE management, USB-C debug, status LEDs (QSFP28 dropped Dec 12) |
 | Management + switch | 15-58 | PCIe switch, MCU, sequencer, clocks, switch VRM, PLP charger/discharger, USB bridge, slot hot-swap, 4 PLP caps, 2x MCIO 8i on top edge |
 | Slice 0-3 | 58-306, 62 mm each | Identical: FPGA, VRMs, 5x DDR5, PLP caps (top); 6 NAND packages (bottom); MCIO 4i on top edge |
 | Tail | 306-312 | Clearance |
@@ -28,7 +28,7 @@ Status: DRAFT v0.1, Dec 12, 2026.
 | 66-79 | 5x DDR5 in a row facing the FPGA's memory bank | DDR5 decoupling |
 | 84-98 | PLP caps (slice 3: 12 V aux hot-swap + caps) | NAND row B: 3 x 16-die packages (channels 6-11) |
 
-**Decision: use 16-die NAND packages, 6 per slice (24 per card).** Forty-eight 8-die packages won't fit around the FPGA's back-side decoupling keepout. 2 Tb dies in the same footprints reach ~105 TB raw, so no separate "extra bank" footprints are needed. This becomes a selection rule for SC5.
+**Decided Dec 12: 16-die NAND packages, 6 per slice (24 per card).** Forty-eight 8-die packages won't fit around the FPGA's back-side decoupling keepout. 2 Tb dies in the same footprints reach ~105 TB raw, so no separate "extra bank" footprints are needed. This becomes a selection rule for SC5.
 
 ## 3. Power and thermal map (prototype estimate)
 
@@ -70,7 +70,7 @@ Air temperature along the card at 18 CFM (~380 LFM), with 35 °C inlet:
 | JTAG | A5-A8, B9 | Not connected; card JTAG is on the debug header |
 | Lanes | PET0± at B14/B15, PER0± at A16/A17, and so on per CEM | To switch upstream port; lane reversal allowed |
 
-### 4.2 Switch port map (recommend PEX89072, 72 lanes)
+### 4.2 Switch port map (PEX89072, 72 lanes, decided Dec 12)
 
 | Port | Width | Goes to | Stage 0 use |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Air temperature along the card at 18 CFM (~380 LFM), with 35 °C inlet:
 | Upstream B / downstream | x16 | 2x MCIO 8i (J20/J21) | Second host link or external expansion (DNP connectors) |
 | Spare | x8 | Unrouted | — |
 
-Why 72 lanes: 48 lanes (PEX89048) can't carry x8 per slice and the second x16 at the same time. Change it in the BOM if you agree. Cost: a larger package and a few more watts.
+Why 72 lanes: 48 lanes (PEX89048) can't carry x8 per slice and the second x16 at the same time. Cost: a larger package and a few more watts (BOM updated).
 
 ### 4.3 FPGA pin plan per slice (Agilex 5 065A, B32A; verify against Altera's pin-out file)
 
@@ -90,7 +90,6 @@ Why 72 lanes: 48 lanes (PEX89048) can't carry x8 per slice and the second x16 at
 | DDR5 x72 + ECC | ~120 | HSIO + hard memory controller | Bottom edge, toward the DDR5 row |
 | PCIe x8 (2x x4) to switch | 8 transceiver pairs + refclk | GTS transceivers | Left edge, toward the switch |
 | Expansion x4 (MCIO 4i) | 4 transceiver pairs | GTS | Right/top, toward J3x |
-| Slice 0 only: QSFP28 x4 | 4 transceiver pairs | GTS | Toward the bracket (DNP) |
 | MCU link (I2C, IRQ, reset), LEDs | ~16 | HVIO, 3.3 V | Any |
 | Config (QSPI, JTAG, nCONFIG/status) | SDM pins | SDM | Left |
 | HPS UART console | 2 | HPS | To USB bridge via mux |
@@ -103,7 +102,6 @@ Why 72 lanes: 48 lanes (PEX89048) can't carry x8 per slice and the second x16 at
 
 | Ref | Location | Interface | Use |
 | --- | --- | --- | --- |
-| J10 | Bracket | QSFP28, 4x25G from slice 0 (DNP) | NVMe-oF / RoCE target experiments without a host; card-to-card link |
 | J11 | Bracket | RJ45 1GbE (MCU MAC) | Out-of-band management: telemetry, firmware load, logs |
 | J12 | Bracket | USB-C (FT4232H) | JTAG chain + MCU UART + muxed FPGA consoles |
 | J20/J21 | Top edge | 2x MCIO 8i = x16 from switch | Second host link (R-HOST-2) or cabled expansion |
@@ -133,10 +131,14 @@ Notes:
   - Gen5-grade low-loss material.
   - The floorplan reused for rev B.
 
-## 6. Open items
+## 6. Decisions and open items
 
-1. Agilex 5 B32A pin-out: confirm HSIO bank count and sides. Changes from this get logged in K1.
-2. Switch: PEX89072 vs PEX89048 (section 4.2).
-3. NAND package: 16-die BGA, 14 x 18 mm class (SC5 rule).
-4. Exact CEM outline and finger geometry (PCI-SIG drawing).
-5. Whether to keep the QSFP28 option on rev A (bracket space vs debug value).
+Decided Dec 12:
+- Switch: PEX89072 (72 lanes).
+- NAND: 16-die packages, 6 per slice.
+- QSFP28: dropped.
+
+Still open:
+1. Agilex 5 B32A pin-out: confirm HSIO bank count and sides.
+2. NAND package: 16-die BGA, 14 x 18 mm class (SC5 selection rule).
+3. Exact CEM outline and finger geometry (PCI-SIG drawing).

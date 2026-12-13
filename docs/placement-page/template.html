@@ -1,5 +1,5 @@
 <title>Flash card PCBA placement</title>
-<meta name="claude:search" content="Placement review for a full-length PCIe NVMe flash card prototype with four FPGA slices behind a PCIe switch. Toggle the top side, bottom side and power density on a scaled board drawing, then read the power and thermal map, pin-out tables, expansion and debug connectors, and the PCIe Gen4 to Gen6 upgrade path. Looks like an engineering assembly drawing with tables.">
+<meta name="claude:search" content="Placement review for a full-length PCIe NVMe flash card prototype with four FPGA slices behind a 72-lane PCIe switch. Toggle the top side, bottom side and power density on a scaled board drawing, then read the power and thermal map, pin-out tables, expansion and debug connectors, and the PCIe Gen4 to Gen6 upgrade path. Looks like an engineering assembly drawing with tables.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -62,11 +62,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <div class="band"><div class="wrap">
 <h1>Flash card PCBA placement, rev A</h1>
-<p class="lede">Both sides fit on a full-length card. The board is four identical 62 mm slices behind a PCIe switch, drawing about 153 W. The switch runs hottest, at around 81 °C. Five decisions are open, listed at the end.</p>
+<p class="lede">Both sides fit on a full-length card. The board is four identical 62 mm slices behind a 72-lane PCIe switch, drawing about 153 W. The switch runs hottest, at around 81 °C. Decisions of Dec 12 are applied; two inputs are still needed, listed at the end.</p>
 <div class="kpis">
 <div class="kpi"><b>312 × 111 mm</b><span>full-height, full-length</span></div>
 <div class="kpi"><b>~153 W</b><span>prototype, est.</span></div>
-<div class="kpi"><b>115 blocks</b><span>0 overlaps, both sides</span></div>
+<div class="kpi"><b>114 blocks</b><span>0 overlaps, both sides</span></div>
 <div class="kpi"><b>~77%</b><span>FPGA user I/O used</span></div>
 <div class="kpi"><b>30 → 56 → 112</b><span>GB/s, Gen4 to Gen6</span></div>
 </div>
@@ -115,9 +115,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <p class="note" style="margin-top:8px">Lane pins follow the CEM x16 table; lane reversal allowed at the switch.</p>
 </div>
 <div>
-<h2>Switch ports (recommend 72 lanes)</h2>
+<h2>Switch ports (PEX89072, 72 lanes)</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>Port</th><th>Width</th><th>To</th><th>Now</th></tr></thead><tbody id="sw"></tbody></table></div>
-<p class="note" style="margin-top:8px">The 48-lane switch can't carry x8 per slice and a second x16 at once.</p>
+<p class="note" style="margin-top:8px">Chosen Dec 12 so every slice gets x8 and the second x16 survives.</p>
 </div>
 </div>
 </div></div>
@@ -138,13 +138,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div></div>
 
 <div class="band alt"><div class="wrap">
-<h2>Decisions needed</h2>
+<h2>Decided Dec 12, and what's still needed</h2>
 <ol class="ask">
-<li><b>Switch:</b> PEX89072 (72 lanes) instead of PEX89048, so every slice gets x8 and the second x16 survives.</li>
-<li><b>NAND package:</b> 16-die packages, 6 per slice. 48 smaller packages don't fit around the FPGA keepout.</li>
-<li><b>Bracket QSFP28:</b> keep it on rev A for NVMe-oF and card-to-card experiments, or drop it for more airflow.</li>
-<li><b>Pin-out:</b> the Agilex 5 B32A pin table, from your Altera contact, to confirm HSIO bank sides.</li>
-<li><b>CEM drawing:</b> exact outline and finger geometry from the PCI-SIG spec.</li>
+<li><b>Switch:</b> PEX89072 (72 lanes). Every slice gets x8, and the second x16 to the MCIO connectors stays.</li>
+<li><b>NAND packages:</b> 16-die packages, 6 per slice (24 per card), the same 384 dies in half the packages. 48 smaller packages don't fit around the FPGA keepout. This is now a NAND vendor selection rule.</li>
+<li><b>Bracket QSFP28:</b> dropped. Slice 0's spare transceivers stay unrouted; the per-slice MCIO 4i connectors still give peer links.</li>
+<li><b>Still needed: pin-out.</b> The Agilex 5 B32A pin table, to confirm HSIO bank sides (needs an Altera contact).</li>
+<li><b>Still needed: CEM drawing.</b> Exact outline and finger geometry from the PCI-SIG spec.</li>
 </ol>
 <p class="note">Source files: hw/kicad/placement.py (placement), docs/specs/P1-pcba-placement-package.md (this content). Blocks are courtyard-sized placeholders until vendor footprints arrive.</p>
 </div></div>
@@ -197,7 +197,7 @@ const rows=(id,cols,data)=>document.getElementById(id).innerHTML=data.map(r=>"<t
 rows("fpga",["Function","Pins","Bank","Faces"],[
 ["NAND ch 0–5","~126","HSIO 1.2 V","Top edge → NAND row A"],["NAND ch 6–11","~126","HSIO 1.2 V","Bottom edge → NAND row B"],
 ["DDR5 x72 with ECC","~120","HSIO + hard memory controller","Bottom edge → DDR5 row"],["PCIe x8 (2 × x4) to switch","8 pairs + refclk","GTS transceivers","Left → switch"],
-["Expansion x4 (MCIO 4i)","4 pairs","GTS","Top edge → J30–J33"],["QSFP28 x4 (slice 0 only, DNP)","4 pairs","GTS","→ bracket"],
+["Expansion x4 (MCIO 4i)","4 pairs","GTS","Top edge → J30–J33"],
 ["MCU link, IRQ, reset, LEDs","~16","HVIO 3.3 V","Any"],["Config QSPI, JTAG, nCONFIG","SDM","SDM","Left"],["HPS console UART","2","HPS","→ USB bridge mux"]]);
 rows("edge",["Function","Pins","Use"],[
 ["+12 V","A2–A3, B1–B3","Slot hot-swap, ≤ 66 W"],["+3.3 V / 3.3 Vaux","A9, A10, B8 / B10","Logic; MCU standby, early FPGA config"],
@@ -207,7 +207,7 @@ rows("sw",["Port","Width","To","Now"],[
 ["Upstream A","x16","Edge connector","Gen5 host"],["Down 0–3","x8 each","Slice FPGAs","x4 active, 8 routed"],
 ["Port B","x16","2 × MCIO 8i","2nd host / expansion"],["Spare","x8","Unrouted","—"]]);
 rows("io",["Ref","Where","Interface","Use"],[
-["J10","Bracket","QSFP28, 4 × 25G from slice 0","NVMe-oF / RoCE target tests, card-to-card"],["J11","Bracket","RJ45 1GbE (MCU)","Out-of-band telemetry, firmware load, logs"],
+["J11","Bracket","RJ45 1GbE (MCU)","Out-of-band telemetry, firmware load, logs"],
 ["J12","Bracket","USB-C (FT4232H)","JTAG chain, MCU UART, muxed FPGA consoles"],["J20/J21","Top edge","2 × MCIO 8i = x16 from switch","Second host link or cabled expansion"],
 ["J30–J33","Top edge, per slice","MCIO 4i, 4 FPGA transceivers","Peer links, CXL experiments, test"],["J22","Top, mgmt zone","2 × 10 header","JTAG, UARTs, SWD, PMBus, power-fail"],
 ["J1","Top edge, slice 3","12V-2x6","Auxiliary power"],["TP0","Slice 0","NAND test points","Logic analyzer for NAND bring-up"]]);

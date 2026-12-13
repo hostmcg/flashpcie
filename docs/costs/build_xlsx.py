@@ -216,7 +216,7 @@ title(r0, "1. Prototype BOM per card (rev A, 4 x Agilex 5, build of 10)")
 header(r0 + 1, ["Ref", "Item", "Qty/card", "Unit $ (est)", "Ext $/card", "", "Basis / source"])
 proto = [
     ("U2-U5", "Agilex 5 E-Series 065A SoC FPGA (B32A)", 4, 1200, "Est.; get Altera quote (CNDA). Dev kit is £2,787 on DigiKey UK"),
-    ("U1", "PCIe Gen5 switch, Broadcom PEX89072 (72 lanes)", 1, 750, "Est.; Broadcom sampling, no distributor stock"),
+    ("U1", "PCIe Gen5 switch, Broadcom PEX89072 (72 lanes)", 1, 750, "Decided Dec 12. Est.; Broadcom sampling, no distributor stock"),
     ("NAND", "TLC NAND, 16-die package (2.2 TB raw)", 24, None, "NAND $/TB input x 2.2 TB per package"),
     ("U6-U25", "DDR5 32 Gb x16 (Micron MT60B2G16HD)", 20, 45, "Est.; DigiKey stock 0, DRAM contract +10-15% 4Q26"),
     ("VR*0", "Core VRM TI TPS546D24A", 5, 6, "TI catalog, est."),
@@ -230,7 +230,7 @@ proto = [
     ("U32-U41", "MCU, USB bridge, QSPI x4, sensors, EEPROM", 1, 60, "Est., set"),
     ("J1,J11,J12", "12V-2x6, RJ45, USB-C, debug header", 1, 20, "Est., set"),
     ("J20-J33", "MCIO 8i x2 + MCIO 4i x4 (DNP by default)", 0, 100, "Set qty 1 to populate"),
-    ("J10", "QSFP28 cage + connector (DNP by default)", 0, 18, "Set qty 1 to populate"),
+    ("J10", "QSFP28 cage + connector (dropped Dec 12)", 0, 18, "Removed from rev A"),
     ("PASS", "Passives (~1,800 parts)", 1, 250, "Est."),
     ("PCB", "PCB 20-22 layer, Megtron 6 class, 312 x 111 mm", 1, 1200, "Est., qty 10 quick-turn"),
     ("ASSY", "Assembly + X-ray, BGA-heavy", 1, 800, "Est., qty 10"),
@@ -382,6 +382,10 @@ for i, n in enumerate(notes):
     cs.cell(r + 3 + i, 1, n).font = Font(size=10)
 cs.freeze_panes = "A4"
 
-out = os.path.join(HERE, "flash-card-drawings-costs.xlsx")
+if os.environ.get("ONLY") == "drawings":          # re-import just the drawings sheet
+    wb.remove(cs)
+    out = os.path.join(HERE, "flash-card-drawings.xlsx")
+else:
+    out = os.path.join(HERE, "flash-card-drawings-costs.xlsx")
 wb.save(out)
 print("saved", out)

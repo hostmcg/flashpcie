@@ -87,7 +87,7 @@ From `fw/ftl` (`make test`), at ~10% OP and steady state, with 16 KiB units. The
 | Uniform random at 28% OP | 2.36 | — | — | ~3,900 |
 
 **Finding (correcting my earlier estimate):** hot/cold stream separation with cost-benefit GC cuts 80/20 WA by ~13-15%. That's not the 2-3x drop I first expected. So for small random writes on 3,000 P/E TLC, 1 DWPD for 5 years isn't reachable at 10% OP. Options:
-1. Rate the card 1 DWPD for KV-cache / log-structured / large-block writes, and ~0.4 DWPD for random 16 KiB writes.
+1. **Chosen Dec 12:** rate the card 1 DWPD for KV-cache / log-structured / large-block writes, and ~0.4 DWPD for random 16 KiB writes.
 2. Offer a random-write SKU at ~28% OP (~41 TB usable). Its WA ~2.4 still needs ~3,900 P/E, i.e. higher-endurance TLC.
 3. Keep the firmware gains anyway: 3 streams + cost-benefit GC are now in the FTL, and cost nothing for KV-cache.
 
@@ -98,4 +98,4 @@ Memory note: per-unit last-write stamps add ~2.7 GiB per FPGA as 32-bit values. 
 1. ~~Endurance strategy~~ Resolved: 1 DWPD for 5 years, TLC, ≥3,000 P/E.
 2. HPS SoC variant vs Nios V (section 1).
 3. RAIN in v1: accept the capacity hit or use the extra banks.
-4. Workload spec for the endurance rating: KV-cache only, or general random writes too (see measured WA).
+4. ~~Workload spec for the endurance rating~~ Decided Dec 12: 1 DWPD for KV-cache / large-block, ~0.4 DWPD random.

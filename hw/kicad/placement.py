@@ -23,7 +23,7 @@ add("KO1", "Bracket", "both", 0, 0, 15, W, "keepout", "bracket")
 add("KO2", "PCIe x16 gold fingers (placeholder)", "both", 41, 103.15, 89, 8, "keepout", "edge")
 
 # ---------------- bracket I/O (top side, at x 0..15) ----------------
-add("J10", "QSFP28 (DNP, 4x25G from slice 0)", "top", 1, 12, 13, 20, "conn", "bracket", note="optional")
+# QSFP28 on the bracket dropped (decision Dec 12); slice 0 spare transceivers stay unrouted
 add("J11", "RJ45 1GbE mgmt (MCU)", "top", 1, 38, 13, 16, "conn", "bracket")
 add("J12", "USB-C debug (JTAG + UART)", "top", 3, 60, 9, 9, "conn", "bracket")
 add("D10", "Status LEDs x5", "top", 4, 74, 6, 14, "led", "bracket")
@@ -35,8 +35,8 @@ add("U32", "MCU STM32H5", "top", 17, 11, 10, 10, "ic", "mgmt", 0.5)
 add("U26", "Sequencer UCD90320", "top", 29, 11, 12, 12, "ic", "mgmt", 0.3)
 add("U31", "Clock gen Si5332", "top", 43, 12, 5, 5, "ic", "mgmt", 0.3)
 add("U30", "Refclk buffer", "top", 50, 12, 5, 5, "ic", "mgmt", 0.2)
-add("U1", "PCIe switch (PEX89072, est 35 mm)", "top", 19, 28, 35, 35, "ic", "mgmt", 28.0,
-    "48-lane PEX89048 is 29x29 mm and ~23.7 W; 72-lane recommended (see roadmap)")
+add("U1", "PCIe switch PEX89072, 72 lanes (package est 35 mm)", "top", 19, 28, 35, 35, "ic", "mgmt", 28.0,
+    "decided Dec 12; package size and power to confirm from Broadcom datasheet")
 add("VR10", "Switch core VRM", "top", 17, 66, 14, 12, "vrm", "mgmt", 3.0)
 add("U29", "PLP charger + discharge buck", "top", 34, 66, 20, 14, "vrm", "mgmt", 1.0)
 add("U34", "USB bridge FT4232H", "top", 17, 81, 9, 9, "ic", "mgmt", 0.3)

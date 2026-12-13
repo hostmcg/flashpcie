@@ -33,19 +33,6 @@
    "note": ""
   },
   {
-   "ref": "J10",
-   "label": "QSFP28 (DNP, 4x25G from slice 0)",
-   "side": "top",
-   "x": 1,
-   "y": 12,
-   "w": 13,
-   "h": 20,
-   "kind": "conn",
-   "zone": "bracket",
-   "power_w": 0.0,
-   "note": "optional"
-  },
-  {
    "ref": "J11",
    "label": "RJ45 1GbE mgmt (MCU)",
    "side": "top",
@@ -164,7 +151,7 @@
   },
   {
    "ref": "U1",
-   "label": "PCIe switch (PEX89072, est 35 mm)",
+   "label": "PCIe switch PEX89072, 72 lanes (package est 35 mm)",
    "side": "top",
    "x": 19,
    "y": 28,
@@ -173,7 +160,7 @@
    "kind": "ic",
    "zone": "mgmt",
    "power_w": 28.0,
-   "note": "48-lane PEX89048 is 29x29 mm and ~23.7 W; 72-lane recommended (see roadmap)"
+   "note": "decided Dec 12; package size and power to confirm from Broadcom datasheet"
   },
   {
    "ref": "VR10",
