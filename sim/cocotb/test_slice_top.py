@@ -19,12 +19,12 @@ from test_nvme_ctrl import Host, enable, make_io_queues
 DIES, PAGE = 8, 4096
 
 
-async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000, mask=0xFF, free=None):
+async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000, mask=0xFF, free=None, strobe=2):
     """free: {die: [blocks]} firmware hands the allocator at start (default: blocks 0-7 on every die)."""
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())       # 100 MHz NAND-side clock in v0
     for s in ("reg_wr", "reg_rd", "reg_addr", "reg_wdata"):
         getattr(dut, s).value = 0
-    for sig, v in dict(t_wp=2, t_wh=2, t_rp=2, t_reh=2, t_whr=8, t_wb=10).items():
+    for sig, v in dict(t_wp=strobe, t_wh=strobe, t_rp=strobe, t_reh=strobe, t_whr=8, t_wb=10).items():
         getattr(dut, sig).value = v
     dut.plane_shift.value = 2                                       # 4 pages per block in the model
     dut.alloc_mask.value = mask
@@ -77,6 +77,8 @@ async def map_monitor(dut, h):
             if old:
                 h.stale.append(old)
             h.map[lba] = new
+            if hasattr(h, "prog"):
+                h.prog[new[0]] += 1
 
 
 async def fw_free(dut, die, blk):
@@ -319,3 +321,227 @@ async def gc_copy_erase_reuse(dut):
     check_dies(models, h, 0, want)
     dut._log.info(f"GC: 24 pages programmed into 16 pages of blocks; {len(h.stale)} stale events, "
                   f"{sum(1 for c in h.fwcpl if c['op'] == 0)} copies, {sum(1 for c in h.fwcpl if c['op'] == 1)} erases")
+
+
+# ---------------------------------------------------------------------------
+# Sustained load: random overwrites with a background firmware GC model.
+
+PPB, BLOCKS = 4, 8                                              # model geometry per die
+
+
+class Firmware:
+    """Python stand-in for fw/ftl's GC policy on top of slice_top's ports:
+    greedy victim (fewest valid pages), one reserve block held back per die,
+    GC on a die when its queued free blocks drop to GC_LOW. While collecting a
+    die it masks the die out of host allocation, so host writes go to the other
+    die and the reserve block feeds only the copies."""
+    GC_LOW = 1
+
+    def __init__(self, dut, h, dies):
+        self.dut, self.h, self.dies = dut, h, dies
+        self.pushed = {d: [] for d in dies}                     # blocks in push order: [blk, erased]
+        self.reserve = {d: BLOCKS - 1 for d in dies}
+        self.mask = sum(1 << d for d in dies)
+        self.copies = self.erases = self.stale_copies = 0
+        self.stop = False
+        self.busy = False
+
+    async def start(self):
+        for d in self.dies:
+            for b in range(BLOCKS - 1):
+                await fw_free(self.dut, d, b)
+                self.pushed[d].append([b, False])
+        self.dut.alloc_mask.value = self.mask
+
+    def queued(self, d):                                        # pushed blocks the die hasn't opened
+        return len(self.pushed[d]) - -(-self.h.prog[d] // PPB)
+
+    def valid(self, d, blk):
+        return sum(1 for dd, r in self.h.map.values() if dd == d and r // PPB == blk)
+
+    async def idle(self, d):                                    # die d's buffer free (nothing in flight)
+        while True:
+            await FallingEdge(self.dut.clk)
+            self.dut.fw_cmd_die.value = d
+            await ReadOnly()
+            if int(self.dut.fw_cmd_ready.value):
+                await FallingEdge(self.dut.clk)                 # leave the read-only phase
+                return
+
+    async def collect(self, d):
+        self.dut.alloc_mask.value = self.mask & ~(1 << d)
+        await self.idle(d)
+        closed = [e for e in self.pushed[d][:self.h.prog[d] // PPB] if not e[1]]
+        victim = min(closed, key=lambda e: self.valid(d, e[0]), default=None)
+        if victim is None or self.valid(d, victim[0]) == PPB:
+            self.dut.alloc_mask.value = self.mask
+            return False
+        used_reserve = False
+        if self.queued(d) == 0:                                 # copies need somewhere to land
+            await fw_free(self.dut, d, self.reserve[d])
+            self.pushed[d].append([self.reserve[d], False])
+            used_reserve = True
+        blk = victim[0]
+        self.dut._log.debug(f"GC die {d} victim {blk} valid {self.valid(d, blk)} queued {self.queued(d)}")
+        for lba, (dd, r) in sorted(self.h.map.items()):
+            if dd == d and r // PPB == blk:
+                c = await fw_cmd(self.dut, self.h, 0, d, r, lba=lba)
+                assert not c["fail"], f"GC copy failed: {c}"
+                self.copies += 1
+                if c["stale"]:
+                    self.h.prog[d] += 1; self.stale_copies += 1
+        assert self.valid(d, blk) == 0, f"victim die {d} block {blk} still has valid pages"
+        c = await fw_cmd(self.dut, self.h, 1, d, blk * PPB)
+        assert not c["fail"], f"erase failed: {c}"
+        self.erases += 1
+        victim[1] = True
+        if used_reserve:
+            self.reserve[d] = blk
+        else:
+            await fw_free(self.dut, d, blk)
+            self.pushed[d].append([blk, False])
+        self.dut.alloc_mask.value = self.mask
+        return True
+
+    async def run(self):
+        while not self.stop:
+            await ClockCycles(self.dut.clk, 50)
+            for d in self.dies:
+                while not self.stop and self.queued(d) <= self.GC_LOW:
+                    self.busy = True
+                    ok = await self.collect(d)
+                    self.busy = False
+                    if not ok:
+                        break
+
+
+def policy_model_wa(lbas, writes, seed=7, lbas_seq=None):
+    """Same policy, no RTL: 2 dies x 8 blocks x 4 pages, one reserve per die,
+    host writes rotate across dies (the masked die is skipped), greedy GC at
+    queued <= 1. Long runs give the small-geometry expectation."""
+    import random
+    rnd = random.Random(seed)
+    dies = (0, 1)
+    loc, content = {}, {}                                       # lba -> (d, blk); (d, blk) -> set(lba)
+    free = {d: list(range(BLOCKS - 1)) for d in dies}
+    reserve = {d: BLOCKS - 1 for d in dies}
+    open_ = {d: None for d in dies}
+    fill = {}
+    closed = {d: [] for d in dies}
+    progs, nxt = 0, 0
+
+    def place(d, lba):
+        nonlocal progs
+        if open_[d] is None:
+            open_[d] = free[d].pop(0); fill[(d, open_[d])] = 0; content[(d, open_[d])] = set()
+        b = open_[d]
+        old = loc.get(lba)
+        if old:
+            content[old].discard(lba)
+        loc[lba] = (d, b); content[(d, b)].add(lba); fill[(d, b)] += 1; progs += 1
+        if fill[(d, b)] == PPB:
+            closed[d].append(b); open_[d] = None
+
+    def space(d):
+        return open_[d] is not None or free[d]
+
+    def gc(d):
+        v = min(closed[d], key=lambda b: len(content[(d, b)]))
+        if len(content[(d, v)]) == PPB:
+            return False
+        used = False
+        if not free[d]:
+            free[d].append(reserve[d]); used = True
+        for lba in sorted(content[(d, v)]):
+            place(d, lba)
+        closed[d].remove(v)
+        if used:
+            reserve[d] = v
+        else:
+            free[d].append(v)
+        return True
+
+    def host(lba):
+        nonlocal nxt
+        for k in range(2):
+            d = dies[(nxt + k) % 2]
+            if space(d):
+                place(d, lba); nxt = (d + 1) % 2
+                break
+        for d in dies:
+            while len(free[d]) <= 1 and closed[d]:
+                if not gc(d):
+                    break
+
+    for lba in range(lbas):
+        host(lba)
+    p0 = progs
+    for i in range(writes):
+        host(lbas_seq[i] if lbas_seq else rnd.randrange(lbas))
+    return (progs - p0) / writes
+
+
+@cocotb.test()
+async def sustained_random_overwrite_with_gc(dut):
+    """Random 4 KiB overwrites over 32 LBAs on 2 dies x 8 blocks x 4 pages (64 pages,
+    100% over-provisioning, which this tiny geometry needs: 2 reserve + 2 open
+    blocks out of 16) while the firmware model garbage-collects in the background.
+    Every read is checked against a host-side shadow copy. Strobes at 1 cycle
+    halve the page transfer time to keep the run short."""
+    import random
+    rnd = random.Random(2026)
+    L, N = 32, 48
+    h, models = await bring_up(dut, mask=0x03, free={}, strobe=1)
+    h.prog = {0: 0, 1: 0}
+    fw = Firmware(dut, h, (0, 1))
+    await fw.start()
+    gc_task = cocotb.start_soon(fw.run())
+    shadow = {}
+
+    def blk(lba, gen):
+        return bytes(((i * 7) ^ lba ^ (gen * 31) ^ (i >> 8)) & 0xFF for i in range(PAGE))
+
+    async def write(lba, gen):
+        await wr(h, 0x10 + gen % 0x40, lba, blk(lba, gen), base=0x80000 + (gen % 4) * 0x1000)
+        shadow[lba] = blk(lba, gen)
+
+    for lba in range(L):                                        # sequential fill
+        await write(lba, 0)
+    p0 = sum(h.prog.values())
+    checks = 0
+    for i in range(1, N + 1):
+        await write(rnd.randrange(L), i)
+        if i % 8 == 0:
+            lba = rnd.randrange(L)
+            assert await rd(h, 0x7F, lba, 1) == shadow[lba], f"LBA {lba} wrong after {i} random writes"
+            checks += 1
+    for _ in range(2000):                                       # let pending GC finish, as the model does
+        await ClockCycles(dut.clk, 100)
+        if not fw.busy and all(fw.queued(d) > fw.GC_LOW for d in (0, 1)):
+            break
+    fw.stop = True
+    await gc_task
+    nand_progs = sum(m.log.count(0x10) for m in models)
+    assert nand_progs == sum(h.prog.values()), f"NAND saw {nand_progs} programs, map events say {sum(h.prog.values())}"
+    for lba in range(0, L, 4):                                  # final full check, 16 KiB at a time
+        n = min(4, L - lba)
+        checks += 1
+        assert await rd(h, 0x7E, lba, n) == b"".join(shadow[x] for x in range(lba, lba + n)), f"LBAs {lba}+ wrong"
+    progs = sum(h.prog.values()) - p0
+    wa = progs / N
+    seq, r = [], random.Random(2026)                            # the LBAs this test wrote
+    for i in range(1, N + 1):
+        seq.append(r.randrange(L))
+        if i % 8 == 0:
+            r.randrange(L)
+    exact = policy_model_wa(L, N, lbas_seq=seq)
+    short = [policy_model_wa(L, N, seed) for seed in range(200)]
+    lo, hi = min(short), max(short)
+    steady = policy_model_wa(L, 20000)
+    dut._log.info(f"sustained: {N} random writes, {progs} NAND programs -> WA {wa:.2f}; "
+                  f"{fw.copies} GC copies ({fw.stale_copies} stale), {fw.erases} erases, {checks} read checks. "
+                  f"Same policy without RTL: this LBA sequence {exact:.2f}; {N}-write runs WA {sum(short) / len(short):.2f} "
+                  f"(range {lo:.2f}-{hi:.2f}, 200 seeds); steady state {steady:.2f}")
+    # Background GC runs later than the model's instant GC, so more pages have gone
+    # stale by the time a victim is copied: expect at or a little below the model.
+    assert 0.9 * lo <= wa <= hi, f"RTL+firmware WA {wa:.2f} outside the policy model's range {lo:.2f}-{hi:.2f}"

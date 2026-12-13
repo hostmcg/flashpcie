@@ -5,3 +5,4 @@ sim/cocotb/__pycache__/
 sim_build_*/
 results_*.xml
 fw/ftl/tests/test_ftl
+fw/ftl/tools/wa_point
