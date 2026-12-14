@@ -1,8 +1,9 @@
 """Independent plane reads (lun_sched NPL=4): random single-page reads over 8 dies x 4
-planes, with ampi_en on vs off (one request per die), data checked against the NAND
-model. Two page sizes: 128 B, where the array (tR) is the limit, as for 4 KiB reads at
-1600+ MT/s on the real channel; and 512 B, where this model's 100 MB/s bus becomes
-the limit once planes overlap."""
+planes at queue depth 128 (steady state), with ampi_en on vs off (one request per die),
+data checked against the NAND model. Two page sizes against this model's 100 MB/s bus:
+128 B, where tR is close to the limit, and 512 B, where the bus is. With a long tR
+(AMPI_TR_NS=200000) the scheduler keeps 95% of planes/tR busy."""
+import os
 import random
 
 import cocotb
@@ -12,7 +13,8 @@ from cocotb.utils import get_sim_time
 
 from nand_model import NandModel, RbBus
 
-DIES, PLANES, PPB, T_R = 8, 4, 4, 60_000                 # -, -, pages/block, ns
+DIES, PLANES, PPB = 8, 4, 4
+T_R = int(os.environ.get("AMPI_TR_NS", "60000"))           # ns
 
 
 async def setup(dut, ampi, page):
@@ -43,15 +45,20 @@ async def setup(dut, ampi, page):
     return models
 
 
-async def run_reads(dut, models, reqs, page):
-    """Keep every free slot busy: present the first queued read whose slot is free
-    (a deep host queue). A slot is (die, plane) with independent reads, else (die, 0).
-    Presenting only to a free slot means the DUT must accept it (its req_ready rule)."""
+async def run_reads(dut, models, n, page, seed, qd=128, warm=64):
+    """Closed loop, like fio at a fixed queue depth: the host keeps qd random reads
+    queued, presents the first one whose slot is free (a slot is (die, plane) with
+    independent reads, else (die, 0)), and adds a new random read for each one that
+    completes. Rate is measured after the first `warm` completions, so it is the
+    steady state, not the tail of a finite batch. Data is checked on every read."""
+    rnd = random.Random(seed)
     ampi = int(dut.ampi_en.value)
     slot = lambda ce, row: (ce, ((row >> 2) % PLANES) if ampi else 0)
-    pending, done, bufs, outst = list(reqs), [], {}, {}
-    t0, busy, cycles = get_sim_time("ns"), 0, 0
-    while len(done) < len(reqs):
+    new = lambda: (rnd.randrange(DIES), rnd.randrange(PPB * PLANES * 4))
+    pending, ndone, bufs, outst = [new() for _ in range(qd)], 0, {}, {}
+    busy = cycles = 0
+    t_warm = None
+    while ndone < n:
         pick = next((i for i, (ce, row) in enumerate(pending) if slot(ce, row) not in outst), None)
         if pick is not None:
             ce, row = pending[pick]
@@ -72,16 +79,14 @@ async def run_reads(dut, models, reqs, page):
             row = outst.pop(k)
             got = bytes(bufs.pop(k, []))
             assert got == bytes(models[k[0]].mem[row]), f"die {k[0]} row {row}: wrong data"
-            done.append(k)
-        assert cycles < 3_000_000, "hung"
+            ndone += 1
+            pending.append(new())
+            if ndone == warm:
+                t_warm, busy, cycles = get_sim_time("ns"), 0, 0
+        assert cycles < 5_000_000, "hung"
     dut.req_valid.value = 0
     await RisingEdge(dut.clk)
-    return (get_sim_time("ns") - t0) / 1e9, busy / cycles
-
-
-def workload(n, seed):
-    rnd = random.Random(seed)
-    return [(rnd.randrange(DIES), rnd.randrange(PPB * PLANES * 4)) for _ in range(n)]
+    return (get_sim_time("ns") - t_warm) / 1e9 / (n - warm), busy / cycles
 
 
 RESULT = {}
@@ -91,16 +96,18 @@ N_READS = 384
 async def measure(dut, ampi, page):
     """One mode per cocotb test, so the NAND models of the other run are gone."""
     models = await setup(dut, ampi, page)
-    t, util = await run_reads(dut, models, workload(N_READS, 3), page)
-    RESULT[(ampi, page)] = (N_READS / t, util)
+    t_per, util = await run_reads(dut, models, N_READS, page, seed=3)
+    RESULT[(ampi, page)] = (1 / t_per, util)
     return RESULT[(ampi, page)]
 
 
 def report(dut, page):
     (off, uoff), (on, uon) = RESULT[(0, page)], RESULT[(1, page)]
-    dut._log.info(f"{N_READS} random {page} B reads, 8 dies x 4 planes, tR {T_R / 1000:.0f} us: "
-                  f"one per die {off / 1e3:.0f}k/s (bus {uoff:.0%}); independent planes "
-                  f"{on / 1e3:.0f}k/s (bus {uon:.0%}) = {on / off:.2f}x")
+    ideal_on, ideal_off = DIES * PLANES / (T_R / 1e9), DIES / (T_R / 1e9)
+    dut._log.info(f"random {page} B reads at QD 128, 8 dies x 4 planes, tR {T_R / 1000:.0f} us: "
+                  f"one per die {off / 1e3:.0f}k/s ({off / ideal_off:.0%} of dies/tR, bus {uoff:.0%}); "
+                  f"independent planes {on / 1e3:.0f}k/s ({on / ideal_on:.0%} of planes/tR, bus {uon:.0%}) "
+                  f"= {on / off:.2f}x")
     return on / off, uon
 
 
@@ -115,7 +122,7 @@ async def ampi_128(dut):
     """Array-bound case: overlapping tR on 4 planes should give well over 2x."""
     await measure(dut, 1, 128)
     gain, _ = report(dut, 128)
-    assert gain > 2.5, f"independent plane reads gave only {gain:.2f}x where tR is the limit"
+    assert gain > 3.0, f"independent plane reads gave only {gain:.2f}x where tR is the limit"
 
 
 @cocotb.test()

@@ -26,9 +26,12 @@ OP_OVERHEAD_S = 1.0e-6                # cmd + addr + tWHR + status per page op (
 # ---------------- NAND array (placeholders until the datasheet) ----------------
 T_R = {"low": 75e-6, "typ": 55e-6, "high": 40e-6}              # page read time
 DIE_PROG_BPS = {"low": 35e6, "typ": 60e6, "high": 120e6}       # sustained TLC program per die, all planes
-# Random reads: independent plane reads (lun_sched NPL=4, test_lun_sched_ampi, tR-bound case)
-# measured 0.52 of the ideal planes/tR per die; one read per die measured 0.80 of 1/tR.
-AMPI_EFF, SERIAL_EFF = 0.52, 0.80
+# Random reads, measured in test_lun_sched_ampi at queue depth 128 (steady state):
+# independent plane reads keep 0.95 of planes/tR busy when the bus is not the limit;
+# one read per die keeps 0.94-0.98 of dies/tR. Each independent-plane read also costs
+# one 78h status poll on the bus.
+AMPI_EFF, SERIAL_EFF = 0.95, 0.94
+POLL_S = 0.3e-6                       # 78h + row + tWHR + status byte
 PLANES_RAND = {"low": 2, "typ": 4, "high": 6}                   # independent planes in the NAND chosen
 
 # ---------------- links (P0.1 section 2, P0.3) ----------------
@@ -66,7 +69,7 @@ def evaluate(st, case):
     rd = {"host link": host, "FPGA links": links, "NAND bus": bus, "NAND array": array_rd, "LDPC": ecc}
     wr = {"host link": host, "FPGA links": links, "NAND bus": bus, "NAND program": array_wr}
     # 4 KiB random read: array slots, channel ops (4 KiB xfer + overhead), link
-    x4k = 4 * KIB / (st["mts"][case] * 1e6) + OP_OVERHEAD_S
+    x4k = 4 * KIB / (st["mts"][case] * 1e6) + OP_OVERHEAD_S + POLL_S
     iops = {"host link": host / (4 * KIB), "FPGA links": links / (4 * KIB),
             "NAND bus": ch * SCHED_BUS_UTIL / x4k,
             "NAND array": DIES / T_R[case] * max(SERIAL_EFF, PLANES_RAND[case] * AMPI_EFF)}
@@ -114,11 +117,20 @@ def write_dies_needed(target=16 * GB):
     return {c: target / DIE_PROG_BPS[c] for c in DIE_PROG_BPS}
 
 
+def mts_for_iops(target, overhead_s):
+    """NAND I/O speed at which 48 channels carry `target` random 4 KiB reads/s."""
+    per_op = FPGAS * CH_PER_FPGA * SCHED_BUS_UTIL / target
+    data_s = per_op - overhead_s
+    return 4 * KIB / data_s / 1e6 if data_s > 0 else float("inf")
+
+
 if __name__ == "__main__":
     print(report())
     print()
     print(detail())
     print()
     print("dies programming at once for 16 GB/s:", {k: round(v) for k, v in write_dies_needed().items()})
+    for ovh in (OP_OVERHEAD_S + POLL_S, 0.8e-6, 0.6e-6):
+        print(f"25M IOPS needs {mts_for_iops(25e6, ovh):.0f} MT/s at {ovh * 1e6:.1f} us per-read overhead")
     for mts in (800, 1200, 1600, 2400, 3600):
         print(f"channel at {mts} MT/s: {channel_bps(mts) / GB:.2f} GB/s usable")

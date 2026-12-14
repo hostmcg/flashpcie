@@ -5,7 +5,7 @@ Status: v0.1, Dec 14, 2026. Model: `sim/perf/perf_model.py`. Re-run it when the 
 **Bottom line:**
 - **Read:** 64 GB/s arrives at stage 2 if the NAND bus runs at 1600 MT/s or faster. Stage 3 reaches the Gen6 x16 link (~112-115 GB/s).
 - **Write:** 16 GB/s depends on the NAND's per-die program rate. With 2-plane TLC at 35 MB/s per die it misses (13 GB/s); at 60 MB/s or more it meets with margin.
-- **Random read:** the 25M IOPS Gen6 target is not met yet: 14.5M typical, 21.6M at best. Even with 4-6 independent planes, the plane efficiency measured in RTL (52%) falls short (section 4).
+- **Random read:** the 25M IOPS Gen6 target is not met yet: 17.9M typical, 18.9M at best, at stage 3. The scheduler is not the limit any more: it keeps 95% of planes busy. The NAND channel is. 25M needs NAND I/O of about 3,900 MT/s with per-read command and status overhead cut to 0.8 us (section 4).
 
 The last two become NAND selection rules.
 
@@ -13,10 +13,10 @@ The last two become NAND selection rules.
 
 | Stage | Hardware | NAND MT/s | Seq read GB/s | bound by | Seq write GB/s | bound by | 4K rand read MIOPS | bound by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 4 x Agilex 5, Gen4 x4 each | 800-1200 | 30 / **30** / 30 | FPGA links | 13 / **23** / 30 | NAND program, FPGA links | 5.3 / **7.2** / 7.2 | NAND array, FPGA links |
-| 1 | same board, 2 x Gen4 x4 per FPGA | 1200-1600 | 52 / **56** / 57 | NAND bus, host link | 13 / **23** / 46 | NAND program | 5.3 / **11.7** / 12.9 | NAND array, NAND bus |
-| 2 | rev B: Versal Premium Gen 2, Gen6 switch | 1600-2400 | 67 / **82** / 96 | NAND bus | 13 / **23** / 46 | NAND program | 5.3 / **14.5** / 17.0 | NAND array, NAND bus |
-| 3 | SoC, single controller | 2400-3600 | 96 / **114** / 115 | NAND bus, host link | 13 / **23** / 46 | NAND program | 5.3 / **14.5** / 21.6 | NAND array, NAND bus |
+| 0 | 4 x Agilex 5, Gen4 x4 each | 800-1200 | 30 / **30** / 30 | FPGA links | 13 / **23** / 30 | NAND program, FPGA links | 7.2 / **7.2** / 7.2 | NAND bus, FPGA links |
+| 1 | same board, 2 x Gen4 x4 per FPGA | 1200-1600 | 52 / **56** / 57 | NAND bus, host link | 13 / **23** / 46 | NAND program | 9.7 / **10.9** / 11.9 | NAND array, NAND bus |
+| 2 | rev B: Versal Premium Gen 2, Gen6 switch | 1600-2400 | 67 / **82** / 96 | NAND bus | 13 / **23** / 46 | NAND program | 9.7 / **13.8** / 15.3 | NAND array, NAND bus |
+| 3 | SoC, single controller | 2400-3600 | 96 / **114** / 115 | NAND bus, host link | 13 / **23** / 46 | NAND program | 9.7 / **17.9** / 18.9 | NAND array, NAND bus |
 
 Where a stage's binding limit changes between the low and high cases, the "bound by" column lists more than one limit.
 
@@ -46,7 +46,7 @@ Where a stage's binding limit changes between the low and high cases, the "bound
 | NAND I/O speed per stage | 0: 800-1200, 1: 1200-1600, 2: 1600-2400, 3: 2400-3600 MT/s | S3 bring-up plan; board routed to 4800 MT/s rules |
 | tR (page read) | 75 / 55 / 40 us | Placeholder, typical 1 Tb TLC, pending datasheet |
 | Program rate per die (all planes, sustained) | 35 / 60 / 120 MB/s | Placeholder: 2-plane older TLC to 4-6-plane current TLC |
-| Random-read efficiency | Independent plane reads: 52% of planes/tR per die. One read per die: 80% of 1/tR | Measured in `test_lun_sched_ampi`: 8 dies x 4 planes, random reads, tR-bound case |
+| Random-read efficiency | Independent plane reads: 95% of planes/tR. One read per die: 94% of 1/tR. Plus one 0.3 us status poll per read | Measured in `test_lun_sched_ampi`: 8 dies x 4 planes, queue depth 128, steady state |
 | Independent planes in the NAND | 2 / 4 / 6 | NAND selection (SC5) |
 | Host link | Gen5 x16 55-57 GB/s; Gen6 x16 112-115 GB/s | P0.1 section 2 |
 | FPGA link | Gen4 x4 = 7.4 GB/s each; stage 1 two per FPGA; stage 2 Gen5/6 x8 ~32 GB/s | P0.3 |
@@ -58,15 +58,18 @@ Where a stage's binding limit changes between the low and high cases, the "bound
    - 16 GB/s spread over 384 dies needs 267 dies programming at once at 60 MB/s per die. P0.1's "about 130 dies" assumed ~120 MB/s per die, the high case here.
    - Add to the NAND selection rule (SC5): sustained TLC program ≥ 45 MB/s per die, all planes, without SLC cache. The rule already requires ≥ 3,000 P/E cycles.
    - Check write power (S7) with ~270 dies programming at once.
-2. **Random-read target (≥ 25M IOPS on Gen6) needs independent plane reads and better scheduling.**
-   - `lun_sched` now has independent plane reads (NPL slots per die, 78h per-plane status). It's feature bit 5 in S11, with its off mode tested.
-   - Measured: 2.6x more random reads than one-per-die where tR is the limit. Where the bus is the limit it's 1.5x, capped by the bus.
-   - That's 52% of the ideal (4 planes busy all the time). Two causes:
-     - random requests pile up on some planes while others sit idle (one slot per plane);
-     - status polling adds delay (first poll at tR, then every tR/8).
-   - At that efficiency: 14.5M IOPS typical (4 planes, tR 55 us), 21.6M best (6 planes, tR 40 us). Reaching 25M needs both:
-     - **NAND with 4-6 independent planes and tR ≤ 40 us** (SC5 rule);
-     - **scheduler efficiency of 60%+**: a queue per plane instead of a single slot, and earlier ready detection (shorter first poll, or the vendor's per-plane ready signal). Next RTL step.
+2. **Random-read target (≥ 25M IOPS on Gen6) is set by the NAND channel, not the dies.**
+   - `lun_sched` has independent plane reads: one slot per plane, 78h per-plane status. It's feature bit 5 in S11, with its off mode tested.
+   - At queue depth 128 it keeps 95% of planes/tR busy when the bus has room: 3.9x the reads of one-per-die.
+   - Where the bus fills it's capped by the bus: 3.45x at 98% bus, 1.5x on longer pages.
+   - Correction: an earlier figure of 52% came from timing a finite batch. The last reads finished on a few busy planes and stretched the run. The closed-loop, steady-state measurement replaces it.
+   - Each 4 KiB random read costs the channel its data transfer plus ~1.3 us of commands, address cycles and a status poll. 48 channels then carry 13.8M (stage 2 typical) to 18.9M (stage 3 at 3,600 MT/s).
+   - **25M needs both:**
+     - **NAND I/O ≥ ~3,900 MT/s.** The board is routed for 4,800, so this is a NAND part and PHY choice.
+     - **Per-read overhead ≤ 0.8 us.** Command and address cycles at full NV-DDR3 speed, and a cheaper ready check. Options: the vendor's per-plane ready status in the 70h byte, or polling only once tR has passed.
+   - Faster NAND I/O alone (4,800 MT/s at 1.3 us) would give 19.9M; cutting overhead alone (0.6 us at 3,600) would give ~27M.
+   - SC5 still needs NAND with 4+ independent planes and tR ≤ 40-55 us, so the array keeps up.
+
 3. **Stage 2 hits 64 GB/s only at ≥ 1600 MT/s NAND I/O** (67 GB/s at 1600, 82 at 2000).
    - The Versal I/O PHY has to train NV-DDR3 at 1600+ MT/s. That's the main stage-2 risk, more than PCIe.
 4. **Stage 1 (56 GB/s) is limited by the Gen5 host link and the NAND bus at 1200-1600 MT/s.** The two are about equal, so there's no point pushing NAND I/O speed on stage 1.
