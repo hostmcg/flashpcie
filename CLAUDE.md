@@ -76,3 +76,6 @@ Mike wants status updates, honest numbers, no optimistic projections.
 1. FP8 inline on gather/scatter, once the layout is decided.
 2. FPGA I/O PHY for NV-DDR (SERDES, DQS training), after the Agilex 5 pin/IO details arrive.
 3. KiCad: schematic capture (K2) after S10 sign-off.
+
+## Performance model
+`python3 sim/perf/perf_model.py` gives per-stage read, write and IOPS with the binding limit; the write-up is in `docs/specs/P2-performance-model.md`. NAND tR and program-rate values are placeholders until the datasheet arrives. Rerun the model when they change.
