@@ -131,13 +131,14 @@ module slice_top #(
   logic [CW-1:0] ls_dout_ce, ls_cpl_ce;
   logic [1:0]    ls_cpl_op;
 
+  logic ls_cpl_pl, ls_dout_pl;                           // one plane slot per die in the slice (v0)
   lun_sched #(.NUM_CE(NUM_CE)) u_sched (
     .clk, .rst_n, .t_wp, .t_wh, .t_rp, .t_reh, .t_whr, .t_wb, .ddr_en(nand_ddr), .t_ddr, .plane_shift,
     .req_valid(ls_req_valid), .req_ready(ls_req_ready), .req_ce(ls_req_ce),
     .req_row(ls_req_row), .req_len(16'd4096), .req_op(ls_req_op),
     .wr_req(ls_wr_req), .wr_ce(ls_wr_ce), .wr_valid(ls_wr_valid), .wr_ready(ls_wr_ready), .wr_data(ls_wr_data),
-    .cpl_valid(ls_cpl_valid), .cpl_ce(ls_cpl_ce), .cpl_op(ls_cpl_op), .cpl_fail(ls_cpl_fail),
-    .dout_valid(ls_dout_valid), .dout_data(ls_dout_data), .dout_last(ls_dout_last), .dout_ce(ls_dout_ce),
+    .cpl_valid(ls_cpl_valid), .cpl_ce(ls_cpl_ce), .cpl_pl(ls_cpl_pl), .cpl_op(ls_cpl_op), .cpl_fail(ls_cpl_fail),
+    .dout_valid(ls_dout_valid), .dout_data(ls_dout_data), .dout_last(ls_dout_last), .dout_ce(ls_dout_ce), .dout_pl(ls_dout_pl), .ampi_en(feat_eff[5]), .t_poll(16'd0),
     .bus_busy(ls_bus_busy),
     .ce_n, .cle, .ale, .we_n, .re_n, .dq_o, .dq_oe, .dq_i, .rb_n, .dqs_o, .dqs_oe, .dqs_i
   );
@@ -394,6 +395,6 @@ module slice_top #(
   end
 
   logic unused_ok;
-  assign unused_ok = &{1'b0, ls_dout_last, ls_cpl_op, ls_bus_busy};
+  assign unused_ok = &{1'b0, ls_dout_last, ls_cpl_op, ls_bus_busy, ls_cpl_pl, ls_dout_pl};
 
 endmodule

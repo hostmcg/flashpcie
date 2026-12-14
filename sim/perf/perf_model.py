@@ -26,7 +26,10 @@ OP_OVERHEAD_S = 1.0e-6                # cmd + addr + tWHR + status per page op (
 # ---------------- NAND array (placeholders until the datasheet) ----------------
 T_R = {"low": 75e-6, "typ": 55e-6, "high": 40e-6}              # page read time
 DIE_PROG_BPS = {"low": 35e6, "typ": 60e6, "high": 120e6}       # sustained TLC program per die, all planes
-RAND_READ_EFF = 0.7                   # fraction of array read slots usable under random addressing
+# Random reads: independent plane reads (lun_sched NPL=4, test_lun_sched_ampi, tR-bound case)
+# measured 0.52 of the ideal planes/tR per die; one read per die measured 0.80 of 1/tR.
+AMPI_EFF, SERIAL_EFF = 0.52, 0.80
+PLANES_RAND = {"low": 2, "typ": 4, "high": 6}                   # independent planes in the NAND chosen
 
 # ---------------- links (P0.1 section 2, P0.3) ----------------
 GEN4_X4 = 7.4 * GB                    # practical, per FPGA
@@ -66,7 +69,7 @@ def evaluate(st, case):
     x4k = 4 * KIB / (st["mts"][case] * 1e6) + OP_OVERHEAD_S
     iops = {"host link": host / (4 * KIB), "FPGA links": links / (4 * KIB),
             "NAND bus": ch * SCHED_BUS_UTIL / x4k,
-            "NAND array": DIES * PLANES / T_R[case] * RAND_READ_EFF}
+            "NAND array": DIES / T_R[case] * max(SERIAL_EFF, PLANES_RAND[case] * AMPI_EFF)}
     pick = lambda d: min(d.items(), key=lambda kv: kv[1])
     return pick(rd), pick(wr), pick(iops), rd, wr
 

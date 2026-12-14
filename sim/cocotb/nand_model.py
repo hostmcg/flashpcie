@@ -14,6 +14,7 @@ the NDA datasheet arrives (S3 section 6).
 """
 import cocotb
 from cocotb.triggers import RisingEdge, FallingEdge, Edge, Timer, First
+from cocotb.utils import get_sim_time
 
 
 class RbBus:
@@ -33,7 +34,7 @@ class NandModel:
 
     def __init__(self, dut, page_size=256, pages_per_block=4, blocks=8,
                  t_r_ns=2000, t_prog_ns=4000, t_bers_ns=6000, t_rst_ns=500,
-                 ce=0, rb=None):
+                 ce=0, rb=None, planes=2, ampi=False):
         self.dut = dut
         self.ce = ce                       # which CE# bit selects this die
         self.rb = rb or RbBus(dut, 1)      # shared R/B# vector driver
@@ -53,13 +54,16 @@ class NandModel:
         self.din_started = False
         self.log = []
         self.pagereg = bytearray([0xFF] * page_size)
-        self.pregs = {0: bytearray([0xFF] * page_size), 1: bytearray([0xFF] * page_size)}
+        self.planes, self.ampi = planes, ampi      # ampi: independent (asynchronous) multi-plane reads
+        self.pregs = {p: bytearray([0xFF] * page_size) for p in range(planes)}
+        self.pbusy = [False] * planes
+        self.trace = []
         self.mp_rows = []
         self.rb.set(ce, 1)
         dut.dq_i.value = 0
 
     def plane(self, row):
-        return (row // self.ppb) & 1          # plane = block address LSB
+        return (row // self.ppb) % self.planes   # plane = block address low bits
 
     def page(self, row):
         return self.mem.setdefault(row, bytearray([0xFF] * self.page_size))
@@ -140,6 +144,24 @@ class NandModel:
             _, r = self._decode_addr(2, 3)
             self.mp_rows.append(r)
             cocotb.start_soon(self._busy(self.t["dbsy"], lambda: None))
+        elif c == 0x30 and self.ampi and not self.mp_rows:   # independent read on one plane
+            self.col, self.row = self._decode_addr(2, 3)
+            p, r = self.plane(self.row), self.row
+            assert not self.pbusy[p], f"AMPI read to busy plane {p}"
+            assert not self.busy, "AMPI read while the die is busy with a program/erase"
+            self.pbusy[p] = True
+            self.trace.append((get_sim_time("ns"), "issue", p, r))
+            self.rb.set(self.ce, 0)
+            async def plane_read():
+                await Timer(self.t["r"], units="ns")
+                self.pregs[p] = bytearray(self.page(r))
+                self.pbusy[p] = False
+                self.trace.append((get_sim_time("ns"), "loaded", p, r))
+                if not any(self.pbusy) and not self.busy:
+                    self.rb.set(self.ce, 1)
+            cocotb.start_soon(plane_read())
+        elif c == 0x78:                       # read status enhanced: row follows
+            self.cmd, self.addr = c, []
         elif c == 0x30:
             self.col, self.row = self._decode_addr(2, 3)
             rows, self.mp_rows = self.mp_rows + [self.row], []
@@ -168,6 +190,8 @@ class NandModel:
             cocotb.start_soon(self._busy(self.t["bers"], erase))
         elif c == 0xE0 and self.cmd == 0x06:  # change read column enhanced: plane by row
             self.col, r = self._decode_addr(2, 3)
+            self.trace.append((get_sim_time("ns"), "xfer", self.plane(r), r))
+            assert not self.pbusy[self.plane(r)], f"die {self.ce}: data out of plane {self.plane(r)} while it is still reading: {self.trace[-12:]}"
             self.out = list(self.pregs[self.plane(r)][self.col:])
         elif c == 0xE0:                       # change read column
             self.col = self.addr[0] | (self.addr[1] << 8)
@@ -182,14 +206,19 @@ class NandModel:
             if not self._selected():
                 continue
             falling = int(self.dut.re_n.value) == 0
-            if self._ddr() and self.cmd not in (0x70, 0x90):   # NV-DDR data out: every RE# edge
+            if self._ddr() and self.cmd not in (0x70, 0x78, 0x90):   # NV-DDR data out: every RE# edge
                 self.dut.dq_i.value = self.out.pop(0) if self.out else 0xFF
                 self.dut.dqs_i.value = 1 - int(self.dut.dqs_i.value)
                 continue
             if not falling:
                 continue
             if self.cmd == 0x70:
-                self.dut.dq_i.value = self.status
+                self.dut.dq_i.value = self.status & ~(0x60 if any(self.pbusy) else 0)
+            elif self.cmd == 0x78:
+                r = self.addr[0] | (self.addr[1] << 8) | (self.addr[2] << 16)
+                ready = not self.pbusy[self.plane(r)] and not self.busy
+                self.trace.append((get_sim_time("ns"), "poll", self.plane(r), r, ready))
+                self.dut.dq_i.value = (self.status & ~0x60) | (0x60 if ready else 0)
             elif self.out:
                 self.dut.dq_i.value = self.out.pop(0)
             else:

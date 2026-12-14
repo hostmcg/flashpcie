@@ -88,6 +88,7 @@ module nand_seq #(
   localparam logic [3:0] OP_ERASE_ISSUE= 4'd9;   // 60h row D0h, no wait
   localparam logic [3:0] OP_READ_MP_ISSUE = 4'd10; // 2-plane: 00h row 32h, wait tDBSY, 00h row2 30h
   localparam logic [3:0] OP_READ_XFER_P   = 4'd11; // 06h col row E0h, data out (plane by row)
+  localparam logic [3:0] OP_STATUS_ROW    = 4'd12; // 78h row: status of the plane/LUN that row names
 
   // ---------------- micro-ops ----------------
   typedef enum logic [3:0] {
@@ -169,6 +170,11 @@ module nand_seq #(
       OP_READ_XFER_P: case (pc)
         0: u = '{U_CMD, 8'h06};  1: u = '{U_COL, 8'h00};  2: u = '{U_ROW, 8'h00};
         3: u = '{U_CMD, 8'hE0};  4: u = '{U_WAIT_WHR, 8'h00}; 5: u = '{U_DOUT, 8'h00};
+        default: u = '{U_END, 8'h00};
+      endcase
+      OP_STATUS_ROW: case (pc)                             // read status enhanced
+        0: u = '{U_CMD, 8'h78};  1: u = '{U_ROW, 8'h00};  2: u = '{U_WAIT_WHR, 8'h00};
+        3: u = '{U_STAT, 8'h00};
         default: u = '{U_END, 8'h00};
       endcase
       default: u = '{U_END, 8'h00};

@@ -1,6 +1,7 @@
 # cocotb + Verilator testbenches for the NAND channel.
 #   make                         nand_seq tests
 #   make TOPLEVEL=lun_sched      scheduler tests
+#   make TOPLEVEL=lun_sched_ampi independent plane reads (lun_sched, 4 planes)
 #   make TOPLEVEL=nvme_ctrl      NVMe front-end tests
 #   make TOPLEVEL=slice_top      end-to-end NVMe -> NAND slice
 #   make TOPLEVEL=vec_filter     near-flash filter (S6 F1)
@@ -15,8 +16,15 @@ VERILOG_SOURCES = $(PWD)/../../rtl/nand_ctrl/nand_seq.sv $(PWD)/../../rtl/nand_c
                   $(PWD)/../../rtl/vec/vec_filter.sv $(PWD)/../../rtl/vec/vec_fp8.sv \
                   $(PWD)/../../rtl/vec/vec_kvgather.sv
 TOPLEVEL ?= nand_seq
-MODULE ?= test_$(TOPLEVEL)
-SIM_BUILD = sim_build_$(TOPLEVEL)
+# Testbench variants of one RTL top with different parameters:
+#   make TOPLEVEL=lun_sched_ampi   lun_sched with 4 plane slots per die (independent plane reads)
+TB := $(TOPLEVEL)
+ifeq ($(TB),lun_sched_ampi)
+override TOPLEVEL := lun_sched
+EXTRA_ARGS += -GNPL=4
+endif
+MODULE ?= test_$(TB)
+SIM_BUILD := sim_build_$(TB)
 EXTRA_ARGS += --timing -Wno-fatal
 ifeq ($(WAVES),1)
 EXTRA_ARGS += --trace-fst --trace-structs

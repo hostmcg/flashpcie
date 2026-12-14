@@ -82,7 +82,7 @@ Error codes:
 | 2 | KV SCATTER (0xC3) | Product | **Built**, tested | Opcode invalid |
 | 3 | FP8 KV storage (MXFP8, inline on gather/scatter) | Product, per namespace | Block built (`vec_fp8`); inline path waits on the layout decision | KV stored at full precision |
 | 4 | NAND NV-DDR | Microarchitecture | **Built**, tested (SDR fallback, same data) | SDR interface, ~2.5x slower page transfer |
-| 5 | Multi-plane read | Microarchitecture | Two-plane built in `lun_sched` | Single-plane reads |
+| 5 | Multi-plane and independent plane reads | Microarchitecture | **Built**: two-plane reads, and independent plane reads (`lun_sched` NPL slots, 78h per-plane status). 2.6x random reads where tR is the limit | One read per die (tested as the baseline) |
 | 6 | Flexible Data Placement (FDP) | Product, standard | Planned, next | Single placement stream |
 | 7 | Zoned Namespaces (ZNS) | Product, standard, per namespace | Planned | Conventional namespaces only |
 | 8 | Key-Value command set | Product, standard | Planned | Block command set only |
