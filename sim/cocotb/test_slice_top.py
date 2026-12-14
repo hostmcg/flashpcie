@@ -400,6 +400,41 @@ async def nvme_kv_gather_end_to_end(dut):
     dut._log.info(f"KV GATHER: 4 scattered 16 KiB pages -> one 64 KiB buffer in table order, {dt:.0f} us")
 
 
+@cocotb.test()
+async def nvme_kv_scatter_then_gather(dut):
+    """Vendor KV SCATTER (0xC3) writes a contiguous 64 KiB host buffer to 4 scattered
+    16 KiB runs named by a block table; KV GATHER (0xC2) with the same table reads it back."""
+    import random as _r
+    h, models = await bring_up(dut, ddr=1)
+    rnd = _r.Random(13)
+    runs = rnd.sample(range(10, 200), 4)
+    table = 0xD0000
+    for i, r in enumerate(runs):
+        h.w32(table + 4 * i, 4 * r)
+    data = pattern(16, 0x61)
+    src = [0xC0000 + 0x1000 * j for j in range(16)]
+    for j, a in enumerate(src):
+        h.mem[a:a + PAGE] = data[PAGE * j:PAGE * (j + 1)]
+    lst = 0x58000
+    for j, a in enumerate(src[1:]):
+        h.mem[lst + 8 * j:lst + 8 * j + 8] = struct.pack("<Q", a)
+    c = await io(h, 0xC3, 0xC0, prp1=src[0], prp2=lst, cdw10=table, cdw12=15, cdw13=2)
+    assert c["sc"] == 0, f"KV SCATTER: {c}"
+    for i, r in enumerate(runs):                                # each KV page landed on its run
+        got = await rd(h, 0xC1 + i, 4 * r, 4, base=0x80000, lst=0x5A000)
+        assert got == data[16384 * i:16384 * (i + 1)], f"KV page {i} not at LBA {4 * r}"
+    dst = [0xA0000 + 0x1000 * j for j in range(16)]
+    for a in dst:
+        h.mem[a:a + PAGE] = bytes(PAGE)
+    lst2 = 0x59000
+    for j, a in enumerate(dst[1:]):
+        h.mem[lst2 + 8 * j:lst2 + 8 * j + 8] = struct.pack("<Q", a)
+    c = await io(h, 0xC2, 0xC8, prp1=dst[0], prp2=lst2, cdw10=table, cdw12=15, cdw13=2)
+    assert c["sc"] == 0, f"KV GATHER: {c}"
+    assert b"".join(bytes(h.mem[a:a + PAGE]) for a in dst) == data, "scatter -> gather round trip differs"
+    dut._log.info("KV SCATTER then GATHER: 64 KiB round trip through 4 scattered 16 KiB runs")
+
+
 # ---------------------------------------------------------------------------
 # Sustained load: random overwrites with a background firmware GC model.
 

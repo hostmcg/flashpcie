@@ -41,7 +41,7 @@ Mike wants status updates, honest numbers, no optimistic projections.
 - `rtl/nand_ctrl`:
   - `nand_seq.sv`: microcoded ONFI sequencer, SDR plus NV-DDR page data.
   - `lun_sched.sv`: per-die scheduler.
-- `rtl/host_nvme/nvme_ctrl.sv`: NVMe front end. Admin and I/O queues, PRP lists up to 128 KiB, block port with 8 blocks in flight. Vendor opcodes FILTER 0xC1 and KV GATHER 0xC2 (documented in S2).
+- `rtl/host_nvme/nvme_ctrl.sv`: NVMe front end. Admin and I/O queues, PRP lists up to 128 KiB, block port with 8 blocks in flight. Vendor opcodes FILTER 0xC1, KV GATHER 0xC2 and KV SCATTER 0xC3 (documented in S2).
 - `rtl/top/slice_top.sv`: one FPGA slice.
   - NVMe → per-die 4 KiB buffers → scheduler → NAND.
   - Log-structured L2P map.
@@ -60,7 +60,7 @@ Mike wants status updates, honest numbers, no optimistic projections.
 - KiCad 7 (pcbnew Python). LibreOffice for xlsx recalculation.
 - Tests:
   - `cd sim/cocotb && QUICK=1 ./run_all.sh`: ~5 min, all unit tops plus the short slice tests.
-  - `./run_all.sh`: full suite, 38 tests, ~30 min.
+  - `./run_all.sh`: full suite, 39 tests, ~30 min.
   - The runner fails if any declared test doesn't run.
 - One top: `make TOPLEVEL=<top> [TESTCASE=a,b]`.
 - Lint: `verilator --lint-only -Wall <files> --top-module <top>`. All tops lint clean.
@@ -72,8 +72,7 @@ Mike wants status updates, honest numbers, no optimistic projections.
 - Update the spec's status section and the Plan sheet note for the task.
 
 ## Next steps
-1. KV SCATTER (0xC3): the write direction of KV GATHER, with a scatter-then-gather end-to-end test.
-2. FP8 inline on gather/scatter, once the layout is decided.
-3. Drive the slice's GC ports from the C FTL (`fw/ftl`) instead of the Python firmware model.
-4. FPGA I/O PHY for NV-DDR (SERDES, DQS training), after the Agilex 5 pin/IO details arrive.
-5. KiCad: schematic capture (K2) after S10 sign-off.
+1. FP8 inline on gather/scatter, once the layout is decided.
+2. Drive the slice's GC ports from the C FTL (`fw/ftl`) instead of the Python firmware model.
+3. FPGA I/O PHY for NV-DDR (SERDES, DQS training), after the Agilex 5 pin/IO details arrive.
+4. KiCad: schematic capture (K2) after S10 sign-off.

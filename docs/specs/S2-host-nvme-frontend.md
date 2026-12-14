@@ -144,3 +144,12 @@ The standalone `vec_kvgather` (S6 F3) adds what this path doesn't do yet:
 - FP8 inline.
 
 It's the base for the v1 command.
+
+## Vendor command: KV SCATTER (0xC3), implemented Dec 14, 2026
+
+KV SCATTER is KV GATHER in the write direction. It uses the same fields and the same checks. The host data comes from PRP1, PRP2 or a PRP list, and each block is written to its table entry's run.
+
+Tested in `test_slice_top.py::nvme_kv_scatter_then_gather`:
+1. Scatter a 64 KiB buffer to 4 scattered 16 KiB runs.
+2. Read each run with plain Reads.
+3. Gather with the same table and compare byte for byte.

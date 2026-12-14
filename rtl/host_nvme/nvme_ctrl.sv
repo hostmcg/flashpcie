@@ -105,7 +105,9 @@ module nvme_ctrl #(
     E_BT_REQ, E_BT
   } est_t;
 
-  // ---------------- KV GATHER (vendor opcode 0xC2, block port only) ----------------
+  // ---------------- KV GATHER 0xC2 / KV SCATTER 0xC3 (vendor, block port only) ----------------
+  // SCATTER is the same command in the write direction: host data from PRP1/PRP2/list,
+  // each block written to its table entry's run.
   // A Read whose blocks come from a block table instead of SLBA+i: CDW10-11 = host
   // address of the table (one 32-bit LBA per entry), CDW12[15:0] = NLB (0-based,
   // <= 31) of the whole transfer, CDW13[1:0] = log2(blocks per entry), so a 16 KiB
@@ -385,7 +387,7 @@ module nvme_ctrl #(
                   end else est <= E_XFER;
                 end
               end
-              8'hC2: if (!USE_BLK)                             status <= ST_BAD_OPC;   // KV GATHER (vendor)
+              8'hC2, 8'hC3: if (!USE_BLK)                      status <= ST_BAD_OPC;   // KV GATHER / SCATTER
                 else if (nsid != 32'd1)                        status <= ST_BAD_NS;
                 else if (nlb > 16'd31)                         status <= ST_BAD_FIELD;
                 else if (prp1[11:0] != 12'd0)                  status <= ST_BAD_FIELD;
@@ -457,8 +459,8 @@ module nvme_ctrl #(
         // ---------- start the first page ----------
         E_XFER: if (USE_BLK) begin                               // block port: start the issuer
           rq_active <= 1'b1; rq_pg <= '0; blk_acc <= '0; blk_fail_r <= 1'b0;
-          blk_op <= (opc == 8'h01); didx <= '0;
-          est <= (opc == 8'h01) ? E_BLK_REQ : E_BLK_RD;
+          blk_op <= (opc == 8'h01) || (opc == 8'hC3); didx <= '0;          // Write or KV SCATTER
+          est <= ((opc == 8'h01) || (opc == 8'hC3)) ? E_BLK_REQ : E_BLK_RD;
         end else if (opc == 8'h01) begin                       // Write: pull host page in
           dma_rd_valid <= 1'b1; dma_rd_addr <= prp1; dma_rd_len <= 16'd4096;
           est <= E_RD_REQ;
