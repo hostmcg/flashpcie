@@ -364,6 +364,42 @@ async def nvme_filter_end_to_end(dut):
     dut._log.info(f"FILTER over {n * 4} KiB: {len(sel)} of {len(recs)} records matched, SELECT and BITMAP checked")
 
 
+@cocotb.test()
+async def nvme_kv_gather_end_to_end(dut):
+    """Vendor KV GATHER (0xC2): 4 KV pages of 16 KiB (4 LBAs each) written to scattered
+    LBA runs, then gathered in block-table order into one contiguous 64 KiB host buffer."""
+    import random as _r
+    h, models = await bring_up(dut, ddr=1)
+    rnd = _r.Random(12)
+    runs = rnd.sample(range(10, 200), 4)                       # KV page k lives at LBA 4*runs[k]
+    kv = [pattern(4, 0x50 + k) for k in range(4)]
+    for k, r in enumerate(runs):
+        await wr(h, 0xB0 + k, 4 * r, kv[k])
+    order = [2, 0, 3, 1]                                        # the sequence's block table
+    table = 0xD0000
+    for i, k in enumerate(order):
+        h.w32(table + 4 * i, 4 * runs[k])
+    dst = [0x100000 - 0x40000 + 0x1000 * j for j in range(16)]   # 16 host pages, contiguous
+    for a in dst:
+        h.mem[a:a + PAGE] = bytes(PAGE)
+    lst = 0x59000
+    for j, a in enumerate(dst[1:]):
+        h.mem[lst + 8 * j:lst + 8 * j + 8] = struct.pack("<Q", a)
+    t0 = get_sim_time("ns")
+    c = await io(h, 0xC2, 0xB8, prp1=dst[0], prp2=lst, cdw10=table, cdw12=15, cdw13=2)
+    dt = (get_sim_time("ns") - t0) / 1000
+    assert c["sc"] == 0, f"KV GATHER: {c}"
+    got = b"".join(bytes(h.mem[a:a + PAGE]) for a in dst)
+    assert got == b"".join(kv[k] for k in order), "gathered buffer is not the KV pages in table order"
+    # checks: an entry past the namespace, and a length that is not whole entries
+    h.w32(table + 4, 4096 - 2)
+    c = await io(h, 0xC2, 0xB9, prp1=dst[0], prp2=lst, cdw10=table, cdw12=15, cdw13=2)
+    assert c["sc"] == 0x80, f"table entry out of range should be LBA Out of Range: {c}"
+    c = await io(h, 0xC2, 0xBA, prp1=dst[0], prp2=lst, cdw10=table, cdw12=14, cdw13=2)
+    assert c["sc"] == 0x02, f"15 blocks with 4-block entries should be Invalid Field: {c}"
+    dut._log.info(f"KV GATHER: 4 scattered 16 KiB pages -> one 64 KiB buffer in table order, {dt:.0f} us")
+
+
 # ---------------------------------------------------------------------------
 # Sustained load: random overwrites with a background firmware GC model.
 

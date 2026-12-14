@@ -99,10 +99,23 @@ module nvme_ctrl #(
   logic [31:0] store [SDW];
 
   // ---------------- command engine ----------------
-  typedef enum logic [3:0] {
+  typedef enum logic [4:0] {
     E_IDLE, E_FETCH_REQ, E_FETCH, E_EXEC, E_IDDATA, E_PRPL_REQ, E_PRPL, E_XFER,
-    E_RD_REQ, E_RD_DATA, E_WR_DATA, E_BLK_REQ, E_BLK_RD, E_BLK_WAIT, E_CQE, E_IRQ
+    E_RD_REQ, E_RD_DATA, E_WR_DATA, E_BLK_REQ, E_BLK_RD, E_BLK_WAIT, E_CQE, E_IRQ,
+    E_BT_REQ, E_BT
   } est_t;
+
+  // ---------------- KV GATHER (vendor opcode 0xC2, block port only) ----------------
+  // A Read whose blocks come from a block table instead of SLBA+i: CDW10-11 = host
+  // address of the table (one 32-bit LBA per entry), CDW12[15:0] = NLB (0-based,
+  // <= 31) of the whole transfer, CDW13[1:0] = log2(blocks per entry), so a 16 KiB
+  // KV page of 4 KiB LBAs is one entry with CDW13 = 2. PRP1/PRP2 (or a PRP list)
+  // give the contiguous host buffer, as for a Read. Each entry's run must be in range.
+  logic        is_gath;
+  logic [1:0]  g_shift;
+  logic [31:0] bt [32];
+  logic [5:0]  bt_w;
+  logic        bt_bad;
 
   // ---------------- near-flash filter (vendor opcode 0xC1, block port only) ----------------
   // FILTER: SLBA/NLB as a Read; CDW13 = {27'b0, mode, fp32, op[2:0]}, CDW14 = operand /
@@ -225,6 +238,8 @@ module nvme_ctrl #(
       blk_req_valid <= 1'b0; blk_op <= 1'b0; blk_lba <= '0; blk_wvalid <= 1'b0; blk_wdata <= '0;
       rq_active <= 1'b0; rq_pg <= '0; blk_acc <= '0; blk_out <= '0; blk_fail_r <= 1'b0;
       status <= '0; cq_w <= '0; base_dw <= '0; irq <= 1'b0; irq_vec <= '0;
+      is_gath <= 1'b0; g_shift <= '0; bt_w <= '0; bt_bad <= 1'b0;
+      for (int i = 0; i < 32; i++) bt[i] <= '0;
       is_filt <= 1'b0; f_start <= 1'b0; f_done <= 1'b0; f_op <= '0; f_fp <= 1'b0; f_mode <= 1'b0;
       f_lo <= '0; f_hi <= '0; gb_n <= '0; gb_last <= 1'b0; sr_n <= '0; sr_i <= '0; sr_last <= 1'b0; res_dw <= '0;
       for (int i = 0; i < 8; i++) begin gb[i] <= '0; sr[i] <= '0; end
@@ -262,7 +277,9 @@ module nvme_ctrl #(
       end
       if (rq_active && (!blk_req_valid || blk_req_ready)) begin
         if (rq_pg < npages) begin
-          blk_req_valid <= 1'b1; blk_lba <= 32'(slba) + 32'(rq_pg); rq_pg <= rq_pg + 6'd1;
+          blk_req_valid <= 1'b1; rq_pg <= rq_pg + 6'd1;
+          blk_lba <= is_gath ? bt[5'(rq_pg >> g_shift)] + {26'd0, rq_pg & ((6'd1 << g_shift) - 6'd1)}
+                             : 32'(slba) + 32'(rq_pg);
         end else rq_active <= 1'b0;
       end
       blk_out <= blk_out + 7'(blk_req_valid && blk_req_ready) - 7'(blk_done);
@@ -323,7 +340,7 @@ module nvme_ctrl #(
         // ---------- decode and execute ----------
         E_EXEC: begin
           status <= ST_OK; cq_w <= '0; est <= E_CQE;           // default: complete now
-          is_filt <= 1'b0;
+          is_filt <= 1'b0; is_gath <= 1'b0;
           if (!q) begin                                        // admin command set
             case (opc)
               8'h06: if (cns == 8'd0 || cns == 8'd1) begin     // Identify
@@ -368,6 +385,20 @@ module nvme_ctrl #(
                   end else est <= E_XFER;
                 end
               end
+              8'hC2: if (!USE_BLK)                             status <= ST_BAD_OPC;   // KV GATHER (vendor)
+                else if (nsid != 32'd1)                        status <= ST_BAD_NS;
+                else if (nlb > 16'd31)                         status <= ST_BAD_FIELD;
+                else if (prp1[11:0] != 12'd0)                  status <= ST_BAD_FIELD;
+                else if (slba[1:0] != 2'd0)                    status <= ST_BAD_FIELD;  // table dword-aligned
+                else if (((nlb[5:0] + 6'd1) & ((6'd1 << sqe[13][1:0]) - 6'd1)) != 6'd0)
+                                                               status <= ST_BAD_FIELD;  // whole entries only
+                else begin
+                  is_gath <= 1'b1; g_shift <= sqe[13][1:0]; bt_w <= '0; bt_bad <= 1'b0;
+                  pg <= '0; didx <= '0;
+                  dma_rd_valid <= 1'b1; dma_rd_addr <= slba;
+                  dma_rd_len <= {8'd0, 6'((nlb[5:0] + 6'd1) >> sqe[13][1:0]), 2'b00};
+                  est <= E_BT_REQ;
+                end
               8'hC1: if (!USE_BLK)                             status <= ST_BAD_OPC;   // FILTER (vendor)
                 else if (nsid != 32'd1)                        status <= ST_BAD_NS;
                 else if (nlb > 16'd31)                         status <= ST_BAD_FIELD;
@@ -403,6 +434,24 @@ module nvme_ctrl #(
           else          prp_list[pl_w[5:1]][63:32] <= dma_rd_data;
           pl_w <= pl_w + 1;
           if (pl_w + 6'd1 == {nlb[4:0], 1'b0}) est <= E_XFER;    // 2*nlb dwords received
+        end
+
+        // ---------- KV GATHER: fetch the block table, then continue as a Read ----------
+        E_BT_REQ: if (dma_rd_ready) begin dma_rd_valid <= 1'b0; est <= E_BT; end
+        E_BT: if (dma_rd_dvalid) begin
+          automatic logic [5:0] nent = (npages >> g_shift);
+          bt[bt_w[4:0]] <= dma_rd_data;
+          if (64'(dma_rd_data) + (64'd1 << g_shift) > 64'(STORE_BLOCKS)) bt_bad <= 1'b1;
+          bt_w <= bt_w + 6'd1;
+          if (bt_w + 6'd1 == nent) begin
+            if (bt_bad || 64'(dma_rd_data) + (64'd1 << g_shift) > 64'(STORE_BLOCKS)) begin
+              status <= ST_LBA_RANGE; cq_w <= '0; est <= E_CQE;
+            end else if (nlb >= 16'd2) begin                   // 3+ pages: PRP list, as a Read
+              dma_rd_valid <= 1'b1; dma_rd_addr <= prp2;
+              dma_rd_len <= {7'd0, nlb[5:0], 3'b000};
+              pl_w <= '0; est <= E_PRPL_REQ;
+            end else est <= E_XFER;
+          end
         end
 
         // ---------- start the first page ----------

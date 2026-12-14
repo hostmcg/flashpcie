@@ -121,5 +121,26 @@ Tested end to end in `sim/cocotb/test_slice_top.py::nvme_filter_end_to_end`. It 
 
 v1 will add:
 - more predicates (a PRP-addressed predicate block);
-- a result PRP list larger than 4 KiB;
-- KV GATHER (0xC2) using `vec_kvgather`.
+- a result PRP list larger than 4 KiB.
+
+## Vendor command: KV GATHER (0xC2), implemented Dec 14, 2026
+
+This command is a Read whose blocks come from a block table, as in paged attention. The scattered pages of a KV cache come back as one contiguous host buffer.
+
+| Field | Meaning |
+| --- | --- |
+| CDW10-11 | host address of the block table: one 32-bit LBA per entry, dword-aligned |
+| CDW12[15:0] | NLB of the whole transfer (0-based, at most 31, as for a Read) |
+| CDW13[1:0] | log2 of blocks per entry. A 16 KiB KV page of 4 KiB LBAs is one entry with value 2 |
+| PRP1 / PRP2 / PRP list | the contiguous destination, as for a Read |
+
+The controller DMAs the table in first and range-checks every entry's run (out of range returns LBA Out of Range). A length that isn't a whole number of entries returns Invalid Field. Then it reads through the normal per-die path, with up to 8 blocks in flight, and the data lands in table order.
+
+Tested end to end in `test_slice_top.py::nvme_kv_gather_end_to_end`. Four 16 KiB KV pages are written to scattered LBA runs, then gathered in a shuffled table order into one 64 KiB buffer. The test also covers both error cases.
+
+The standalone `vec_kvgather` (S6 F3) adds what this path doesn't do yet:
+- data written to host addresses out of order;
+- scatter, the write direction;
+- FP8 inline.
+
+It's the base for the v1 command.
