@@ -1,0 +1,79 @@
+# flash-card: context for Claude Code
+
+Owner: Mike Gajjar. Claude runs the development and comes back to Mike only when stuck or for a key decision.
+Mike wants status updates, honest numbers, no optimistic projections.
+
+## Product
+- x16 PCIe NVMe flash card with near-flash compute. 64 GB/s read, 16 GB/s write; stretch over 112 GB/s on Gen6.
+- Prototype board (rev A):
+  - Four identical 62 mm slices, each an Altera Agilex 5 E-Series 065A (B32A) with 5x DDR5 and 6x 16-die TLC NAND packages on the bottom side.
+  - Behind a Broadcom PEX89072 72-lane Gen5 switch.
+  - 384 x 1 Tb dies: 52.8 TB raw, 48 TB usable.
+  - Power ~153 W.
+- Stages:
+  - 0: Gen4 x4 per FPGA, ~30 GB/s.
+  - 1: 2x x4, ~56 GB/s, same board.
+  - 2: Gen6 rev B with Versal Premium Gen 2, ~80 GB/s.
+  - 3: SoC, ≥112 GB/s.
+- Program plan / status sheet: https://claude.ai/artifact/BcLhX4NUQMC9qn7yvrhvdu. Plan tab rows: P0.1-P0.3 4-6, S1-S10 7-16, SC1-SC7 17-23, R1-R6 24-29, K1-K7 30-36, B1-B4 37-40, C1-C3 41-43. Column E is status, J is notes.
+- Placement review page: https://claude.ai/artifact/E9FbmBdEndXBYZfAcxVCQL
+
+## Decisions made by Mike
+- Gen5-first; free tools (Agilex 5, free Quartus Pro), leave a path to paid tools.
+- 1 DWPD for 5 years on KV-cache / large-block writes; ~0.4 DWPD on random writes accepted.
+- No encryption. Max random-read IOPS. PLP if needed. Second x16 if needed (2x MCIO 8i).
+- 72-lane switch. 16-die NAND packages. No QSFP28.
+- Dev-kit allocation deferred.
+
+## Open decisions (waiting on Mike)
+1. FP8 format: E4M3 (built) vs E5M2.
+2. FP8 scale: strict OCP MX vs no-clip (recommended; `cfg_noclip` in vec_fp8).
+3. On-media FP8 layout. Proposed: one 16 KiB media page = FP8 codes of two FP16 KV pages; scales in a per-sequence scale page.
+4. GitHub repo. The code isn't pushed anywhere yet; `manish-smasint/flash-card` wasn't reachable from the cloud session.
+5. Still needed:
+   - Agilex 5 B32A pin table and Altera/Broadcom contacts;
+   - the PCI-SIG CEM drawing;
+   - S10 spec sign-off;
+   - an AWS VM (P0.2).
+
+## Repo map
+- `docs/specs`: requirements (P0.1), block specs S1-S9, placement package (P1). Each spec ends with an implementation-status section.
+- `rtl/nand_ctrl`:
+  - `nand_seq.sv`: microcoded ONFI sequencer, SDR plus NV-DDR page data.
+  - `lun_sched.sv`: per-die scheduler.
+- `rtl/host_nvme/nvme_ctrl.sv`: NVMe front end. Admin and I/O queues, PRP lists up to 128 KiB, block port with 8 blocks in flight. Vendor opcodes FILTER 0xC1 and KV GATHER 0xC2 (documented in S2).
+- `rtl/top/slice_top.sv`: one FPGA slice.
+  - NVMe → per-die 4 KiB buffers → scheduler → NAND.
+  - Log-structured L2P map.
+  - Firmware GC ports: free-block queues, copy, erase.
+- `rtl/vec`: near-flash vector engine (S6).
+  - `vec_filter`: F1, 8 lanes.
+  - `vec_fp8`: F4, MXFP8 E4M3 quantize/dequantize.
+  - `vec_kvgather`: F3, block-table gather/scatter.
+- `fw/ftl`: C99 FTL (`make test`); `tools/wa_point` gives the write-amplification prediction.
+- `sim/cocotb`: tests; `nand_model.py` is a behavioural ONFI NAND, SDR and DDR.
+- `hw/kicad`: `placement.py` → `placement.json` → `make_board.py` → `flash-card.kicad_pcb`; SVGs; KiCad 7 Python.
+- `docs/costs/build_xlsx.py`: cost workbook and drawings.
+
+## Tools and how to run
+- Verilator 5.020 and cocotb 1.9.2. cocotb 2.x needs Verilator ≥ 5.036.
+- KiCad 7 (pcbnew Python). LibreOffice for xlsx recalculation.
+- Tests:
+  - `cd sim/cocotb && QUICK=1 ./run_all.sh`: ~5 min, all unit tops plus the short slice tests.
+  - `./run_all.sh`: full suite, 38 tests, ~30 min.
+  - The runner fails if any declared test doesn't run.
+- One top: `make TOPLEVEL=<top> [TESTCASE=a,b]`.
+- Lint: `verilator --lint-only -Wall <files> --top-module <top>`. All tops lint clean.
+
+## Conventions
+- After a change: lint clean, run the affected top, then the full suite before committing.
+- Check every new test by breaking the RTL on purpose; the test must fail.
+- Each commit message says what changed and the test count.
+- Update the spec's status section and the Plan sheet note for the task.
+
+## Next steps
+1. KV SCATTER (0xC3): the write direction of KV GATHER, with a scatter-then-gather end-to-end test.
+2. FP8 inline on gather/scatter, once the layout is decided.
+3. Drive the slice's GC ports from the C FTL (`fw/ftl`) instead of the Python firmware model.
+4. FPGA I/O PHY for NV-DDR (SERDES, DQS training), after the Agilex 5 pin/IO details arrive.
+5. KiCad: schematic capture (K2) after S10 sign-off.
