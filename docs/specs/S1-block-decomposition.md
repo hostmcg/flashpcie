@@ -49,3 +49,8 @@ Status: DRAFT v0.1, Dec 11, 2026. Assumes the baseline in P0.1.
 ## 4. Next specs in order
 
 S2 (host/NVMe) and S3 (NAND channel) first, since BOM and RTL depend on them. Then S5, S7, S4, S8, S6, S9.
+
+
+## Feature control (added Dec 14, 2026)
+
+Every block beyond plain NVMe sits behind a feature bit with three control levels: build, SKU and host. See S11.

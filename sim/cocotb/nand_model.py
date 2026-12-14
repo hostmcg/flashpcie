@@ -78,7 +78,10 @@ class NandModel:
         return (int(self.dut.ce_n.value) >> self.ce) & 1 == 0
 
     def _ddr(self):
-        return hasattr(self.dut, "ddr_en") and int(self.dut.ddr_en.value) == 1
+        # Interface mode. On hardware firmware switches the NAND with SET FEATURES
+        # (timing mode) at init; here the DUT exports the mode it is using.
+        sig = getattr(self.dut, "nand_ddr", None) if hasattr(self.dut, "nand_ddr") else getattr(self.dut, "ddr_en", None)
+        return sig is not None and int(sig.value) == 1
 
     def _din(self, b):
         if self.cmd == 0x80:

@@ -15,7 +15,8 @@
 module nvme_ctrl #(
   parameter logic [63:0] NSZE         = 64'd2_929_687_500, // 4 KiB blocks reported (~12 TB per FPGA)
   parameter int          STORE_BLOCKS = 64,                // LBA range accepted (on-chip store size when !USE_BLK)
-  parameter bit          USE_BLK      = 1'b0               // 1: data goes to the block port (NAND path), not the store
+  parameter bit          USE_BLK      = 1'b0,              // 1: data goes to the block port (NAND path), not the store
+  parameter logic [15:0] FEAT_PRESENT = 16'h0037            // features built into this image (S11 feature map)
 ) (
   input  logic        clk,
   input  logic        rst_n,
@@ -56,9 +57,25 @@ module nvme_ctrl #(
   output logic        blk_rready,
   input  logic [31:0] blk_rdata,
   input  logic        blk_done,          // block finished on the media
-  input  logic        blk_fail
+  input  logic        blk_fail,
+
+  // Feature control (S11). Effective = built (FEAT_PRESENT) & allowed & enabled.
+  //   feat_allow: board strap / eFuse / HPS firmware at boot: the defeature mask for a SKU.
+  //   enable:     host, at run time, with Set Features FID 0xC0 (lockable until reset).
+  input  logic [15:0] feat_allow,
+  output logic [15:0] feat_eff
 );
   localparam int NQ = 2;                 // queue 0 = admin, 1 = I/O
+
+  // ---------------- feature control (S11) ----------------
+  // bit 0 FILTER (0xC1)   1 KV GATHER (0xC2)   2 KV SCATTER (0xC3)   3 FP8 inline (reserved)
+  // bit 4 NAND NV-DDR     5 multi-plane read   6-15 reserved (S11 catalog)
+  localparam logic [15:0] F_VENDOR = 16'h0007;              // need the block port
+  localparam logic [15:0] PRES     = FEAT_PRESENT & (USE_BLK ? 16'hFFFF : ~F_VENDOR);
+  logic [15:0] feat_en;                  // host-requested enables
+  logic        feat_lock;                // set with the enables: no more changes until reset
+  logic [31:0] cqe0;                     // CQE DW0 (command specific)
+  assign feat_eff = PRES & feat_allow & feat_en;
   localparam int SDW = USE_BLK ? 1024 : STORE_BLOCKS * 1024;
 
   // ---------------- registers and queue state ----------------
@@ -143,15 +160,21 @@ module nvme_ctrl #(
   logic [255:0] gb_flat;
   always_comb for (int i = 0; i < 8; i++) gb_flat[i*32 +: 32] = gb[i];
 
-  vec_filter #(.LANES(8)) u_filter (
-    .clk, .rst_n,
-    .cfg_fp32(f_fp), .cfg_mode(f_mode), .cfg_or(1'b0),
-    .cfg_op({9'd0, f_op}), .cfg_lo({96'd0, f_lo}), .cfg_hi({96'd0, f_hi}),
-    .start(f_start),
-    .in_valid(gb_n == 4'd8), .in_ready(fi_ready), .in_data(gb_flat), .in_count(4'd8), .in_last(gb_last),
-    .out_valid(fo_valid), .out_ready(fo_ready), .out_data(fo_data), .out_count(fo_count), .out_last(fo_last),
-    .cnt_records(f_recs), .cnt_matches(f_matches)
-  );
+  if (USE_BLK && FEAT_PRESENT[0]) begin : g_filter     // build-time defeature: no filter logic at all
+    vec_filter #(.LANES(8)) u_filter (
+      .clk, .rst_n,
+      .cfg_fp32(f_fp), .cfg_mode(f_mode), .cfg_or(1'b0),
+      .cfg_op({9'd0, f_op}), .cfg_lo({96'd0, f_lo}), .cfg_hi({96'd0, f_hi}),
+      .start(f_start),
+      .in_valid(gb_n == 4'd8), .in_ready(fi_ready), .in_data(gb_flat), .in_count(4'd8), .in_last(gb_last),
+      .out_valid(fo_valid), .out_ready(fo_ready), .out_data(fo_data), .out_count(fo_count), .out_last(fo_last),
+      .cnt_records(f_recs), .cnt_matches(f_matches)
+    );
+  end else begin : g_no_filter
+    assign fi_ready = 1'b1; assign fo_valid = 1'b0; assign fo_data = '0; assign fo_count = '0;
+    assign fo_last = 1'b0; assign f_recs = '0; assign f_matches = '0;
+    wire unused_f = &{1'b0, f_start, f_op, f_fp, f_mode, f_lo, f_hi, gb_last, gb_flat};
+  end
   assign fo_ready = (sr_n == 4'd0);
   est_t        est;
   logic [31:0] sqe [16];
@@ -191,6 +214,7 @@ module nvme_ctrl #(
   localparam logic [10:0] ST_BAD_OPC   = 11'h001;   // generic: Invalid Command Opcode
   localparam logic [10:0] ST_BAD_FIELD = 11'h002;   // generic: Invalid Field in Command
   localparam logic [10:0] ST_BAD_NS    = 11'h00B;   // generic: Invalid Namespace or Format
+  localparam logic [10:0] ST_SEQ_ERR   = 11'h00C;   // generic: Command Sequence Error
   localparam logic [10:0] ST_LBA_RANGE = 11'h080;   // generic: LBA Out of Range
   localparam logic [10:0] ST_BAD_CQ    = 11'h100;   // cmd specific: Completion Queue Invalid
   localparam logic [10:0] ST_BAD_QID   = 11'h101;   // cmd specific: Invalid Queue Identifier
@@ -214,6 +238,10 @@ module nvme_ctrl #(
       if (d == 19)                     return 32'h0000_0500;           // MDTS=5 at byte 77
       if (d == 128)                    return 32'h0000_4466;           // SQES 512, CQES 513
       if (d == 129)                    return 32'd1;                   // NN at 516
+      if (d == 768)                    return 32'h5441_4546;           // "FEAT": vendor area, S11
+      if (d == 769)                    return {16'd0, PRES};           // built
+      if (d == 770)                    return {16'd0, PRES & feat_allow};  // allowed on this SKU
+      if (d == 771)                    return {feat_lock, 15'd0, feat_eff};
       return 32'd0;
     end else begin                       // Identify Namespace (CNS 0)
       if (d == 0 || d == 2 || d == 4)  return NSZE[31:0];              // NSZE, NCAP, NUSE
@@ -240,6 +268,7 @@ module nvme_ctrl #(
       blk_req_valid <= 1'b0; blk_op <= 1'b0; blk_lba <= '0; blk_wvalid <= 1'b0; blk_wdata <= '0;
       rq_active <= 1'b0; rq_pg <= '0; blk_acc <= '0; blk_out <= '0; blk_fail_r <= 1'b0;
       status <= '0; cq_w <= '0; base_dw <= '0; irq <= 1'b0; irq_vec <= '0;
+      feat_en <= 16'hFFFF; feat_lock <= 1'b0; cqe0 <= '0;
       is_gath <= 1'b0; g_shift <= '0; bt_w <= '0; bt_bad <= 1'b0;
       for (int i = 0; i < 32; i++) bt[i] <= '0;
       is_filt <= 1'b0; f_start <= 1'b0; f_done <= 1'b0; f_op <= '0; f_fp <= 1'b0; f_mode <= 1'b0;
@@ -342,7 +371,7 @@ module nvme_ctrl #(
         // ---------- decode and execute ----------
         E_EXEC: begin
           status <= ST_OK; cq_w <= '0; est <= E_CQE;           // default: complete now
-          is_filt <= 1'b0; is_gath <= 1'b0;
+          is_filt <= 1'b0; is_gath <= 1'b0; cqe0 <= '0;
           if (!q) begin                                        // admin command set
             case (opc)
               8'h06: if (cns == 8'd0 || cns == 8'd1) begin     // Identify
@@ -358,6 +387,22 @@ module nvme_ctrl #(
                   cq_tail[1] <= '0; cq_head[1] <= '0; phase[1] <= 1'b1; cq_ok[1] <= 1'b1;
                 end
               end
+              8'h09: case (sqe[10][7:0])                       // Set Features
+                8'h07: cqe0 <= 32'd0;                          // Number of Queues: 1 SQ + 1 CQ (0-based)
+                8'hC0: if (feat_lock)                          status <= ST_SEQ_ERR;    // locked until reset
+                  else if ((sqe[11][15:0] & ~(PRES & feat_allow)) != 16'd0) status <= ST_BAD_FIELD;
+                  else begin
+                    feat_en <= sqe[11][15:0]; feat_lock <= sqe[11][31];
+                    cqe0 <= {sqe[11][31], 15'd0, PRES & feat_allow & sqe[11][15:0]};
+                  end
+                default: status <= ST_BAD_FIELD;
+              endcase
+              8'h0A: case (sqe[10][7:0])                       // Get Features
+                8'h07: cqe0 <= 32'd0;
+                8'hC0: cqe0 <= {feat_lock, 15'd0, feat_eff};               // enabled now
+                8'hC1: cqe0 <= {PRES & feat_allow, PRES};                  // allowed | built
+                default: status <= ST_BAD_FIELD;
+              endcase
               8'h01: begin                                     // Create I/O SQ
                 if (c_qid != 16'd1 || sq_ok[1])  status <= ST_BAD_QID;
                 else if (c_cqid != 16'd1 || !cq_ok[1]) status <= ST_BAD_CQ;
@@ -387,7 +432,7 @@ module nvme_ctrl #(
                   end else est <= E_XFER;
                 end
               end
-              8'hC2, 8'hC3: if (!USE_BLK)                      status <= ST_BAD_OPC;   // KV GATHER / SCATTER
+              8'hC2, 8'hC3: if (!USE_BLK || !feat_eff[opc == 8'hC2 ? 1 : 2]) status <= ST_BAD_OPC;   // KV GATHER / SCATTER
                 else if (nsid != 32'd1)                        status <= ST_BAD_NS;
                 else if (nlb > 16'd31)                         status <= ST_BAD_FIELD;
                 else if (prp1[11:0] != 12'd0)                  status <= ST_BAD_FIELD;
@@ -401,7 +446,7 @@ module nvme_ctrl #(
                   dma_rd_len <= {8'd0, 6'((nlb[5:0] + 6'd1) >> sqe[13][1:0]), 2'b00};
                   est <= E_BT_REQ;
                 end
-              8'hC1: if (!USE_BLK)                             status <= ST_BAD_OPC;   // FILTER (vendor)
+              8'hC1: if (!USE_BLK || !feat_eff[0])             status <= ST_BAD_OPC;   // FILTER (vendor)
                 else if (nsid != 32'd1)                        status <= ST_BAD_NS;
                 else if (nlb > 16'd31)                         status <= ST_BAD_FIELD;
                 else if (prp1[11:0] != 12'd0)                  status <= ST_BAD_FIELD;
@@ -549,7 +594,7 @@ module nvme_ctrl #(
             dma_wr_valid <= 1'b1;
             dma_wr_addr  <= cq_base[q] + {48'd0, cq_tail[q], 4'd0} + {59'd0, cq_w, 2'b00};
             case (cq_w[1:0])
-              2'd0: dma_wr_data <= is_filt ? f_matches[31:0] : 32'd0;   // FILTER: matches
+              2'd0: dma_wr_data <= is_filt ? f_matches[31:0] : cqe0;    // FILTER: matches; Get/Set Features
               2'd1: dma_wr_data <= is_filt ? res_dw : 32'd0;            // FILTER: result dwords
               2'd2: dma_wr_data <= {15'd0, q, 4'd0, sq_head[q]};          // SQID | SQHD
               2'd3: dma_wr_data <= {4'd0, status, phase[q], cid};         // SF | P | CID

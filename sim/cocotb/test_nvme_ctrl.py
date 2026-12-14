@@ -103,6 +103,7 @@ async def bring_up(dut):
     cocotb.start_soon(Clock(dut.clk, 4, units="ns").start())      # 250 MHz
     for s in ("reg_wr", "reg_rd", "reg_addr", "reg_wdata"):
         getattr(dut, s).value = 0
+    dut.feat_allow.value = 0xFFFF
     dut.rst_n.value = 0
     h = Host(dut)
     cocotb.start_soon(h.dma())
@@ -264,3 +265,37 @@ async def io_prp_list_128k(dut):
         got = b"".join(bytes(h.mem[a:a + 4096]) for a in dst)
         assert got == pat, f"{n}-page ({n * 4} KiB) read-back mismatch"
         dut._log.info(f"{n * 4} KiB through a PRP list: OK")
+
+
+@cocotb.test()
+async def features_get_set_lock(dut):
+    """S11 feature control: Identify reports built/allowed/enabled, Set Features FID 0xC0
+    enables only what is built and allowed, the lock holds until reset, FID 0x07 works."""
+    h = await bring_up(dut)
+    await enable(h)
+    c = await h.cmd(0x0A, 0x70, cdw10=0xC1)                    # Get: allowed | built
+    built, allowed = c["dw0"] & 0xFFFF, c["dw0"] >> 16
+    assert c["sc"] == 0 and built == 0x0030 and allowed == 0x0030, f"store build has no vendor commands: {c}"
+    c = await h.cmd(0x09, 0x71, cdw10=0x07, cdw11=0)          # Number of Queues
+    assert c["sc"] == 0 and c["dw0"] == 0, c
+    c = await h.cmd(0x09, 0x72, cdw10=0xC0, cdw11=0x0031)     # bit 0 (FILTER) is not built here
+    assert c["sc"] == 0x02, f"enabling an absent feature must be Invalid Field: {c}"
+    c = await h.cmd(0x09, 0x73, cdw10=0xC0, cdw11=0x0010)     # NV-DDR only
+    assert c["sc"] == 0 and c["dw0"] == 0x0010, c
+    assert int(dut.feat_eff.value) == 0x0010, "feat_eff must follow Set Features"
+    dut.feat_allow.value = 0xFFEF                              # SKU strap removes NV-DDR
+    await ClockCycles(dut.clk, 2)
+    assert int(dut.feat_eff.value) == 0, "the strap must override the host's enable"
+    dut.feat_allow.value = 0xFFFF
+    c = await h.cmd(0x09, 0x74, cdw10=0xC0, cdw11=(1 << 31) | 0x0030)   # enable and lock
+    assert c["sc"] == 0 and c["dw0"] == 0x80000030, c
+    c = await h.cmd(0x09, 0x75, cdw10=0xC0, cdw11=0x0010)
+    assert c["sc"] == 0x0C, f"a locked feature set must refuse changes (Command Sequence Error): {c}"
+    c = await h.cmd(0x0A, 0x76, cdw10=0xC0)
+    assert c["sc"] == 0 and c["dw0"] == 0x80000030, c
+    c = await h.cmd(0x0A, 0x77, cdw10=0x99)
+    assert c["sc"] == 0x02, f"unknown feature ID: {c}"
+    await h.submit(0x06, 0x78, prp1=BUF, cdw10=1)              # Identify: vendor area bytes 3072+
+    await h.completion()
+    vs = [struct.unpack("<I", h.mem[BUF + 3072 + 4 * i:BUF + 3076 + 4 * i])[0] for i in range(4)]
+    assert vs == [0x54414546, 0x0030, 0x0030, 0x80000030], [hex(v) for v in vs]

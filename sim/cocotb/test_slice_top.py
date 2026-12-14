@@ -22,7 +22,8 @@ from test_nvme_ctrl import Host, enable, make_io_queues
 DIES, PAGE = 8, 4096
 
 
-async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000, mask=0xFF, free=None, strobe=2, ddr=0, t_ddr=1):
+async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000, mask=0xFF, free=None, strobe=2, ddr=0, t_ddr=1,
+                   feat_allow=0xFFFF):
     """free: {die: [blocks]} firmware hands the allocator at start (default: blocks 0-7 on every die)."""
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())       # 100 MHz NAND-side clock in v0
     for s in ("reg_wr", "reg_rd", "reg_addr", "reg_wdata"):
@@ -32,6 +33,7 @@ async def bring_up(dut, t_r_ns=4000, t_prog_ns=8000, mask=0xFF, free=None, strob
     dut.plane_shift.value = 2                                       # 4 pages per block in the model
     dut.alloc_mask.value = mask
     dut.ddr_en.value, dut.t_ddr.value, dut.dqs_i.value = ddr, t_ddr, 0
+    dut.feat_allow.value = feat_allow
     for sig in ("fw_free_valid", "fw_free_die", "fw_free_blk", "fw_cmd_valid", "fw_cmd_op",
                 "fw_cmd_die", "fw_cmd_row", "fw_cmd_lba"):
         getattr(dut, sig).value = 0
@@ -438,6 +440,57 @@ async def nvme_kv_scatter_then_gather(dut):
     assert c["sc"] == 0, f"KV GATHER: {c}"
     assert b"".join(bytes(h.mem[a:a + PAGE]) for a in dst) == data, "scatter -> gather round trip differs"
     dut._log.info("KV SCATTER then GATHER: 64 KiB round trip through 4 scattered 16 KiB runs")
+
+
+@cocotb.test()
+async def feature_control_matrix(dut):
+    """S11 defeature: turning one feature off leaves the others and plain I/O working;
+    a SKU strap removes features the host can't turn back on; NV-DDR off falls back to
+    SDR with the same data; the lock holds."""
+    h, models = await bring_up(dut, ddr=1)
+    c = await h.cmd(0x0A, 0xD0, cdw10=0xC1)
+    assert c["dw0"] == 0x00370037, f"slice build: FILTER, GATHER, SCATTER, NV-DDR, multi-plane: {c['dw0']:#x}"
+    data = pattern(4, 0x71)
+    await wr(h, 0xD1, 40, data)
+    table = 0xD0000
+    h.w32(table, 40)
+
+    async def filt(cid):
+        h.mem[0xE0000:0xE1000] = bytes(PAGE)
+        return await io(h, 0xC1, cid, prp1=0xE0000, cdw10=40, cdw12=3, cdw13=5, cdw14=0)
+
+    async def gather(cid):                                      # one 4-block entry -> 16 KiB
+        dst = [0xA0000 + 0x1000 * j for j in range(4)]
+        for j, a in enumerate(dst[1:]):
+            h.mem[0x59000 + 8 * j:0x59008 + 8 * j] = struct.pack("<Q", a)
+        c = await io(h, 0xC2, cid, prp1=dst[0], prp2=0x59000, cdw10=table, cdw12=3, cdw13=2)
+        return c, b"".join(bytes(h.mem[a:a + PAGE]) for a in dst)
+
+    assert (await filt(0xD2))["sc"] == 0, "FILTER on"
+    c = await h.cmd(0x09, 0xD3, cdw10=0xC0, cdw11=0x0036)      # FILTER off, rest on
+    assert c["sc"] == 0 and int(dut.feat_eff.value) == 0x0036, c
+    assert (await filt(0xD4))["sc"] == 0x01, "disabled FILTER must be Invalid Opcode"
+    c, got = await gather(0xD5)
+    assert c["sc"] == 0 and got == data, "KV GATHER must keep working with FILTER off"
+    assert await rd(h, 0xD6, 40, 4) == data, "plain Read with FILTER off"
+    await h.cmd(0x09, 0xD7, cdw10=0xC0, cdw11=0x0037)
+    assert (await filt(0xD8))["sc"] == 0, "FILTER back on"
+
+    dut.feat_allow.value = 0xFFE8                               # SKU: no vendor commands, no NV-DDR
+    await ClockCycles(dut.clk, 2)
+    assert int(dut.feat_eff.value) == 0x0020
+    c = await h.cmd(0x09, 0xD9, cdw10=0xC0, cdw11=0x0037)
+    assert c["sc"] == 0x02, f"host can't enable what the SKU strap removed: {c}"
+    assert (await filt(0xDA))["sc"] == 0x01 and (await gather(0xDB))[0]["sc"] == 0x01
+    d2 = pattern(4, 0x72)                                       # NV-DDR off: SDR transfers, same data
+    await wr(h, 0xDC, 80, d2)
+    assert await rd(h, 0xDD, 80, 4) == d2, "SDR fallback data"
+    dut.feat_allow.value = 0xFFFF
+    c = await h.cmd(0x09, 0xDE, cdw10=0xC0, cdw11=(1 << 31) | 0x0013)   # lock a profile: FILTER, GATHER, NV-DDR
+    assert c["sc"] == 0 and int(dut.feat_eff.value) == 0x0013
+    c = await h.cmd(0x09, 0xDF, cdw10=0xC0, cdw11=0x0037)
+    assert c["sc"] == 0x0C, f"locked: {c}"
+    dut._log.info("feature control: per-feature off/on, SKU strap, NV-DDR fallback and lock all checked")
 
 
 # ---------------------------------------------------------------------------

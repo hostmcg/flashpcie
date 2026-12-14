@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")"
 fail=0
-SLICE_QUICK="write_read_32k_across_8_dies,overwrite_and_mixed,nvme_filter_end_to_end,nvme_kv_gather_end_to_end,nvme_kv_scatter_then_gather"
+SLICE_QUICK="write_read_32k_across_8_dies,overwrite_and_mixed,nvme_filter_end_to_end,nvme_kv_gather_end_to_end,nvme_kv_scatter_then_gather,feature_control_matrix"
 for top in nand_seq lun_sched nvme_ctrl vec_filter vec_fp8 vec_kvgather slice_top; do
   rm -f "$PWD/results_$top.xml"
   if [ -n "$QUICK" ] && [ "$top" = "slice_top" ]; then

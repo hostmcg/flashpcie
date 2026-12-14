@@ -36,6 +36,9 @@ Mike wants status updates, honest numbers, no optimistic projections.
    - S10 spec sign-off;
    - an AWS VM (P0.2).
 
+## Feature control (S11)
+Every feature is gated three ways: build (`FEAT_PRESENT`), SKU (`feat_allow`) and host (Set Features 0xC0, lockable). Effective = all three ANDed. New features get a bit, a bypass, and on/off tests. See `docs/specs/S11-feature-control-and-workloads.md` for the map and the workload catalog.
+
 ## Repo map
 - `docs/specs`: requirements (P0.1), block specs S1-S9, placement package (P1). Each spec ends with an implementation-status section.
 - `rtl/nand_ctrl`:
@@ -74,8 +77,9 @@ Mike wants status updates, honest numbers, no optimistic projections.
 
 ## Next steps
 1. FP8 inline on gather/scatter, once the layout is decided.
-2. FPGA I/O PHY for NV-DDR (SERDES, DQS training), after the Agilex 5 pin/IO details arrive.
-3. KiCad: schematic capture (K2) after S10 sign-off.
+2. FDP (feature bit 6) and multiple namespaces (S11 priority 2), pending Mike's call.
+3. FPGA I/O PHY for NV-DDR (SERDES, DQS training), after the Agilex 5 pin/IO details arrive.
+4. KiCad: schematic capture (K2) after S10 sign-off.
 
 ## Performance model
 `python3 sim/perf/perf_model.py` gives per-stage read, write and IOPS with the binding limit; the write-up is in `docs/specs/P2-performance-model.md`. NAND tR and program-rate values are placeholders until the datasheet arrives. Rerun the model when they change.

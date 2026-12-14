@@ -31,7 +31,8 @@ module slice_top #(
   parameter logic [63:0] NSZE   = 64'd2_929_687_500,
   parameter int          LBAS   = 4096,                   // LBAs in the L2P table
   parameter int          PPB    = 4,                      // pages per block (row = block * PPB + page)
-  parameter int          FQD    = 8                       // free-block queue depth per die
+  parameter int          FQD    = 8,                      // free-block queue depth per die
+  parameter logic [15:0] FEAT_PRESENT = 16'h0037          // features built into this image (S11)
 ) (
   input  logic        clk,
   input  logic        rst_n,
@@ -65,8 +66,9 @@ module slice_top #(
   input  logic [NUM_CE-1:0] rb_n,
   output logic        dqs_o, dqs_oe,
   input  logic        dqs_i,
-  input  logic        ddr_en,                 // NAND page data in NV-DDR mode
+  input  logic        ddr_en,                 // NAND page data in NV-DDR mode (also needs feature bit 4)
   input  logic [7:0]  t_ddr,
+  output logic        nand_ddr,               // interface mode in use (NAND SET FEATURES timing mode on hardware)
 
   // mapping events for firmware
   output logic        map_upd,
@@ -77,6 +79,10 @@ module slice_top #(
   output logic [$clog2(NUM_CE)-1:0] map_old_die,
   output logic [23:0] map_old_row,
   output logic [NUM_CE-1:0] die_full,
+
+  // feature control (S11): SKU defeature mask in, effective features out
+  input  logic [15:0] feat_allow,
+  output logic [15:0] feat_eff,
 
   // firmware control
   input  logic [NUM_CE-1:0] alloc_mask,       // dies host writes may use
@@ -102,15 +108,17 @@ module slice_top #(
   logic        blk_done, blk_fail;
   logic [31:0] blk_lba, blk_wdata, blk_rdata;
 
-  nvme_ctrl #(.NSZE(NSZE), .STORE_BLOCKS(LBAS), .USE_BLK(1'b1)) u_nvme (
+  nvme_ctrl #(.NSZE(NSZE), .STORE_BLOCKS(LBAS), .USE_BLK(1'b1), .FEAT_PRESENT(FEAT_PRESENT)) u_nvme (
     .clk, .rst_n, .reg_wr, .reg_rd, .reg_addr, .reg_wdata, .reg_rdata,
     .dma_rd_valid, .dma_rd_ready, .dma_rd_addr, .dma_rd_len, .dma_rd_dvalid, .dma_rd_data,
     .dma_wr_valid, .dma_wr_ready, .dma_wr_addr, .dma_wr_data, .irq, .irq_vec,
     .blk_req_valid, .blk_req_ready, .blk_op, .blk_lba, .blk_wvalid, .blk_wdata,
-    .blk_rvalid, .blk_rready, .blk_rdata, .blk_done, .blk_fail
+    .blk_rvalid, .blk_rready, .blk_rdata, .blk_done, .blk_fail,
+    .feat_allow, .feat_eff
   );
 
   // ---------------- NAND scheduler ----------------
+  assign nand_ddr = ddr_en && feat_eff[4];               // NV-DDR only if built, allowed and enabled
   logic          ls_req_valid, ls_req_ready;
   logic [1:0]    ls_req_op;
   logic [CW-1:0] ls_req_ce;
@@ -124,7 +132,7 @@ module slice_top #(
   logic [1:0]    ls_cpl_op;
 
   lun_sched #(.NUM_CE(NUM_CE)) u_sched (
-    .clk, .rst_n, .t_wp, .t_wh, .t_rp, .t_reh, .t_whr, .t_wb, .ddr_en, .t_ddr, .plane_shift,
+    .clk, .rst_n, .t_wp, .t_wh, .t_rp, .t_reh, .t_whr, .t_wb, .ddr_en(nand_ddr), .t_ddr, .plane_shift,
     .req_valid(ls_req_valid), .req_ready(ls_req_ready), .req_ce(ls_req_ce),
     .req_row(ls_req_row), .req_len(16'd4096), .req_op(ls_req_op),
     .wr_req(ls_wr_req), .wr_ce(ls_wr_ce), .wr_valid(ls_wr_valid), .wr_ready(ls_wr_ready), .wr_data(ls_wr_data),
