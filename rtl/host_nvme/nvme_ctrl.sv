@@ -103,6 +103,41 @@ module nvme_ctrl #(
     E_IDLE, E_FETCH_REQ, E_FETCH, E_EXEC, E_IDDATA, E_PRPL_REQ, E_PRPL, E_XFER,
     E_RD_REQ, E_RD_DATA, E_WR_DATA, E_BLK_REQ, E_BLK_RD, E_BLK_WAIT, E_CQE, E_IRQ
   } est_t;
+
+  // ---------------- near-flash filter (vendor opcode 0xC1, block port only) ----------------
+  // FILTER: SLBA/NLB as a Read; CDW13 = {27'b0, mode, fp32, op[2:0]}, CDW14 = operand /
+  // range low, CDW15 = range high (vec_filter encoding). The blocks are read through
+  // the normal block path, streamed through vec_filter, and the results (matching
+  // records, or a bitmap) DMA'd to PRP1, up to 4 KiB. CQE DW0 = records matched,
+  // DW1 = result dwords produced (more than 1024 means the buffer was too small).
+  logic        is_filt, f_start, f_done;
+  logic [2:0]  f_op;
+  logic        f_fp, f_mode;
+  logic [31:0] f_lo, f_hi;
+  logic [31:0] gb [8];                     // 32 -> 256-bit gearbox
+  logic [3:0]  gb_n;
+  logic        gb_last;
+  logic [31:0] sr [8];                     // result serializer, 256 -> 32-bit
+  logic [3:0]  sr_n, sr_i;
+  logic        sr_last;
+  logic [31:0] res_dw;                     // result dwords produced
+  logic        fo_valid, fo_ready, fo_last, fi_ready;
+  logic [255:0] fo_data;
+  logic [3:0]  fo_count;
+  logic [47:0] f_recs, f_matches;
+  logic [255:0] gb_flat;
+  always_comb for (int i = 0; i < 8; i++) gb_flat[i*32 +: 32] = gb[i];
+
+  vec_filter #(.LANES(8)) u_filter (
+    .clk, .rst_n,
+    .cfg_fp32(f_fp), .cfg_mode(f_mode), .cfg_or(1'b0),
+    .cfg_op({9'd0, f_op}), .cfg_lo({96'd0, f_lo}), .cfg_hi({96'd0, f_hi}),
+    .start(f_start),
+    .in_valid(gb_n == 4'd8), .in_ready(fi_ready), .in_data(gb_flat), .in_count(4'd8), .in_last(gb_last),
+    .out_valid(fo_valid), .out_ready(fo_ready), .out_data(fo_data), .out_count(fo_count), .out_last(fo_last),
+    .cnt_records(f_recs), .cnt_matches(f_matches)
+  );
+  assign fo_ready = (sr_n == 4'd0);
   est_t        est;
   logic [31:0] sqe [16];
   logic [4:0]  widx;
@@ -190,12 +225,35 @@ module nvme_ctrl #(
       blk_req_valid <= 1'b0; blk_op <= 1'b0; blk_lba <= '0; blk_wvalid <= 1'b0; blk_wdata <= '0;
       rq_active <= 1'b0; rq_pg <= '0; blk_acc <= '0; blk_out <= '0; blk_fail_r <= 1'b0;
       status <= '0; cq_w <= '0; base_dw <= '0; irq <= 1'b0; irq_vec <= '0;
+      is_filt <= 1'b0; f_start <= 1'b0; f_done <= 1'b0; f_op <= '0; f_fp <= 1'b0; f_mode <= 1'b0;
+      f_lo <= '0; f_hi <= '0; gb_n <= '0; gb_last <= 1'b0; sr_n <= '0; sr_i <= '0; sr_last <= 1'b0; res_dw <= '0;
+      for (int i = 0; i < 8; i++) begin gb[i] <= '0; sr[i] <= '0; end
       dma_rd_valid <= 1'b0; dma_rd_addr <= '0; dma_rd_len <= '0;
       dma_wr_valid <= 1'b0; dma_wr_addr <= '0; dma_wr_data <= '0;
       for (int i = 0; i < 16; i++) sqe[i] <= '0;
     end else begin
       irq <= 1'b0;
       blk_wvalid <= 1'b0;
+      f_start <= 1'b0;
+      if (is_filt && (est == E_BLK_RD || est == E_BLK_WAIT)) begin
+        // gearbox hands a full beat to the filter
+        if (gb_n == 4'd8 && fi_ready) gb_n <= '0;
+        // filter results into the serializer
+        if (fo_valid && fo_ready) begin
+          for (int i = 0; i < 8; i++) sr[i] <= fo_data[i*32 +: 32];
+          sr_n <= fo_count; sr_i <= '0; sr_last <= fo_last;
+          if (fo_count == 4'd0 && fo_last) f_done <= 1'b1;
+        end
+        // serializer: one result dword per DMA beat, to PRP1 (first 4 KiB only)
+        if (dma_wr_valid && dma_wr_ready) dma_wr_valid <= 1'b0;
+        if (sr_n != 4'd0 && (!dma_wr_valid || dma_wr_ready)) begin
+          if (res_dw < 32'd1024) begin
+            dma_wr_valid <= 1'b1; dma_wr_addr <= prp1 + {30'd0, res_dw, 2'b00}; dma_wr_data <= sr[sr_i[2:0]];
+          end
+          res_dw <= res_dw + 32'd1; sr_i <= sr_i + 4'd1; sr_n <= sr_n - 4'd1;
+          if (sr_n == 4'd1 && sr_last) f_done <= 1'b1;
+        end
+      end
       // Block-port request issuer. It runs ahead of the data, so the media side
       // can hold several blocks in flight (one per die); done pulses may come in
       // any order and are only counted.
@@ -265,6 +323,7 @@ module nvme_ctrl #(
         // ---------- decode and execute ----------
         E_EXEC: begin
           status <= ST_OK; cq_w <= '0; est <= E_CQE;           // default: complete now
+          is_filt <= 1'b0;
           if (!q) begin                                        // admin command set
             case (opc)
               8'h06: if (cns == 8'd0 || cns == 8'd1) begin     // Identify
@@ -309,6 +368,19 @@ module nvme_ctrl #(
                   end else est <= E_XFER;
                 end
               end
+              8'hC1: if (!USE_BLK)                             status <= ST_BAD_OPC;   // FILTER (vendor)
+                else if (nsid != 32'd1)                        status <= ST_BAD_NS;
+                else if (nlb > 16'd31)                         status <= ST_BAD_FIELD;
+                else if (prp1[11:0] != 12'd0)                  status <= ST_BAD_FIELD;
+                else if (sqe[13][2:0] == 3'd0)                 status <= ST_BAD_FIELD;  // no predicate
+                else if (slba + {48'd0, nlb} >= 64'(STORE_BLOCKS)) status <= ST_LBA_RANGE;
+                else begin
+                  is_filt <= 1'b1; f_start <= 1'b1; f_done <= 1'b0;
+                  f_op <= sqe[13][2:0]; f_fp <= sqe[13][3]; f_mode <= sqe[13][4];
+                  f_lo <= sqe[14]; f_hi <= sqe[15];
+                  gb_n <= '0; gb_last <= 1'b0; sr_n <= '0; res_dw <= '0;
+                  pg <= '0; didx <= '0; est <= E_XFER;
+                end
               default: status <= ST_BAD_OPC;
             endcase
           end
@@ -386,7 +458,17 @@ module nvme_ctrl #(
           dma_rd_valid <= 1'b1; dma_rd_addr <= page_addr;       // so pull its host page
           dma_rd_len <= 16'd4096; est <= E_RD_REQ;
         end
-        E_BLK_RD: begin
+        E_BLK_RD: if (is_filt) begin                            // FILTER: dwords into the gearbox
+          if (blk_rvalid && blk_rready) begin
+            automatic logic [3:0] n = (gb_n == 4'd8) ? 4'd0 : gb_n;   // the full beat left this cycle
+            gb[n[2:0]] <= blk_rdata; gb_n <= n + 4'd1;
+            gb_last <= (pg + 6'd1 == npages) && (didx == 11'd1023);
+            if (didx == 11'd1023) begin
+              didx <= '0;
+              if (pg + 6'd1 < npages) pg <= pg + 6'd1; else est <= E_BLK_WAIT;
+            end else didx <= didx + 1;
+          end
+        end else begin
           if (dma_wr_valid && dma_wr_ready) dma_wr_valid <= 1'b0;
           if (blk_rvalid && blk_rready) begin
             dma_wr_valid <= 1'b1;
@@ -398,7 +480,8 @@ module nvme_ctrl #(
             end else didx <= didx + 1;
           end
         end
-        E_BLK_WAIT: if (!rq_active && !blk_req_valid && blk_out == 7'd0 && (!dma_wr_valid || dma_wr_ready)) begin
+        E_BLK_WAIT: if (!rq_active && !blk_req_valid && blk_out == 7'd0 && (!dma_wr_valid || dma_wr_ready)
+                        && (!is_filt || (f_done && sr_n == 4'd0))) begin
           dma_wr_valid <= 1'b0;                                 // every block of the command is done
           if (blk_fail_r) status <= blk_op ? ST_WR_FAULT : ST_RD_ERR;
           cq_w <= '0; est <= E_CQE;
@@ -415,8 +498,8 @@ module nvme_ctrl #(
             dma_wr_valid <= 1'b1;
             dma_wr_addr  <= cq_base[q] + {48'd0, cq_tail[q], 4'd0} + {59'd0, cq_w, 2'b00};
             case (cq_w[1:0])
-              2'd0: dma_wr_data <= 32'd0;
-              2'd1: dma_wr_data <= 32'd0;
+              2'd0: dma_wr_data <= is_filt ? f_matches[31:0] : 32'd0;   // FILTER: matches
+              2'd1: dma_wr_data <= is_filt ? res_dw : 32'd0;            // FILTER: result dwords
               2'd2: dma_wr_data <= {15'd0, q, 4'd0, sq_head[q]};          // SQID | SQHD
               2'd3: dma_wr_data <= {4'd0, status, phase[q], cid};         // SF | P | CID
             endcase
@@ -429,9 +512,10 @@ module nvme_ctrl #(
     end
   end
 
-  assign blk_rready = (est == E_BLK_RD) && (!dma_wr_valid || dma_wr_ready);
+  assign blk_rready = (est == E_BLK_RD) &&
+                      (is_filt ? (gb_n < 4'd8 || fi_ready) : (!dma_wr_valid || dma_wr_ready));
 
   logic unused_ok;
-  assign unused_ok = &{1'b0, cc[31:1], sqe[12][31:16], nlb[15:6]};
+  assign unused_ok = &{1'b0, cc[31:1], sqe[12][31:16], nlb[15:6], f_recs, f_matches[47:32]};
 
 endmodule

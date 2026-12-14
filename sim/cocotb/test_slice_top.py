@@ -329,6 +329,41 @@ async def gc_copy_erase_reuse(dut):
                   f"{sum(1 for c in h.fwcpl if c['op'] == 0)} copies, {sum(1 for c in h.fwcpl if c['op'] == 1)} erases")
 
 
+@cocotb.test()
+async def nvme_filter_end_to_end(dut):
+    """Vendor FILTER (0xC1): NVMe command -> NAND reads -> vec_filter -> results to host.
+    16 KiB of int32 records written normally, then scanned with SELECT and BITMAP."""
+    import random as _r
+    h, models = await bring_up(dut, ddr=1)
+    rnd = _r.Random(11)
+    n = 4                                                       # blocks: 4096 records
+    recs = [rnd.randrange(-1000, 1000) & 0xFFFFFFFF for _ in range(1024 * n)]
+    data = b"".join(struct.pack("<I", v) for v in recs)
+    await wr(h, 0xA0, 200, data)
+    lo, hi = (-20) & 0xFFFFFFFF, 30                             # -20 <= x <= 30
+    sel = [v for v in recs if -20 <= (v - (1 << 32) if v >> 31 else v) <= 30]
+    res = 0xE0000
+    h.mem[res:res + 4096] = bytes(4096)
+    await h.submit(0xC1, 0xA1, q=1, nsid=1, prp1=res, cdw10=200, cdw12=n - 1, cdw13=7, cdw14=lo, cdw15=hi)
+    c = await h.completion(1, timeout=5_000_000)
+    assert c["sc"] == 0, f"FILTER: {c}"
+    assert c["dw0"] == len(sel), f"matches {c['dw0']} vs {len(sel)}"
+    assert c["dw1"] == len(sel), f"result dwords {c['dw1']}"
+    got = [struct.unpack("<I", h.mem[res + 4 * i:res + 4 * i + 4])[0] for i in range(len(sel))]
+    assert got == sel, "SELECT results differ from the Python reference"
+    h.mem[res:res + 4096] = bytes(4096)                         # BITMAP mode
+    await h.submit(0xC1, 0xA2, q=1, nsid=1, prp1=res, cdw10=200, cdw12=n - 1, cdw13=(1 << 4) | 7,
+                   cdw14=lo, cdw15=hi)
+    c = await h.completion(1, timeout=5_000_000)
+    assert c["sc"] == 0 and c["dw0"] == len(sel) and c["dw1"] == 1024 * n // 32, f"BITMAP: {c}"
+    bits = int.from_bytes(bytes(h.mem[res:res + 1024 * n // 8]), "little")
+    want = sum(1 << i for i, v in enumerate(recs) if -20 <= (v - (1 << 32) if v >> 31 else v) <= 30)
+    assert bits == want, "BITMAP differs from the Python reference"
+    c = await io(h, 0xC1, 0xA3, prp1=res, cdw10=200, cdw12=0)   # no predicate
+    assert c["sc"] == 0x02, f"FILTER with no predicate should be Invalid Field: {c}"
+    dut._log.info(f"FILTER over {n * 4} KiB: {len(sel)} of {len(recs)} records matched, SELECT and BITMAP checked")
+
+
 # ---------------------------------------------------------------------------
 # Sustained load: random overwrites with a background firmware GC model.
 

@@ -64,7 +64,8 @@ class Host:
         return int(d.reg_rdata.value)
 
     # ---------- queues ----------
-    async def submit(self, opc, cid, prp1=0, cdw10=0, q=0, nsid=0, prp2=0, cdw11=0, cdw12=0):
+    async def submit(self, opc, cid, prp1=0, cdw10=0, q=0, nsid=0, prp2=0, cdw11=0, cdw12=0,
+                     cdw13=0, cdw14=0, cdw15=0):
         a = self.base[q][0] + self.sq_tail[q] * 64
         self.mem[a:a + 64] = bytes(64)
         self.w32(a, opc | (cid << 16))
@@ -72,6 +73,7 @@ class Host:
         self.w32(a + 24, prp1 & 0xFFFFFFFF); self.w32(a + 28, prp1 >> 32)
         self.w32(a + 32, prp2 & 0xFFFFFFFF); self.w32(a + 36, prp2 >> 32)
         self.w32(a + 40, cdw10); self.w32(a + 44, cdw11); self.w32(a + 48, cdw12)
+        self.w32(a + 52, cdw13); self.w32(a + 56, cdw14); self.w32(a + 60, cdw15)
         self.sq_tail[q] = (self.sq_tail[q] + 1) % self.size[q]
         await self.wr(0x1000 + 8 * q, self.sq_tail[q])
 
@@ -83,7 +85,8 @@ class Host:
             if (dw3 >> 16) & 1 == self.phase[q]:
                 dw2 = self.r32(a + 8)
                 cqe = dict(cid=dw3 & 0xFFFF, sc=(dw3 >> 17) & 0xFF, sct=(dw3 >> 25) & 7,
-                           p=(dw3 >> 16) & 1, sqhd=dw2 & 0xFFFF, sqid=dw2 >> 16)
+                           p=(dw3 >> 16) & 1, sqhd=dw2 & 0xFFFF, sqid=dw2 >> 16,
+                           dw0=self.r32(a), dw1=self.r32(a + 4))
                 self.cq_head[q] = (self.cq_head[q] + 1) % self.size[q]
                 if self.cq_head[q] == 0:
                     self.phase[q] ^= 1
@@ -223,6 +226,8 @@ async def io_errors_and_wrap(dut):
     assert c["sc"] == 0x02, f"expected Invalid Field: {c}"
     c = await h.cmd(0x02, 0x54, q=1, nsid=1, prp1=0x70200, cdw10=0)            # unaligned PRP1 (v1)
     assert c["sc"] == 0x02, f"expected Invalid Field for unaligned PRP1: {c}"
+    c = await h.cmd(0xC1, 0x55, q=1, nsid=1, prp1=0x70000, cdw10=0, cdw13=7)  # FILTER needs the NAND path
+    assert c["sc"] == 0x01, f"FILTER without the block port should be Invalid Opcode: {c}"
     c = await h.cmd(0x02, 0x52, q=1, nsid=7, prp1=0x70000, cdw10=0)            # bad namespace
     assert c["sc"] == 0x0B, f"expected Invalid Namespace: {c}"
     c = await h.cmd(0x05, 0x53, prp1=IOCQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=0b11)

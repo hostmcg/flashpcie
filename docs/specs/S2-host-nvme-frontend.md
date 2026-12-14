@@ -100,3 +100,26 @@ Design rules that follow:
 1. Switch part selection (SC1).
 2. Agilex 5 configuration time / CvP (risk in section 7).
 3. Whether each Agilex 5 can expose two x4 endpoints, giving ~60 GB/s on the card (P0.3).
+
+## Vendor command: FILTER (0xC1), implemented Dec 13, 2026
+
+This command runs the near-flash filter (S6 F1) over an LBA range on the I/O queue. It's in `rtl/host_nvme/nvme_ctrl.sv` and needs the block path (`USE_BLK=1`). Without it, the controller returns Invalid Opcode.
+
+| Field | Meaning |
+| --- | --- |
+| CDW10-11 | SLBA |
+| CDW12[15:0] | NLB, 0-based, at most 31 (same limit as a Read) |
+| CDW13 | `[2:0]` op (1 EQ, 2 NE, 3 LT, 4 LE, 5 GT, 6 GE, 7 RANGE), `[3]` fp32, `[4]` 1 = BITMAP, 0 = SELECT |
+| CDW14 / CDW15 | operand or range low / range high |
+| PRP1 | 4 KiB result buffer, page-aligned |
+| CQE DW0 | records matched |
+| CQE DW1 | result dwords produced; above 1024 means the buffer was too small and the rest was dropped |
+
+The blocks are read through the normal per-die path, so up to 8 reads are in flight. A 32-to-256-bit gearbox feeds `vec_filter`, and the results are written to the host one dword at a time.
+
+Tested end to end in `sim/cocotb/test_slice_top.py::nvme_filter_end_to_end`. It writes 16 KiB of int32 records through NVMe, then runs FILTER in SELECT and BITMAP modes and checks the results against Python, including the CQE fields and an invalid-field case.
+
+v1 will add:
+- more predicates (a PRP-addressed predicate block);
+- a result PRP list larger than 4 KiB;
+- KV GATHER (0xC2) using `vec_kvgather`.
