@@ -21,4 +21,7 @@ for top in nand_seq lun_sched nvme_ctrl vec_filter vec_fp8 vec_kvgather slice_to
   [ "$f" = "0" ] && [ "$n" != "0" ] || fail=1
   [ "$n" = "$want" ] || { echo "  $top: expected $want tests, ran $n"; fail=1; }
 done
+for fw in ftl gc; do                                    # firmware host tests
+  if make -s -C ../../fw/$fw test >/dev/null 2>&1; then echo "fw/$fw: pass"; else echo "fw/$fw: FAIL"; fail=1; fi
+done
 exit $fail

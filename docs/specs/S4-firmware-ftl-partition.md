@@ -99,3 +99,33 @@ Memory note: per-unit last-write stamps add ~2.7 GiB per FPGA as 32-bit values. 
 2. HPS SoC variant vs Nios V (section 1).
 3. RAIN in v1: accept the capacity hit or use the extra banks.
 4. ~~Workload spec for the endurance rating~~ Decided Dec 12: 1 DWPD for KV-cache / large-block, ~0.4 DWPD random.
+
+## Slice GC firmware (fw/gc), Dec 14, 2026
+
+`fw/gc/slice_gc.c` is the garbage collector that runs on each slice's HPS. It drives `slice_top`'s firmware ports:
+- free-block queues;
+- the host allocation mask;
+- page copy and block erase;
+- the map events.
+
+Policy:
+- greedy victim;
+- one reserve block per die;
+- GC on a die when its queued free blocks drop to 1, with the die masked from host writes while it's collected.
+
+It is a step machine with no dynamic memory, so the same code runs on the HPS and in tests.
+
+Verification:
+- **Host test** (`make -C fw/gc test`): a C model of the slice allocator under random overwrites. It checks the firmware's counts after every step and that a block is never erased while it holds a valid page.
+- **RTL test** (`test_slice_top.py::sustained_random_overwrite_with_gc`): the firmware is called through ctypes and drives the actual RTL. Every read matches the shadow copy, including a copy that loses a race with a host rewrite.
+
+Write amplification, uniform random overwrites (host test). fw/ftl uses superblocks across dies, from `fw/ftl/tools/wa_point` at the same geometry:
+
+| Geometry, spare | slice_gc (per-die blocks) | fw/ftl (superblocks) |
+| --- | --- | --- |
+| 8 dies x 64 blocks x 16 pages, 60% | 1.57 | 1.66 |
+| same, 45% | 1.86 | 2.00 |
+| same, 20% | 3.48 | 4.09 |
+| 2 dies x 8 x 4 (the RTL test's), 100% | 2.25 (Python model 2.25) | n/a |
+
+Per-die blocks are finer-grained GC victims than superblocks, so write amplification is 5-15% lower at the same spare space. The cost is more firmware bookkeeping per die.

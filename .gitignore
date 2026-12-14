@@ -6,3 +6,5 @@ sim_build_*/
 results_*.xml
 fw/ftl/tests/test_ftl
 fw/ftl/tools/wa_point
+fw/gc/tests/test_slice_gc
+fw/gc/libslice_gc.so

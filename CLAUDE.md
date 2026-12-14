@@ -51,6 +51,7 @@ Mike wants status updates, honest numbers, no optimistic projections.
   - `vec_fp8`: F4, MXFP8 E4M3 quantize/dequantize.
   - `vec_kvgather`: F3, block-table gather/scatter.
 - `fw/ftl`: C99 FTL (`make test`); `tools/wa_point` gives the write-amplification prediction.
+- `fw/gc`: slice GC firmware (`slice_gc.c`) that drives slice_top's GC ports; `make test` runs the host test; the RTL test calls it via ctypes.
 - `sim/cocotb`: tests; `nand_model.py` is a behavioural ONFI NAND, SDR and DDR.
 - `hw/kicad`: `placement.py` → `placement.json` → `make_board.py` → `flash-card.kicad_pcb`; SVGs; KiCad 7 Python.
 - `docs/costs/build_xlsx.py`: cost workbook and drawings.
@@ -73,6 +74,5 @@ Mike wants status updates, honest numbers, no optimistic projections.
 
 ## Next steps
 1. FP8 inline on gather/scatter, once the layout is decided.
-2. Drive the slice's GC ports from the C FTL (`fw/ftl`) instead of the Python firmware model.
-3. FPGA I/O PHY for NV-DDR (SERDES, DQS training), after the Agilex 5 pin/IO details arrive.
-4. KiCad: schematic capture (K2) after S10 sign-off.
+2. FPGA I/O PHY for NV-DDR (SERDES, DQS training), after the Agilex 5 pin/IO details arrive.
+3. KiCad: schematic capture (K2) after S10 sign-off.

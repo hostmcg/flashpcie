@@ -6,7 +6,10 @@ monitor records the map events slice_top sends to firmware; each test checks the
 data the host reads back and also that each mapped page in the die models holds
 that LBA's data, so a mapping bug can't hide behind a symmetric one on the read path.
 """
+import ctypes
+import os
 import struct
+import subprocess
 
 import cocotb
 from cocotb.clock import Clock
@@ -80,6 +83,8 @@ async def map_monitor(dut, h):
             h.map[lba] = new
             if hasattr(h, "prog"):
                 h.prog[new[0]] += 1
+            if hasattr(h, "on_map"):
+                h.on_map(lba, new, old)
 
 
 async def fw_free(dut, die, blk):
@@ -442,34 +447,39 @@ PPB, BLOCKS = 4, 8                                              # model geometry
 
 
 class Firmware:
-    """Python stand-in for fw/ftl's GC policy on top of slice_top's ports:
-    greedy victim (fewest valid pages), one reserve block held back per die,
-    GC on a die when its queued free blocks drop to GC_LOW. While collecting a
-    die it masks the die out of host allocation, so host writes go to the other
-    die and the reserve block feeds only the copies."""
+    """Drives slice_top's GC ports with the real firmware, fw/gc/slice_gc.c
+    (built as a shared library and called through ctypes). The C code decides;
+    this class only carries out its actions on the DUT and reports map events
+    and completions back. Policy: greedy victim, one reserve block per die, GC on
+    a die when its queued free blocks drop to 1, with the die masked from host
+    writes while it is collected."""
     GC_LOW = 1
 
+    class Act(ctypes.Structure):
+        _fields_ = [("kind", ctypes.c_int32), ("die", ctypes.c_int32), ("blk", ctypes.c_int32),
+                    ("row", ctypes.c_int32), ("lba", ctypes.c_uint32), ("mask", ctypes.c_uint32)]
+
     def __init__(self, dut, h, dies):
-        self.dut, self.h, self.dies = dut, h, dies
-        self.pushed = {d: [] for d in dies}                     # blocks in push order: [blk, erased]
-        self.reserve = {d: BLOCKS - 1 for d in dies}
-        self.mask = sum(1 << d for d in dies)
+        here = os.path.dirname(os.path.abspath(__file__))
+        gcdir = os.path.join(here, "..", "..", "fw", "gc")
+        subprocess.run(["make", "-s", "-C", gcdir, "libslice_gc.so"], check=True)
+        self.lib = ctypes.CDLL(os.path.join(gcdir, "libslice_gc.so"))
+        self.lib.gc_next.restype = Firmware.Act
+        self.lib.gc_sizeof.restype = ctypes.c_size_t
+        self.g = ctypes.create_string_buffer(self.lib.gc_sizeof())
+        assert self.lib.gc_init(self.g, len(dies), BLOCKS, PPB, self.GC_LOW) == 0
+        self.dut, self.h = dut, h
         self.copies = self.erases = self.stale_copies = 0
         self.stop = False
-        self.busy = False
+        h.on_map = lambda lba, new, old: self.lib.gc_on_map(
+            self.g, lba, new[0], new[1], int(old is not None), old[0] if old else 0, old[1] if old else 0)
 
-    async def start(self):
-        for d in self.dies:
-            for b in range(BLOCKS - 1):
-                await fw_free(self.dut, d, b)
-                self.pushed[d].append([b, False])
-        self.dut.alloc_mask.value = self.mask
+    def queued(self, d):
+        return self.lib.gc_queued(self.g, d)
 
-    def queued(self, d):                                        # pushed blocks the die hasn't opened
-        return len(self.pushed[d]) - -(-self.h.prog[d] // PPB)
-
-    def valid(self, d, blk):
-        return sum(1 for dd, r in self.h.map.values() if dd == d and r // PPB == blk)
+    @property
+    def busy(self):
+        return bool(self.lib.gc_busy(self.g))
 
     async def idle(self, d):                                    # die d's buffer free (nothing in flight)
         while True:
@@ -480,51 +490,43 @@ class Firmware:
                 await FallingEdge(self.dut.clk)                 # leave the read-only phase
                 return
 
-    async def collect(self, d):
-        self.dut.alloc_mask.value = self.mask & ~(1 << d)
-        await self.idle(d)
-        closed = [e for e in self.pushed[d][:self.h.prog[d] // PPB] if not e[1]]
-        victim = min(closed, key=lambda e: self.valid(d, e[0]), default=None)
-        if victim is None or self.valid(d, victim[0]) == PPB:
-            self.dut.alloc_mask.value = self.mask
-            return False
-        used_reserve = False
-        if self.queued(d) == 0:                                 # copies need somewhere to land
-            await fw_free(self.dut, d, self.reserve[d])
-            self.pushed[d].append([self.reserve[d], False])
-            used_reserve = True
-        blk = victim[0]
-        self.dut._log.debug(f"GC die {d} victim {blk} valid {self.valid(d, blk)} queued {self.queued(d)}")
-        for lba, (dd, r) in sorted(self.h.map.items()):
-            if dd == d and r // PPB == blk:
-                c = await fw_cmd(self.dut, self.h, 0, d, r, lba=lba)
+    async def step(self):
+        """Carry out firmware actions until it has none; True if it did anything."""
+        did = False
+        while True:
+            a = self.lib.gc_next(self.g)
+            if a.kind == 0:
+                return did
+            did = True
+            if a.kind == 1:
+                await fw_free(self.dut, a.die, a.blk)
+            elif a.kind == 2:
+                await FallingEdge(self.dut.clk)
+                self.dut.alloc_mask.value = a.mask
+            elif a.kind == 3:
+                await self.idle(a.die)
+            elif a.kind == 4:
+                c = await fw_cmd(self.dut, self.h, 0, a.die, a.row, lba=a.lba)
                 assert not c["fail"], f"GC copy failed: {c}"
                 self.copies += 1
+                self.stale_copies += c["stale"]
                 if c["stale"]:
-                    self.h.prog[d] += 1; self.stale_copies += 1
-        assert self.valid(d, blk) == 0, f"victim die {d} block {blk} still has valid pages"
-        c = await fw_cmd(self.dut, self.h, 1, d, blk * PPB)
-        assert not c["fail"], f"erase failed: {c}"
-        self.erases += 1
-        victim[1] = True
-        if used_reserve:
-            self.reserve[d] = blk
-        else:
-            await fw_free(self.dut, d, blk)
-            self.pushed[d].append([blk, False])
-        self.dut.alloc_mask.value = self.mask
-        return True
+                    self.h.prog[a.die] += 1
+                self.lib.gc_on_cpl(self.g, 0, c["fail"], c["stale"])
+            elif a.kind == 5:
+                c = await fw_cmd(self.dut, self.h, 1, a.die, a.row)
+                assert not c["fail"], f"erase failed: {c}"
+                self.erases += 1
+                self.lib.gc_on_cpl(self.g, 1, c["fail"], 0)
+            assert self.lib.gc_check(self.g) == 0, "firmware counts inconsistent"
+
+    async def start(self):
+        await self.step()                                       # initial free blocks + mask
 
     async def run(self):
         while not self.stop:
             await ClockCycles(self.dut.clk, 50)
-            for d in self.dies:
-                while not self.stop and self.queued(d) <= self.GC_LOW:
-                    self.busy = True
-                    ok = await self.collect(d)
-                    self.busy = False
-                    if not ok:
-                        break
+            await self.step()
 
 
 def policy_model_wa(lbas, writes, seed=7, lbas_seq=None):
@@ -597,7 +599,7 @@ def policy_model_wa(lbas, writes, seed=7, lbas_seq=None):
 async def sustained_random_overwrite_with_gc(dut):
     """Random 4 KiB overwrites over 32 LBAs on 2 dies x 8 blocks x 4 pages (64 pages,
     100% over-provisioning, which this tiny geometry needs: 2 reserve + 2 open
-    blocks out of 16) while the firmware model garbage-collects in the background.
+    blocks out of 16) while the C firmware (fw/gc) garbage-collects in the background.
     Every read is checked against a host-side shadow copy. Strobes at 1 cycle
     halve the page transfer time to keep the run short."""
     import random
