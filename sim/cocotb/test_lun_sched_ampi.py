@@ -17,11 +17,12 @@ DIES, PLANES, PPB = 8, 4, 4
 T_R = int(os.environ.get("AMPI_TR_NS", "60000"))           # ns
 
 
-async def setup(dut, ampi, page):
+async def setup(dut, ampi, page, t_cmd=0):
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
     for sig, v in dict(t_wp=2, t_wh=2, t_rp=2, t_reh=2, t_whr=8, t_wb=10, t_ddr=1).items():
         getattr(dut, sig).value = v
     dut.ddr_en.value = 1
+    dut.t_cmd.value = t_cmd                                   # 0: SDR-speed command/address cycles
     dut.dqs_i.value = 0
     dut.ampi_en.value = ampi
     dut.t_poll.value = T_R // 10                           # first poll at ~tR (10 ns clock)
@@ -93,12 +94,14 @@ RESULT = {}
 N_READS = 384
 
 
-async def measure(dut, ampi, page):
+async def measure(dut, ampi, page, t_cmd=0):
     """One mode per cocotb test, so the NAND models of the other run are gone."""
-    models = await setup(dut, ampi, page)
+    models = await setup(dut, ampi, page, t_cmd)
     t_per, util = await run_reads(dut, models, N_READS, page, seed=3)
-    RESULT[(ampi, page)] = (1 / t_per, util)
-    return RESULT[(ampi, page)]
+    RESULT[(ampi, page, t_cmd)] = (1 / t_per, util)
+    if t_cmd == 0:
+        RESULT[(ampi, page)] = RESULT[(ampi, page, t_cmd)]
+    return RESULT[(ampi, page, t_cmd)]
 
 
 def report(dut, page):
@@ -136,3 +139,19 @@ async def ampi_512(dut):
     await measure(dut, 1, 512)
     gain, util = report(dut, 512)
     assert gain > 1.3 and util > 0.8, f"{gain:.2f}x at bus {util:.0%}: should reach the bus limit"
+
+
+@cocotb.test()
+async def ampi_512_fast_cmd(dut):
+    """Same bus-bound case with NV-DDR-speed command/address cycles (1 clock low/high
+    instead of 2/2): less channel time per read, more reads."""
+    on, uon = await measure(dut, 1, 512, t_cmd=1)
+    base, ubase = RESULT[(1, 512)]
+    data_us = 512 / 100e6 * 1e6                                # 1 byte per 10 ns clock
+    bus_us = lambda rate, util: util / rate * 1e6
+    dut._log.info(f"512 B independent-plane reads: SDR-speed commands {base / 1e3:.0f}k/s, "
+                  f"{bus_us(base, ubase):.2f} us of bus per read ({bus_us(base, ubase) - data_us:.2f} us overhead); "
+                  f"fast commands {on / 1e3:.0f}k/s, {bus_us(on, uon):.2f} us per read "
+                  f"({bus_us(on, uon) - data_us:.2f} us overhead) = {on / base:.2f}x")
+    ov_base, ov_fast = bus_us(base, ubase) - data_us, bus_us(on, uon) - data_us
+    assert on > 1.02 * base and ov_fast < 0.75 * ov_base, "faster command cycles should cut channel time per read"

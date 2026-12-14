@@ -31,7 +31,10 @@ DIE_PROG_BPS = {"low": 35e6, "typ": 60e6, "high": 120e6}       # sustained TLC p
 # one read per die keeps 0.94-0.98 of dies/tR. Each independent-plane read also costs
 # one 78h status poll on the bus.
 AMPI_EFF, SERIAL_EFF = 0.95, 0.94
-POLL_S = 0.3e-6                       # 78h + row + tWHR + status byte
+# Channel time per random read besides its data (issue command + row, 78h poll, 06h/E0h
+# column change, tWHR), measured in test_lun_sched_ampi::ampi_512_fast_cmd with NV-DDR
+# command/address cycles of 20 ns and tWHR 80 ns: 0.54 us (0.82 us at SDR-speed commands).
+RAND_OVERHEAD_S = 0.54e-6
 PLANES_RAND = {"low": 2, "typ": 4, "high": 6}                   # independent planes in the NAND chosen
 
 # ---------------- links (P0.1 section 2, P0.3) ----------------
@@ -69,7 +72,7 @@ def evaluate(st, case):
     rd = {"host link": host, "FPGA links": links, "NAND bus": bus, "NAND array": array_rd, "LDPC": ecc}
     wr = {"host link": host, "FPGA links": links, "NAND bus": bus, "NAND program": array_wr}
     # 4 KiB random read: array slots, channel ops (4 KiB xfer + overhead), link
-    x4k = 4 * KIB / (st["mts"][case] * 1e6) + OP_OVERHEAD_S + POLL_S
+    x4k = 4 * KIB / (st["mts"][case] * 1e6) + RAND_OVERHEAD_S
     iops = {"host link": host / (4 * KIB), "FPGA links": links / (4 * KIB),
             "NAND bus": ch * SCHED_BUS_UTIL / x4k,
             "NAND array": DIES / T_R[case] * max(SERIAL_EFF, PLANES_RAND[case] * AMPI_EFF)}
@@ -130,7 +133,7 @@ if __name__ == "__main__":
     print(detail())
     print()
     print("dies programming at once for 16 GB/s:", {k: round(v) for k, v in write_dies_needed().items()})
-    for ovh in (OP_OVERHEAD_S + POLL_S, 0.8e-6, 0.6e-6):
+    for ovh in (0.82e-6, RAND_OVERHEAD_S, 0.4e-6):
         print(f"25M IOPS needs {mts_for_iops(25e6, ovh):.0f} MT/s at {ovh * 1e6:.1f} us per-read overhead")
     for mts in (800, 1200, 1600, 2400, 3600):
         print(f"channel at {mts} MT/s: {channel_bps(mts) / GB:.2f} GB/s usable")

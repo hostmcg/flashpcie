@@ -64,7 +64,7 @@ Every feature is gated three ways: build (`FEAT_PRESENT`), SKU (`feat_allow`) an
 - KiCad 7 (pcbnew Python). LibreOffice for xlsx recalculation.
 - Tests:
   - `cd sim/cocotb && QUICK=1 ./run_all.sh`: ~5 min, all unit tops plus the short slice tests.
-  - `./run_all.sh`: full suite, 45 tests (lun_sched_ampi is a 4-plane variant of lun_sched), ~35 min.
+  - `./run_all.sh`: full suite, 46 tests (lun_sched_ampi is a 4-plane variant of lun_sched), ~35 min.
   - The runner fails if any declared test doesn't run.
 - One top: `make TOPLEVEL=<top> [TESTCASE=a,b]`.
 - Lint: `verilator --lint-only -Wall <files> --top-module <top>`. All tops lint clean.

@@ -35,6 +35,7 @@ module nand_seq #(
   input  logic [7:0]        t_wb,    // WE# high to R/B# low
   input  logic              ddr_en,  // page data phases in DDR (NV-DDR) mode
   input  logic [7:0]        t_ddr,   // cycles per DDR byte (>= 1)
+  input  logic [7:0]        t_cmd,   // NV-DDR: WE# low and high cycles for command/address bytes (0: use t_wp/t_wh)
 
   // Op descriptor (from scheduler)
   input  logic              op_valid,
@@ -209,6 +210,11 @@ module nand_seq #(
   logic [7:0]  ddr_cnt;
 
   // DDR data-in takes a byte every t_ddr cycles, so ready is combinational there
+  // command/address cycles run faster in NV-DDR mode (ONFI tCAS-class timing)
+  wire       fast_ca = ddr_en && (t_cmd != 8'd0);
+  wire [7:0] ca_lo   = fast_ca ? t_cmd : t_wp;
+  wire [7:0] ca_hi   = fast_ca ? t_cmd : t_wh;
+
   wire ddr_take = (st == S_DDR_IN) && (ddr_cnt == 0) && (idx < r_len) && din_valid;
   assign din_ready = din_ready_r | ddr_take;
 
@@ -275,16 +281,16 @@ module nand_seq #(
           unique case (uop_rom(r_op, pc).kind)
             U_CMD: begin
               r_cle <= 1'b1; r_ale <= 1'b0; r_byte <= uop_rom(r_op, pc).arg;
-              dq_oe <= 1'b1; we_n <= 1'b0; cnt <= t_wp - 1; st <= S_WLOW;
+              dq_oe <= 1'b1; we_n <= 1'b0; cnt <= ca_lo - 1; st <= S_WLOW;
             end
             U_ADDR_IMM: begin
               r_cle <= 1'b0; r_ale <= 1'b1; r_byte <= uop_rom(r_op, pc).arg;
-              dq_oe <= 1'b1; we_n <= 1'b0; cnt <= t_wp - 1; st <= S_WLOW;
+              dq_oe <= 1'b1; we_n <= 1'b0; cnt <= ca_lo - 1; st <= S_WLOW;
             end
             U_COL, U_ROW, U_ROW2: begin
               r_cle <= 1'b0; r_ale <= 1'b1;
               r_byte <= addr_byte(uop_rom(r_op, pc).kind, idx, r_col, r_row, r_row2);
-              dq_oe <= 1'b1; we_n <= 1'b0; cnt <= t_wp - 1; st <= S_WLOW;
+              dq_oe <= 1'b1; we_n <= 1'b0; cnt <= ca_lo - 1; st <= S_WLOW;
             end
             U_DIN: begin
               r_cle <= 1'b0; r_ale <= 1'b0;
@@ -314,7 +320,7 @@ module nand_seq #(
         end
 
         S_WLOW: if (cnt == 0) begin
-          we_n <= 1'b1; cnt <= t_wh - 1; st <= S_WHIGH;     // NAND latches on WE# rising
+          we_n <= 1'b1; cnt <= ((cur.kind == U_DIN) ? t_wh : ca_hi) - 1; st <= S_WHIGH;   // NAND latches on WE# rising
         end else cnt <= cnt - 1;
 
         S_WHIGH: if (cnt == 0) begin
@@ -324,7 +330,7 @@ module nand_seq #(
             if (cur.kind == U_DIN) st <= S_DIN_GET;
             else begin
               r_ale <= 1'b1; r_byte <= addr_byte(cur.kind, idx + 1, r_col, r_row, r_row2);
-              dq_oe <= 1'b1; we_n <= 1'b0; cnt <= t_wp - 1; st <= S_WLOW;
+              dq_oe <= 1'b1; we_n <= 1'b0; cnt <= ca_lo - 1; st <= S_WLOW;
             end
           end else begin
             idx <= '0; pc <= pc + 1; st <= S_FETCH;

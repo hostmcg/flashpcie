@@ -33,6 +33,7 @@ module lun_sched #(
   input  logic [7:0]        t_wp, t_wh, t_rp, t_reh, t_whr, t_wb,
   input  logic              ddr_en,       // page data in NV-DDR mode (see nand_seq)
   input  logic [7:0]        t_ddr,
+  input  logic [7:0]        t_cmd,        // NV-DDR command/address cycle time (see nand_seq)
   input  logic [4:0]        plane_shift,  // row bit selecting plane 1 (log2 pages per block)
   input  logic              ampi_en,      // NPL > 1: allow independent plane reads (else one request per die)
   input  logic [15:0]       t_poll,       // NPL > 1: cycles from issue to the first 78h poll (~tR); repeats every t_poll/8
@@ -115,7 +116,7 @@ module lun_sched #(
   logic        s_din_ready;
 
   nand_seq #(.NUM_CE(NUM_CE)) u_seq (
-    .clk, .rst_n, .t_wp, .t_wh, .t_rp, .t_reh, .t_whr, .t_wb, .ddr_en, .t_ddr,
+    .clk, .rst_n, .t_wp, .t_wh, .t_rp, .t_reh, .t_whr, .t_wb, .ddr_en, .t_ddr, .t_cmd,
     .op_valid(s_op_valid), .op_ready(s_op_ready), .op_code(s_op_code), .op_ce(s_op_ce),
     .op_col(16'd0), .op_row(s_row), .op_len(s_len), .op_plane_shift(plane_shift),
     .din_valid(wr_valid), .din_ready(s_din_ready), .din_data(wr_data),
