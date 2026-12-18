@@ -9,9 +9,9 @@ Cvin_in0 vin vin_in0_a 9e-06
 Rvin_in0 vin_in0_a vin_in0_b 0.0025
 Lvin_in0 vin_in0_b 0 3e-10
 * ---- r: P1V8 1.8 V from TPS62933
-Rr_c1 r_vr r_c1 0.002
+Rr_c1 r_vr r_c1 0.0001078
 Lr_c1 r_c1 r_pkg 4e-10
-Rr_c2 r_pkg r_c2 0.001
+Rr_c2 r_pkg r_c2 7.186e-05
 Lr_c2 r_c2 r_bga 1.5e-10
 Rr_c3 r_bga r_c3 0.0005
 Lr_c3 r_c3 r_ball 5e-11

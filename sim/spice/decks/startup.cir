@@ -134,10 +134,13 @@ Ls0_P1V0_vr1 s0_P1V0_vr1_b 0 2.5e-10
 Cs0_P1V0_pkg2 s0_P1V0_vr s0_P1V0_pkg2_a 0.0001122
 Rs0_P1V0_pkg2 s0_P1V0_pkg2_a s0_P1V0_pkg2_b 0.0005
 Ls0_P1V0_pkg2 s0_P1V0_pkg2_b 0 1.25e-10
-Cs0_P1V0_bga3 s0_P1V0_vr s0_P1V0_bga3_a 9e-06
-Rs0_P1V0_bga3 s0_P1V0_bga3_a s0_P1V0_bga3_b 0.001
-Ls0_P1V0_bga3 s0_P1V0_bga3_b 0 5e-11
-Xs0_P1V0 bus_0 s0_P1V0_vr s0_P1V0_ball en_G1_0 s0_P1V0_pg BUCK params: vset=1.0 tss=0.001 kp=286.26 ki=2.2483e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
+Cs0_P1V0_bga3 s0_P1V0_vr s0_P1V0_bga3_a 3.995e-05
+Rs0_P1V0_bga3 s0_P1V0_bga3_a s0_P1V0_bga3_b 0.0006
+Ls0_P1V0_bga3 s0_P1V0_bga3_b 0 5.5e-11
+Cs0_P1V0_bga4 s0_P1V0_vr s0_P1V0_bga4_a 9e-06
+Rs0_P1V0_bga4 s0_P1V0_bga4_a s0_P1V0_bga4_b 0.001
+Ls0_P1V0_bga4 s0_P1V0_bga4_b 0 5e-11
+Xs0_P1V0 bus_0 s0_P1V0_vr s0_P1V0_ball en_G1_0 s0_P1V0_pg BUCK params: vset=1.0 tss=0.001 kp=298.81 ki=2.3469e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
 Rld_s0_P1V0 s0_P1V0_ball 0 0.5
 Ballpg_G2A_0 allpg_G2A_0 0 V = V(s0_VCCL_pg)*V(s0_P1V0_pg)
 Cd_G2A_0 d_G2A_0 0 1
@@ -189,10 +192,13 @@ Ls0_P1V2_vr1 s0_P1V2_vr1_b 0 5e-10
 Cs0_P1V2_pkg2 s0_P1V2_vr s0_P1V2_pkg2_a 0.000187
 Rs0_P1V2_pkg2 s0_P1V2_pkg2_a s0_P1V2_pkg2_b 0.0003
 Ls0_P1V2_pkg2 s0_P1V2_pkg2_b 0 7.5e-11
-Cs0_P1V2_bga3 s0_P1V2_vr s0_P1V2_bga3_a 2.7e-05
-Rs0_P1V2_bga3 s0_P1V2_bga3_a s0_P1V2_bga3_b 0.0003333
-Ls0_P1V2_bga3 s0_P1V2_bga3_b 0 1.667e-11
-Xs0_P1V2 bus_0 s0_P1V2_vr s0_P1V2_ball en_G2B_0 s0_P1V2_pg BUCK params: vset=1.2 tss=0.001 kp=265.15 ki=2.0825e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
+Cs0_P1V2_bga3 s0_P1V2_vr s0_P1V2_bga3_a 3.995e-05
+Rs0_P1V2_bga3 s0_P1V2_bga3_a s0_P1V2_bga3_b 0.0006
+Ls0_P1V2_bga3 s0_P1V2_bga3_b 0 5.5e-11
+Cs0_P1V2_bga4 s0_P1V2_vr s0_P1V2_bga4_a 2.7e-05
+Rs0_P1V2_bga4 s0_P1V2_bga4_a s0_P1V2_bga4_b 0.0003333
+Ls0_P1V2_bga4 s0_P1V2_bga4_b 0 1.667e-11
+Xs0_P1V2 bus_0 s0_P1V2_vr s0_P1V2_ball en_G2B_0 s0_P1V2_pg BUCK params: vset=1.2 tss=0.001 kp=277.7 ki=2.1811e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
 Rld_s0_P1V2 s0_P1V2_ball 0 0.4
 * ---- s0_P1V1: P1V1 1.1 V from LTM4686
 Rs0_P1V1_c1 s0_P1V1_vr s0_P1V1_ball 1e-4
@@ -268,10 +274,13 @@ Ls1_P1V0_vr1 s1_P1V0_vr1_b 0 2.5e-10
 Cs1_P1V0_pkg2 s1_P1V0_vr s1_P1V0_pkg2_a 0.0001122
 Rs1_P1V0_pkg2 s1_P1V0_pkg2_a s1_P1V0_pkg2_b 0.0005
 Ls1_P1V0_pkg2 s1_P1V0_pkg2_b 0 1.25e-10
-Cs1_P1V0_bga3 s1_P1V0_vr s1_P1V0_bga3_a 9e-06
-Rs1_P1V0_bga3 s1_P1V0_bga3_a s1_P1V0_bga3_b 0.001
-Ls1_P1V0_bga3 s1_P1V0_bga3_b 0 5e-11
-Xs1_P1V0 bus_1 s1_P1V0_vr s1_P1V0_ball en_G1_1 s1_P1V0_pg BUCK params: vset=1.0 tss=0.001 kp=286.26 ki=2.2483e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
+Cs1_P1V0_bga3 s1_P1V0_vr s1_P1V0_bga3_a 3.995e-05
+Rs1_P1V0_bga3 s1_P1V0_bga3_a s1_P1V0_bga3_b 0.0006
+Ls1_P1V0_bga3 s1_P1V0_bga3_b 0 5.5e-11
+Cs1_P1V0_bga4 s1_P1V0_vr s1_P1V0_bga4_a 9e-06
+Rs1_P1V0_bga4 s1_P1V0_bga4_a s1_P1V0_bga4_b 0.001
+Ls1_P1V0_bga4 s1_P1V0_bga4_b 0 5e-11
+Xs1_P1V0 bus_1 s1_P1V0_vr s1_P1V0_ball en_G1_1 s1_P1V0_pg BUCK params: vset=1.0 tss=0.001 kp=298.81 ki=2.3469e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
 Rld_s1_P1V0 s1_P1V0_ball 0 0.5
 Ballpg_G2A_1 allpg_G2A_1 0 V = V(s1_VCCL_pg)*V(s1_P1V0_pg)
 Cd_G2A_1 d_G2A_1 0 1
@@ -323,10 +332,13 @@ Ls1_P1V2_vr1 s1_P1V2_vr1_b 0 5e-10
 Cs1_P1V2_pkg2 s1_P1V2_vr s1_P1V2_pkg2_a 0.000187
 Rs1_P1V2_pkg2 s1_P1V2_pkg2_a s1_P1V2_pkg2_b 0.0003
 Ls1_P1V2_pkg2 s1_P1V2_pkg2_b 0 7.5e-11
-Cs1_P1V2_bga3 s1_P1V2_vr s1_P1V2_bga3_a 2.7e-05
-Rs1_P1V2_bga3 s1_P1V2_bga3_a s1_P1V2_bga3_b 0.0003333
-Ls1_P1V2_bga3 s1_P1V2_bga3_b 0 1.667e-11
-Xs1_P1V2 bus_1 s1_P1V2_vr s1_P1V2_ball en_G2B_1 s1_P1V2_pg BUCK params: vset=1.2 tss=0.001 kp=265.15 ki=2.0825e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
+Cs1_P1V2_bga3 s1_P1V2_vr s1_P1V2_bga3_a 3.995e-05
+Rs1_P1V2_bga3 s1_P1V2_bga3_a s1_P1V2_bga3_b 0.0006
+Ls1_P1V2_bga3 s1_P1V2_bga3_b 0 5.5e-11
+Cs1_P1V2_bga4 s1_P1V2_vr s1_P1V2_bga4_a 2.7e-05
+Rs1_P1V2_bga4 s1_P1V2_bga4_a s1_P1V2_bga4_b 0.0003333
+Ls1_P1V2_bga4 s1_P1V2_bga4_b 0 1.667e-11
+Xs1_P1V2 bus_1 s1_P1V2_vr s1_P1V2_ball en_G2B_1 s1_P1V2_pg BUCK params: vset=1.2 tss=0.001 kp=277.7 ki=2.1811e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
 Rld_s1_P1V2 s1_P1V2_ball 0 0.4
 * ---- s1_P1V1: P1V1 1.1 V from LTM4686
 Rs1_P1V1_c1 s1_P1V1_vr s1_P1V1_ball 1e-4
@@ -402,10 +414,13 @@ Ls2_P1V0_vr1 s2_P1V0_vr1_b 0 2.5e-10
 Cs2_P1V0_pkg2 s2_P1V0_vr s2_P1V0_pkg2_a 0.0001122
 Rs2_P1V0_pkg2 s2_P1V0_pkg2_a s2_P1V0_pkg2_b 0.0005
 Ls2_P1V0_pkg2 s2_P1V0_pkg2_b 0 1.25e-10
-Cs2_P1V0_bga3 s2_P1V0_vr s2_P1V0_bga3_a 9e-06
-Rs2_P1V0_bga3 s2_P1V0_bga3_a s2_P1V0_bga3_b 0.001
-Ls2_P1V0_bga3 s2_P1V0_bga3_b 0 5e-11
-Xs2_P1V0 bus_2 s2_P1V0_vr s2_P1V0_ball en_G1_2 s2_P1V0_pg BUCK params: vset=1.0 tss=0.001 kp=286.26 ki=2.2483e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
+Cs2_P1V0_bga3 s2_P1V0_vr s2_P1V0_bga3_a 3.995e-05
+Rs2_P1V0_bga3 s2_P1V0_bga3_a s2_P1V0_bga3_b 0.0006
+Ls2_P1V0_bga3 s2_P1V0_bga3_b 0 5.5e-11
+Cs2_P1V0_bga4 s2_P1V0_vr s2_P1V0_bga4_a 9e-06
+Rs2_P1V0_bga4 s2_P1V0_bga4_a s2_P1V0_bga4_b 0.001
+Ls2_P1V0_bga4 s2_P1V0_bga4_b 0 5e-11
+Xs2_P1V0 bus_2 s2_P1V0_vr s2_P1V0_ball en_G1_2 s2_P1V0_pg BUCK params: vset=1.0 tss=0.001 kp=298.81 ki=2.3469e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
 Rld_s2_P1V0 s2_P1V0_ball 0 0.5
 Ballpg_G2A_2 allpg_G2A_2 0 V = V(s2_VCCL_pg)*V(s2_P1V0_pg)
 Cd_G2A_2 d_G2A_2 0 1
@@ -457,10 +472,13 @@ Ls2_P1V2_vr1 s2_P1V2_vr1_b 0 5e-10
 Cs2_P1V2_pkg2 s2_P1V2_vr s2_P1V2_pkg2_a 0.000187
 Rs2_P1V2_pkg2 s2_P1V2_pkg2_a s2_P1V2_pkg2_b 0.0003
 Ls2_P1V2_pkg2 s2_P1V2_pkg2_b 0 7.5e-11
-Cs2_P1V2_bga3 s2_P1V2_vr s2_P1V2_bga3_a 2.7e-05
-Rs2_P1V2_bga3 s2_P1V2_bga3_a s2_P1V2_bga3_b 0.0003333
-Ls2_P1V2_bga3 s2_P1V2_bga3_b 0 1.667e-11
-Xs2_P1V2 bus_2 s2_P1V2_vr s2_P1V2_ball en_G2B_2 s2_P1V2_pg BUCK params: vset=1.2 tss=0.001 kp=265.15 ki=2.0825e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
+Cs2_P1V2_bga3 s2_P1V2_vr s2_P1V2_bga3_a 3.995e-05
+Rs2_P1V2_bga3 s2_P1V2_bga3_a s2_P1V2_bga3_b 0.0006
+Ls2_P1V2_bga3 s2_P1V2_bga3_b 0 5.5e-11
+Cs2_P1V2_bga4 s2_P1V2_vr s2_P1V2_bga4_a 2.7e-05
+Rs2_P1V2_bga4 s2_P1V2_bga4_a s2_P1V2_bga4_b 0.0003333
+Ls2_P1V2_bga4 s2_P1V2_bga4_b 0 1.667e-11
+Xs2_P1V2 bus_2 s2_P1V2_vr s2_P1V2_ball en_G2B_2 s2_P1V2_pg BUCK params: vset=1.2 tss=0.001 kp=277.7 ki=2.1811e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
 Rld_s2_P1V2 s2_P1V2_ball 0 0.4
 * ---- s2_P1V1: P1V1 1.1 V from LTM4686
 Rs2_P1V1_c1 s2_P1V1_vr s2_P1V1_ball 1e-4
@@ -536,10 +554,13 @@ Ls3_P1V0_vr1 s3_P1V0_vr1_b 0 2.5e-10
 Cs3_P1V0_pkg2 s3_P1V0_vr s3_P1V0_pkg2_a 0.0001122
 Rs3_P1V0_pkg2 s3_P1V0_pkg2_a s3_P1V0_pkg2_b 0.0005
 Ls3_P1V0_pkg2 s3_P1V0_pkg2_b 0 1.25e-10
-Cs3_P1V0_bga3 s3_P1V0_vr s3_P1V0_bga3_a 9e-06
-Rs3_P1V0_bga3 s3_P1V0_bga3_a s3_P1V0_bga3_b 0.001
-Ls3_P1V0_bga3 s3_P1V0_bga3_b 0 5e-11
-Xs3_P1V0 bus_3 s3_P1V0_vr s3_P1V0_ball en_G1_3 s3_P1V0_pg BUCK params: vset=1.0 tss=0.001 kp=286.26 ki=2.2483e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
+Cs3_P1V0_bga3 s3_P1V0_vr s3_P1V0_bga3_a 3.995e-05
+Rs3_P1V0_bga3 s3_P1V0_bga3_a s3_P1V0_bga3_b 0.0006
+Ls3_P1V0_bga3 s3_P1V0_bga3_b 0 5.5e-11
+Cs3_P1V0_bga4 s3_P1V0_vr s3_P1V0_bga4_a 9e-06
+Rs3_P1V0_bga4 s3_P1V0_bga4_a s3_P1V0_bga4_b 0.001
+Ls3_P1V0_bga4 s3_P1V0_bga4_b 0 5e-11
+Xs3_P1V0 bus_3 s3_P1V0_vr s3_P1V0_ball en_G1_3 s3_P1V0_pg BUCK params: vset=1.0 tss=0.001 kp=298.81 ki=2.3469e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
 Rld_s3_P1V0 s3_P1V0_ball 0 0.5
 Ballpg_G2A_3 allpg_G2A_3 0 V = V(s3_VCCL_pg)*V(s3_P1V0_pg)
 Cd_G2A_3 d_G2A_3 0 1
@@ -591,10 +612,13 @@ Ls3_P1V2_vr1 s3_P1V2_vr1_b 0 5e-10
 Cs3_P1V2_pkg2 s3_P1V2_vr s3_P1V2_pkg2_a 0.000187
 Rs3_P1V2_pkg2 s3_P1V2_pkg2_a s3_P1V2_pkg2_b 0.0003
 Ls3_P1V2_pkg2 s3_P1V2_pkg2_b 0 7.5e-11
-Cs3_P1V2_bga3 s3_P1V2_vr s3_P1V2_bga3_a 2.7e-05
-Rs3_P1V2_bga3 s3_P1V2_bga3_a s3_P1V2_bga3_b 0.0003333
-Ls3_P1V2_bga3 s3_P1V2_bga3_b 0 1.667e-11
-Xs3_P1V2 bus_3 s3_P1V2_vr s3_P1V2_ball en_G2B_3 s3_P1V2_pg BUCK params: vset=1.2 tss=0.001 kp=265.15 ki=2.0825e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
+Cs3_P1V2_bga3 s3_P1V2_vr s3_P1V2_bga3_a 3.995e-05
+Rs3_P1V2_bga3 s3_P1V2_bga3_a s3_P1V2_bga3_b 0.0006
+Ls3_P1V2_bga3 s3_P1V2_bga3_b 0 5.5e-11
+Cs3_P1V2_bga4 s3_P1V2_vr s3_P1V2_bga4_a 2.7e-05
+Rs3_P1V2_bga4 s3_P1V2_bga4_a s3_P1V2_bga4_b 0.0003333
+Ls3_P1V2_bga4 s3_P1V2_bga4_b 0 1.667e-11
+Xs3_P1V2 bus_3 s3_P1V2_vr s3_P1V2_ball en_G2B_3 s3_P1V2_pg BUCK params: vset=1.2 tss=0.001 kp=277.7 ki=2.1811e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
 Rld_s3_P1V2 s3_P1V2_ball 0 0.4
 * ---- s3_P1V1: P1V1 1.1 V from LTM4686
 Rs3_P1V1_c1 s3_P1V1_vr s3_P1V1_ball 1e-4

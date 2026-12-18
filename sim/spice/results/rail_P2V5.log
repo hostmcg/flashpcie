@@ -30,9 +30,9 @@ vin_in0_a                                    0
 vin_in0_b                                    0
 vin_in1_a                                    0
 vin_in1_b                                    0
-r_vr                                    2.5125
-r_c1                                   2.50625
-r_pkg                                  2.50625
+r_vr                                    2.5034
+r_c1                                   2.50211
+r_pkg                                  2.50211
 r_c2                                   2.50125
 r_bga                                  2.50125
 r_c3                                       2.5
@@ -50,9 +50,9 @@ xr.ti                                0.0562689
 xr.enok                                      1
 xr.ss                                        5
 xr.err                             4.34375e-15
-xr.int                                 2.50251
-xr.ic                                  2.50251
-xr.il                                  2.50251
+xr.int                                  2.5025
+xr.ic                                   2.5025
+xr.il                                   2.5025
 r_pg                                         1
 b.xr.bpg#branch                              0
 b.xr.bic#branch                              0
@@ -69,8 +69,8 @@ lr_c1#branch                               2.5
 lvin_in1#branch                              0
 lvin_in0#branch                              0
 ven#branch                                   0
-vin#branch                           -0.616488
+vin#branch                           -0.614254
 
- Reference value :  3.30497e-04 Reference value :  6.49263e-04
-No. of Data Rows : 35058
+ Reference value :  2.64147e-04 Reference value :  4.74995e-04
+No. of Data Rows : 35066
 ngspice-42 done

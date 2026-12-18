@@ -30,9 +30,9 @@ vin_in0_a                                    0
 vin_in0_b                                    0
 vin_in1_a                                    0
 vin_in1_b                                    0
-r_vr                                   1.00435
-r_c1                                    1.0021
-r_pkg                                   1.0021
+r_vr                                   1.00101
+r_c1                                   1.00076
+r_pkg                                  1.00076
 r_c2                                    1.0006
 r_bga                                   1.0006
 r_c3                                         1
@@ -45,11 +45,13 @@ r_pkg2_a                                     0
 r_pkg2_b                                     0
 r_bga3_a                                     0
 r_bga3_b                                     0
+r_bga4_a                                     0
+r_bga4_b                                     0
 xr.vok                                       1
 xr.ti                                0.0562689
 xr.enok                                      1
 xr.ss                                        2
-xr.err                              1.9984e-15
+xr.err                             1.88738e-15
 xr.int                                   1.501
 xr.ic                                    1.501
 xr.il                                    1.501
@@ -59,6 +61,7 @@ b.xr.bic#branch                              0
 b.xr.berr#branch                             0
 b.xr.benok#branch                            0
 b.xr.bvok#branch                             0
+lr_bga4#branch                               0
 lr_bga3#branch                               0
 lr_pkg2#branch                               0
 lr_vr1#branch                                0
@@ -69,8 +72,8 @@ lr_c1#branch                               1.5
 lvin_in1#branch                              0
 lvin_in0#branch                              0
 ven#branch                                   0
-vin#branch                           -0.147801
+vin#branch                           -0.147309
 
- Reference value :  3.45818e-04 Reference value :  6.96573e-04
-No. of Data Rows : 35104
+ Reference value :  2.85110e-04 Reference value :  5.65031e-04
+No. of Data Rows : 35131
 ngspice-42 done

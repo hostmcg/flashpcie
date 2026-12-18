@@ -83,3 +83,9 @@ Every feature is gated three ways: build (`FEAT_PRESENT`), SKU (`feat_allow`) an
 
 ## Performance model
 `python3 sim/perf/perf_model.py` gives per-stage read, write and IOPS with the binding limit; the write-up is in `docs/specs/P2-performance-model.md`. NAND tR and program-rate values are placeholders until the datasheet arrives. Rerun the model when they change.
+
+## Rev B PCBA (2026-12-18, S13)
+- Placement rev B in hw/kicad/placement.py (rev A kept). Board: `cd hw/kicad && python3 placement.py && python3 make_board.py`
+  (14 layers JLC141611-2313A, pours from pours.py, rules from gen_rules.py). Routing on hold until ball maps arrive.
+- Thermal: `sim/thermal/run.sh`. IR drop: `python3 sim/pdn/ir_drop.py` (tree.py reads its result for SPICE).
+- Routing gate once routed: `python3 hw/kicad/check_routing.py`.

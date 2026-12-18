@@ -4941,8 +4941,8 @@
     "30": "VR40_VSEL",
     "31": "VR40_ADRSEL",
     "32": "VR40_MSEL1",
-    "38": "NC_VR40_SYNC",
-    "35": "NC_VR40_VSHARE",
+    "38": "VR40_SYNC",
+    "35": "VR40_VSHARE",
     "8": "VR40_SW",
     "7": "VR40_BOOT",
     "33": "P0V8_SW_SNS",
@@ -4951,8 +4951,8 @@
     "2": "PMBUS_DAT",
     "3": "PMBUS_CLK",
     "6": "PMBUS_ALERT_N",
-    "39": "NC_VR40_BCXC",
-    "40": "NC_VR40_BCXD",
+    "39": "VR40_BCX_CLK",
+    "40": "VR40_BCX_DAT",
     "5": "GND",
     "37": "GND",
     "9": "GND",
@@ -5044,6 +5044,128 @@
    "sheet": "04_switch",
    "conn": {
     "1": "VR40_ADRSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "VR42",
+   "sym": "TPS546D24A",
+   "value": "TPS546D24A",
+   "sheet": "04_switch",
+   "conn": {
+    "21": "P12V_SLOT",
+    "26": "P12V_SLOT",
+    "27": "EN_P0V8_SW",
+    "28": "VR42_VDD5",
+    "4": "VR42_BP1V5",
+    "29": "VR42_MSEL2",
+    "30": "VR42_VSEL",
+    "31": "VR42_ADRSEL",
+    "32": "VR42_MSEL1",
+    "38": "VR40_SYNC",
+    "35": "VR40_VSHARE",
+    "8": "VR42_SW",
+    "7": "VR42_BOOT",
+    "33": "P0V8_SW_SNS",
+    "34": "VR42_BP1V5",
+    "1": "PG_P0V8_SW",
+    "2": "PMBUS_DAT",
+    "3": "PMBUS_CLK",
+    "6": "PMBUS_ALERT_N",
+    "39": "VR40_BCX_CLK",
+    "40": "VR40_BCX_DAT",
+    "5": "GND",
+    "37": "GND",
+    "9": "GND",
+    "36": "NC_VR42"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L42",
+   "sym": "L",
+   "value": "0.22uH",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR42_SW",
+    "2": "P0V8_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C49",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR42_BOOT",
+    "2": "VR42_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C50",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR42_VDD5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C51",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR42_BP1V5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R53",
+   "sym": "R",
+   "value": "MSEL1: 650 kHz, stack 2",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR42_MSEL1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R54",
+   "sym": "R",
+   "value": "MSEL2: 1 ms",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR42_MSEL2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R55",
+   "sym": "R",
+   "value": "VSEL: 0.8 V",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR42_VSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R56",
+   "sym": "R",
+   "value": "ADR 0x21",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR42_ADRSEL",
     "2": "GND"
    },
    "fields": {}
@@ -5153,7 +5275,7 @@
    "fields": {}
   },
   {
-   "ref": "R53",
+   "ref": "R57",
    "sym": "R",
    "value": "100k",
    "sheet": "04_switch",
@@ -5164,7 +5286,7 @@
    "fields": {}
   },
   {
-   "ref": "R54",
+   "ref": "R58",
    "sym": "R",
    "value": "49.9k",
    "sheet": "04_switch",
@@ -5175,7 +5297,7 @@
    "fields": {}
   },
   {
-   "ref": "C49",
+   "ref": "C52",
    "sym": "C",
    "value": "100nF",
    "sheet": "04_switch",
@@ -5186,7 +5308,7 @@
    "fields": {}
   },
   {
-   "ref": "C50",
+   "ref": "C53",
    "sym": "C",
    "value": "22nF",
    "sheet": "04_switch",
@@ -5197,7 +5319,7 @@
    "fields": {}
   },
   {
-   "ref": "R55",
+   "ref": "R59",
    "sym": "R",
    "value": "33k",
    "sheet": "04_switch",
@@ -5283,7 +5405,7 @@
    "fields": {}
   },
   {
-   "ref": "C51",
+   "ref": "C54",
    "sym": "C",
    "value": "100nF",
    "sheet": "10_slice0",
@@ -5294,7 +5416,7 @@
    "fields": {}
   },
   {
-   "ref": "C52",
+   "ref": "C55",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "10_slice0",
@@ -5305,7 +5427,7 @@
    "fields": {}
   },
   {
-   "ref": "C53",
+   "ref": "C56",
    "sym": "C",
    "value": "1uF",
    "sheet": "10_slice0",
@@ -5316,7 +5438,7 @@
    "fields": {}
   },
   {
-   "ref": "R56",
+   "ref": "R60",
    "sym": "R",
    "value": "MSEL1: 650 kHz",
    "sheet": "10_slice0",
@@ -5327,7 +5449,7 @@
    "fields": {}
   },
   {
-   "ref": "R57",
+   "ref": "R61",
    "sym": "R",
    "value": "MSEL2: 1 ms",
    "sheet": "10_slice0",
@@ -5338,7 +5460,7 @@
    "fields": {}
   },
   {
-   "ref": "R58",
+   "ref": "R62",
    "sym": "R",
    "value": "VSEL: 0.8 V (SmartVID)",
    "sheet": "10_slice0",
@@ -5349,7 +5471,7 @@
    "fields": {}
   },
   {
-   "ref": "R59",
+   "ref": "R63",
    "sym": "R",
    "value": "ADR 0x40",
    "sheet": "10_slice0",
@@ -5435,7 +5557,7 @@
    }
   },
   {
-   "ref": "C54",
+   "ref": "C57",
    "sym": "C",
    "value": "6x 22uF 25V + 100uF 16V polymer",
    "sheet": "10_slice0",
@@ -5480,7 +5602,7 @@
    "fields": {}
   },
   {
-   "ref": "R60",
+   "ref": "R64",
    "sym": "R",
    "value": "addr 0x50",
    "sheet": "10_slice0",
@@ -5491,7 +5613,7 @@
    "fields": {}
   },
   {
-   "ref": "R61",
+   "ref": "R65",
    "sym": "R",
    "value": "2.5 V",
    "sheet": "10_slice0",
@@ -5502,7 +5624,7 @@
    "fields": {}
   },
   {
-   "ref": "R62",
+   "ref": "R66",
    "sym": "R",
    "value": "1.2 V",
    "sheet": "10_slice0",
@@ -5513,7 +5635,7 @@
    "fields": {}
   },
   {
-   "ref": "R63",
+   "ref": "R67",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "10_slice0",
@@ -5524,7 +5646,7 @@
    "fields": {}
   },
   {
-   "ref": "C55",
+   "ref": "C58",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "10_slice0",
@@ -5535,7 +5657,7 @@
    "fields": {}
   },
   {
-   "ref": "C56",
+   "ref": "C59",
    "sym": "C",
    "value": "4x 22uF 25V + 47uF polymer",
    "sheet": "10_slice0",
@@ -5546,7 +5668,7 @@
    "fields": {}
   },
   {
-   "ref": "R64",
+   "ref": "R68",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "10_slice0",
@@ -5617,7 +5739,7 @@
    }
   },
   {
-   "ref": "R65",
+   "ref": "R69",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "10_slice0",
@@ -5675,6 +5797,21 @@
   {
    "ref": "CB23",
    "sym": "CBANK",
+   "value": "10x 4.7uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V2_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V2_S0"
+   }
+  },
+  {
+   "ref": "CB24",
+   "sym": "CBANK",
    "value": "30x 1uF",
    "sheet": "10_slice0",
    "conn": {
@@ -5722,7 +5859,7 @@
    "fields": {}
   },
   {
-   "ref": "R66",
+   "ref": "R70",
    "sym": "R",
    "value": "addr 0x50",
    "sheet": "10_slice0",
@@ -5733,7 +5870,7 @@
    "fields": {}
   },
   {
-   "ref": "R67",
+   "ref": "R71",
    "sym": "R",
    "value": "1.1 V",
    "sheet": "10_slice0",
@@ -5744,7 +5881,7 @@
    "fields": {}
   },
   {
-   "ref": "R68",
+   "ref": "R72",
    "sym": "R",
    "value": "1.0 V",
    "sheet": "10_slice0",
@@ -5755,7 +5892,7 @@
    "fields": {}
   },
   {
-   "ref": "R69",
+   "ref": "R73",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "10_slice0",
@@ -5766,7 +5903,7 @@
    "fields": {}
   },
   {
-   "ref": "C57",
+   "ref": "C60",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "10_slice0",
@@ -5777,7 +5914,7 @@
    "fields": {}
   },
   {
-   "ref": "C58",
+   "ref": "C61",
    "sym": "C",
    "value": "4x 22uF 25V + 47uF polymer",
    "sheet": "10_slice0",
@@ -5788,7 +5925,7 @@
    "fields": {}
   },
   {
-   "ref": "R70",
+   "ref": "R74",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "10_slice0",
@@ -5799,7 +5936,7 @@
    "fields": {}
   },
   {
-   "ref": "CB24",
+   "ref": "CB25",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "10_slice0",
@@ -5814,7 +5951,7 @@
    }
   },
   {
-   "ref": "CB25",
+   "ref": "CB26",
    "sym": "CBANK",
    "value": "2x 100uF",
    "sheet": "10_slice0",
@@ -5829,7 +5966,7 @@
    }
   },
   {
-   "ref": "CB26",
+   "ref": "CB27",
    "sym": "CBANK",
    "value": "10x 22uF",
    "sheet": "10_slice0",
@@ -5844,7 +5981,7 @@
    }
   },
   {
-   "ref": "CB27",
+   "ref": "CB28",
    "sym": "CBANK",
    "value": "20x 4.7uF",
    "sheet": "10_slice0",
@@ -5859,7 +5996,7 @@
    }
   },
   {
-   "ref": "CB28",
+   "ref": "CB29",
    "sym": "CBANK",
    "value": "25x 1uF",
    "sheet": "10_slice0",
@@ -5874,7 +6011,7 @@
    }
   },
   {
-   "ref": "R71",
+   "ref": "R75",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "10_slice0",
@@ -5885,7 +6022,7 @@
    "fields": {}
   },
   {
-   "ref": "CB29",
+   "ref": "CB30",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "10_slice0",
@@ -5900,7 +6037,7 @@
    }
   },
   {
-   "ref": "CB30",
+   "ref": "CB31",
    "sym": "CBANK",
    "value": "4x 100uF",
    "sheet": "10_slice0",
@@ -5915,7 +6052,7 @@
    }
   },
   {
-   "ref": "CB31",
+   "ref": "CB32",
    "sym": "CBANK",
    "value": "6x 22uF",
    "sheet": "10_slice0",
@@ -5930,7 +6067,22 @@
    }
   },
   {
-   "ref": "CB32",
+   "ref": "CB33",
+   "sym": "CBANK",
+   "value": "10x 4.7uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V0_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V0_S0"
+   }
+  },
+  {
+   "ref": "CB34",
    "sym": "CBANK",
    "value": "10x 1uF",
    "sheet": "10_slice0",
@@ -5974,7 +6126,7 @@
    "fields": {}
   },
   {
-   "ref": "R72",
+   "ref": "R76",
    "sym": "R",
    "value": "100k",
    "sheet": "10_slice0",
@@ -5985,7 +6137,7 @@
    "fields": {}
   },
   {
-   "ref": "R73",
+   "ref": "R77",
    "sym": "R",
    "value": "49.9k",
    "sheet": "10_slice0",
@@ -5996,7 +6148,7 @@
    "fields": {}
   },
   {
-   "ref": "C59",
+   "ref": "C62",
    "sym": "C",
    "value": "100nF",
    "sheet": "10_slice0",
@@ -6007,7 +6159,7 @@
    "fields": {}
   },
   {
-   "ref": "C60",
+   "ref": "C63",
    "sym": "C",
    "value": "22nF",
    "sheet": "10_slice0",
@@ -6018,7 +6170,7 @@
    "fields": {}
   },
   {
-   "ref": "R74",
+   "ref": "R78",
    "sym": "R",
    "value": "33k",
    "sheet": "10_slice0",
@@ -6029,7 +6181,7 @@
    "fields": {}
   },
   {
-   "ref": "CB33",
+   "ref": "CB35",
    "sym": "CBANK",
    "value": "2x 47uF",
    "sheet": "10_slice0",
@@ -6044,7 +6196,7 @@
    }
   },
   {
-   "ref": "CB34",
+   "ref": "CB36",
    "sym": "CBANK",
    "value": "6x 22uF",
    "sheet": "10_slice0",
@@ -6059,7 +6211,7 @@
    }
   },
   {
-   "ref": "CB35",
+   "ref": "CB37",
    "sym": "CBANK",
    "value": "12x 1uF",
    "sheet": "10_slice0",
@@ -6141,7 +6293,7 @@
    "fields": {}
   },
   {
-   "ref": "R75",
+   "ref": "R79",
    "sym": "R",
    "value": "2.2k",
    "sheet": "10_slice0",
@@ -6152,7 +6304,7 @@
    "fields": {}
   },
   {
-   "ref": "R76",
+   "ref": "R80",
    "sym": "R",
    "value": "2.2k",
    "sheet": "10_slice0",
@@ -6163,7 +6315,7 @@
    "fields": {}
   },
   {
-   "ref": "R77",
+   "ref": "R81",
    "sym": "R",
    "value": "10k",
    "sheet": "10_slice0",
@@ -6189,7 +6341,7 @@
    "fields": {}
   },
   {
-   "ref": "R78",
+   "ref": "R82",
    "sym": "R",
    "value": "240 1%",
    "sheet": "10_slice0",
@@ -6215,7 +6367,7 @@
    "fields": {}
   },
   {
-   "ref": "R79",
+   "ref": "R83",
    "sym": "R",
    "value": "240 1%",
    "sheet": "10_slice0",
@@ -6241,7 +6393,7 @@
    "fields": {}
   },
   {
-   "ref": "R80",
+   "ref": "R84",
    "sym": "R",
    "value": "240 1%",
    "sheet": "10_slice0",
@@ -6267,7 +6419,7 @@
    "fields": {}
   },
   {
-   "ref": "R81",
+   "ref": "R85",
    "sym": "R",
    "value": "240 1%",
    "sheet": "10_slice0",
@@ -6293,7 +6445,7 @@
    "fields": {}
   },
   {
-   "ref": "R82",
+   "ref": "R86",
    "sym": "R",
    "value": "240 1%",
    "sheet": "10_slice0",
@@ -6322,7 +6474,7 @@
    "fields": {}
   },
   {
-   "ref": "R83",
+   "ref": "R87",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6351,7 +6503,7 @@
    "fields": {}
   },
   {
-   "ref": "R84",
+   "ref": "R88",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6380,7 +6532,7 @@
    "fields": {}
   },
   {
-   "ref": "R85",
+   "ref": "R89",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6409,7 +6561,7 @@
    "fields": {}
   },
   {
-   "ref": "R86",
+   "ref": "R90",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6438,7 +6590,7 @@
    "fields": {}
   },
   {
-   "ref": "R87",
+   "ref": "R91",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6467,7 +6619,7 @@
    "fields": {}
   },
   {
-   "ref": "R88",
+   "ref": "R92",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6478,7 +6630,7 @@
    "fields": {}
   },
   {
-   "ref": "R89",
+   "ref": "R93",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "10_slice0",
@@ -6489,7 +6641,7 @@
    "fields": {}
   },
   {
-   "ref": "R90",
+   "ref": "R94",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "10_slice0",
@@ -6598,7 +6750,7 @@
    "fields": {}
   },
   {
-   "ref": "C61",
+   "ref": "C64",
    "sym": "C",
    "value": "100nF",
    "sheet": "11_slice1",
@@ -6609,7 +6761,7 @@
    "fields": {}
   },
   {
-   "ref": "C62",
+   "ref": "C65",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "11_slice1",
@@ -6620,7 +6772,7 @@
    "fields": {}
   },
   {
-   "ref": "C63",
+   "ref": "C66",
    "sym": "C",
    "value": "1uF",
    "sheet": "11_slice1",
@@ -6631,7 +6783,7 @@
    "fields": {}
   },
   {
-   "ref": "R91",
+   "ref": "R95",
    "sym": "R",
    "value": "MSEL1: 650 kHz",
    "sheet": "11_slice1",
@@ -6642,7 +6794,7 @@
    "fields": {}
   },
   {
-   "ref": "R92",
+   "ref": "R96",
    "sym": "R",
    "value": "MSEL2: 1 ms",
    "sheet": "11_slice1",
@@ -6653,7 +6805,7 @@
    "fields": {}
   },
   {
-   "ref": "R93",
+   "ref": "R97",
    "sym": "R",
    "value": "VSEL: 0.8 V (SmartVID)",
    "sheet": "11_slice1",
@@ -6664,7 +6816,7 @@
    "fields": {}
   },
   {
-   "ref": "R94",
+   "ref": "R98",
    "sym": "R",
    "value": "ADR 0x41",
    "sheet": "11_slice1",
@@ -6675,7 +6827,7 @@
    "fields": {}
   },
   {
-   "ref": "CB36",
+   "ref": "CB38",
    "sym": "CBANK",
    "value": "4x 470uF",
    "sheet": "11_slice1",
@@ -6690,7 +6842,7 @@
    }
   },
   {
-   "ref": "CB37",
+   "ref": "CB39",
    "sym": "CBANK",
    "value": "8x 100uF",
    "sheet": "11_slice1",
@@ -6705,7 +6857,7 @@
    }
   },
   {
-   "ref": "CB38",
+   "ref": "CB40",
    "sym": "CBANK",
    "value": "24x 22uF",
    "sheet": "11_slice1",
@@ -6720,7 +6872,7 @@
    }
   },
   {
-   "ref": "CB39",
+   "ref": "CB41",
    "sym": "CBANK",
    "value": "40x 4.7uF",
    "sheet": "11_slice1",
@@ -6735,7 +6887,7 @@
    }
   },
   {
-   "ref": "CB40",
+   "ref": "CB42",
    "sym": "CBANK",
    "value": "60x 1uF",
    "sheet": "11_slice1",
@@ -6750,7 +6902,7 @@
    }
   },
   {
-   "ref": "C64",
+   "ref": "C67",
    "sym": "C",
    "value": "6x 22uF 25V + 100uF 16V polymer",
    "sheet": "11_slice1",
@@ -6795,7 +6947,7 @@
    "fields": {}
   },
   {
-   "ref": "R95",
+   "ref": "R99",
    "sym": "R",
    "value": "addr 0x51",
    "sheet": "11_slice1",
@@ -6806,7 +6958,7 @@
    "fields": {}
   },
   {
-   "ref": "R96",
+   "ref": "R100",
    "sym": "R",
    "value": "2.5 V",
    "sheet": "11_slice1",
@@ -6817,7 +6969,7 @@
    "fields": {}
   },
   {
-   "ref": "R97",
+   "ref": "R101",
    "sym": "R",
    "value": "1.2 V",
    "sheet": "11_slice1",
@@ -6828,7 +6980,7 @@
    "fields": {}
   },
   {
-   "ref": "R98",
+   "ref": "R102",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "11_slice1",
@@ -6839,7 +6991,7 @@
    "fields": {}
   },
   {
-   "ref": "C65",
+   "ref": "C68",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "11_slice1",
@@ -6850,7 +7002,7 @@
    "fields": {}
   },
   {
-   "ref": "C66",
+   "ref": "C69",
    "sym": "C",
    "value": "4x 22uF 25V + 47uF polymer",
    "sheet": "11_slice1",
@@ -6861,7 +7013,7 @@
    "fields": {}
   },
   {
-   "ref": "R99",
+   "ref": "R103",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "11_slice1",
@@ -6872,7 +7024,7 @@
    "fields": {}
   },
   {
-   "ref": "CB41",
+   "ref": "CB43",
    "sym": "CBANK",
    "value": "1x 330uF",
    "sheet": "11_slice1",
@@ -6887,7 +7039,7 @@
    }
   },
   {
-   "ref": "CB42",
+   "ref": "CB44",
    "sym": "CBANK",
    "value": "4x 47uF",
    "sheet": "11_slice1",
@@ -6902,7 +7054,7 @@
    }
   },
   {
-   "ref": "CB43",
+   "ref": "CB45",
    "sym": "CBANK",
    "value": "12x 22uF",
    "sheet": "11_slice1",
@@ -6917,7 +7069,7 @@
    }
   },
   {
-   "ref": "CB44",
+   "ref": "CB46",
    "sym": "CBANK",
    "value": "24x 1uF",
    "sheet": "11_slice1",
@@ -6932,7 +7084,7 @@
    }
   },
   {
-   "ref": "R100",
+   "ref": "R104",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "11_slice1",
@@ -6943,7 +7095,7 @@
    "fields": {}
   },
   {
-   "ref": "CB45",
+   "ref": "CB47",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "11_slice1",
@@ -6958,7 +7110,7 @@
    }
   },
   {
-   "ref": "CB46",
+   "ref": "CB48",
    "sym": "CBANK",
    "value": "2x 100uF",
    "sheet": "11_slice1",
@@ -6973,7 +7125,7 @@
    }
   },
   {
-   "ref": "CB47",
+   "ref": "CB49",
    "sym": "CBANK",
    "value": "10x 22uF",
    "sheet": "11_slice1",
@@ -6988,7 +7140,22 @@
    }
   },
   {
-   "ref": "CB48",
+   "ref": "CB50",
+   "sym": "CBANK",
+   "value": "10x 4.7uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V2_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V2_S1"
+   }
+  },
+  {
+   "ref": "CB51",
    "sym": "CBANK",
    "value": "30x 1uF",
    "sheet": "11_slice1",
@@ -7037,7 +7204,7 @@
    "fields": {}
   },
   {
-   "ref": "R101",
+   "ref": "R105",
    "sym": "R",
    "value": "addr 0x51",
    "sheet": "11_slice1",
@@ -7048,7 +7215,7 @@
    "fields": {}
   },
   {
-   "ref": "R102",
+   "ref": "R106",
    "sym": "R",
    "value": "1.1 V",
    "sheet": "11_slice1",
@@ -7059,7 +7226,7 @@
    "fields": {}
   },
   {
-   "ref": "R103",
+   "ref": "R107",
    "sym": "R",
    "value": "1.0 V",
    "sheet": "11_slice1",
@@ -7070,7 +7237,7 @@
    "fields": {}
   },
   {
-   "ref": "R104",
+   "ref": "R108",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "11_slice1",
@@ -7081,7 +7248,7 @@
    "fields": {}
   },
   {
-   "ref": "C67",
+   "ref": "C70",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "11_slice1",
@@ -7092,7 +7259,7 @@
    "fields": {}
   },
   {
-   "ref": "C68",
+   "ref": "C71",
    "sym": "C",
    "value": "4x 22uF 25V + 47uF polymer",
    "sheet": "11_slice1",
@@ -7103,7 +7270,7 @@
    "fields": {}
   },
   {
-   "ref": "R105",
+   "ref": "R109",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "11_slice1",
@@ -7114,7 +7281,7 @@
    "fields": {}
   },
   {
-   "ref": "CB49",
+   "ref": "CB52",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "11_slice1",
@@ -7129,7 +7296,7 @@
    }
   },
   {
-   "ref": "CB50",
+   "ref": "CB53",
    "sym": "CBANK",
    "value": "2x 100uF",
    "sheet": "11_slice1",
@@ -7144,7 +7311,7 @@
    }
   },
   {
-   "ref": "CB51",
+   "ref": "CB54",
    "sym": "CBANK",
    "value": "10x 22uF",
    "sheet": "11_slice1",
@@ -7159,7 +7326,7 @@
    }
   },
   {
-   "ref": "CB52",
+   "ref": "CB55",
    "sym": "CBANK",
    "value": "20x 4.7uF",
    "sheet": "11_slice1",
@@ -7174,7 +7341,7 @@
    }
   },
   {
-   "ref": "CB53",
+   "ref": "CB56",
    "sym": "CBANK",
    "value": "25x 1uF",
    "sheet": "11_slice1",
@@ -7189,7 +7356,7 @@
    }
   },
   {
-   "ref": "R106",
+   "ref": "R110",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "11_slice1",
@@ -7200,7 +7367,7 @@
    "fields": {}
   },
   {
-   "ref": "CB54",
+   "ref": "CB57",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "11_slice1",
@@ -7215,7 +7382,7 @@
    }
   },
   {
-   "ref": "CB55",
+   "ref": "CB58",
    "sym": "CBANK",
    "value": "4x 100uF",
    "sheet": "11_slice1",
@@ -7230,7 +7397,7 @@
    }
   },
   {
-   "ref": "CB56",
+   "ref": "CB59",
    "sym": "CBANK",
    "value": "6x 22uF",
    "sheet": "11_slice1",
@@ -7245,7 +7412,22 @@
    }
   },
   {
-   "ref": "CB57",
+   "ref": "CB60",
+   "sym": "CBANK",
+   "value": "10x 4.7uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V0_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V0_S1"
+   }
+  },
+  {
+   "ref": "CB61",
    "sym": "CBANK",
    "value": "10x 1uF",
    "sheet": "11_slice1",
@@ -7289,7 +7471,7 @@
    "fields": {}
   },
   {
-   "ref": "R107",
+   "ref": "R111",
    "sym": "R",
    "value": "100k",
    "sheet": "11_slice1",
@@ -7300,7 +7482,7 @@
    "fields": {}
   },
   {
-   "ref": "R108",
+   "ref": "R112",
    "sym": "R",
    "value": "49.9k",
    "sheet": "11_slice1",
@@ -7311,7 +7493,7 @@
    "fields": {}
   },
   {
-   "ref": "C69",
+   "ref": "C72",
    "sym": "C",
    "value": "100nF",
    "sheet": "11_slice1",
@@ -7322,7 +7504,7 @@
    "fields": {}
   },
   {
-   "ref": "C70",
+   "ref": "C73",
    "sym": "C",
    "value": "22nF",
    "sheet": "11_slice1",
@@ -7333,7 +7515,7 @@
    "fields": {}
   },
   {
-   "ref": "R109",
+   "ref": "R113",
    "sym": "R",
    "value": "33k",
    "sheet": "11_slice1",
@@ -7344,7 +7526,7 @@
    "fields": {}
   },
   {
-   "ref": "CB58",
+   "ref": "CB62",
    "sym": "CBANK",
    "value": "2x 47uF",
    "sheet": "11_slice1",
@@ -7359,7 +7541,7 @@
    }
   },
   {
-   "ref": "CB59",
+   "ref": "CB63",
    "sym": "CBANK",
    "value": "6x 22uF",
    "sheet": "11_slice1",
@@ -7374,7 +7556,7 @@
    }
   },
   {
-   "ref": "CB60",
+   "ref": "CB64",
    "sym": "CBANK",
    "value": "12x 1uF",
    "sheet": "11_slice1",
@@ -7456,7 +7638,7 @@
    "fields": {}
   },
   {
-   "ref": "R110",
+   "ref": "R114",
    "sym": "R",
    "value": "2.2k",
    "sheet": "11_slice1",
@@ -7467,7 +7649,7 @@
    "fields": {}
   },
   {
-   "ref": "R111",
+   "ref": "R115",
    "sym": "R",
    "value": "2.2k",
    "sheet": "11_slice1",
@@ -7478,7 +7660,7 @@
    "fields": {}
   },
   {
-   "ref": "R112",
+   "ref": "R116",
    "sym": "R",
    "value": "10k",
    "sheet": "11_slice1",
@@ -7504,7 +7686,7 @@
    "fields": {}
   },
   {
-   "ref": "R113",
+   "ref": "R117",
    "sym": "R",
    "value": "240 1%",
    "sheet": "11_slice1",
@@ -7530,7 +7712,7 @@
    "fields": {}
   },
   {
-   "ref": "R114",
+   "ref": "R118",
    "sym": "R",
    "value": "240 1%",
    "sheet": "11_slice1",
@@ -7556,7 +7738,7 @@
    "fields": {}
   },
   {
-   "ref": "R115",
+   "ref": "R119",
    "sym": "R",
    "value": "240 1%",
    "sheet": "11_slice1",
@@ -7582,7 +7764,7 @@
    "fields": {}
   },
   {
-   "ref": "R116",
+   "ref": "R120",
    "sym": "R",
    "value": "240 1%",
    "sheet": "11_slice1",
@@ -7608,7 +7790,7 @@
    "fields": {}
   },
   {
-   "ref": "R117",
+   "ref": "R121",
    "sym": "R",
    "value": "240 1%",
    "sheet": "11_slice1",
@@ -7637,7 +7819,7 @@
    "fields": {}
   },
   {
-   "ref": "R118",
+   "ref": "R122",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7666,7 +7848,7 @@
    "fields": {}
   },
   {
-   "ref": "R119",
+   "ref": "R123",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7695,7 +7877,7 @@
    "fields": {}
   },
   {
-   "ref": "R120",
+   "ref": "R124",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7724,7 +7906,7 @@
    "fields": {}
   },
   {
-   "ref": "R121",
+   "ref": "R125",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7753,7 +7935,7 @@
    "fields": {}
   },
   {
-   "ref": "R122",
+   "ref": "R126",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7782,7 +7964,7 @@
    "fields": {}
   },
   {
-   "ref": "R123",
+   "ref": "R127",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7793,7 +7975,7 @@
    "fields": {}
   },
   {
-   "ref": "R124",
+   "ref": "R128",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "11_slice1",
@@ -7804,7 +7986,7 @@
    "fields": {}
   },
   {
-   "ref": "R125",
+   "ref": "R129",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "11_slice1",
@@ -7913,7 +8095,7 @@
    "fields": {}
   },
   {
-   "ref": "C71",
+   "ref": "C74",
    "sym": "C",
    "value": "100nF",
    "sheet": "12_slice2",
@@ -7924,7 +8106,7 @@
    "fields": {}
   },
   {
-   "ref": "C72",
+   "ref": "C75",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "12_slice2",
@@ -7935,7 +8117,7 @@
    "fields": {}
   },
   {
-   "ref": "C73",
+   "ref": "C76",
    "sym": "C",
    "value": "1uF",
    "sheet": "12_slice2",
@@ -7946,7 +8128,7 @@
    "fields": {}
   },
   {
-   "ref": "R126",
+   "ref": "R130",
    "sym": "R",
    "value": "MSEL1: 650 kHz",
    "sheet": "12_slice2",
@@ -7957,7 +8139,7 @@
    "fields": {}
   },
   {
-   "ref": "R127",
+   "ref": "R131",
    "sym": "R",
    "value": "MSEL2: 1 ms",
    "sheet": "12_slice2",
@@ -7968,7 +8150,7 @@
    "fields": {}
   },
   {
-   "ref": "R128",
+   "ref": "R132",
    "sym": "R",
    "value": "VSEL: 0.8 V (SmartVID)",
    "sheet": "12_slice2",
@@ -7979,7 +8161,7 @@
    "fields": {}
   },
   {
-   "ref": "R129",
+   "ref": "R133",
    "sym": "R",
    "value": "ADR 0x42",
    "sheet": "12_slice2",
@@ -7990,7 +8172,7 @@
    "fields": {}
   },
   {
-   "ref": "CB61",
+   "ref": "CB65",
    "sym": "CBANK",
    "value": "4x 470uF",
    "sheet": "12_slice2",
@@ -8005,7 +8187,7 @@
    }
   },
   {
-   "ref": "CB62",
+   "ref": "CB66",
    "sym": "CBANK",
    "value": "8x 100uF",
    "sheet": "12_slice2",
@@ -8020,7 +8202,7 @@
    }
   },
   {
-   "ref": "CB63",
+   "ref": "CB67",
    "sym": "CBANK",
    "value": "24x 22uF",
    "sheet": "12_slice2",
@@ -8035,7 +8217,7 @@
    }
   },
   {
-   "ref": "CB64",
+   "ref": "CB68",
    "sym": "CBANK",
    "value": "40x 4.7uF",
    "sheet": "12_slice2",
@@ -8050,7 +8232,7 @@
    }
   },
   {
-   "ref": "CB65",
+   "ref": "CB69",
    "sym": "CBANK",
    "value": "60x 1uF",
    "sheet": "12_slice2",
@@ -8065,7 +8247,7 @@
    }
   },
   {
-   "ref": "C74",
+   "ref": "C77",
    "sym": "C",
    "value": "6x 22uF 25V + 100uF 16V polymer",
    "sheet": "12_slice2",
@@ -8110,7 +8292,7 @@
    "fields": {}
   },
   {
-   "ref": "R130",
+   "ref": "R134",
    "sym": "R",
    "value": "addr 0x52",
    "sheet": "12_slice2",
@@ -8121,7 +8303,7 @@
    "fields": {}
   },
   {
-   "ref": "R131",
+   "ref": "R135",
    "sym": "R",
    "value": "2.5 V",
    "sheet": "12_slice2",
@@ -8132,7 +8314,7 @@
    "fields": {}
   },
   {
-   "ref": "R132",
+   "ref": "R136",
    "sym": "R",
    "value": "1.2 V",
    "sheet": "12_slice2",
@@ -8143,7 +8325,7 @@
    "fields": {}
   },
   {
-   "ref": "R133",
+   "ref": "R137",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "12_slice2",
@@ -8154,7 +8336,7 @@
    "fields": {}
   },
   {
-   "ref": "C75",
+   "ref": "C78",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "12_slice2",
@@ -8165,7 +8347,7 @@
    "fields": {}
   },
   {
-   "ref": "C76",
+   "ref": "C79",
    "sym": "C",
    "value": "4x 22uF 25V + 47uF polymer",
    "sheet": "12_slice2",
@@ -8176,7 +8358,7 @@
    "fields": {}
   },
   {
-   "ref": "R134",
+   "ref": "R138",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "12_slice2",
@@ -8187,7 +8369,7 @@
    "fields": {}
   },
   {
-   "ref": "CB66",
+   "ref": "CB70",
    "sym": "CBANK",
    "value": "1x 330uF",
    "sheet": "12_slice2",
@@ -8202,7 +8384,7 @@
    }
   },
   {
-   "ref": "CB67",
+   "ref": "CB71",
    "sym": "CBANK",
    "value": "4x 47uF",
    "sheet": "12_slice2",
@@ -8217,7 +8399,7 @@
    }
   },
   {
-   "ref": "CB68",
+   "ref": "CB72",
    "sym": "CBANK",
    "value": "12x 22uF",
    "sheet": "12_slice2",
@@ -8232,7 +8414,7 @@
    }
   },
   {
-   "ref": "CB69",
+   "ref": "CB73",
    "sym": "CBANK",
    "value": "24x 1uF",
    "sheet": "12_slice2",
@@ -8247,7 +8429,7 @@
    }
   },
   {
-   "ref": "R135",
+   "ref": "R139",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "12_slice2",
@@ -8258,7 +8440,7 @@
    "fields": {}
   },
   {
-   "ref": "CB70",
+   "ref": "CB74",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "12_slice2",
@@ -8273,7 +8455,7 @@
    }
   },
   {
-   "ref": "CB71",
+   "ref": "CB75",
    "sym": "CBANK",
    "value": "2x 100uF",
    "sheet": "12_slice2",
@@ -8288,7 +8470,7 @@
    }
   },
   {
-   "ref": "CB72",
+   "ref": "CB76",
    "sym": "CBANK",
    "value": "10x 22uF",
    "sheet": "12_slice2",
@@ -8303,7 +8485,22 @@
    }
   },
   {
-   "ref": "CB73",
+   "ref": "CB77",
+   "sym": "CBANK",
+   "value": "10x 4.7uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V2_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V2_S2"
+   }
+  },
+  {
+   "ref": "CB78",
    "sym": "CBANK",
    "value": "30x 1uF",
    "sheet": "12_slice2",
@@ -8352,7 +8549,7 @@
    "fields": {}
   },
   {
-   "ref": "R136",
+   "ref": "R140",
    "sym": "R",
    "value": "addr 0x52",
    "sheet": "12_slice2",
@@ -8363,7 +8560,7 @@
    "fields": {}
   },
   {
-   "ref": "R137",
+   "ref": "R141",
    "sym": "R",
    "value": "1.1 V",
    "sheet": "12_slice2",
@@ -8374,7 +8571,7 @@
    "fields": {}
   },
   {
-   "ref": "R138",
+   "ref": "R142",
    "sym": "R",
    "value": "1.0 V",
    "sheet": "12_slice2",
@@ -8385,7 +8582,7 @@
    "fields": {}
   },
   {
-   "ref": "R139",
+   "ref": "R143",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "12_slice2",
@@ -8396,7 +8593,7 @@
    "fields": {}
   },
   {
-   "ref": "C77",
+   "ref": "C80",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "12_slice2",
@@ -8407,7 +8604,7 @@
    "fields": {}
   },
   {
-   "ref": "C78",
+   "ref": "C81",
    "sym": "C",
    "value": "4x 22uF 25V + 47uF polymer",
    "sheet": "12_slice2",
@@ -8418,7 +8615,7 @@
    "fields": {}
   },
   {
-   "ref": "R140",
+   "ref": "R144",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "12_slice2",
@@ -8429,7 +8626,7 @@
    "fields": {}
   },
   {
-   "ref": "CB74",
+   "ref": "CB79",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "12_slice2",
@@ -8444,7 +8641,7 @@
    }
   },
   {
-   "ref": "CB75",
+   "ref": "CB80",
    "sym": "CBANK",
    "value": "2x 100uF",
    "sheet": "12_slice2",
@@ -8459,7 +8656,7 @@
    }
   },
   {
-   "ref": "CB76",
+   "ref": "CB81",
    "sym": "CBANK",
    "value": "10x 22uF",
    "sheet": "12_slice2",
@@ -8474,7 +8671,7 @@
    }
   },
   {
-   "ref": "CB77",
+   "ref": "CB82",
    "sym": "CBANK",
    "value": "20x 4.7uF",
    "sheet": "12_slice2",
@@ -8489,7 +8686,7 @@
    }
   },
   {
-   "ref": "CB78",
+   "ref": "CB83",
    "sym": "CBANK",
    "value": "25x 1uF",
    "sheet": "12_slice2",
@@ -8504,7 +8701,7 @@
    }
   },
   {
-   "ref": "R141",
+   "ref": "R145",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "12_slice2",
@@ -8515,7 +8712,7 @@
    "fields": {}
   },
   {
-   "ref": "CB79",
+   "ref": "CB84",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "12_slice2",
@@ -8530,7 +8727,7 @@
    }
   },
   {
-   "ref": "CB80",
+   "ref": "CB85",
    "sym": "CBANK",
    "value": "4x 100uF",
    "sheet": "12_slice2",
@@ -8545,7 +8742,7 @@
    }
   },
   {
-   "ref": "CB81",
+   "ref": "CB86",
    "sym": "CBANK",
    "value": "6x 22uF",
    "sheet": "12_slice2",
@@ -8560,7 +8757,22 @@
    }
   },
   {
-   "ref": "CB82",
+   "ref": "CB87",
+   "sym": "CBANK",
+   "value": "10x 4.7uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V0_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V0_S2"
+   }
+  },
+  {
+   "ref": "CB88",
    "sym": "CBANK",
    "value": "10x 1uF",
    "sheet": "12_slice2",
@@ -8604,7 +8816,7 @@
    "fields": {}
   },
   {
-   "ref": "R142",
+   "ref": "R146",
    "sym": "R",
    "value": "100k",
    "sheet": "12_slice2",
@@ -8615,7 +8827,7 @@
    "fields": {}
   },
   {
-   "ref": "R143",
+   "ref": "R147",
    "sym": "R",
    "value": "49.9k",
    "sheet": "12_slice2",
@@ -8626,7 +8838,7 @@
    "fields": {}
   },
   {
-   "ref": "C79",
+   "ref": "C82",
    "sym": "C",
    "value": "100nF",
    "sheet": "12_slice2",
@@ -8637,7 +8849,7 @@
    "fields": {}
   },
   {
-   "ref": "C80",
+   "ref": "C83",
    "sym": "C",
    "value": "22nF",
    "sheet": "12_slice2",
@@ -8648,7 +8860,7 @@
    "fields": {}
   },
   {
-   "ref": "R144",
+   "ref": "R148",
    "sym": "R",
    "value": "33k",
    "sheet": "12_slice2",
@@ -8659,7 +8871,7 @@
    "fields": {}
   },
   {
-   "ref": "CB83",
+   "ref": "CB89",
    "sym": "CBANK",
    "value": "2x 47uF",
    "sheet": "12_slice2",
@@ -8674,7 +8886,7 @@
    }
   },
   {
-   "ref": "CB84",
+   "ref": "CB90",
    "sym": "CBANK",
    "value": "6x 22uF",
    "sheet": "12_slice2",
@@ -8689,7 +8901,7 @@
    }
   },
   {
-   "ref": "CB85",
+   "ref": "CB91",
    "sym": "CBANK",
    "value": "12x 1uF",
    "sheet": "12_slice2",
@@ -8771,7 +8983,7 @@
    "fields": {}
   },
   {
-   "ref": "R145",
+   "ref": "R149",
    "sym": "R",
    "value": "2.2k",
    "sheet": "12_slice2",
@@ -8782,7 +8994,7 @@
    "fields": {}
   },
   {
-   "ref": "R146",
+   "ref": "R150",
    "sym": "R",
    "value": "2.2k",
    "sheet": "12_slice2",
@@ -8793,7 +9005,7 @@
    "fields": {}
   },
   {
-   "ref": "R147",
+   "ref": "R151",
    "sym": "R",
    "value": "10k",
    "sheet": "12_slice2",
@@ -8819,7 +9031,7 @@
    "fields": {}
   },
   {
-   "ref": "R148",
+   "ref": "R152",
    "sym": "R",
    "value": "240 1%",
    "sheet": "12_slice2",
@@ -8845,7 +9057,7 @@
    "fields": {}
   },
   {
-   "ref": "R149",
+   "ref": "R153",
    "sym": "R",
    "value": "240 1%",
    "sheet": "12_slice2",
@@ -8871,7 +9083,7 @@
    "fields": {}
   },
   {
-   "ref": "R150",
+   "ref": "R154",
    "sym": "R",
    "value": "240 1%",
    "sheet": "12_slice2",
@@ -8897,7 +9109,7 @@
    "fields": {}
   },
   {
-   "ref": "R151",
+   "ref": "R155",
    "sym": "R",
    "value": "240 1%",
    "sheet": "12_slice2",
@@ -8923,7 +9135,7 @@
    "fields": {}
   },
   {
-   "ref": "R152",
+   "ref": "R156",
    "sym": "R",
    "value": "240 1%",
    "sheet": "12_slice2",
@@ -8952,7 +9164,7 @@
    "fields": {}
   },
   {
-   "ref": "R153",
+   "ref": "R157",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -8981,7 +9193,7 @@
    "fields": {}
   },
   {
-   "ref": "R154",
+   "ref": "R158",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9010,7 +9222,7 @@
    "fields": {}
   },
   {
-   "ref": "R155",
+   "ref": "R159",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9039,7 +9251,7 @@
    "fields": {}
   },
   {
-   "ref": "R156",
+   "ref": "R160",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9068,7 +9280,7 @@
    "fields": {}
   },
   {
-   "ref": "R157",
+   "ref": "R161",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9097,7 +9309,7 @@
    "fields": {}
   },
   {
-   "ref": "R158",
+   "ref": "R162",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9108,7 +9320,7 @@
    "fields": {}
   },
   {
-   "ref": "R159",
+   "ref": "R163",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "12_slice2",
@@ -9119,7 +9331,7 @@
    "fields": {}
   },
   {
-   "ref": "R160",
+   "ref": "R164",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "12_slice2",
@@ -9228,7 +9440,7 @@
    "fields": {}
   },
   {
-   "ref": "C81",
+   "ref": "C84",
    "sym": "C",
    "value": "100nF",
    "sheet": "13_slice3",
@@ -9239,7 +9451,7 @@
    "fields": {}
   },
   {
-   "ref": "C82",
+   "ref": "C85",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "13_slice3",
@@ -9250,7 +9462,7 @@
    "fields": {}
   },
   {
-   "ref": "C83",
+   "ref": "C86",
    "sym": "C",
    "value": "1uF",
    "sheet": "13_slice3",
@@ -9261,7 +9473,7 @@
    "fields": {}
   },
   {
-   "ref": "R161",
+   "ref": "R165",
    "sym": "R",
    "value": "MSEL1: 650 kHz",
    "sheet": "13_slice3",
@@ -9272,7 +9484,7 @@
    "fields": {}
   },
   {
-   "ref": "R162",
+   "ref": "R166",
    "sym": "R",
    "value": "MSEL2: 1 ms",
    "sheet": "13_slice3",
@@ -9283,7 +9495,7 @@
    "fields": {}
   },
   {
-   "ref": "R163",
+   "ref": "R167",
    "sym": "R",
    "value": "VSEL: 0.8 V (SmartVID)",
    "sheet": "13_slice3",
@@ -9294,7 +9506,7 @@
    "fields": {}
   },
   {
-   "ref": "R164",
+   "ref": "R168",
    "sym": "R",
    "value": "ADR 0x43",
    "sheet": "13_slice3",
@@ -9305,7 +9517,7 @@
    "fields": {}
   },
   {
-   "ref": "CB86",
+   "ref": "CB92",
    "sym": "CBANK",
    "value": "4x 470uF",
    "sheet": "13_slice3",
@@ -9320,7 +9532,7 @@
    }
   },
   {
-   "ref": "CB87",
+   "ref": "CB93",
    "sym": "CBANK",
    "value": "8x 100uF",
    "sheet": "13_slice3",
@@ -9335,7 +9547,7 @@
    }
   },
   {
-   "ref": "CB88",
+   "ref": "CB94",
    "sym": "CBANK",
    "value": "24x 22uF",
    "sheet": "13_slice3",
@@ -9350,7 +9562,7 @@
    }
   },
   {
-   "ref": "CB89",
+   "ref": "CB95",
    "sym": "CBANK",
    "value": "40x 4.7uF",
    "sheet": "13_slice3",
@@ -9365,7 +9577,7 @@
    }
   },
   {
-   "ref": "CB90",
+   "ref": "CB96",
    "sym": "CBANK",
    "value": "60x 1uF",
    "sheet": "13_slice3",
@@ -9380,7 +9592,7 @@
    }
   },
   {
-   "ref": "C84",
+   "ref": "C87",
    "sym": "C",
    "value": "6x 22uF 25V + 100uF 16V polymer",
    "sheet": "13_slice3",
@@ -9425,7 +9637,7 @@
    "fields": {}
   },
   {
-   "ref": "R165",
+   "ref": "R169",
    "sym": "R",
    "value": "addr 0x53",
    "sheet": "13_slice3",
@@ -9436,7 +9648,7 @@
    "fields": {}
   },
   {
-   "ref": "R166",
+   "ref": "R170",
    "sym": "R",
    "value": "2.5 V",
    "sheet": "13_slice3",
@@ -9447,7 +9659,7 @@
    "fields": {}
   },
   {
-   "ref": "R167",
+   "ref": "R171",
    "sym": "R",
    "value": "1.2 V",
    "sheet": "13_slice3",
@@ -9458,7 +9670,7 @@
    "fields": {}
   },
   {
-   "ref": "R168",
+   "ref": "R172",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "13_slice3",
@@ -9469,7 +9681,7 @@
    "fields": {}
   },
   {
-   "ref": "C85",
+   "ref": "C88",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "13_slice3",
@@ -9480,7 +9692,7 @@
    "fields": {}
   },
   {
-   "ref": "C86",
+   "ref": "C89",
    "sym": "C",
    "value": "4x 22uF 25V + 47uF polymer",
    "sheet": "13_slice3",
@@ -9491,7 +9703,7 @@
    "fields": {}
   },
   {
-   "ref": "R169",
+   "ref": "R173",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "13_slice3",
@@ -9502,7 +9714,7 @@
    "fields": {}
   },
   {
-   "ref": "CB91",
+   "ref": "CB97",
    "sym": "CBANK",
    "value": "1x 330uF",
    "sheet": "13_slice3",
@@ -9517,7 +9729,7 @@
    }
   },
   {
-   "ref": "CB92",
+   "ref": "CB98",
    "sym": "CBANK",
    "value": "4x 47uF",
    "sheet": "13_slice3",
@@ -9532,7 +9744,7 @@
    }
   },
   {
-   "ref": "CB93",
+   "ref": "CB99",
    "sym": "CBANK",
    "value": "12x 22uF",
    "sheet": "13_slice3",
@@ -9547,7 +9759,7 @@
    }
   },
   {
-   "ref": "CB94",
+   "ref": "CB100",
    "sym": "CBANK",
    "value": "24x 1uF",
    "sheet": "13_slice3",
@@ -9562,7 +9774,7 @@
    }
   },
   {
-   "ref": "R170",
+   "ref": "R174",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "13_slice3",
@@ -9573,7 +9785,7 @@
    "fields": {}
   },
   {
-   "ref": "CB95",
+   "ref": "CB101",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "13_slice3",
@@ -9588,7 +9800,7 @@
    }
   },
   {
-   "ref": "CB96",
+   "ref": "CB102",
    "sym": "CBANK",
    "value": "2x 100uF",
    "sheet": "13_slice3",
@@ -9603,7 +9815,7 @@
    }
   },
   {
-   "ref": "CB97",
+   "ref": "CB103",
    "sym": "CBANK",
    "value": "10x 22uF",
    "sheet": "13_slice3",
@@ -9618,7 +9830,22 @@
    }
   },
   {
-   "ref": "CB98",
+   "ref": "CB104",
+   "sym": "CBANK",
+   "value": "10x 4.7uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V2_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V2_S3"
+   }
+  },
+  {
+   "ref": "CB105",
    "sym": "CBANK",
    "value": "30x 1uF",
    "sheet": "13_slice3",
@@ -9667,7 +9894,7 @@
    "fields": {}
   },
   {
-   "ref": "R171",
+   "ref": "R175",
    "sym": "R",
    "value": "addr 0x53",
    "sheet": "13_slice3",
@@ -9678,7 +9905,7 @@
    "fields": {}
   },
   {
-   "ref": "R172",
+   "ref": "R176",
    "sym": "R",
    "value": "1.1 V",
    "sheet": "13_slice3",
@@ -9689,7 +9916,7 @@
    "fields": {}
   },
   {
-   "ref": "R173",
+   "ref": "R177",
    "sym": "R",
    "value": "1.0 V",
    "sheet": "13_slice3",
@@ -9700,7 +9927,7 @@
    "fields": {}
   },
   {
-   "ref": "R174",
+   "ref": "R178",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "13_slice3",
@@ -9711,7 +9938,7 @@
    "fields": {}
   },
   {
-   "ref": "C87",
+   "ref": "C90",
    "sym": "C",
    "value": "4.7uF",
    "sheet": "13_slice3",
@@ -9722,7 +9949,7 @@
    "fields": {}
   },
   {
-   "ref": "C88",
+   "ref": "C91",
    "sym": "C",
    "value": "4x 22uF 25V + 47uF polymer",
    "sheet": "13_slice3",
@@ -9733,7 +9960,7 @@
    "fields": {}
   },
   {
-   "ref": "R175",
+   "ref": "R179",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "13_slice3",
@@ -9744,7 +9971,7 @@
    "fields": {}
   },
   {
-   "ref": "CB99",
+   "ref": "CB106",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "13_slice3",
@@ -9759,7 +9986,7 @@
    }
   },
   {
-   "ref": "CB100",
+   "ref": "CB107",
    "sym": "CBANK",
    "value": "2x 100uF",
    "sheet": "13_slice3",
@@ -9774,7 +10001,7 @@
    }
   },
   {
-   "ref": "CB101",
+   "ref": "CB108",
    "sym": "CBANK",
    "value": "10x 22uF",
    "sheet": "13_slice3",
@@ -9789,7 +10016,7 @@
    }
   },
   {
-   "ref": "CB102",
+   "ref": "CB109",
    "sym": "CBANK",
    "value": "20x 4.7uF",
    "sheet": "13_slice3",
@@ -9804,7 +10031,7 @@
    }
   },
   {
-   "ref": "CB103",
+   "ref": "CB110",
    "sym": "CBANK",
    "value": "25x 1uF",
    "sheet": "13_slice3",
@@ -9819,7 +10046,7 @@
    }
   },
   {
-   "ref": "R176",
+   "ref": "R180",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "13_slice3",
@@ -9830,7 +10057,7 @@
    "fields": {}
   },
   {
-   "ref": "CB104",
+   "ref": "CB111",
    "sym": "CBANK",
    "value": "1x 470uF",
    "sheet": "13_slice3",
@@ -9845,7 +10072,7 @@
    }
   },
   {
-   "ref": "CB105",
+   "ref": "CB112",
    "sym": "CBANK",
    "value": "4x 100uF",
    "sheet": "13_slice3",
@@ -9860,7 +10087,7 @@
    }
   },
   {
-   "ref": "CB106",
+   "ref": "CB113",
    "sym": "CBANK",
    "value": "6x 22uF",
    "sheet": "13_slice3",
@@ -9875,7 +10102,22 @@
    }
   },
   {
-   "ref": "CB107",
+   "ref": "CB114",
+   "sym": "CBANK",
+   "value": "10x 4.7uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V0_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V0_S3"
+   }
+  },
+  {
+   "ref": "CB115",
    "sym": "CBANK",
    "value": "10x 1uF",
    "sheet": "13_slice3",
@@ -9919,7 +10161,7 @@
    "fields": {}
   },
   {
-   "ref": "R177",
+   "ref": "R181",
    "sym": "R",
    "value": "100k",
    "sheet": "13_slice3",
@@ -9930,7 +10172,7 @@
    "fields": {}
   },
   {
-   "ref": "R178",
+   "ref": "R182",
    "sym": "R",
    "value": "49.9k",
    "sheet": "13_slice3",
@@ -9941,7 +10183,7 @@
    "fields": {}
   },
   {
-   "ref": "C89",
+   "ref": "C92",
    "sym": "C",
    "value": "100nF",
    "sheet": "13_slice3",
@@ -9952,7 +10194,7 @@
    "fields": {}
   },
   {
-   "ref": "C90",
+   "ref": "C93",
    "sym": "C",
    "value": "22nF",
    "sheet": "13_slice3",
@@ -9963,7 +10205,7 @@
    "fields": {}
   },
   {
-   "ref": "R179",
+   "ref": "R183",
    "sym": "R",
    "value": "33k",
    "sheet": "13_slice3",
@@ -9974,7 +10216,7 @@
    "fields": {}
   },
   {
-   "ref": "CB108",
+   "ref": "CB116",
    "sym": "CBANK",
    "value": "2x 47uF",
    "sheet": "13_slice3",
@@ -9989,7 +10231,7 @@
    }
   },
   {
-   "ref": "CB109",
+   "ref": "CB117",
    "sym": "CBANK",
    "value": "6x 22uF",
    "sheet": "13_slice3",
@@ -10004,7 +10246,7 @@
    }
   },
   {
-   "ref": "CB110",
+   "ref": "CB118",
    "sym": "CBANK",
    "value": "12x 1uF",
    "sheet": "13_slice3",
@@ -10086,7 +10328,7 @@
    "fields": {}
   },
   {
-   "ref": "R180",
+   "ref": "R184",
    "sym": "R",
    "value": "2.2k",
    "sheet": "13_slice3",
@@ -10097,7 +10339,7 @@
    "fields": {}
   },
   {
-   "ref": "R181",
+   "ref": "R185",
    "sym": "R",
    "value": "2.2k",
    "sheet": "13_slice3",
@@ -10108,7 +10350,7 @@
    "fields": {}
   },
   {
-   "ref": "R182",
+   "ref": "R186",
    "sym": "R",
    "value": "10k",
    "sheet": "13_slice3",
@@ -10134,7 +10376,7 @@
    "fields": {}
   },
   {
-   "ref": "R183",
+   "ref": "R187",
    "sym": "R",
    "value": "240 1%",
    "sheet": "13_slice3",
@@ -10160,7 +10402,7 @@
    "fields": {}
   },
   {
-   "ref": "R184",
+   "ref": "R188",
    "sym": "R",
    "value": "240 1%",
    "sheet": "13_slice3",
@@ -10186,7 +10428,7 @@
    "fields": {}
   },
   {
-   "ref": "R185",
+   "ref": "R189",
    "sym": "R",
    "value": "240 1%",
    "sheet": "13_slice3",
@@ -10212,7 +10454,7 @@
    "fields": {}
   },
   {
-   "ref": "R186",
+   "ref": "R190",
    "sym": "R",
    "value": "240 1%",
    "sheet": "13_slice3",
@@ -10238,7 +10480,7 @@
    "fields": {}
   },
   {
-   "ref": "R187",
+   "ref": "R191",
    "sym": "R",
    "value": "240 1%",
    "sheet": "13_slice3",
@@ -10267,7 +10509,7 @@
    "fields": {}
   },
   {
-   "ref": "R188",
+   "ref": "R192",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10296,7 +10538,7 @@
    "fields": {}
   },
   {
-   "ref": "R189",
+   "ref": "R193",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10325,7 +10567,7 @@
    "fields": {}
   },
   {
-   "ref": "R190",
+   "ref": "R194",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10354,7 +10596,7 @@
    "fields": {}
   },
   {
-   "ref": "R191",
+   "ref": "R195",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10383,7 +10625,7 @@
    "fields": {}
   },
   {
-   "ref": "R192",
+   "ref": "R196",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10412,7 +10654,7 @@
    "fields": {}
   },
   {
-   "ref": "R193",
+   "ref": "R197",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10423,7 +10665,7 @@
    "fields": {}
   },
   {
-   "ref": "R194",
+   "ref": "R198",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "13_slice3",
@@ -10434,7 +10676,7 @@
    "fields": {}
   },
   {
-   "ref": "R195",
+   "ref": "R199",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "13_slice3",

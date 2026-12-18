@@ -12,9 +12,9 @@ Cvin_in1 vin vin_in1_a 4.7e-05
 Rvin_in1 vin_in1_a vin_in1_b 0.03
 Lvin_in1 vin_in1_b 0 2e-09
 * ---- r: P1V2 1.2 V from LTM4686
-Rr_c1 r_vr r_c1 0.0015
+Rr_c1 r_vr r_c1 0.0004453
 Lr_c1 r_c1 r_pkg 3.5e-10
-Rr_c2 r_pkg r_c2 0.001
+Rr_c2 r_pkg r_c2 0.0002969
 Lr_c2 r_c2 r_bga 2e-10
 Rr_c3 r_bga r_c3 0.0004
 Lr_c3 r_c3 r_ball 4e-11
@@ -27,10 +27,13 @@ Lr_vr1 r_vr1_b 0 5e-10
 Cr_pkg2 r_pkg r_pkg2_a 0.000187
 Rr_pkg2 r_pkg2_a r_pkg2_b 0.0003
 Lr_pkg2 r_pkg2_b 0 7.5e-11
-Cr_bga3 r_bga r_bga3_a 2.7e-05
-Rr_bga3 r_bga3_a r_bga3_b 0.0003333
-Lr_bga3 r_bga3_b 0 1.667e-11
-Xr vin r_vr r_ball en r_pg BUCK params: vset=1.2 tss=0.001 kp=265.15 ki=2.0825e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
+Cr_bga3 r_bga r_bga3_a 3.995e-05
+Rr_bga3 r_bga3_a r_bga3_b 0.0006
+Lr_bga3 r_bga3_b 0 5.5e-11
+Cr_bga4 r_bga r_bga4_a 2.7e-05
+Rr_bga4 r_bga4_a r_bga4_b 0.0003333
+Lr_bga4 r_bga4_b 0 1.667e-11
+Xr vin r_vr r_ball en r_pg BUCK params: vset=1.2 tss=0.001 kp=277.7 ki=2.1811e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
 Iload r_ball 0 DC 2.5 AC 1 PULSE(2.5 5.0 200u 100n 100n 200u 1)
 .nodeset v(r_ball)=1.2 v(r_vr)=1.2 v(xr.ti)=0.05627 v(xr.ss)=2.4 v(xr.il)=2.5 v(xr.int)=2.5 v(xr.ic)=2.5 v(xr.enok)=1
 .control

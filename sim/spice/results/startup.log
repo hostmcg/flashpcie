@@ -8,6 +8,6 @@ Circuit: * whole card power-up: inputs, hot-swap, oring, sequenced slices
 Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
 
 Using transient initial conditions
- Reference value :  4.52500e-03 Reference value :  9.39500e-03 Reference value :  1.42450e-02 Reference value :  1.80667e-02 Reference value :  2.02477e-02 Reference value :  2.49280e-02 Reference value :  2.99325e-02 Reference value :  3.63425e-02 Reference value :  4.24625e-02 Reference value :  4.84925e-02 Reference value :  5.50325e-02 Reference value :  6.17725e-02 Reference value :  6.61379e-02 Reference value :  6.78721e-02 Reference value :  6.92910e-02 Reference value :  7.08675e-02 Reference value :  7.20523e-02 Reference value :  7.39370e-02 Reference value :  7.83187e-02 Reference value :  8.42587e-02
-No. of Data Rows : 10905
+ Reference value :  3.56500e-03 Reference value :  8.37500e-03 Reference value :  1.31150e-02 Reference value :  1.71047e-02 Reference value :  1.89813e-02 Reference value :  2.11277e-02 Reference value :  2.47964e-02 Reference value :  2.86425e-02 Reference value :  3.31325e-02 Reference value :  3.77225e-02 Reference value :  4.26325e-02 Reference value :  4.70225e-02 Reference value :  5.08025e-02 Reference value :  5.53625e-02 Reference value :  6.02725e-02 Reference value :  6.50125e-02 Reference value :  6.68955e-02 Reference value :  6.78724e-02 Reference value :  6.89491e-02 Reference value :  7.00526e-02 Reference value :  7.17731e-02 Reference value :  7.28616e-02 Reference value :  7.40075e-02 Reference value :  7.86071e-02 Reference value :  8.40971e-02 Reference value :  8.95271e-02
+No. of Data Rows : 10914
 ngspice-42 done

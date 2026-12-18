@@ -30,9 +30,9 @@ vin_in0_a                                    0
 vin_in0_b                                    0
 vin_in1_a                                    0
 vin_in1_b                                    0
-r_vr                                    0.8035
-r_c1                                  0.801625
-r_pkg                                 0.801625
+r_vr                                  0.802669
+r_c1                                  0.801293
+r_pkg                                 0.801293
 r_c2                                  0.800375
 r_bga                                 0.800375
 r_c3                                       0.8
@@ -72,8 +72,8 @@ lr_c1#branch                              12.5
 lvin_in1#branch                              0
 lvin_in0#branch                              0
 ven#branch                                   0
-vin#branch                           -0.940634
+vin#branch                           -0.939661
 
- Reference value :  2.74923e-04 Reference value :  5.74934e-04
-No. of Data Rows : 35128
+ Reference value :  2.76424e-04 Reference value :  5.35661e-04
+No. of Data Rows : 35132
 ngspice-42 done

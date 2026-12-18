@@ -1,0 +1,146 @@
+# JLCPCB order parameters for the flash card, rev B prototype. Created by Manish Gajjar and Claude, 2026-12-18.
+# Field names follow the JLCPCB order form. Checked by hw/jlcpcb/fab_check.py against capabilities below.
+# Decision 2026-12-18: JLCPCB FR-4 for the PROTOTYPE only; production moves to a low-loss laminate (see [production]).
+
+[pcb]
+base_material = "FR-4"
+material_tg = "TG170"                      # Nan Ya NP-175F / Shengyi S1000-2M class (JLCPCB HDI/multilayer base)
+layers = 14
+width_mm = 111.15
+length_mm = 312.0
+thickness_mm = 1.6                         # stackup below finishes at 1.58 mm +/-10 %; CEM edge 1.57 +/-0.13
+quantity = 5
+impedance_control = true
+impedance_tolerance_pct = 10               # paid precision test; free test is +/-20 %
+stackup = "JLC141611-2313A"
+outer_copper_oz = 1
+inner_copper_oz = 1                         # 2 oz inner: no 14-layer 1.6 mm stackup offered (checked 2026-12-18)
+via_covering = "Epoxy filled & capped"     # POFV via-in-pad, free on 6-20 layers
+min_via_drill_mm = 0.20
+min_via_diameter_mm = 0.40
+surface_finish = "ENIG"
+enig_thickness_u_in = 2
+gold_fingers = true
+gold_finger_bevel_deg = 30                  # CEM: 20 deg chamfer on the leading edge of the fingers
+solder_mask = "Green"
+silkscreen = "White"
+board_outline_tolerance_mm = 0.1
+min_trace_mm = 0.0889                       # 3.5 mil: JLCPCB high-precision multilayer minimum
+min_space_mm = 0.0889
+electrical_test = "Flying probe"
+back_drill = false                          # not offered: Gen5 vias keep stubs; see [routing].gen5_layers
+
+# JLCPCB impedance calculator, read 2026-12-18 (14 layers, 1.6 mm, outer 1 oz, inner 1 oz, stackup JLC141611-2313A,
+# finished 1.58 mm). Other 14-layer 1.6 mm options shown: -1080 (1.63 mm), and -2116/-106/-2313 marked "special".
+[stackup]
+name = "JLC141611-2313A"
+layers = [
+  { name = "F.Cu",    type = "copper",  mm = 0.0350, use = "L1 parts, BGA breakout, PCIe Gen5 entry" },
+  { type = "prepreg", material = "2313 RC58%", mm = 0.0890, er = 4.05 },
+  { name = "In1.Cu",  type = "copper",  mm = 0.0300, use = "L2 GND" },
+  { type = "core",    material = "FR4 0.10 mm", mm = 0.1000, er = 4.6 },
+  { name = "In2.Cu",  type = "copper",  mm = 0.0300, use = "L3 SIG horizontal (PCIe, DDR5)" },
+  { type = "prepreg", material = "2313 RC58%", mm = 0.0740, er = 4.05 },
+  { name = "In3.Cu",  type = "copper",  mm = 0.0300, use = "L4 SIG vertical (dual stripline with L3)" },
+  { type = "core",    material = "FR4 0.10 mm", mm = 0.1000, er = 4.6 },
+  { name = "In4.Cu",  type = "copper",  mm = 0.0300, use = "L5 GND" },
+  { type = "prepreg", material = "2313 RC58%", mm = 0.0740, er = 4.05 },
+  { name = "In5.Cu",  type = "copper",  mm = 0.0300, use = "L6 PWR-A: VCCL, P1V1, P0V8_SW, 12 V bus" },
+  { type = "core",    material = "FR4 0.10 mm", mm = 0.1000, er = 4.6 },
+  { name = "In6.Cu",  type = "copper",  mm = 0.0300, use = "L7 PWR-B: VCCL 2nd, P1V2, P0V8_SW 2nd, P1V8_SW, 12 V drops" },
+  { type = "prepreg", material = "2313 RC58%", mm = 0.0740, er = 4.05 },
+  { name = "In7.Cu",  type = "copper",  mm = 0.0300, use = "L8 GND" },
+  { type = "core",    material = "FR4 0.10 mm", mm = 0.1000, er = 4.6 },
+  { name = "In8.Cu",  type = "copper",  mm = 0.0300, use = "L9 PWR-C: P1V0, P1V8, P2V5, P12V_SLOT, P3V3_MGMT" },
+  { type = "prepreg", material = "2313 RC58%", mm = 0.0740, er = 4.05 },
+  { name = "In9.Cu",  type = "copper",  mm = 0.0300, use = "L10 GND" },
+  { type = "core",    material = "FR4 0.10 mm", mm = 0.1000, er = 4.6 },
+  { name = "In10.Cu", type = "copper",  mm = 0.0300, use = "L11 SIG horizontal (NAND, DDR5)" },
+  { type = "prepreg", material = "2313 RC58%", mm = 0.0740, er = 4.05 },
+  { name = "In11.Cu", type = "copper",  mm = 0.0300, use = "L12 SIG vertical (dual stripline with L11)" },
+  { type = "core",    material = "FR4 0.10 mm", mm = 0.1000, er = 4.6 },
+  { name = "In12.Cu", type = "copper",  mm = 0.0300, use = "L13 GND" },
+  { type = "prepreg", material = "2313 RC58%", mm = 0.0890, er = 4.05 },
+  { name = "B.Cu",    type = "copper",  mm = 0.0350, use = "L14 NAND, under-BGA decoupling, PCIe Gen5 entry (B side)" },
+]
+
+# Impedance results from the JLCPCB calculator on this stackup (mil as reported, mm = mil x 0.0254).
+# Inner dual stripline: L3 referenced to L2 and L5 (L4 routed orthogonally), likewise L4, L11, L12.
+# Referencing L3 to L2 and L4 instead (L4 solid) needs 2.82 mil for 85 ohm: under the 3.5 mil minimum, so L3/L4 pair.
+[[impedance]]
+use = "PCIe Gen4/Gen5 differential, inner"
+ohm = 85
+kind = "differential"
+layer = "In2.Cu/In3.Cu/In10.Cu/In11.Cu"
+refs = "L2+L5 (or L10+L13)"
+width_mil = 3.98
+gap_mil = 5.0
+[[impedance]]
+use = "PCIe differential, outer (fingers, BGA breakout)"
+ohm = 85
+kind = "differential"
+layer = "F.Cu/B.Cu"
+refs = "L2 (or L13)"
+width_mil = 5.2
+gap_mil = 5.0
+[[impedance]]
+use = "NAND NV-DDR3 single-ended, inner"
+ohm = 50
+kind = "single-ended"
+layer = "inner signal"
+width_mil = 3.85
+[[impedance]]
+use = "DDR5 DQ/CA single-ended, inner"
+ohm = 40
+kind = "single-ended"
+layer = "inner signal"
+width_mil = 6.21
+[[impedance]]
+use = "DDR5 DQS/CK and NAND DQS/RE differential, inner"
+ohm = 80
+kind = "differential"
+layer = "inner signal"
+width_mil = 4.64
+gap_mil = 5.0
+[[impedance]]
+use = "general single-ended, outer"
+ohm = 50
+kind = "single-ended"
+layer = "F.Cu/B.Cu"
+width_mil = 5.25
+
+[routing]
+style = "manhattan"                         # 0/90 deg runs; corners chamfered at 45 deg, chamfer leg <= 2x width
+corner_chamfer_max_mm = 0.5
+gen5_layers = ["F.Cu", "In10.Cu", "In11.Cu", "B.Cu"]   # upstream Gen5 entry near the fingers, short stubs
+pcie_pair_skew_max_mm = 0.05                # within a P/N pair
+pcie_link_skew_max_mm = 0.5                 # all lanes of one link (x4 to a slice, x16 upstream), both directions
+pcie_uncoupled_max_mm = 3.0                 # P and N run side by side except at most 3 mm at the BGA pins
+nand_package_skew_max_mm = 0.25             # every DQ/DQS/RE/WE/ALE/CLE/CE of the two channels of one package
+ddr5_byte_skew_max_mm = 0.25                # DQ/DM to its DQS, per byte lane
+ddr5_ca_skew_max_mm = 0.5                   # CA/CS to CK, per device
+
+[pcba]
+assembly_type = "Standard"
+assembly_side = "Both sides"                # NAND + under-BGA decoupling on the bottom
+quantity = 5
+tooling_holes = "Added by JLCPCB"
+confirm_parts_placement = true
+xray_inspection = true                      # 4 x Agilex 5 B32A, PEX89072, 20 x DDR5, 24 x NAND BGA
+consigned_parts = ["Agilex 5 A5EC065A", "PEX89072", "NAND 16-die", "DDR5 16Gb x16"]   # not in JLCPCB stock
+
+[production]
+laminate = "Panasonic Megtron 6 / Isola I-Speed class (Df ~0.004 at 10 GHz)"
+reason = "FR-4 (Df ~0.02) on 312 mm: switch-to-slice Gen4 links up to ~250 mm; Gen5 production target needs low loss"
+fab = "a vendor with low-loss stackups and back-drill (not JLCPCB as of 2026-12-18)"
+
+[capabilities]
+# JLCPCB published limits used by fab_check.py (read 2026-12-18; see S13 for sources)
+layers = [4, 6, 8, 10, 12, 14, 16, 18, 20]
+impedance_tolerance_pct = [10, 20]
+min_trace_mm = 0.0889
+min_space_mm = 0.0889
+min_via_drill_mm = 0.20
+min_bga_pad_mm = 0.30
+inner_copper_oz_14L_1p6 = [0.5, 1]
+max_board_mm = [576, 469]

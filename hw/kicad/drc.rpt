@@ -1,0 +1,715 @@
+** Drc report for /home/claude/flash-card/hw/kicad/flash-card.kicad_pcb **
+** Created on 2026-12-18 17:40:12 **
+
+** Found 128 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(18.5000 mm, 95.5000 mm): Reference 'H2'
+    @(18.5000 mm, 95.5000 mm): Value 'MountingHole_3.2mm_NPTH' of H2
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(94.0000 mm, 48.0000 mm): Reference 'H11'
+    @(94.0000 mm, 48.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H11
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(41.0000 mm, 111.1500 mm): Reference 'J0'
+    @(41.0000 mm, 111.1500 mm): Value 'PCIe x16 edge (placeholder)' of J0
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(57.5000 mm, 54.0000 mm): Reference 'H1'
+    @(57.5000 mm, 54.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H1
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(218.0000 mm, 7.0000 mm): Reference 'H14'
+    @(218.0000 mm, 7.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H14
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(280.0000 mm, 7.0000 mm): Reference 'H16'
+    @(280.0000 mm, 7.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H16
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(280.0000 mm, 48.0000 mm): Reference 'H17'
+    @(280.0000 mm, 48.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H17
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(218.0000 mm, 48.0000 mm): Reference 'H15'
+    @(218.0000 mm, 48.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H15
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(156.0000 mm, 7.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H12
+    @(156.0000 mm, 7.0000 mm): Reference 'H12'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(156.0000 mm, 48.0000 mm): Reference 'H13'
+    @(156.0000 mm, 48.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(94.0000 mm, 7.0000 mm): Reference 'H10'
+    @(94.0000 mm, 7.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(218.0000 mm, 7.0000 mm): Reference 'H14'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(218.0000 mm, 7.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H14
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(280.0000 mm, 7.0000 mm): Reference 'H16'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(280.0000 mm, 7.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H16
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(18.5000 mm, 95.5000 mm): Reference 'H2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(18.5000 mm, 95.5000 mm): Value 'MountingHole_3.2mm_NPTH' of H2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(280.0000 mm, 48.0000 mm): Reference 'H17'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(280.0000 mm, 48.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H17
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(94.0000 mm, 48.0000 mm): Reference 'H11'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(94.0000 mm, 48.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(156.0000 mm, 7.0000 mm): Reference 'H12'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(156.0000 mm, 7.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H12
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(156.0000 mm, 48.0000 mm): Reference 'H13'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(156.0000 mm, 48.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(218.0000 mm, 48.0000 mm): Reference 'H15'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(218.0000 mm, 48.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H15
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(94.0000 mm, 7.0000 mm): Reference 'H10'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(94.0000 mm, 7.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(41.0000 mm, 111.1500 mm): Reference 'J0'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(41.0000 mm, 111.1500 mm): Value 'PCIe x16 edge (placeholder)' of J0
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(57.5000 mm, 54.0000 mm): Reference 'H1'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(57.5000 mm, 54.0000 mm): Value 'MountingHole_3.2mm_NPTH' of H1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(218.0000 mm, 7.0000 mm): Footprint H14
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(280.0000 mm, 7.0000 mm): Footprint H16
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(18.5000 mm, 95.5000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(280.0000 mm, 48.0000 mm): Footprint H17
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(94.0000 mm, 48.0000 mm): Footprint H11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(156.0000 mm, 7.0000 mm): Footprint H12
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(156.0000 mm, 48.0000 mm): Footprint H13
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(218.0000 mm, 48.0000 mm): Footprint H15
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(94.0000 mm, 7.0000 mm): Footprint H10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(41.0000 mm, 111.1500 mm): Footprint J0
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(57.5000 mm, 54.0000 mm): Footprint H1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(312.0000 mm, 111.1500 mm): Line on Edge.Cuts
+    @(41.0000 mm, 111.1500 mm): Reference 'J0'
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(312.0000 mm, 111.1500 mm): Line on Edge.Cuts
+    @(41.0000 mm, 111.1500 mm): Value 'PCIe x16 edge (placeholder)' of J0
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(306.5000 mm, 0.5000 mm): Zone [P12V_AUX_IN] on L1.TOP
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(61.0000 mm, 68.0000 mm): Zone [PLP_BANK] on L1.TOP
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(0.5000 mm, 0.5000 mm): Zone [GND] on L2.GND
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(0.5000 mm, 0.5000 mm): Zone [GND] on L5.GND
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(182.0000 mm, 9.0000 mm): Zone [P12V_AUX] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(78.0000 mm, 9.0000 mm): Zone [VCCL_S0] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(256.0000 mm, 9.0000 mm): Zone [VCCL_S3] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(202.0000 mm, 38.5000 mm): Zone [P1V1_S2] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(256.0000 mm, 47.0000 mm): Zone [P1V1_S3] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(70.0000 mm, 9.0000 mm): Zone [VCCL_S0] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(58.0000 mm, 67.0000 mm): Zone [P12V_AUX] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(132.0000 mm, 9.0000 mm): Zone [VCCL_S1] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(264.0000 mm, 38.5000 mm): Zone [P1V1_S3] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(194.0000 mm, 47.0000 mm): Zone [P1V1_S2] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(78.0000 mm, 38.5000 mm): Zone [P1V1_S0] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(140.0000 mm, 9.0000 mm): Zone [VCCL_S1] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(194.0000 mm, 23.5000 mm): Zone [P1V1_S2] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(244.0000 mm, 9.0000 mm): Zone [P12V_AUX] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(18.0000 mm, 41.0000 mm): Zone [P0V8_SW] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(194.0000 mm, 9.0000 mm): Zone [VCCL_S2] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(202.0000 mm, 9.0000 mm): Zone [VCCL_S2] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(132.0000 mm, 23.5000 mm): Zone [P1V1_S1] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(58.0000 mm, 9.0000 mm): Zone [P12V_AUX] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(132.0000 mm, 47.0000 mm): Zone [P1V1_S1] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(70.0000 mm, 47.0000 mm): Zone [P1V1_S0] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(264.0000 mm, 9.0000 mm): Zone [VCCL_S3] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(120.0000 mm, 9.0000 mm): Zone [P12V_AUX] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(70.0000 mm, 23.5000 mm): Zone [P1V1_S0] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(306.5000 mm, 0.5000 mm): Zone [P12V_AUX_IN] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(140.0000 mm, 38.5000 mm): Zone [P1V1_S1] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(256.0000 mm, 23.5000 mm): Zone [P1V1_S3] on L6.PWR-A
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(256.0000 mm, 47.0000 mm): Zone [P1V2_S3] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(182.0000 mm, 9.0000 mm): Zone [P12V_AUX] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(78.0000 mm, 36.5000 mm): Zone [P1V2_S0] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(58.0000 mm, 9.0000 mm): Zone [P12V_AUX] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(256.0000 mm, 37.0000 mm): Zone [P1V2_S3] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(202.0000 mm, 12.0000 mm): Zone [VCCL_S2] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(78.0000 mm, 12.0000 mm): Zone [VCCL_S0] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(132.0000 mm, 47.0000 mm): Zone [P1V2_S1] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(264.0000 mm, 12.0000 mm): Zone [VCCL_S3] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(18.0000 mm, 62.5000 mm): Zone [P0V8_SW] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(21.0000 mm, 57.0000 mm): Zone [P1V8_SW] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(36.5000 mm, 41.0000 mm): Zone [P0V8_SW] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(120.0000 mm, 9.0000 mm): Zone [P12V_AUX] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(306.5000 mm, 0.5000 mm): Zone [P12V_AUX_IN] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(140.0000 mm, 12.0000 mm): Zone [VCCL_S1] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(264.0000 mm, 36.5000 mm): Zone [P1V2_S3] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(244.0000 mm, 9.0000 mm): Zone [P12V_AUX] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(202.0000 mm, 36.5000 mm): Zone [P1V2_S2] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(194.0000 mm, 47.0000 mm): Zone [P1V2_S2] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(194.0000 mm, 37.0000 mm): Zone [P1V2_S2] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(70.0000 mm, 37.0000 mm): Zone [P1V2_S0] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(70.0000 mm, 47.0000 mm): Zone [P1V2_S0] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(26.0000 mm, 24.0000 mm): Zone [P1V8_SW] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(256.0000 mm, 36.5000 mm): Zone [P2V5_S3] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(132.0000 mm, 37.0000 mm): Zone [P1V2_S1] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(18.0000 mm, 41.0000 mm): Zone [P0V8_SW] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(140.0000 mm, 36.5000 mm): Zone [P1V2_S1] on L7.PWR-B
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(0.5000 mm, 0.5000 mm): Zone [GND] on L8.GND
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(218.2500 mm, 9.0000 mm): Zone [P1V8_S2] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(256.0000 mm, 47.0000 mm): Zone [P2V5_S3] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(94.2500 mm, 9.0000 mm): Zone [P1V8_S0] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(70.0000 mm, 9.0000 mm): Zone [P1V0_S0] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(15.5000 mm, 92.0000 mm): Zone [P12V_SLOT] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(132.0000 mm, 9.0000 mm): Zone [P1V0_S1] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(194.0000 mm, 36.5000 mm): Zone [P2V5_S2] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(70.0000 mm, 36.5000 mm): Zone [P2V5_S0] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(156.2500 mm, 9.0000 mm): Zone [P1V8_S1] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(132.0000 mm, 36.5000 mm): Zone [P2V5_S1] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(132.0000 mm, 47.0000 mm): Zone [P2V5_S1] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(280.2500 mm, 9.0000 mm): Zone [P1V8_S3] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(70.0000 mm, 47.0000 mm): Zone [P2V5_S0] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(194.0000 mm, 47.0000 mm): Zone [P2V5_S2] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(0.5000 mm, 0.5000 mm): Zone [GND] on L10.GND
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(194.0000 mm, 9.0000 mm): Zone [P1V0_S2] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(256.0000 mm, 9.0000 mm): Zone [P1V0_S3] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(15.5000 mm, 30.0000 mm): Zone [P12V_SLOT] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(15.5000 mm, 56.0000 mm): Zone [P12V_SLOT] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(15.5000 mm, 9.0000 mm): Zone [P3V3_MGMT] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(306.5000 mm, 0.5000 mm): Zone [P12V_AUX_IN] on L9.PWR-C
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(0.5000 mm, 0.5000 mm): Zone [GND] on L13.GND
+[isolated_copper]: Isolated copper fill
+    Local override; Severity: warning
+    @(306.5000 mm, 0.5000 mm): Zone [P12V_AUX_IN] on L14.BOT
+
+** Found 77 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(43.0000 mm, 108.5500 mm): Pad A2 [+12V_SLOT_IN] of J0 on L14.BOT
+    @(43.0000 mm, 108.5500 mm): Pad B2 [+12V_SLOT_IN] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(44.0000 mm, 108.5500 mm): Pad B3 [+12V_SLOT_IN] of J0 on L1.TOP
+    @(44.0000 mm, 108.5500 mm): Pad A3 [+12V_SLOT_IN] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(42.0000 mm, 108.5500 mm): Pad B1 [+12V_SLOT_IN] of J0 on L1.TOP
+    @(43.0000 mm, 108.5500 mm): Pad B2 [+12V_SLOT_IN] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(43.0000 mm, 108.5500 mm): Pad B2 [+12V_SLOT_IN] of J0 on L1.TOP
+    @(44.0000 mm, 108.5500 mm): Pad B3 [+12V_SLOT_IN] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(45.0000 mm, 108.5500 mm): Pad B4 [GND] of J0 on L1.TOP
+    @(45.0000 mm, 108.5500 mm): Pad A4 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(105.0000 mm, 108.5500 mm): Pad A62 [GND] of J0 on L14.BOT
+    @(106.0000 mm, 108.5500 mm): Pad A63 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(90.0000 mm, 108.5500 mm): Pad A47 [GND] of J0 on L14.BOT
+    @(91.0000 mm, 108.5500 mm): Pad B48 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(104.0000 mm, 108.5500 mm): Pad B61 [GND] of J0 on L1.TOP
+    @(105.0000 mm, 108.5500 mm): Pad A62 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(103.0000 mm, 108.5500 mm): Pad B60 [GND] of J0 on L1.TOP
+    @(104.0000 mm, 108.5500 mm): Pad B61 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(102.0000 mm, 108.5500 mm): Pad A59 [GND] of J0 on L14.BOT
+    @(103.0000 mm, 108.5500 mm): Pad B60 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(101.0000 mm, 108.5500 mm): Pad A58 [GND] of J0 on L14.BOT
+    @(102.0000 mm, 108.5500 mm): Pad A59 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(100.0000 mm, 108.5500 mm): Pad B57 [GND] of J0 on L1.TOP
+    @(101.0000 mm, 108.5500 mm): Pad A58 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(99.0000 mm, 108.5500 mm): Pad B56 [GND] of J0 on L1.TOP
+    @(100.0000 mm, 108.5500 mm): Pad B57 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(98.0000 mm, 108.5500 mm): Pad A55 [GND] of J0 on L14.BOT
+    @(99.0000 mm, 108.5500 mm): Pad B56 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(97.0000 mm, 108.5500 mm): Pad A54 [GND] of J0 on L14.BOT
+    @(98.0000 mm, 108.5500 mm): Pad A55 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(96.0000 mm, 108.5500 mm): Pad B53 [GND] of J0 on L1.TOP
+    @(97.0000 mm, 108.5500 mm): Pad A54 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(95.0000 mm, 108.5500 mm): Pad B52 [GND] of J0 on L1.TOP
+    @(96.0000 mm, 108.5500 mm): Pad B53 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(94.0000 mm, 108.5500 mm): Pad A51 [GND] of J0 on L14.BOT
+    @(95.0000 mm, 108.5500 mm): Pad B52 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(93.0000 mm, 108.5500 mm): Pad A50 [GND] of J0 on L14.BOT
+    @(94.0000 mm, 108.5500 mm): Pad A51 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(92.0000 mm, 108.5500 mm): Pad B49 [GND] of J0 on L1.TOP
+    @(93.0000 mm, 108.5500 mm): Pad A50 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(91.0000 mm, 108.5500 mm): Pad B48 [GND] of J0 on L1.TOP
+    @(92.0000 mm, 108.5500 mm): Pad B49 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(89.0000 mm, 108.5500 mm): Pad A46 [GND] of J0 on L14.BOT
+    @(90.0000 mm, 108.5500 mm): Pad A47 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(114.0000 mm, 108.5500 mm): Pad A71 [GND] of J0 on L14.BOT
+    @(115.0000 mm, 108.5500 mm): Pad B72 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(122.0000 mm, 108.5500 mm): Pad A79 [GND] of J0 on L14.BOT
+    @(123.0000 mm, 108.5500 mm): Pad B80 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(121.0000 mm, 108.5500 mm): Pad A78 [GND] of J0 on L14.BOT
+    @(122.0000 mm, 108.5500 mm): Pad A79 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(120.0000 mm, 108.5500 mm): Pad B77 [GND] of J0 on L1.TOP
+    @(121.0000 mm, 108.5500 mm): Pad A78 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(119.0000 mm, 108.5500 mm): Pad B76 [GND] of J0 on L1.TOP
+    @(120.0000 mm, 108.5500 mm): Pad B77 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(118.0000 mm, 108.5500 mm): Pad A75 [GND] of J0 on L14.BOT
+    @(119.0000 mm, 108.5500 mm): Pad B76 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(117.0000 mm, 108.5500 mm): Pad A74 [GND] of J0 on L14.BOT
+    @(118.0000 mm, 108.5500 mm): Pad A75 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(116.0000 mm, 108.5500 mm): Pad B73 [GND] of J0 on L1.TOP
+    @(117.0000 mm, 108.5500 mm): Pad A74 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(115.0000 mm, 108.5500 mm): Pad B72 [GND] of J0 on L1.TOP
+    @(116.0000 mm, 108.5500 mm): Pad B73 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(106.0000 mm, 108.5500 mm): Pad A63 [GND] of J0 on L14.BOT
+    @(107.0000 mm, 108.5500 mm): Pad B64 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(113.0000 mm, 108.5500 mm): Pad A70 [GND] of J0 on L14.BOT
+    @(114.0000 mm, 108.5500 mm): Pad A71 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(112.0000 mm, 108.5500 mm): Pad B69 [GND] of J0 on L1.TOP
+    @(113.0000 mm, 108.5500 mm): Pad A70 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(111.0000 mm, 108.5500 mm): Pad B68 [GND] of J0 on L1.TOP
+    @(112.0000 mm, 108.5500 mm): Pad B69 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(110.0000 mm, 108.5500 mm): Pad A67 [GND] of J0 on L14.BOT
+    @(111.0000 mm, 108.5500 mm): Pad B68 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(109.0000 mm, 108.5500 mm): Pad A66 [GND] of J0 on L14.BOT
+    @(110.0000 mm, 108.5500 mm): Pad A67 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(108.0000 mm, 108.5500 mm): Pad B65 [GND] of J0 on L1.TOP
+    @(109.0000 mm, 108.5500 mm): Pad A66 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(107.0000 mm, 108.5500 mm): Pad B64 [GND] of J0 on L1.TOP
+    @(108.0000 mm, 108.5500 mm): Pad B65 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(64.0000 mm, 108.5500 mm): Pad B21 [GND] of J0 on L1.TOP
+    @(65.0000 mm, 108.5500 mm): Pad A22 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(72.0000 mm, 108.5500 mm): Pad B29 [GND] of J0 on L1.TOP
+    @(73.0000 mm, 108.5500 mm): Pad A30 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(71.0000 mm, 108.5500 mm): Pad B28 [GND] of J0 on L1.TOP
+    @(72.0000 mm, 108.5500 mm): Pad B29 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(70.0000 mm, 108.5500 mm): Pad A27 [GND] of J0 on L14.BOT
+    @(71.0000 mm, 108.5500 mm): Pad B28 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(69.0000 mm, 108.5500 mm): Pad A26 [GND] of J0 on L14.BOT
+    @(70.0000 mm, 108.5500 mm): Pad A27 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(68.0000 mm, 108.5500 mm): Pad B25 [GND] of J0 on L1.TOP
+    @(69.0000 mm, 108.5500 mm): Pad A26 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(67.0000 mm, 108.5500 mm): Pad B24 [GND] of J0 on L1.TOP
+    @(68.0000 mm, 108.5500 mm): Pad B25 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(66.0000 mm, 108.5500 mm): Pad A23 [GND] of J0 on L14.BOT
+    @(67.0000 mm, 108.5500 mm): Pad B24 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(65.0000 mm, 108.5500 mm): Pad A22 [GND] of J0 on L14.BOT
+    @(66.0000 mm, 108.5500 mm): Pad A23 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(88.0000 mm, 108.5500 mm): Pad B45 [GND] of J0 on L1.TOP
+    @(89.0000 mm, 108.5500 mm): Pad A46 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(63.0000 mm, 108.5500 mm): Pad B20 [GND] of J0 on L1.TOP
+    @(64.0000 mm, 108.5500 mm): Pad B21 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(62.0000 mm, 108.5500 mm): Pad A19 [GND] of J0 on L14.BOT
+    @(63.0000 mm, 108.5500 mm): Pad B20 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(61.0000 mm, 108.5500 mm): Pad A18 [GND] of J0 on L14.BOT
+    @(62.0000 mm, 108.5500 mm): Pad A19 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(60.0000 mm, 108.5500 mm): Pad B17 [GND] of J0 on L1.TOP
+    @(61.0000 mm, 108.5500 mm): Pad A18 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(59.0000 mm, 108.5500 mm): Pad B16 [GND] of J0 on L1.TOP
+    @(60.0000 mm, 108.5500 mm): Pad B17 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(58.0000 mm, 108.5500 mm): Pad A15 [GND] of J0 on L14.BOT
+    @(59.0000 mm, 108.5500 mm): Pad B16 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(55.0000 mm, 108.5500 mm): Pad A12 [GND] of J0 on L14.BOT
+    @(56.0000 mm, 108.5500 mm): Pad B13 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(74.0000 mm, 108.5500 mm): Pad A31 [GND] of J0 on L14.BOT
+    @(75.0000 mm, 108.5500 mm): Pad B32 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(87.0000 mm, 108.5500 mm): Pad B44 [GND] of J0 on L1.TOP
+    @(88.0000 mm, 108.5500 mm): Pad B45 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(86.0000 mm, 108.5500 mm): Pad A43 [GND] of J0 on L14.BOT
+    @(87.0000 mm, 108.5500 mm): Pad B44 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(85.0000 mm, 108.5500 mm): Pad A42 [GND] of J0 on L14.BOT
+    @(86.0000 mm, 108.5500 mm): Pad A43 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(84.0000 mm, 108.5500 mm): Pad B41 [GND] of J0 on L1.TOP
+    @(85.0000 mm, 108.5500 mm): Pad A42 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(83.0000 mm, 108.5500 mm): Pad B40 [GND] of J0 on L1.TOP
+    @(84.0000 mm, 108.5500 mm): Pad B41 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(82.0000 mm, 108.5500 mm): Pad A39 [GND] of J0 on L14.BOT
+    @(83.0000 mm, 108.5500 mm): Pad B40 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(81.0000 mm, 108.5500 mm): Pad A38 [GND] of J0 on L14.BOT
+    @(82.0000 mm, 108.5500 mm): Pad A39 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(80.0000 mm, 108.5500 mm): Pad B37 [GND] of J0 on L1.TOP
+    @(81.0000 mm, 108.5500 mm): Pad A38 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(79.0000 mm, 108.5500 mm): Pad B36 [GND] of J0 on L1.TOP
+    @(80.0000 mm, 108.5500 mm): Pad B37 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(78.0000 mm, 108.5500 mm): Pad A35 [GND] of J0 on L14.BOT
+    @(79.0000 mm, 108.5500 mm): Pad B36 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(77.0000 mm, 108.5500 mm): Pad A34 [GND] of J0 on L14.BOT
+    @(78.0000 mm, 108.5500 mm): Pad A35 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(76.0000 mm, 108.5500 mm): Pad B33 [GND] of J0 on L1.TOP
+    @(77.0000 mm, 108.5500 mm): Pad A34 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(75.0000 mm, 108.5500 mm): Pad B32 [GND] of J0 on L1.TOP
+    @(76.0000 mm, 108.5500 mm): Pad B33 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(73.0000 mm, 108.5500 mm): Pad A30 [GND] of J0 on L14.BOT
+    @(74.0000 mm, 108.5500 mm): Pad A31 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(56.0000 mm, 108.5500 mm): Pad B13 [GND] of J0 on L1.TOP
+    @(58.0000 mm, 108.5500 mm): Pad A15 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(123.0000 mm, 108.5500 mm): Pad B80 [GND] of J0 on L1.TOP
+    @(125.0000 mm, 108.5500 mm): Pad A82 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(45.0000 mm, 108.5500 mm): Pad A4 [GND] of J0 on L14.BOT
+    @(48.0000 mm, 108.5500 mm): Pad B7 [GND] of J0 on L1.TOP
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(48.0000 mm, 108.5500 mm): Pad B7 [GND] of J0 on L1.TOP
+    @(55.0000 mm, 108.5500 mm): Pad A12 [GND] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(49.0000 mm, 108.5500 mm): Pad B8 [+3V3_SLOT] of J0 on L1.TOP
+    @(50.0000 mm, 108.5500 mm): Pad A9 [+3V3_SLOT] of J0 on L14.BOT
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(50.0000 mm, 108.5500 mm): Pad A9 [+3V3_SLOT] of J0 on L14.BOT
+    @(51.0000 mm, 108.5500 mm): Pad A10 [+3V3_SLOT] of J0 on L14.BOT
+
+** Found 0 Footprint errors **
+
+** End of Report **

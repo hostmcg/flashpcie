@@ -12,9 +12,9 @@ Cvin_in1 vin vin_in1_a 4.7e-05
 Rvin_in1 vin_in1_a vin_in1_b 0.03
 Lvin_in1 vin_in1_b 0 2e-09
 * ---- r: P1V1 1.1 V from LTM4686
-Rr_c1 r_vr r_c1 0.0012
+Rr_c1 r_vr r_c1 0.001006
 Lr_c1 r_c1 r_pkg 3e-10
-Rr_c2 r_pkg r_c2 0.0008
+Rr_c2 r_pkg r_c2 0.0006706
 Lr_c2 r_c2 r_bga 1.5e-10
 Rr_c3 r_bga r_c3 0.0003
 Lr_c3 r_c3 r_ball 3e-11

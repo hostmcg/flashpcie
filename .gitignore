@@ -12,3 +12,4 @@ sim/spice/decks/*.dat
 sim/spice/decks/*.log
 sim/spice/decks/dc_*.txt
 hw/schematic/out/*.png
+hw/kicad/renders/*.svg

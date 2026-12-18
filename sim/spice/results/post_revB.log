@@ -1,0 +1,123 @@
+| Rail | Load | DC at balls | Copper drop | Z peak (<=20 MHz) / target | Step droop / over | Ripple p-p | Worst case vs window | Verdict |
+| VCCL | 20.0 A (10.0 A step) | 0.8000 | 4.6 mV | 1.54 / 1.6 mΩ | 8.1 / 8.1 mV | 1.5 mV | 0.7871-0.8129 in 0.7760-0.8240 | pass |
+| P1V0 | 3.0 A (1.5 A step) | 1.0000 | 1.0 mV | 7.76 / 10.0 mΩ | 4.5 / 4.5 mV | 4.3 mV | 0.9884-1.0116 in 0.9750-1.0250 | pass |
+| P1V8 | 2.0 A (1.0 A step) | 1.8000 | 0.7 mV | 21.79 / 27.0 mΩ | 16.2 / 16.2 mV | 1.8 mV | 1.7739-1.8261 in 1.7550-1.8450 | pass |
+| P2V5 | 5.0 A (2.5 A step) | 2.5000 | 3.4 mV | 14.84 / 40.0 mΩ | 10.6 / 10.6 mV | 14.9 mV | 2.4695-2.5305 in 2.3750-2.6250 | pass |
+| P1V2 | 5.0 A (2.5 A step) | 1.2000 | 2.9 mV | 6.42 / 9.6 mΩ | 8.4 / 8.4 mV | 8.2 mV | 1.1815-1.2185 in 1.1640-1.2360 | pass |
+| P1V1 | 4.0 A (2.0 A step) | 1.1000 | 4.0 mV | 5.05 / 11.0 mΩ | 7.1 / 7.1 mV | 7.6 mV | 1.0836-1.1164 in 1.0670-1.1330 | pass |
+| P0V8_SW | 25.0 A (12.5 A step) | 0.8000 | 2.7 mV | 1.55 / 1.3 mΩ (over 1.68e+07-2e+07 Hz) | 9.3 / 9.3 mV | 1.5 mV | 0.7859-0.8141 in 0.7760-0.8240 | pass |
+| P1V8_SW | 2.0 A (1.0 A step) | 1.8000 | 3.5 mV | 55.05 / 72.0 mΩ | 41.0 / 41.0 mV | 1.8 mV | 1.7491-1.8509 in 1.7100-1.8900 | pass |
+{
+ "slot_in_peak_A": 1.54534986,
+ "aux_in_peak_A": 12.2514946,
+ "slot_final_A": 1.53009794,
+ "aux_final_A": 12.1073959,
+ "t_12v_valid": 0.006,
+ "t_pg_aux": 0.024860471,
+ "t_pg_slot": 0.0181790438,
+ "P0V8_SW": {
+  "t90": 0.0190449575,
+  "overshoot_pct": 0.0986746249999948
+ },
+ "P1V8_SW": {
+  "t90": 0.0199112713,
+  "overshoot_pct": 0.182059444444449
+ },
+ "P3V3_MGMT": {
+  "t90": 0.025737995,
+  "overshoot_pct": 0.1934712121212323
+ },
+ "t_all_good_after_12v_ms": 68.9727003,
+ "ok": true
+}
+slice 0 ok True first-to-last 3.41 ms [('G2A starts after all G1 >= 90 %', 211), ('G2B starts after all G2A >= 90 %', 209)] mono True tramp True {'VCCL': 0.1, 'P1V0': 0.09, 'P1V8': 0.2, 'P2V5': 0.12, 'P1V2': 0.12, 'P1V1': 0.12}
+slice 1 ok True first-to-last 3.21 ms [('G2A starts after all G1 >= 90 %', 210), ('G2B starts after all G2A >= 90 %', 209)] mono True tramp True {'VCCL': 0.1, 'P1V0': 0.12, 'P1V8': 0.2, 'P2V5': 0.14, 'P1V2': 0.13, 'P1V1': 0.14}
+slice 2 ok True first-to-last 3.13 ms [('G2A starts after all G1 >= 90 %', 210), ('G2B starts after all G2A >= 90 %', 210)] mono True tramp True {'VCCL': 0.1, 'P1V0': 0.14, 'P1V8': 0.2, 'P2V5': 0.15, 'P1V2': 0.14, 'P1V1': 0.14}
+slice 3 ok True first-to-last 3.10 ms [('G2A starts after all G1 >= 90 %', 210), ('G2B starts after all G2A >= 90 %', 211)] mono True tramp True {'VCCL': 0.1, 'P1V0': 0.15, 'P1V8': 0.2, 'P2V5': 0.15, 'P1V2': 0.14, 'P1V1': 0.15}
+{
+ "common": {
+  "islot_max": 6.36678332,
+  "islot_min": -11.8797211,
+  "vslot_at_5p5": 11.9408
+ },
+ "common_or": {
+  "islot_max": 6.36750945,
+  "islot_min": -0.00583814654,
+  "vslot_at_5p5": 11.9504
+ },
+ "split": {
+  "islot_max": 2.82478882,
+  "islot_min": 2.40560689,
+  "vslot_at_5p5": null
+ }
+}
+{
+ "A_s7_35V": {
+  "vcharge": 35.0,
+  "cscale": 1.0,
+  "esrscale": 1.0,
+  "flush_w": 120.0,
+  "bank_v_at_fail": 35.179717624000006,
+  "t_detect_us": 9.470399999995937,
+  "bus_min_takeover": 10.1410056,
+  "holdup_ms": 47.19682480000001,
+  "required_ms": 25.0,
+  "margin": 1.8878729920000004,
+  "reverse_peak_A": 1.62510459e-11,
+  "bank_v_end": 9.58753455,
+  "e_stored_J": 6.398456790979628,
+  "verdict": "pass"
+ },
+ "B_derated_30V": {
+  "vcharge": 30.0,
+  "cscale": 1.0,
+  "esrscale": 1.0,
+  "flush_w": 120.0,
+  "bank_v_at_fail": 30.194908511999998,
+  "t_detect_us": 9.491500000000098,
+  "bus_min_takeover": 10.1408909,
+  "holdup_ms": 33.874470699999996,
+  "required_ms": 25.0,
+  "margin": 1.354978828,
+  "reverse_peak_A": 1.57037622e-11,
+  "bank_v_end": 9.58450123,
+  "e_stored_J": 4.713657025248418,
+  "verdict": "pass"
+ },
+ "C_30V_end_of_life": {
+  "vcharge": 30.0,
+  "cscale": 0.8,
+  "esrscale": 2.0,
+  "flush_w": 120.0,
+  "bank_v_at_fail": 30.217213215999994,
+  "t_detect_us": 9.48389999999577,
+  "bus_min_takeover": 10.1404798,
+  "holdup_ms": 27.195338000000007,
+  "required_ms": 25.0,
+  "margin": 1.08781352,
+  "reverse_peak_A": 1.7024165e-11,
+  "bank_v_end": 9.59252156,
+  "e_stored_J": 3.776498774702423,
+  "verdict": "marginal"
+ },
+ "D_30V_EOL_90W": {
+  "vcharge": 30.0,
+  "cscale": 0.8,
+  "esrscale": 2.0,
+  "flush_w": 90.0,
+  "bank_v_at_fail": 30.217260016,
+  "t_detect_us": 9.437500000000764,
+  "bus_min_takeover": 10.1553495,
+  "holdup_ms": 36.27442619999999,
+  "required_ms": 25.0,
+  "margin": 1.4509770479999997,
+  "reverse_peak_A": 1.59317435e-11,
+  "bank_v_end": 9.5795801,
+  "e_stored_J": 3.7765104726891487,
+  "verdict": "pass"
+ },
+ "charge": {
+  "t_to_28.5V_s": 0.411777664,
+  "t_to_33.25V_s": 0.555777664
+ }
+}

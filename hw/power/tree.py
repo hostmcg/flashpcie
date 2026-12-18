@@ -9,7 +9,9 @@ Created by Manish Gajjar and Claude, 2026-12-18. Read by:
 Sources for every limit are in SOURCES at the bottom. Values marked EST are estimates waiting on vendor data
 (Quartus PTC for the FPGA, Broadcom for the switch, NAND vendor after the NDA).
 """
+import json
 import math
+import pathlib
 
 # ------------------------------------------------------------------------------------------- input / 12 V domains
 # Decision proposed in S12 (from the SPICE mismatch run): two 12 V domains instead of S7's one common bus.
@@ -103,12 +105,14 @@ def bank(n, part, where):
 CAPS = {
     "VCCL": [bank(4, POLY470, "vr"), bank(8, MLCC100, "vr"), bank(24, MLCC22, "pkg"), bank(40, MLCC4u7, "bga"),
              bank(60, MLCC1u, "bga")],                                    # pass 2: 1 uF 40 -> 60
-    "P1V0": [bank(1, POLY470, "vr"), bank(4, MLCC100, "vr"), bank(6, MLCC22, "pkg"), bank(10, MLCC1u, "bga")],
+    "P1V0": [bank(1, POLY470, "vr"), bank(4, MLCC100, "vr"), bank(6, MLCC22, "pkg"), bank(10, MLCC4u7, "bga"),
+             bank(10, MLCC1u, "bga")],                                    # rev B: + 10 x 4.7 uF (3 MHz peak)
     # pass 2: + 470 uF polymer, 100 uF 2 -> 4 (pass 1 failed: 13.5 mOhm at 14-75 kHz vs 10 mOhm)
     "P1V8": [bank(2, MLCC47, "vr"), bank(6, MLCC22, "pkg"), bank(12, MLCC1u, "bga")],
     "P2V5": [bank(1, (330e-6, 1.0, 0.010, 1.2e-9), "vr"), bank(4, MLCC47, "vr"), bank(12, MLCC22, "pkg"),
              bank(24, MLCC1u, "bga")],   # pkg = 2 x 22 uF per NAND package, bga = 4 x 1 uF per package
-    "P1V2": [bank(1, POLY470, "vr"), bank(2, MLCC100, "vr"), bank(10, MLCC22, "pkg"), bank(30, MLCC1u, "bga")],
+    "P1V2": [bank(1, POLY470, "vr"), bank(2, MLCC100, "vr"), bank(10, MLCC22, "pkg"), bank(10, MLCC4u7, "bga"),
+             bank(30, MLCC1u, "bga")],                                    # rev B: + 10 x 4.7 uF (1.9 MHz peak)
     "P1V1": [bank(1, POLY470, "vr"), bank(2, MLCC100, "vr"), bank(10, MLCC22, "pkg"), bank(20, MLCC4u7, "bga"),
              bank(25, MLCC1u, "bga")],                                    # pass 2: + 470 uF on P1V2 and P1V1
     "P0V8_SW": [bank(4, POLY470, "vr"), bank(8, MLCC100, "vr"), bank(20, MLCC22, "pkg"), bank(40, MLCC4u7, "bga"),
@@ -135,6 +139,22 @@ COPPER = {
     "P1V8_SW": (2.0e-3, 400e-12, 1.0e-3, 150e-12, 0.5e-3, 50e-12),
     "P3V3_MGMT": (10e-3, 1e-9, 5e-3, 0.5e-9, 1e-3, 0.1e-9),
 }
+
+
+# Rev B: the regulator-to-load copper resistance comes from the IR-drop solve over the real pour shapes
+# (sim/pdn/ir_drop.py, worst slice), split 60/40 between the trunk and the spread inside the load area.
+# Inductance and the via/ball term (third pair) stay as estimated until the board is routed.
+_IR = pathlib.Path(__file__).resolve().parents[2] / "sim" / "pdn" / "results" / "ir_drop.json"
+COPPER_SOURCE = "estimate"
+if _IR.exists():
+    _ir = json.loads(_IR.read_text())
+    for _rail in list(COPPER):
+        _nets = [n for n in _ir if n == _rail or n.startswith(_rail + "_S")]
+        if _nets:
+            _r = max(_ir[n]["r_eff_mohm"] for n in _nets) * 1e-3
+            _c = COPPER[_rail]
+            COPPER[_rail] = (0.6 * _r, _c[1], 0.4 * _r, _c[3], _c[4], _c[5])
+    COPPER_SOURCE = "ir_drop.json (rev B pours)"
 
 
 def reg_kind(rail):

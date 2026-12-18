@@ -384,7 +384,7 @@ def tps546(sheet, ref, vin, out, sense_p, sense_n, en, pg, rail, lval, msel1, ms
           "2": "PMBUS_DAT" if rail == "P0V8_SW" else f"{rail}_PMB_DAT",
           "3": "PMBUS_CLK" if rail == "P0V8_SW" else f"{rail}_PMB_CLK", "6": "PMBUS_ALERT_N", "39": f"NC_{ref}_BCXC",
           "40": f"NC_{ref}_BCXD", "5": "GND", "37": "GND", "9": "GND", "36": f"NC_{ref}"})
-    part(f"L{ref[2:]}", "L", lval, sheet, {1: f"{ref}_SW", 2: out})
+    part(f"L{ref[2:]}" if ref != "VR42" else "L42", "L", lval, sheet, {1: f"{ref}_SW", 2: out})
     C(sheet, f"{ref}_BOOT", f"{ref}_SW", "100nF"); C(sheet, f"{ref}_VDD5", "GND", "4.7uF")
     C(sheet, f"{ref}_BP1V5", "GND", "1uF")
     R(sheet, f"{ref}_MSEL1", "GND", msel1); R(sheet, f"{ref}_MSEL2", "GND", msel2)
@@ -393,6 +393,13 @@ def tps546(sheet, ref, vin, out, sense_p, sense_n, en, pg, rail, lval, msel1, ms
 
 tps546(S, "VR40", "P12V_SLOT", "P0V8_SW", "P0V8_SW_SNS", "GND", "EN_P0V8_SW", "PG_P0V8_SW", "P0V8_SW", "0.22uH",
        "MSEL1: 650 kHz", "MSEL2: 1 ms", "VSEL: 0.8 V", "ADR 0x20")
+# rev B: second, stacked phase for the 25 A switch core (halves the heat density of VR40). VR40 is the loop
+# master; VR42 is the slave (GOSNS/SLAVE to BP1V5), sharing VSHARE, the back-channel (BCX) and SYNC.
+tps546(S, "VR42", "P12V_SLOT", "P0V8_SW", "P0V8_SW_SNS", "VR42_BP1V5", "EN_P0V8_SW", "PG_P0V8_SW", "P0V8_SW",
+       "0.22uH", "MSEL1: 650 kHz, stack 2", "MSEL2: 1 ms", "VSEL: 0.8 V", "ADR 0x21")
+for p_ in PARTS:
+    if p_["ref"] in ("VR40", "VR42"):
+        p_["conn"].update({"35": "VR40_VSHARE", "39": "VR40_BCX_CLK", "40": "VR40_BCX_DAT", "38": "VR40_SYNC"})
 bank(S, "P0V8_SW", T.CAPS["P0V8_SW"], "P0V8_SW")
 part("VR41", "TPS62933", "TPS62933", S, {"VIN": "P12V_SLOT", "EN": "EN_P1V8_SW", "SS": "VR41_SS", "FB": "VR41_FB",
                                           "RT": "VR41_RT", "SW": "VR41_SW", "BST": "VR41_BST", "PG": "PG_P1V8_SW",
