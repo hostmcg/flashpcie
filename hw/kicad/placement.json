@@ -163,7 +163,7 @@
    "note": "decided Dec 12; package size and power to confirm from Broadcom datasheet"
   },
   {
-   "ref": "VR10",
+   "ref": "VR40",
    "label": "Switch core VRM",
    "side": "top",
    "x": 17,
@@ -189,7 +189,7 @@
    "note": ""
   },
   {
-   "ref": "U34",
+   "ref": "U40",
    "label": "USB bridge FT4232H",
    "side": "top",
    "x": 17,
@@ -358,7 +358,7 @@
    "note": ""
   },
   {
-   "ref": "U33",
+   "ref": "U50",
    "label": "QSPI config",
    "side": "top",
    "x": 60.0,
@@ -371,7 +371,7 @@
    "note": ""
   },
   {
-   "ref": "U37",
+   "ref": "U54",
    "label": "Temp sensor",
    "side": "top",
    "x": 60.0,
@@ -657,7 +657,7 @@
    "note": ""
   },
   {
-   "ref": "U34",
+   "ref": "U51",
    "label": "QSPI config",
    "side": "top",
    "x": 122.0,
@@ -670,7 +670,7 @@
    "note": ""
   },
   {
-   "ref": "U38",
+   "ref": "U55",
    "label": "Temp sensor",
    "side": "top",
    "x": 122.0,
@@ -956,7 +956,7 @@
    "note": ""
   },
   {
-   "ref": "U35",
+   "ref": "U52",
    "label": "QSPI config",
    "side": "top",
    "x": 184.0,
@@ -969,7 +969,7 @@
    "note": ""
   },
   {
-   "ref": "U39",
+   "ref": "U56",
    "label": "Temp sensor",
    "side": "top",
    "x": 184.0,
@@ -1255,7 +1255,7 @@
    "note": ""
   },
   {
-   "ref": "U36",
+   "ref": "U53",
    "label": "QSPI config",
    "side": "top",
    "x": 246.0,
@@ -1268,7 +1268,7 @@
    "note": ""
   },
   {
-   "ref": "U310",
+   "ref": "U57",
    "label": "Temp sensor",
    "side": "top",
    "x": 246.0,

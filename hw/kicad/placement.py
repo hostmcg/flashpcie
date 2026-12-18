@@ -37,9 +37,9 @@ add("U31", "Clock gen Si5332", "top", 43, 12, 5, 5, "ic", "mgmt", 0.3)
 add("U30", "Refclk buffer", "top", 50, 12, 5, 5, "ic", "mgmt", 0.2)
 add("U1", "PCIe switch PEX89072, 72 lanes (package est 35 mm)", "top", 19, 28, 35, 35, "ic", "mgmt", 28.0,
     "decided Dec 12; package size and power to confirm from Broadcom datasheet")
-add("VR10", "Switch core VRM", "top", 17, 66, 14, 12, "vrm", "mgmt", 3.0)
+add("VR40", "Switch core VRM", "top", 17, 66, 14, 12, "vrm", "mgmt", 3.0)
 add("U29", "PLP charger + discharge buck", "top", 34, 66, 20, 14, "vrm", "mgmt", 1.0)
-add("U34", "USB bridge FT4232H", "top", 17, 81, 9, 9, "ic", "mgmt", 0.3)
+add("U40", "USB bridge FT4232H", "top", 17, 81, 9, 9, "ic", "mgmt", 0.3)
 add("U27", "12V slot hot-swap", "top", 30, 82, 12, 9, "vrm", "mgmt", 0.5)
 add("U41", "FRU EEPROM", "top", 45, 83, 5, 4, "ic", "mgmt")
 add("CPLP0", "PLP caps x4", "top", 17, 93, 40, 9, "cap", "mgmt")
@@ -60,8 +60,8 @@ for s in range(4):
     add(f"VR{s}3", "Small bucks", "top", x0 + 55, 10, 6, 12, "vrm", z, 0.3)
     # FPGA + support
     add(f"U{s+2}", f"Agilex 5 065A (B32A, est 32 mm)", "top", x0 + 15, 28, 32, 32, "fpga", z, 15.0)
-    add(f"U3{s+3}", "QSPI config", "top", x0 + 2, 32, 8, 6, "ic", z)
-    add(f"U3{s+7}", "Temp sensor", "top", x0 + 2, 42, 4, 4, "ic", z)
+    add(f"U5{s}", "QSPI config", "top", x0 + 2, 32, 8, 6, "ic", z)
+    add(f"U5{s+4}", "Temp sensor", "top", x0 + 2, 42, 4, 4, "ic", z)
     add(f"TP{s}", "NAND LA test points" if s == 0 else "Test points", "top", x0 + 51, 32, 9, 20, "tp", z)
     # DDR5 row
     for d in range(5):

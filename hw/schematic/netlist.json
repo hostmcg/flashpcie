@@ -1,0 +1,10501 @@
+{
+ "sheets": {
+  "01_power_input": "12 V inputs, hot-swap, ORing, PFAIL, management 3.3 V",
+  "02_plp": "Power-loss protection: charger, bank, backup buck",
+  "03_mgmt": "Sequencer, MCU, clocks, debug, FRU",
+  "04_switch": "PCIe edge, PEX89072 switch and its rails, MCIO",
+  "10_slice0": "Slice 0: Agilex 5, VRMs, DDR5 x5, NAND x6",
+  "11_slice1": "Slice 1: Agilex 5, VRMs, DDR5 x5, NAND x6",
+  "12_slice2": "Slice 2: Agilex 5, VRMs, DDR5 x5, NAND x6",
+  "13_slice3": "Slice 3: Agilex 5, VRMs, DDR5 x5, NAND x6"
+ },
+ "symbols": {
+  "R": {
+   "pins": [
+    [
+     "1",
+     "~",
+     "L",
+     "passive"
+    ],
+    [
+     "2",
+     "~",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Resistor",
+   "prefix": "R",
+   "functional": false
+  },
+  "C": {
+   "pins": [
+    [
+     "1",
+     "~",
+     "L",
+     "passive"
+    ],
+    [
+     "2",
+     "~",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Capacitor",
+   "prefix": "C",
+   "functional": false
+  },
+  "CPOL": {
+   "pins": [
+    [
+     "1",
+     "+",
+     "L",
+     "passive"
+    ],
+    [
+     "2",
+     "-",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Polarized capacitor",
+   "prefix": "C",
+   "functional": false
+  },
+  "CBANK": {
+   "pins": [
+    [
+     "1",
+     "~",
+     "L",
+     "passive"
+    ],
+    [
+     "2",
+     "~",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Capacitor bank (Qty field = parts)",
+   "prefix": "CB",
+   "functional": false
+  },
+  "L": {
+   "pins": [
+    [
+     "1",
+     "~",
+     "L",
+     "passive"
+    ],
+    [
+     "2",
+     "~",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Inductor",
+   "prefix": "L",
+   "functional": false
+  },
+  "D": {
+   "pins": [
+    [
+     "1",
+     "K",
+     "L",
+     "passive"
+    ],
+    [
+     "2",
+     "A",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Diode / TVS",
+   "prefix": "D",
+   "functional": false
+  },
+  "LED": {
+   "pins": [
+    [
+     "1",
+     "K",
+     "L",
+     "passive"
+    ],
+    [
+     "2",
+     "A",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "LED",
+   "prefix": "D",
+   "functional": false
+  },
+  "NMOS": {
+   "pins": [
+    [
+     "1",
+     "G",
+     "L",
+     "input"
+    ],
+    [
+     "2",
+     "S",
+     "R",
+     "passive"
+    ],
+    [
+     "3",
+     "D",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "N-MOSFET, SON5x6 (pins: G=4, S=1-3, D=5-8 tab; pin numbers here are symbol pins)",
+   "prefix": "Q",
+   "functional": false
+  },
+  "LM25066I": {
+   "pins": [
+    [
+     "15",
+     "VIN",
+     "L",
+     "power_in"
+    ],
+    [
+     "14",
+     "SENSE",
+     "L",
+     "input"
+    ],
+    [
+     "16",
+     "UVLO/EN",
+     "L",
+     "input"
+    ],
+    [
+     "17",
+     "OVLO",
+     "L",
+     "input"
+    ],
+    [
+     "5",
+     "CL",
+     "L",
+     "input"
+    ],
+    [
+     "6",
+     "CB",
+     "L",
+     "input"
+    ],
+    [
+     "9",
+     "TIMER",
+     "L",
+     "passive"
+    ],
+    [
+     "10",
+     "PWR",
+     "L",
+     "passive"
+    ],
+    [
+     "8",
+     "RETRY",
+     "L",
+     "input"
+    ],
+    [
+     "1",
+     "ADR2",
+     "L",
+     "input"
+    ],
+    [
+     "2",
+     "ADR1",
+     "L",
+     "input"
+    ],
+    [
+     "3",
+     "ADR0",
+     "L",
+     "input"
+    ],
+    [
+     "13",
+     "GATE",
+     "R",
+     "output"
+    ],
+    [
+     "12",
+     "OUT",
+     "R",
+     "input"
+    ],
+    [
+     "7",
+     "FB",
+     "R",
+     "input"
+    ],
+    [
+     "11",
+     "PGD",
+     "R",
+     "open_collector"
+    ],
+    [
+     "19",
+     "SDA",
+     "R",
+     "bidirectional"
+    ],
+    [
+     "20",
+     "SCL",
+     "R",
+     "input"
+    ],
+    [
+     "21",
+     "SMBA",
+     "R",
+     "open_collector"
+    ],
+    [
+     "4",
+     "VDD",
+     "R",
+     "power_out"
+    ],
+    [
+     "22",
+     "VREF",
+     "R",
+     "passive"
+    ],
+    [
+     "23",
+     "DIODE",
+     "R",
+     "passive"
+    ],
+    [
+     "24",
+     "VAUX",
+     "R",
+     "input"
+    ],
+    [
+     "18",
+     "GND",
+     "R",
+     "power_in"
+    ],
+    [
+     "EP",
+     "EP",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Hot-swap controller with PMBus, 2.9-17 V (TI SNVS824C). EP: no internal connection, solder to GND",
+   "prefix": "U",
+   "functional": false
+  },
+  "LM5146": {
+   "pins": [
+    [
+     "20",
+     "VIN",
+     "L",
+     "power_in"
+    ],
+    [
+     "1",
+     "EN/UVLO",
+     "L",
+     "input"
+    ],
+    [
+     "2",
+     "RT",
+     "L",
+     "passive"
+    ],
+    [
+     "3",
+     "SS/TRK",
+     "L",
+     "passive"
+    ],
+    [
+     "4",
+     "COMP",
+     "L",
+     "output"
+    ],
+    [
+     "5",
+     "FB",
+     "L",
+     "input"
+    ],
+    [
+     "8",
+     "SYNCIN",
+     "L",
+     "input"
+    ],
+    [
+     "11",
+     "ILIM",
+     "L",
+     "passive"
+    ],
+    [
+     "7",
+     "SYNCOUT",
+     "L",
+     "output"
+    ],
+    [
+     "18",
+     "HO",
+     "R",
+     "output"
+    ],
+    [
+     "19",
+     "SW",
+     "R",
+     "passive"
+    ],
+    [
+     "17",
+     "BST",
+     "R",
+     "passive"
+    ],
+    [
+     "13",
+     "LO",
+     "R",
+     "output"
+    ],
+    [
+     "14",
+     "VCC",
+     "R",
+     "power_out"
+    ],
+    [
+     "10",
+     "PGOOD",
+     "R",
+     "open_collector"
+    ],
+    [
+     "12",
+     "PGND",
+     "R",
+     "power_in"
+    ],
+    [
+     "6",
+     "AGND",
+     "R",
+     "power_in"
+    ],
+    [
+     "15",
+     "EP",
+     "R",
+     "passive"
+    ],
+    [
+     "9",
+     "NC9",
+     "R",
+     "no_connect"
+    ],
+    [
+     "16",
+     "NC16",
+     "R",
+     "no_connect"
+    ]
+   ],
+   "desc": "100 V synchronous buck controller (TI SNVSBV0A). SYNCIN to AGND = diode emulation",
+   "prefix": "U",
+   "functional": false
+  },
+  "LTC3643": {
+   "pins": [
+    [
+     "4",
+     "VIN",
+     "L",
+     "power_in"
+    ],
+    [
+     "5",
+     "VIN_2",
+     "L",
+     "power_in"
+    ],
+    [
+     "24",
+     "CLP",
+     "L",
+     "input"
+    ],
+    [
+     "6",
+     "GATE",
+     "L",
+     "output"
+    ],
+    [
+     "7",
+     "RUN",
+     "L",
+     "input"
+    ],
+    [
+     "13",
+     "PFI",
+     "L",
+     "input"
+    ],
+    [
+     "8",
+     "FBSYS",
+     "L",
+     "input"
+    ],
+    [
+     "9",
+     "FBCAP",
+     "L",
+     "input"
+    ],
+    [
+     "10",
+     "ITH",
+     "L",
+     "passive"
+    ],
+    [
+     "21",
+     "ILIM",
+     "L",
+     "passive"
+    ],
+    [
+     "3",
+     "CAP",
+     "R",
+     "power_out"
+    ],
+    [
+     "18",
+     "SW",
+     "R",
+     "passive"
+    ],
+    [
+     "19",
+     "SW_2",
+     "R",
+     "passive"
+    ],
+    [
+     "20",
+     "SW_3",
+     "R",
+     "passive"
+    ],
+    [
+     "15",
+     "BOOST",
+     "R",
+     "passive"
+    ],
+    [
+     "16",
+     "INDIS",
+     "R",
+     "passive"
+    ],
+    [
+     "17",
+     "INDIS_2",
+     "R",
+     "passive"
+    ],
+    [
+     "14",
+     "INTVCC",
+     "R",
+     "power_out"
+    ],
+    [
+     "11",
+     "CAPGD",
+     "R",
+     "open_collector"
+    ],
+    [
+     "12",
+     "PFO",
+     "R",
+     "open_collector"
+    ],
+    [
+     "1",
+     "PGND",
+     "R",
+     "power_in"
+    ],
+    [
+     "2",
+     "PGND_2",
+     "R",
+     "power_in"
+    ],
+    [
+     "25",
+     "SGND",
+     "R",
+     "power_in"
+    ],
+    [
+     "22",
+     "NC22",
+     "R",
+     "no_connect"
+    ],
+    [
+     "23",
+     "NC23",
+     "R",
+     "no_connect"
+    ]
+   ],
+   "desc": "2 A bidirectional backup supply, used as the bank charger (ADI LTC3643)",
+   "prefix": "U",
+   "functional": false
+  },
+  "TPS546D24A": {
+   "pins": [
+    [
+     "21",
+     "PVIN",
+     "L",
+     "power_in"
+    ],
+    [
+     "26",
+     "AVIN",
+     "L",
+     "power_in"
+    ],
+    [
+     "27",
+     "EN/UVLO",
+     "L",
+     "input"
+    ],
+    [
+     "28",
+     "VDD5",
+     "L",
+     "power_out"
+    ],
+    [
+     "4",
+     "BP1V5",
+     "L",
+     "power_out"
+    ],
+    [
+     "29",
+     "MSEL2",
+     "L",
+     "passive"
+    ],
+    [
+     "30",
+     "VSEL",
+     "L",
+     "passive"
+    ],
+    [
+     "31",
+     "ADRSEL",
+     "L",
+     "passive"
+    ],
+    [
+     "32",
+     "MSEL1",
+     "L",
+     "passive"
+    ],
+    [
+     "38",
+     "SYNC",
+     "L",
+     "bidirectional"
+    ],
+    [
+     "35",
+     "VSHARE",
+     "L",
+     "passive"
+    ],
+    [
+     "8",
+     "SW",
+     "R",
+     "power_out"
+    ],
+    [
+     "7",
+     "BOOT",
+     "R",
+     "passive"
+    ],
+    [
+     "33",
+     "VOSNS",
+     "R",
+     "input"
+    ],
+    [
+     "34",
+     "GOSNS/SLAVE",
+     "R",
+     "input"
+    ],
+    [
+     "1",
+     "PGD/RST_B",
+     "R",
+     "open_collector"
+    ],
+    [
+     "2",
+     "PMB_DATA",
+     "R",
+     "bidirectional"
+    ],
+    [
+     "3",
+     "PMB_CLK",
+     "R",
+     "input"
+    ],
+    [
+     "6",
+     "SMB_ALRT",
+     "R",
+     "open_collector"
+    ],
+    [
+     "39",
+     "BCX_CLK",
+     "R",
+     "bidirectional"
+    ],
+    [
+     "40",
+     "BCX_DAT",
+     "R",
+     "bidirectional"
+    ],
+    [
+     "5",
+     "DRTN",
+     "R",
+     "passive"
+    ],
+    [
+     "37",
+     "AGND",
+     "R",
+     "power_in"
+    ],
+    [
+     "9",
+     "PGND",
+     "R",
+     "power_in"
+    ],
+    [
+     "36",
+     "NC",
+     "R",
+     "no_connect"
+    ]
+   ],
+   "desc": "40 A PMBus buck (TI SLUSDN0A). PVIN/PGND/SW pin groups (10-25) bind from the TI footprint",
+   "prefix": "U",
+   "functional": false
+  },
+  "LTM4686": {
+   "pins": [
+    [
+     "VIN0",
+     "VIN0",
+     "L",
+     "passive"
+    ],
+    [
+     "VIN1",
+     "VIN1",
+     "L",
+     "passive"
+    ],
+    [
+     "SVIN",
+     "SVIN",
+     "L",
+     "passive"
+    ],
+    [
+     "RUN0",
+     "RUN0",
+     "L",
+     "passive"
+    ],
+    [
+     "RUN1",
+     "RUN1",
+     "L",
+     "passive"
+    ],
+    [
+     "SDA",
+     "SDA",
+     "L",
+     "passive"
+    ],
+    [
+     "SCL",
+     "SCL",
+     "L",
+     "passive"
+    ],
+    [
+     "ALERT",
+     "ALERT",
+     "L",
+     "passive"
+    ],
+    [
+     "ASEL",
+     "ASEL",
+     "L",
+     "passive"
+    ],
+    [
+     "VOUT0_CFG",
+     "VOUT0_CFG",
+     "L",
+     "passive"
+    ],
+    [
+     "VOUT1_CFG",
+     "VOUT1_CFG",
+     "L",
+     "passive"
+    ],
+    [
+     "FSWPH_CFG",
+     "FSWPH_CFG",
+     "L",
+     "passive"
+    ],
+    [
+     "SHARE_CLK",
+     "SHARE_CLK",
+     "L",
+     "passive"
+    ],
+    [
+     "SYNC",
+     "SYNC",
+     "L",
+     "passive"
+    ],
+    [
+     "VOUT0",
+     "VOUT0",
+     "R",
+     "passive"
+    ],
+    [
+     "VOUT1",
+     "VOUT1",
+     "R",
+     "passive"
+    ],
+    [
+     "VOSNS0+",
+     "VOSNS0+",
+     "R",
+     "passive"
+    ],
+    [
+     "VOSNS0-",
+     "VOSNS0-",
+     "R",
+     "passive"
+    ],
+    [
+     "VOSNS1",
+     "VOSNS1",
+     "R",
+     "passive"
+    ],
+    [
+     "PGOOD0",
+     "PGOOD0",
+     "R",
+     "passive"
+    ],
+    [
+     "PGOOD1",
+     "PGOOD1",
+     "R",
+     "passive"
+    ],
+    [
+     "FAULT0",
+     "FAULT0",
+     "R",
+     "passive"
+    ],
+    [
+     "FAULT1",
+     "FAULT1",
+     "R",
+     "passive"
+    ],
+    [
+     "INTVCC",
+     "INTVCC",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Dual 10 A uModule with PMBus (ADI LTM4686). LGA ball map to bind",
+   "prefix": "U",
+   "functional": true
+  },
+  "TPS62933": {
+   "pins": [
+    [
+     "VIN",
+     "VIN",
+     "L",
+     "passive"
+    ],
+    [
+     "EN",
+     "EN",
+     "L",
+     "passive"
+    ],
+    [
+     "SS",
+     "SS",
+     "L",
+     "passive"
+    ],
+    [
+     "FB",
+     "FB",
+     "L",
+     "passive"
+    ],
+    [
+     "RT",
+     "RT",
+     "L",
+     "passive"
+    ],
+    [
+     "SW",
+     "SW",
+     "R",
+     "passive"
+    ],
+    [
+     "BST",
+     "BST",
+     "R",
+     "passive"
+    ],
+    [
+     "PG",
+     "PG",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "3.8-30 V 3 A sync buck (TI TPS62933). Pin numbers to bind",
+   "prefix": "U",
+   "functional": true
+  },
+  "LM5050-1": {
+   "pins": [
+    [
+     "IN",
+     "IN",
+     "L",
+     "passive"
+    ],
+    [
+     "VS",
+     "VS",
+     "L",
+     "passive"
+    ],
+    [
+     "OFF",
+     "OFF",
+     "L",
+     "passive"
+    ],
+    [
+     "GATE",
+     "GATE",
+     "R",
+     "passive"
+    ],
+    [
+     "OUT",
+     "OUT",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Ideal-diode controller (TI LM5050-1)",
+   "prefix": "U",
+   "functional": true
+  },
+  "LM66100": {
+   "pins": [
+    [
+     "VIN",
+     "VIN",
+     "L",
+     "passive"
+    ],
+    [
+     "CE",
+     "CE",
+     "L",
+     "passive"
+    ],
+    [
+     "VOUT",
+     "VOUT",
+     "R",
+     "passive"
+    ],
+    [
+     "ST",
+     "ST",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Ideal-diode switch 1.5 A (TI LM66100)",
+   "prefix": "U",
+   "functional": true
+  },
+  "TLV3012": {
+   "pins": [
+    [
+     "IN+",
+     "IN+",
+     "L",
+     "passive"
+    ],
+    [
+     "IN-",
+     "IN-",
+     "L",
+     "passive"
+    ],
+    [
+     "V+",
+     "V+",
+     "L",
+     "passive"
+    ],
+    [
+     "OUT",
+     "OUT",
+     "R",
+     "passive"
+    ],
+    [
+     "REF",
+     "REF",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Comparator + 1.242 V reference (TI TLV3012)",
+   "prefix": "U",
+   "functional": true
+  },
+  "UCD90320": {
+   "pins": [
+    [
+     "V33D",
+     "V33D",
+     "L",
+     "passive"
+    ],
+    [
+     "V33A",
+     "V33A",
+     "L",
+     "passive"
+    ],
+    [
+     "PMBUS_CLK",
+     "PMBUS_CLK",
+     "L",
+     "passive"
+    ],
+    [
+     "PMBUS_DATA",
+     "PMBUS_DATA",
+     "L",
+     "passive"
+    ],
+    [
+     "PMBUS_ALERT",
+     "PMBUS_ALERT",
+     "L",
+     "passive"
+    ],
+    [
+     "PMBUS_CNTRL",
+     "PMBUS_CNTRL",
+     "L",
+     "passive"
+    ],
+    [
+     "MON1",
+     "MON1",
+     "L",
+     "passive"
+    ],
+    [
+     "MON2",
+     "MON2",
+     "L",
+     "passive"
+    ],
+    [
+     "MON3",
+     "MON3",
+     "L",
+     "passive"
+    ],
+    [
+     "MON4",
+     "MON4",
+     "L",
+     "passive"
+    ],
+    [
+     "MON5",
+     "MON5",
+     "L",
+     "passive"
+    ],
+    [
+     "MON6",
+     "MON6",
+     "L",
+     "passive"
+    ],
+    [
+     "MON7",
+     "MON7",
+     "L",
+     "passive"
+    ],
+    [
+     "MON8",
+     "MON8",
+     "L",
+     "passive"
+    ],
+    [
+     "MON9",
+     "MON9",
+     "L",
+     "passive"
+    ],
+    [
+     "MON10",
+     "MON10",
+     "L",
+     "passive"
+    ],
+    [
+     "MON11",
+     "MON11",
+     "L",
+     "passive"
+    ],
+    [
+     "MON12",
+     "MON12",
+     "L",
+     "passive"
+    ],
+    [
+     "MON13",
+     "MON13",
+     "L",
+     "passive"
+    ],
+    [
+     "MON14",
+     "MON14",
+     "L",
+     "passive"
+    ],
+    [
+     "MON15",
+     "MON15",
+     "L",
+     "passive"
+    ],
+    [
+     "MON16",
+     "MON16",
+     "L",
+     "passive"
+    ],
+    [
+     "MON17",
+     "MON17",
+     "L",
+     "passive"
+    ],
+    [
+     "MON18",
+     "MON18",
+     "L",
+     "passive"
+    ],
+    [
+     "MON19",
+     "MON19",
+     "L",
+     "passive"
+    ],
+    [
+     "MON20",
+     "MON20",
+     "L",
+     "passive"
+    ],
+    [
+     "MON21",
+     "MON21",
+     "L",
+     "passive"
+    ],
+    [
+     "MON22",
+     "MON22",
+     "L",
+     "passive"
+    ],
+    [
+     "MON23",
+     "MON23",
+     "L",
+     "passive"
+    ],
+    [
+     "MON24",
+     "MON24",
+     "L",
+     "passive"
+    ],
+    [
+     "MON25",
+     "MON25",
+     "L",
+     "passive"
+    ],
+    [
+     "MON26",
+     "MON26",
+     "L",
+     "passive"
+    ],
+    [
+     "MON27",
+     "MON27",
+     "L",
+     "passive"
+    ],
+    [
+     "MON28",
+     "MON28",
+     "L",
+     "passive"
+    ],
+    [
+     "MON29",
+     "MON29",
+     "L",
+     "passive"
+    ],
+    [
+     "MON30",
+     "MON30",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI1",
+     "GPI1",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI2",
+     "GPI2",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI3",
+     "GPI3",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI4",
+     "GPI4",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI5",
+     "GPI5",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI6",
+     "GPI6",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI7",
+     "GPI7",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI8",
+     "GPI8",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI9",
+     "GPI9",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI10",
+     "GPI10",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI11",
+     "GPI11",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI12",
+     "GPI12",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI13",
+     "GPI13",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI14",
+     "GPI14",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI15",
+     "GPI15",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI16",
+     "GPI16",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI17",
+     "GPI17",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI18",
+     "GPI18",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI19",
+     "GPI19",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI20",
+     "GPI20",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI21",
+     "GPI21",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI22",
+     "GPI22",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI23",
+     "GPI23",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI24",
+     "GPI24",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI25",
+     "GPI25",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI26",
+     "GPI26",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI27",
+     "GPI27",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI28",
+     "GPI28",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI29",
+     "GPI29",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI30",
+     "GPI30",
+     "L",
+     "passive"
+    ],
+    [
+     "GPI31",
+     "GPI31",
+     "L",
+     "passive"
+    ],
+    [
+     "GPIO_EN1",
+     "GPIO_EN1",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN2",
+     "GPIO_EN2",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN3",
+     "GPIO_EN3",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN4",
+     "GPIO_EN4",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN5",
+     "GPIO_EN5",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN6",
+     "GPIO_EN6",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN7",
+     "GPIO_EN7",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN8",
+     "GPIO_EN8",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN9",
+     "GPIO_EN9",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN10",
+     "GPIO_EN10",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN11",
+     "GPIO_EN11",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN12",
+     "GPIO_EN12",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN13",
+     "GPIO_EN13",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN14",
+     "GPIO_EN14",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN15",
+     "GPIO_EN15",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN16",
+     "GPIO_EN16",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN17",
+     "GPIO_EN17",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN18",
+     "GPIO_EN18",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN19",
+     "GPIO_EN19",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN20",
+     "GPIO_EN20",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN21",
+     "GPIO_EN21",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN22",
+     "GPIO_EN22",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN23",
+     "GPIO_EN23",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_EN24",
+     "GPIO_EN24",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_HS_EN",
+     "GPIO_HS_EN",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_PLP_ARM",
+     "GPIO_PLP_ARM",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_FAULT",
+     "GPIO_FAULT",
+     "R",
+     "passive"
+    ],
+    [
+     "GPIO_PFAIL",
+     "GPIO_PFAIL",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "32-rail sequencer/monitor (TI UCD90320). GPIO names are this design's assignment",
+   "prefix": "U",
+   "functional": true
+  },
+  "MCU": {
+   "pins": [
+    [
+     "VDD",
+     "VDD",
+     "L",
+     "passive"
+    ],
+    [
+     "VBAT",
+     "VBAT",
+     "L",
+     "passive"
+    ],
+    [
+     "NRST",
+     "NRST",
+     "L",
+     "passive"
+    ],
+    [
+     "SWD",
+     "SWD",
+     "L",
+     "passive"
+    ],
+    [
+     "UART_DBG",
+     "UART_DBG",
+     "L",
+     "passive"
+    ],
+    [
+     "SMB_SCL",
+     "SMB_SCL",
+     "L",
+     "passive"
+    ],
+    [
+     "SMB_SDA",
+     "SMB_SDA",
+     "L",
+     "passive"
+    ],
+    [
+     "PMB_SCL",
+     "PMB_SCL",
+     "L",
+     "passive"
+    ],
+    [
+     "PMB_SDA",
+     "PMB_SDA",
+     "L",
+     "passive"
+    ],
+    [
+     "ETH_RMII",
+     "ETH_RMII",
+     "L",
+     "passive"
+    ],
+    [
+     "HSE_CLK",
+     "HSE_CLK",
+     "L",
+     "passive"
+    ],
+    [
+     "PFAIL_IRQ",
+     "PFAIL_IRQ",
+     "L",
+     "passive"
+    ],
+    [
+     "FPGA_nCONFIG[3:0]",
+     "FPGA_nCONFIG[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "FPGA_CONF_DONE[3:0]",
+     "FPGA_CONF_DONE[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "PFAIL_N_OUT",
+     "PFAIL_N_OUT",
+     "R",
+     "passive"
+    ],
+    [
+     "LED[4:0]",
+     "LED[4:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "AUX_SENSE0",
+     "AUX_SENSE0",
+     "R",
+     "passive"
+    ],
+    [
+     "AUX_SENSE1",
+     "AUX_SENSE1",
+     "R",
+     "passive"
+    ],
+    [
+     "AUX_CBL_PRES_N",
+     "AUX_CBL_PRES_N",
+     "R",
+     "passive"
+    ],
+    [
+     "AUX_STABLE",
+     "AUX_STABLE",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "STM32H5 management MCU",
+   "prefix": "U",
+   "functional": true
+  },
+  "SI5332": {
+   "pins": [
+    [
+     "VDD",
+     "VDD",
+     "L",
+     "passive"
+    ],
+    [
+     "VDDO",
+     "VDDO",
+     "L",
+     "passive"
+    ],
+    [
+     "XA",
+     "XA",
+     "L",
+     "passive"
+    ],
+    [
+     "XB",
+     "XB",
+     "L",
+     "passive"
+    ],
+    [
+     "SCL",
+     "SCL",
+     "L",
+     "passive"
+    ],
+    [
+     "SDA",
+     "SDA",
+     "L",
+     "passive"
+    ],
+    [
+     "OE_N",
+     "OE_N",
+     "L",
+     "passive"
+    ],
+    [
+     "CLK_PCIE_SW",
+     "CLK_PCIE_SW",
+     "R",
+     "passive"
+    ],
+    [
+     "CLK_FPGA[3:0]",
+     "CLK_FPGA[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "CLK_DDR_REF[3:0]",
+     "CLK_DDR_REF[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "CLK_MCU",
+     "CLK_MCU",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Clock generator (SiTime/Skyworks Si5332)",
+   "prefix": "U",
+   "functional": true
+  },
+  "REFBUF": {
+   "pins": [
+    [
+     "VDD",
+     "VDD",
+     "L",
+     "passive"
+    ],
+    [
+     "CLK_IN_P",
+     "CLK_IN_P",
+     "L",
+     "passive"
+    ],
+    [
+     "CLK_IN_N",
+     "CLK_IN_N",
+     "L",
+     "passive"
+    ],
+    [
+     "OE_N",
+     "OE_N",
+     "L",
+     "passive"
+    ],
+    [
+     "REFCLK_SLICE[3:0]",
+     "REFCLK_SLICE[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "REFCLK_MCIO[1:0]",
+     "REFCLK_MCIO[1:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "100 MHz HCSL fanout buffer",
+   "prefix": "U",
+   "functional": true
+  },
+  "FT4232H": {
+   "pins": [
+    [
+     "VCC",
+     "VCC",
+     "L",
+     "passive"
+    ],
+    [
+     "USB_DP_DM",
+     "USB_DP_DM",
+     "L",
+     "passive"
+    ],
+    [
+     "JTAG",
+     "JTAG",
+     "R",
+     "passive"
+    ],
+    [
+     "UART_MCU",
+     "UART_MCU",
+     "R",
+     "passive"
+    ],
+    [
+     "UART_FPGA",
+     "UART_FPGA",
+     "R",
+     "passive"
+    ],
+    [
+     "I2C_SCL",
+     "I2C_SCL",
+     "R",
+     "passive"
+    ],
+    [
+     "I2C_SDA",
+     "I2C_SDA",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "USB bridge",
+   "prefix": "U",
+   "functional": true
+  },
+  "EEPROM": {
+   "pins": [
+    [
+     "VCC",
+     "VCC",
+     "L",
+     "passive"
+    ],
+    [
+     "SCL",
+     "SCL",
+     "L",
+     "passive"
+    ],
+    [
+     "SDA",
+     "SDA",
+     "L",
+     "passive"
+    ],
+    [
+     "WP",
+     "WP",
+     "L",
+     "passive"
+    ],
+    [
+     "A[2:0]",
+     "A[2:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "I2C EEPROM",
+   "prefix": "U",
+   "functional": true
+  },
+  "TEMP": {
+   "pins": [
+    [
+     "VCC",
+     "VCC",
+     "L",
+     "passive"
+    ],
+    [
+     "SCL",
+     "SCL",
+     "L",
+     "passive"
+    ],
+    [
+     "SDA",
+     "SDA",
+     "L",
+     "passive"
+    ],
+    [
+     "DXP",
+     "DXP",
+     "L",
+     "passive"
+    ],
+    [
+     "DXN",
+     "DXN",
+     "L",
+     "passive"
+    ],
+    [
+     "ALERT",
+     "ALERT",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Temperature sensor",
+   "prefix": "U",
+   "functional": true
+  },
+  "SPIMEM": {
+   "pins": [
+    [
+     "VCC",
+     "VCC",
+     "L",
+     "passive"
+    ],
+    [
+     "SPI",
+     "SPI",
+     "L",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "SPI EEPROM / flash",
+   "prefix": "U",
+   "functional": true
+  },
+  "HDR": {
+   "pins": [
+    [
+     "JTAG",
+     "JTAG",
+     "L",
+     "passive"
+    ],
+    [
+     "SWD",
+     "SWD",
+     "L",
+     "passive"
+    ],
+    [
+     "UART",
+     "UART",
+     "L",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Debug header",
+   "prefix": "J",
+   "functional": true
+  },
+  "MCIO": {
+   "pins": [
+    [
+     "TX",
+     "TX",
+     "L",
+     "passive"
+    ],
+    [
+     "RX",
+     "RX",
+     "L",
+     "passive"
+    ],
+    [
+     "REFCLK",
+     "REFCLK",
+     "L",
+     "passive"
+    ],
+    [
+     "SIDEBAND",
+     "SIDEBAND",
+     "L",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "MCIO connector (SFF-TA-1016)",
+   "prefix": "J",
+   "functional": true
+  },
+  "QSPI": {
+   "pins": [
+    [
+     "VCC",
+     "VCC",
+     "L",
+     "passive"
+    ],
+    [
+     "IF",
+     "IF",
+     "L",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "QSPI NOR config flash 1.8 V (IF = CLK, CS#, DQ[3:0])",
+   "prefix": "U",
+   "functional": true
+  },
+  "CONN": {
+   "pins": [
+    [
+     "P",
+     "P",
+     "L",
+     "passive"
+    ],
+    [
+     "N",
+     "N",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Connector placeholder",
+   "prefix": "J",
+   "functional": true
+  },
+  "PEX89072": {
+   "pins": [
+    [
+     "VDD_CORE",
+     "VDD_CORE",
+     "L",
+     "passive"
+    ],
+    [
+     "VDD_SENSE",
+     "VDD_SENSE",
+     "L",
+     "passive"
+    ],
+    [
+     "VDD18",
+     "VDD18",
+     "L",
+     "passive"
+    ],
+    [
+     "VDD_ANA",
+     "VDD_ANA",
+     "L",
+     "passive"
+    ],
+    [
+     "PERST_N",
+     "PERST_N",
+     "L",
+     "passive"
+    ],
+    [
+     "REFCLK",
+     "REFCLK",
+     "L",
+     "passive"
+    ],
+    [
+     "SMB_SCL",
+     "SMB_SCL",
+     "L",
+     "passive"
+    ],
+    [
+     "SMB_SDA",
+     "SMB_SDA",
+     "L",
+     "passive"
+    ],
+    [
+     "SPI_EEPROM",
+     "SPI_EEPROM",
+     "L",
+     "passive"
+    ],
+    [
+     "JTAG",
+     "JTAG",
+     "L",
+     "passive"
+    ],
+    [
+     "UP_TX[15:0]",
+     "UP_TX[15:0]",
+     "L",
+     "passive"
+    ],
+    [
+     "UP_RX[15:0]",
+     "UP_RX[15:0]",
+     "L",
+     "passive"
+    ],
+    [
+     "DN0_TX[3:0]",
+     "DN0_TX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "DN1_TX[3:0]",
+     "DN1_TX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "DN2_TX[3:0]",
+     "DN2_TX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "DN3_TX[3:0]",
+     "DN3_TX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "DN0_RX[3:0]",
+     "DN0_RX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "DN1_RX[3:0]",
+     "DN1_RX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "DN2_RX[3:0]",
+     "DN2_RX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "DN3_RX[3:0]",
+     "DN3_RX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "MCIO_A_TX[7:0]",
+     "MCIO_A_TX[7:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "MCIO_A_RX[7:0]",
+     "MCIO_A_RX[7:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "MCIO_B_TX[7:0]",
+     "MCIO_B_TX[7:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "MCIO_B_RX[7:0]",
+     "MCIO_B_RX[7:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "PERST_DN[5:0]",
+     "PERST_DN[5:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Broadcom PEX89072 72-lane Gen5 switch (pin-out under NDA)",
+   "prefix": "U",
+   "functional": true
+  },
+  "PCIE_X16": {
+   "pins": [
+    [
+     "B1",
+     "+12V",
+     "L",
+     "power_out"
+    ],
+    [
+     "B2",
+     "+12V_2",
+     "L",
+     "power_out"
+    ],
+    [
+     "B3",
+     "+12V_3",
+     "L",
+     "power_out"
+    ],
+    [
+     "A2",
+     "+12V_4",
+     "L",
+     "power_out"
+    ],
+    [
+     "A3",
+     "+12V_5",
+     "L",
+     "power_out"
+    ],
+    [
+     "A9",
+     "+3.3V",
+     "L",
+     "power_out"
+    ],
+    [
+     "A10",
+     "+3.3V_2",
+     "L",
+     "power_out"
+    ],
+    [
+     "B8",
+     "+3.3V_3",
+     "L",
+     "power_out"
+    ],
+    [
+     "B10",
+     "+3.3VAUX",
+     "L",
+     "power_out"
+    ],
+    [
+     "A11",
+     "PERST#",
+     "L",
+     "output"
+    ],
+    [
+     "B11",
+     "WAKE#",
+     "L",
+     "open_collector"
+    ],
+    [
+     "B5",
+     "SMCLK",
+     "L",
+     "bidirectional"
+    ],
+    [
+     "B6",
+     "SMDAT",
+     "L",
+     "bidirectional"
+    ],
+    [
+     "A1",
+     "PRSNT1#",
+     "L",
+     "passive"
+    ],
+    [
+     "B81",
+     "PRSNT2#",
+     "L",
+     "passive"
+    ],
+    [
+     "A13",
+     "REFCLK+",
+     "R",
+     "output"
+    ],
+    [
+     "A14",
+     "REFCLK-",
+     "R",
+     "output"
+    ],
+    [
+     "PET",
+     "PET[15:0]",
+     "R",
+     "input"
+    ],
+    [
+     "PER",
+     "PER[15:0]",
+     "R",
+     "output"
+    ],
+    [
+     "GND",
+     "GND",
+     "R",
+     "power_in"
+    ]
+   ],
+   "desc": "PCIe x16 card edge (CEM): power/sideband pins numbered, lanes as buses",
+   "prefix": "U",
+   "functional": false
+  },
+  "CONN_12V2X6": {
+   "pins": [
+    [
+     "12V[5:0]",
+     "12V[5:0]",
+     "L",
+     "power_out"
+    ],
+    [
+     "SENSE0",
+     "SENSE0",
+     "L",
+     "output"
+    ],
+    [
+     "SENSE1",
+     "SENSE1",
+     "L",
+     "output"
+    ],
+    [
+     "CARD_PWR_STABLE",
+     "CARD_PWR_STABLE",
+     "L",
+     "input"
+    ],
+    [
+     "CARD_CBL_PRES#",
+     "CARD_CBL_PRES#",
+     "L",
+     "output"
+    ],
+    [
+     "GND[5:0]",
+     "GND[5:0]",
+     "R",
+     "power_in"
+    ]
+   ],
+   "desc": "12V-2x6 auxiliary power connector (600 W class)",
+   "prefix": "J",
+   "functional": true
+  },
+  "AGILEX5": {
+   "pins": [
+    [
+     "VCC",
+     "VCC",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCP",
+     "VCCP",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCL_SDM",
+     "VCCL_SDM",
+     "L",
+     "passive"
+    ],
+    [
+     "VCC_IO_SDM",
+     "VCC_IO_SDM",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCL_ADC_SDM",
+     "VCCL_ADC_SDM",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCL_SENSE_P",
+     "VCCL_SENSE_P",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCL_SENSE_N",
+     "VCCL_SENSE_N",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCH_SDM",
+     "VCCH_SDM",
+     "L",
+     "passive"
+    ],
+    [
+     "VCC_HSSI",
+     "VCC_HSSI",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCERT_GTS",
+     "VCCERT_GTS",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCPT",
+     "VCCPT",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCEHT_GTS",
+     "VCCEHT_GTS",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCIO_SDM",
+     "VCCIO_SDM",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCADC",
+     "VCCADC",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCPLL_SDM",
+     "VCCPLL_SDM",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCFUSEWR_SDM",
+     "VCCFUSEWR_SDM",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCIO_PIO_NAND",
+     "VCCIO_PIO_NAND",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCIO_PIO_DDR",
+     "VCCIO_PIO_DDR",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCRCORE",
+     "VCCRCORE",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCIO_HVIO",
+     "VCCIO_HVIO",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCBAT",
+     "VCCBAT",
+     "L",
+     "passive"
+    ],
+    [
+     "GND",
+     "GND",
+     "L",
+     "passive"
+    ],
+    [
+     "GTS_TX[3:0]",
+     "GTS_TX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "GTS_RX[3:0]",
+     "GTS_RX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "GTS_REFCLK",
+     "GTS_REFCLK",
+     "R",
+     "passive"
+    ],
+    [
+     "EXP_TX[3:0]",
+     "EXP_TX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "EXP_RX[3:0]",
+     "EXP_RX[3:0]",
+     "R",
+     "passive"
+    ],
+    [
+     "PERST_N",
+     "PERST_N",
+     "R",
+     "passive"
+    ],
+    [
+     "PFAIL_N",
+     "PFAIL_N",
+     "R",
+     "passive"
+    ],
+    [
+     "OSC_CLK",
+     "OSC_CLK",
+     "R",
+     "passive"
+    ],
+    [
+     "DDR_REFCLK",
+     "DDR_REFCLK",
+     "R",
+     "passive"
+    ],
+    [
+     "SDM_PMBUS_SCL",
+     "SDM_PMBUS_SCL",
+     "R",
+     "passive"
+    ],
+    [
+     "SDM_PMBUS_SDA",
+     "SDM_PMBUS_SDA",
+     "R",
+     "passive"
+    ],
+    [
+     "AS_QSPI",
+     "AS_QSPI",
+     "R",
+     "passive"
+    ],
+    [
+     "nCONFIG",
+     "nCONFIG",
+     "R",
+     "passive"
+    ],
+    [
+     "nSTATUS",
+     "nSTATUS",
+     "R",
+     "passive"
+    ],
+    [
+     "CONF_DONE",
+     "CONF_DONE",
+     "R",
+     "passive"
+    ],
+    [
+     "JTAG",
+     "JTAG",
+     "R",
+     "passive"
+    ],
+    [
+     "UART",
+     "UART",
+     "R",
+     "passive"
+    ],
+    [
+     "DDR0",
+     "DDR0",
+     "R",
+     "passive"
+    ],
+    [
+     "DDR1",
+     "DDR1",
+     "R",
+     "passive"
+    ],
+    [
+     "DDR2",
+     "DDR2",
+     "R",
+     "passive"
+    ],
+    [
+     "DDR3",
+     "DDR3",
+     "R",
+     "passive"
+    ],
+    [
+     "DDR4",
+     "DDR4",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH0",
+     "NAND_CH0",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH1",
+     "NAND_CH1",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH2",
+     "NAND_CH2",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH3",
+     "NAND_CH3",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH4",
+     "NAND_CH4",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH5",
+     "NAND_CH5",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH6",
+     "NAND_CH6",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH7",
+     "NAND_CH7",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH8",
+     "NAND_CH8",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH9",
+     "NAND_CH9",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH10",
+     "NAND_CH10",
+     "R",
+     "passive"
+    ],
+    [
+     "NAND_CH11",
+     "NAND_CH11",
+     "R",
+     "passive"
+    ],
+    [
+     "TEMPDIODE",
+     "TEMPDIODE",
+     "R",
+     "passive"
+    ],
+    [
+     "LED",
+     "LED",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "Altera Agilex 5 E-Series 065A, B32A package. Pin-out file pending (power pins grouped by rail)",
+   "prefix": "U",
+   "functional": true
+  },
+  "DDR5_X16": {
+   "pins": [
+    [
+     "VDD",
+     "VDD",
+     "L",
+     "passive"
+    ],
+    [
+     "VDDQ",
+     "VDDQ",
+     "L",
+     "passive"
+    ],
+    [
+     "VPP",
+     "VPP",
+     "L",
+     "passive"
+    ],
+    [
+     "ZQ",
+     "ZQ",
+     "L",
+     "passive"
+    ],
+    [
+     "IF",
+     "IF",
+     "R",
+     "passive"
+    ],
+    [
+     "VSS",
+     "VSS",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "DDR5 x16 FBGA-106, IF = DQ/DQS/CA/CK/CS/RESET_n/ALERT_n bundle (JEDEC ballout to bind)",
+   "prefix": "U",
+   "functional": true
+  },
+  "NAND16": {
+   "pins": [
+    [
+     "VCC",
+     "VCC",
+     "L",
+     "passive"
+    ],
+    [
+     "VCCQ",
+     "VCCQ",
+     "L",
+     "passive"
+    ],
+    [
+     "VPP",
+     "VPP",
+     "L",
+     "passive"
+    ],
+    [
+     "CH_A",
+     "CH_A",
+     "L",
+     "passive"
+    ],
+    [
+     "CH_B",
+     "CH_B",
+     "L",
+     "passive"
+    ],
+    [
+     "WP_N",
+     "WP_N",
+     "L",
+     "passive"
+    ],
+    [
+     "ZQ",
+     "ZQ",
+     "R",
+     "passive"
+    ],
+    [
+     "VREFQ",
+     "VREFQ",
+     "R",
+     "passive"
+    ],
+    [
+     "VSS",
+     "VSS",
+     "R",
+     "passive"
+    ]
+   ],
+   "desc": "16-die TLC NAND package, 2 channels (vendor ballout under NDA)",
+   "prefix": "U",
+   "functional": true
+  }
+ },
+ "parts": [
+  {
+   "ref": "J0",
+   "sym": "PCIE_X16",
+   "value": "PCIe x16 edge",
+   "sheet": "04_switch",
+   "conn": {
+    "B1": "+12V_SLOT_IN",
+    "B2": "+12V_SLOT_IN",
+    "B3": "+12V_SLOT_IN",
+    "A2": "+12V_SLOT_IN",
+    "A3": "+12V_SLOT_IN",
+    "A9": "+3V3_SLOT",
+    "A10": "+3V3_SLOT",
+    "B8": "+3V3_SLOT",
+    "B10": "+3V3_AUX_SLOT",
+    "A11": "PERST_N",
+    "B11": "NC_WAKE",
+    "B5": "SMB_HOST_CLK",
+    "B6": "SMB_HOST_DAT",
+    "A1": "PRSNT1_N",
+    "B81": "PRSNT1_N",
+    "A13": "PCIE_REFCLK_P",
+    "A14": "PCIE_REFCLK_N",
+    "PET": "PCIE_UP_RX",
+    "PER": "PCIE_UP_TX_AC",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J1",
+   "sym": "CONN_12V2X6",
+   "value": "12V-2x6",
+   "sheet": "01_power_input",
+   "conn": {
+    "12V[5:0]": "+12V_AUX_IN",
+    "GND[5:0]": "GND",
+    "SENSE0": "AUX_SENSE0",
+    "SENSE1": "AUX_SENSE1",
+    "CARD_PWR_STABLE": "AUX_PWR_STABLE",
+    "CARD_CBL_PRES#": "AUX_CBL_PRES_N"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "D27",
+   "sym": "D",
+   "value": "SMDJ15A",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "+12V_SLOT_IN",
+    "2": "GND"
+   },
+   "fields": {
+    "Note": "input TVS"
+   }
+  },
+  {
+   "ref": "C1",
+   "sym": "C",
+   "value": "10uF 25V",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "+12V_SLOT_IN",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R270",
+   "sym": "R",
+   "value": "4m 1% 2512",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "+12V_SLOT_IN",
+    "2": "HS27_SNS"
+   },
+   "fields": {
+    "Note": "I_LIM = 25 mV / 4 mOhm = 6.25 A (CL=GND)"
+   }
+  },
+  {
+   "ref": "Q270",
+   "sym": "NMOS",
+   "value": "PSMN1R0-30YLD (30 V ASFET, SOA to confirm)",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_GATE_R",
+    "2": "P12V_SLOT",
+    "3": "HS27_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R1",
+   "sym": "R",
+   "value": "10",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_GATE",
+    "2": "HS27_GATE_R"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C2",
+   "sym": "C",
+   "value": "10nF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_GATE_R",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U27",
+   "sym": "LM25066I",
+   "value": "LM25066I",
+   "sheet": "01_power_input",
+   "conn": {
+    "15": "+12V_SLOT_IN",
+    "14": "HS27_SNS",
+    "16": "HS27_UVLO",
+    "17": "HS27_OVLO",
+    "5": "GND",
+    "6": "GND",
+    "9": "HS27_TIMER",
+    "10": "HS27_PWR",
+    "8": "GND",
+    "1": "GND",
+    "2": "GND",
+    "3": "GND",
+    "13": "HS27_GATE",
+    "12": "P12V_SLOT",
+    "7": "HS27_FB",
+    "11": "PG_SLOT",
+    "19": "PMBUS_DAT",
+    "20": "PMBUS_CLK",
+    "21": "PMBUS_ALERT_N",
+    "4": "HS27_VDD",
+    "22": "HS27_VREF",
+    "23": "HS27_DIODE",
+    "24": "GND",
+    "18": "GND",
+    "EP": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R2",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "+12V_SLOT_IN",
+    "2": "HS27_UVLO"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R3",
+   "sym": "R",
+   "value": "1k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_UVLO",
+    "2": "HS27_OVLO"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R4",
+   "sym": "R",
+   "value": "11k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_OVLO",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C3",
+   "sym": "C",
+   "value": "22nF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_TIMER",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R5",
+   "sym": "R",
+   "value": "34k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_PWR",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R6",
+   "sym": "R",
+   "value": "82k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "P12V_SLOT",
+    "2": "HS27_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R7",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_FB",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C4",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_VDD",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C5",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_VREF",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "Q279",
+   "sym": "NMOS",
+   "value": "MMBT3904 as diode (temp)",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS27_DIODE",
+    "2": "GND",
+    "3": "HS27_DIODE"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "D28",
+   "sym": "D",
+   "value": "SMDJ15A",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "+12V_AUX_IN",
+    "2": "GND"
+   },
+   "fields": {
+    "Note": "input TVS"
+   }
+  },
+  {
+   "ref": "C6",
+   "sym": "C",
+   "value": "10uF 25V",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "+12V_AUX_IN",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R280",
+   "sym": "R",
+   "value": "1m 1% 2512",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "+12V_AUX_IN",
+    "2": "HS28_SNS"
+   },
+   "fields": {
+    "Note": "I_LIM = 25 mV / 1 mOhm = 25 A (CL=GND); 2 FETs in parallel"
+   }
+  },
+  {
+   "ref": "Q280",
+   "sym": "NMOS",
+   "value": "PSMN1R0-30YLD (30 V ASFET, SOA to confirm)",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_GATE_R",
+    "2": "P12V_AUX_HS",
+    "3": "HS28_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "Q281",
+   "sym": "NMOS",
+   "value": "PSMN1R0-30YLD (30 V ASFET, SOA to confirm)",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_GATE_R",
+    "2": "P12V_AUX_HS",
+    "3": "HS28_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R8",
+   "sym": "R",
+   "value": "10",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_GATE",
+    "2": "HS28_GATE_R"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C7",
+   "sym": "C",
+   "value": "22nF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_GATE_R",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U28",
+   "sym": "LM25066I",
+   "value": "LM25066I",
+   "sheet": "01_power_input",
+   "conn": {
+    "15": "+12V_AUX_IN",
+    "14": "HS28_SNS",
+    "16": "HS28_UVLO",
+    "17": "HS28_OVLO",
+    "5": "GND",
+    "6": "GND",
+    "9": "HS28_TIMER",
+    "10": "HS28_PWR",
+    "8": "GND",
+    "1": "GND",
+    "2": "GND",
+    "3": "HS28_VDD",
+    "13": "HS28_GATE",
+    "12": "P12V_AUX_HS",
+    "7": "HS28_FB",
+    "11": "PG_AUX",
+    "19": "PMBUS_DAT",
+    "20": "PMBUS_CLK",
+    "21": "PMBUS_ALERT_N",
+    "4": "HS28_VDD",
+    "22": "HS28_VREF",
+    "23": "HS28_DIODE",
+    "24": "GND",
+    "18": "GND",
+    "EP": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R9",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "+12V_AUX_IN",
+    "2": "HS28_UVLO"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R10",
+   "sym": "R",
+   "value": "1k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_UVLO",
+    "2": "HS28_OVLO"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R11",
+   "sym": "R",
+   "value": "11k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_OVLO",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C8",
+   "sym": "C",
+   "value": "22nF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_TIMER",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R12",
+   "sym": "R",
+   "value": "34k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_PWR",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R13",
+   "sym": "R",
+   "value": "82k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "P12V_AUX_HS",
+    "2": "HS28_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R14",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_FB",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C9",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_VDD",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C10",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_VREF",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "Q289",
+   "sym": "NMOS",
+   "value": "MMBT3904 as diode (temp)",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "HS28_DIODE",
+    "2": "GND",
+    "3": "HS28_DIODE"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U42",
+   "sym": "LM5050-1",
+   "value": "LM5050-1",
+   "sheet": "01_power_input",
+   "conn": {
+    "IN": "P12V_AUX_HS",
+    "VS": "P12V_AUX_HS",
+    "OFF": "GND",
+    "GATE": "OR42_GATE",
+    "OUT": "P12V_AUX",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "Q420",
+   "sym": "NMOS",
+   "value": "PSMN0R9-30YLD",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "OR42_GATE",
+    "2": "P12V_AUX_HS",
+    "3": "P12V_AUX"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "Q421",
+   "sym": "NMOS",
+   "value": "PSMN0R9-30YLD",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "OR42_GATE",
+    "2": "P12V_AUX_HS",
+    "3": "P12V_AUX"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U44",
+   "sym": "TLV3012",
+   "value": "TLV3012",
+   "sheet": "01_power_input",
+   "conn": {
+    "IN+": "PFAIL_DIV",
+    "IN-": "PFAIL_REF",
+    "V+": "P3V3_MGMT",
+    "OUT": "PFAIL_N",
+    "REF": "PFAIL_REF",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R15",
+   "sym": "R",
+   "value": "76.8k 0.1%",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "P12V_AUX_HS",
+    "2": "PFAIL_DIV"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R16",
+   "sym": "R",
+   "value": "10k 0.1%",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "PFAIL_DIV",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R17",
+   "sym": "R",
+   "value": "1M",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "PFAIL_N",
+    "2": "PFAIL_DIV"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R18",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "P3V3_MGMT",
+    "2": "PFAIL_N"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U45",
+   "sym": "TPS62933",
+   "value": "TPS62933",
+   "sheet": "01_power_input",
+   "conn": {
+    "VIN": "P12V_AUX",
+    "EN": "PG_AUX",
+    "SS": "U45_SS",
+    "FB": "U45_FB",
+    "RT": "U45_RT",
+    "SW": "U45_SW",
+    "BST": "U45_BST",
+    "PG": "PG_3V3",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L45",
+   "sym": "L",
+   "value": "4.7uH",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "U45_SW",
+    "2": "P3V3_BUCK"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C11",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "U45_BST",
+    "2": "U45_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C12",
+   "sym": "C",
+   "value": "22nF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "U45_SS",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R19",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "U45_RT",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R20",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "P3V3_BUCK",
+    "2": "U45_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R21",
+   "sym": "R",
+   "value": "22.1k",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "U45_FB",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C13",
+   "sym": "C",
+   "value": "2x 10uF 25V",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U47",
+   "sym": "LM66100",
+   "value": "LM66100",
+   "sheet": "01_power_input",
+   "conn": {
+    "VIN": "P3V3_BUCK",
+    "CE": "GND",
+    "VOUT": "P3V3_MGMT",
+    "ST": "NC_ST1",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U48",
+   "sym": "LM66100",
+   "value": "LM66100",
+   "sheet": "01_power_input",
+   "conn": {
+    "VIN": "+3V3_SLOT",
+    "CE": "GND",
+    "VOUT": "P3V3_MGMT",
+    "ST": "NC_ST2",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB1",
+   "sym": "CBANK",
+   "value": "2x 47uF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "P3V3_MGMT",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P3V3_MGMT"
+   }
+  },
+  {
+   "ref": "CB2",
+   "sym": "CBANK",
+   "value": "10x 0.1uF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "P3V3_MGMT",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P3V3_MGMT"
+   }
+  },
+  {
+   "ref": "CB3",
+   "sym": "CBANK",
+   "value": "2x 47uF",
+   "sheet": "01_power_input",
+   "conn": {
+    "1": "P3V3_BUCK",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P3V3_BUCK"
+   }
+  },
+  {
+   "ref": "U29",
+   "sym": "LTC3643",
+   "value": "LTC3643",
+   "sheet": "02_plp",
+   "conn": {
+    "4": "P12V_AUX",
+    "5": "P12V_AUX",
+    "24": "PLP_CLP",
+    "6": "NC_PLP_GATE",
+    "7": "PLP_RUN",
+    "13": "PLP_PFI",
+    "8": "PLP_FBSYS",
+    "9": "PLP_FBCAP",
+    "10": "PLP_ITH",
+    "21": "PLP_ILIM",
+    "3": "PLP_BANK",
+    "18": "PLP_SW",
+    "19": "PLP_SW",
+    "20": "PLP_SW",
+    "15": "PLP_BOOST",
+    "16": "PLP_INDIS",
+    "17": "PLP_INDIS",
+    "14": "PLP_INTVCC",
+    "11": "PLP_CAPGD",
+    "12": "PLP_PFO",
+    "1": "GND",
+    "2": "GND",
+    "25": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R22",
+   "sym": "R",
+   "value": "50m 1%",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "PLP_CLP"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L29",
+   "sym": "L",
+   "value": "4.7uH 5A",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_SW",
+    "2": "PLP_INDIS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C14",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BOOST",
+    "2": "PLP_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C15",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_INTVCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C16",
+   "sym": "C",
+   "value": "470pF",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_ITH",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R23",
+   "sym": "R",
+   "value": "487k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "PLP_FBCAP"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R24",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_FBCAP",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R25",
+   "sym": "R",
+   "value": "102k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "PLP_PFI"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R26",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_PFI",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R27",
+   "sym": "R",
+   "value": "24.9k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_ILIM",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R28",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "P3V3_MGMT",
+    "2": "PLP_CAPGD"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R29",
+   "sym": "R",
+   "value": "0 (charger off on power fail)",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_RUN",
+    "2": "PFAIL_N"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R30",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_FBSYS",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C17",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C18",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C19",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C20",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C21",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C22",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C23",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C24",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C25",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C26",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C27",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C28",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C29",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C30",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C31",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C32",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C33",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C34",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C35",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C36",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C37",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C38",
+   "sym": "CPOL",
+   "value": "470uF 35V polymer",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R31",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U46",
+   "sym": "LM5146",
+   "value": "LM5146",
+   "sheet": "02_plp",
+   "conn": {
+    "20": "PLP_BANK",
+    "1": "PLP_BK_EN",
+    "2": "PLP_BK_RT",
+    "3": "PLP_BK_SS",
+    "4": "PLP_BK_COMP",
+    "5": "PLP_BK_FB",
+    "8": "GND",
+    "11": "PLP_BK_ILIM",
+    "7": "NC_PLP_SYNCOUT",
+    "18": "PLP_BK_HO",
+    "19": "PLP_BK_SW",
+    "17": "PLP_BK_BST",
+    "13": "PLP_BK_LO",
+    "14": "PLP_BK_VCC",
+    "10": "PLP_BK_PG",
+    "12": "GND",
+    "6": "GND",
+    "15": "GND",
+    "9": "NC_U46_9",
+    "16": "NC_U46_16"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "Q460",
+   "sym": "NMOS",
+   "value": "BSC093N04LS (40 V)",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_HO",
+    "2": "PLP_BK_SW",
+    "3": "PLP_BANK"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "Q461",
+   "sym": "NMOS",
+   "value": "BSC093N04LS (40 V)",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_LO",
+    "2": "GND",
+    "3": "PLP_BK_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L46",
+   "sym": "L",
+   "value": "3.3uH 20A",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_SW",
+    "2": "P12V_AUX"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C39",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_BST",
+    "2": "PLP_BK_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C40",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_VCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C41",
+   "sym": "C",
+   "value": "2.2nF",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_SS",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R32",
+   "sym": "R",
+   "value": "24.9k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_RT",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R33",
+   "sym": "R",
+   "value": "1.5k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_ILIM",
+    "2": "PLP_BK_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R34",
+   "sym": "R",
+   "value": "118k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "PLP_BK_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R35",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_FB",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C42",
+   "sym": "C",
+   "value": "4.7nF",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_COMP",
+    "2": "PLP_BK_CZ"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R36",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_CZ",
+    "2": "PLP_BK_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R37",
+   "sym": "R",
+   "value": "200k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "PLP_BK_EN"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R38",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BK_EN",
+    "2": "PLP_ARM_N"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "Q462",
+   "sym": "NMOS",
+   "value": "2N7002",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_ARM_N",
+    "2": "GND",
+    "3": "PLP_BK_EN"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U43",
+   "sym": "TLV3012",
+   "value": "TLV3012 (arm inverter)",
+   "sheet": "02_plp",
+   "conn": {
+    "IN+": "PLP_ARM_REF",
+    "IN-": "PLP_ARM",
+    "V+": "P3V3_MGMT",
+    "OUT": "PLP_ARM_N",
+    "REF": "PLP_ARM_REF",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C43",
+   "sym": "C",
+   "value": "4x 4.7uF 50V",
+   "sheet": "02_plp",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U26",
+   "sym": "UCD90320",
+   "value": "UCD90320",
+   "sheet": "03_mgmt",
+   "conn": {
+    "V33D": "P3V3_MGMT",
+    "V33A": "P3V3_MGMT",
+    "PMBUS_CLK": "PMBUS_CLK",
+    "PMBUS_DATA": "PMBUS_DAT",
+    "PMBUS_ALERT": "PMBUS_ALERT_N",
+    "PMBUS_CNTRL": "NC_SEQ_CNTRL",
+    "GND": "GND",
+    "GPIO_HS_EN": "NC_HS_EN",
+    "GPIO_PLP_ARM": "PLP_ARM",
+    "GPIO_FAULT": "SEQ_FAULT_N",
+    "GPIO_PFAIL": "PFAIL_N",
+    "MON1": "P12V_SLOT_DIV",
+    "MON2": "P12V_AUX_DIV",
+    "MON3": "PLP_BANK_DIV",
+    "MON4": "P3V3_MGMT",
+    "MON5": "P0V8_SW",
+    "MON6": "P1V8_SW",
+    "MON7": "VCCL_S0",
+    "MON8": "P1V0_S0",
+    "MON9": "P1V8_S0",
+    "MON10": "P2V5_S0",
+    "MON11": "P1V2_S0",
+    "MON12": "P1V1_S0",
+    "MON13": "VCCL_S1",
+    "MON14": "P1V0_S1",
+    "MON15": "P1V8_S1",
+    "MON16": "P2V5_S1",
+    "MON17": "P1V2_S1",
+    "MON18": "P1V1_S1",
+    "MON19": "VCCL_S2",
+    "MON20": "P1V0_S2",
+    "MON21": "P1V8_S2",
+    "MON22": "P2V5_S2",
+    "MON23": "P1V2_S2",
+    "MON24": "P1V1_S2",
+    "MON25": "VCCL_S3",
+    "MON26": "P1V0_S3",
+    "MON27": "P1V8_S3",
+    "MON28": "P2V5_S3",
+    "MON29": "P1V2_S3",
+    "MON30": "P1V1_S3",
+    "GPIO_EN1": "EN_P0V8_SW",
+    "GPIO_EN2": "EN_P1V8_SW",
+    "GPIO_EN3": "EN_G1_S0",
+    "GPIO_EN4": "EN_G2A_S0",
+    "GPIO_EN5": "EN_G2B_S0",
+    "GPIO_EN6": "EN_G1_S1",
+    "GPIO_EN7": "EN_G2A_S1",
+    "GPIO_EN8": "EN_G2B_S1",
+    "GPIO_EN9": "EN_G1_S2",
+    "GPIO_EN10": "EN_G2A_S2",
+    "GPIO_EN11": "EN_G2B_S2",
+    "GPIO_EN12": "EN_G1_S3",
+    "GPIO_EN13": "EN_G2A_S3",
+    "GPIO_EN14": "EN_G2B_S3",
+    "GPIO_EN15": "NC_U26_EN15",
+    "GPIO_EN16": "NC_U26_EN16",
+    "GPIO_EN17": "NC_U26_EN17",
+    "GPIO_EN18": "NC_U26_EN18",
+    "GPIO_EN19": "NC_U26_EN19",
+    "GPIO_EN20": "NC_U26_EN20",
+    "GPIO_EN21": "NC_U26_EN21",
+    "GPIO_EN22": "NC_U26_EN22",
+    "GPIO_EN23": "NC_U26_EN23",
+    "GPIO_EN24": "NC_U26_EN24",
+    "GPI1": "PG_SLOT",
+    "GPI2": "PG_AUX",
+    "GPI3": "PG_3V3",
+    "GPI4": "PG_P0V8_SW",
+    "GPI5": "PG_P1V8_SW",
+    "GPI6": "PLP_PFO",
+    "GPI7": "PLP_BK_PG",
+    "GPI8": "PG_VCCL_S0",
+    "GPI9": "PG_P1V0_S0",
+    "GPI10": "PG_P1V8_S0",
+    "GPI11": "PG_P2V5_S0",
+    "GPI12": "PG_P1V2_S0",
+    "GPI13": "PG_P1V1_S0",
+    "GPI14": "PG_VCCL_S1",
+    "GPI15": "PG_P1V0_S1",
+    "GPI16": "PG_P1V8_S1",
+    "GPI17": "PG_P2V5_S1",
+    "GPI18": "PG_P1V2_S1",
+    "GPI19": "PG_P1V1_S1",
+    "GPI20": "PG_VCCL_S2",
+    "GPI21": "PG_P1V0_S2",
+    "GPI22": "PG_P1V8_S2",
+    "GPI23": "PG_P2V5_S2",
+    "GPI24": "PG_P1V2_S2",
+    "GPI25": "PG_P1V1_S2",
+    "GPI26": "PG_VCCL_S3",
+    "GPI27": "PG_P1V0_S3",
+    "GPI28": "PG_P1V8_S3",
+    "GPI29": "PG_P2V5_S3",
+    "GPI30": "PG_P1V2_S3",
+    "GPI31": "PG_P1V1_S3"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R39",
+   "sym": "R",
+   "value": "120k",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "PLP_BANK",
+    "2": "PLP_BANK_DIV"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R40",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "PLP_BANK_DIV",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R41",
+   "sym": "R",
+   "value": "39k 0.1%",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "P12V_SLOT",
+    "2": "P12V_SLOT_DIV"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R42",
+   "sym": "R",
+   "value": "10k 0.1%",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "P12V_SLOT_DIV",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R43",
+   "sym": "R",
+   "value": "39k 0.1%",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "P12V_AUX_DIV"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R44",
+   "sym": "R",
+   "value": "10k 0.1%",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "P12V_AUX_DIV",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R45",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "P3V3_MGMT",
+    "2": "MCU_NRST"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C44",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "MCU_NRST",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U32",
+   "sym": "MCU",
+   "value": "STM32H563",
+   "sheet": "03_mgmt",
+   "conn": {
+    "VDD": "P3V3_MGMT",
+    "VBAT": "P3V3_MGMT",
+    "NRST": "MCU_NRST",
+    "SWD": "MCU_SWD",
+    "UART_DBG": "MCU_UART",
+    "SMB_SCL": "SMB_HOST_CLK",
+    "SMB_SDA": "SMB_HOST_DAT",
+    "PMB_SCL": "PMBUS_CLK",
+    "PMB_SDA": "PMBUS_DAT",
+    "ETH_RMII": "MCU_RMII",
+    "HSE_CLK": "CLK_MCU",
+    "PFAIL_IRQ": "PFAIL_N",
+    "FPGA_nCONFIG[3:0]": "FPGA_NCONFIG",
+    "FPGA_CONF_DONE[3:0]": "FPGA_CONF_DONE",
+    "PFAIL_N_OUT": "PFAIL_N_FPGA",
+    "LED[4:0]": "MGMT_LED",
+    "AUX_SENSE0": "AUX_SENSE0",
+    "AUX_SENSE1": "AUX_SENSE1",
+    "AUX_CBL_PRES_N": "AUX_CBL_PRES_N",
+    "AUX_STABLE": "AUX_PWR_STABLE",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U31",
+   "sym": "SI5332",
+   "value": "Si5332",
+   "sheet": "03_mgmt",
+   "conn": {
+    "VDD": "P3V3_MGMT",
+    "VDDO": "P3V3_MGMT",
+    "XA": "XTAL_A",
+    "XB": "XTAL_B",
+    "SCL": "PMBUS_CLK",
+    "SDA": "PMBUS_DAT",
+    "OE_N": "GND",
+    "CLK_PCIE_SW": "CLK_SW_100M",
+    "CLK_FPGA[3:0]": "CLK_FPGA_OSC",
+    "CLK_DDR_REF[3:0]": "CLK_DDR_REF",
+    "CLK_MCU": "CLK_MCU",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U30",
+   "sym": "REFBUF",
+   "value": "9DBL0855 class",
+   "sheet": "03_mgmt",
+   "conn": {
+    "VDD": "P3V3_MGMT",
+    "CLK_IN_P": "PCIE_REFCLK_P",
+    "CLK_IN_N": "PCIE_REFCLK_N",
+    "OE_N": "GND",
+    "REFCLK_SLICE[3:0]": "REFCLK_SLICE",
+    "REFCLK_MCIO[1:0]": "REFCLK_MCIO",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U40",
+   "sym": "FT4232H",
+   "value": "FT4232H",
+   "sheet": "03_mgmt",
+   "conn": {
+    "VCC": "P3V3_MGMT",
+    "USB_DP_DM": "USB_DBG",
+    "JTAG": "JTAG_CHAIN",
+    "UART_MCU": "MCU_UART",
+    "UART_FPGA": "FPGA_UART",
+    "I2C_SCL": "PMBUS_CLK",
+    "I2C_SDA": "PMBUS_DAT",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U41",
+   "sym": "EEPROM",
+   "value": "24AA02 FRU",
+   "sheet": "03_mgmt",
+   "conn": {
+    "VCC": "+3V3_AUX_SLOT",
+    "SCL": "SMB_HOST_CLK",
+    "SDA": "SMB_HOST_DAT",
+    "WP": "GND",
+    "A[2:0]": "GND",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J11",
+   "sym": "CONN",
+   "value": "RJ45 1GbE mgmt",
+   "sheet": "03_mgmt",
+   "conn": {
+    "P": "MCU_RMII",
+    "N": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J12",
+   "sym": "CONN",
+   "value": "USB-C debug",
+   "sheet": "03_mgmt",
+   "conn": {
+    "P": "USB_DBG",
+    "N": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J22",
+   "sym": "HDR",
+   "value": "Debug header 2x10",
+   "sheet": "03_mgmt",
+   "conn": {
+    "JTAG": "JTAG_CHAIN",
+    "SWD": "MCU_SWD",
+    "UART": "MCU_UART",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "D10",
+   "sym": "LED",
+   "value": "LED x5",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "MGMT_LED",
+    "2": "P3V3_MGMT"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "Y31",
+   "sym": "C",
+   "value": "48 MHz XTAL",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "XTAL_A",
+    "2": "XTAL_B"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R46",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "P3V3_MGMT",
+    "2": "PMBUS_CLK"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R47",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "P3V3_MGMT",
+    "2": "PMBUS_DAT"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R48",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "03_mgmt",
+   "conn": {
+    "1": "P3V3_MGMT",
+    "2": "PMBUS_ALERT_N"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U1",
+   "sym": "PEX89072",
+   "value": "PEX89072",
+   "sheet": "04_switch",
+   "conn": {
+    "VDD_CORE": "P0V8_SW",
+    "VDD_SENSE": "P0V8_SW_SNS",
+    "VDD18": "P1V8_SW",
+    "VDD_ANA": "P0V8_SW_ANA",
+    "PERST_N": "PERST_N",
+    "REFCLK": "CLK_SW_100M",
+    "SMB_SCL": "SMB_HOST_CLK",
+    "SMB_SDA": "SMB_HOST_DAT",
+    "SPI_EEPROM": "SW_SPI",
+    "JTAG": "JTAG_CHAIN",
+    "UP_TX[15:0]": "PCIE_UP_TX",
+    "UP_RX[15:0]": "PCIE_UP_RX",
+    "DN0_TX[3:0]": "PCIE_S0_DN_TX",
+    "DN1_TX[3:0]": "PCIE_S1_DN_TX",
+    "DN2_TX[3:0]": "PCIE_S2_DN_TX",
+    "DN3_TX[3:0]": "PCIE_S3_DN_TX",
+    "DN0_RX[3:0]": "PCIE_S0_DN_RX",
+    "DN1_RX[3:0]": "PCIE_S1_DN_RX",
+    "DN2_RX[3:0]": "PCIE_S2_DN_RX",
+    "DN3_RX[3:0]": "PCIE_S3_DN_RX",
+    "MCIO_A_TX[7:0]": "MCIO_A_TX",
+    "MCIO_A_RX[7:0]": "MCIO_A_RX",
+    "MCIO_B_TX[7:0]": "MCIO_B_TX",
+    "MCIO_B_RX[7:0]": "MCIO_B_RX",
+    "PERST_DN[5:0]": "PERST_DN",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "FB1",
+   "sym": "L",
+   "value": "BLM31 ferrite",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P0V8_SW",
+    "2": "P0V8_SW_ANA"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB900",
+   "sym": "CBANK",
+   "value": "16x 220nF 0201 (TX AC)",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "PCIE_UP_TX",
+    "2": "PCIE_UP_TX_AC"
+   },
+   "fields": {
+    "Qty": "16"
+   }
+  },
+  {
+   "ref": "U33",
+   "sym": "SPIMEM",
+   "value": "SPI flash (switch config)",
+   "sheet": "04_switch",
+   "conn": {
+    "VCC": "P1V8_SW",
+    "SPI": "SW_SPI",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J20",
+   "sym": "MCIO",
+   "value": "MCIO 8i (A)",
+   "sheet": "04_switch",
+   "conn": {
+    "TX": "MCIO_A_TX",
+    "RX": "MCIO_A_RX",
+    "REFCLK": "REFCLK_MCIO",
+    "SIDEBAND": "PERST_DN",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J21",
+   "sym": "MCIO",
+   "value": "MCIO 8i (B)",
+   "sheet": "04_switch",
+   "conn": {
+    "TX": "MCIO_B_TX",
+    "RX": "MCIO_B_RX",
+    "REFCLK": "REFCLK_MCIO",
+    "SIDEBAND": "PERST_DN",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C45",
+   "sym": "C",
+   "value": "6x 22uF 25V + 100uF 16V polymer",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P12V_SLOT",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "VR40",
+   "sym": "TPS546D24A",
+   "value": "TPS546D24A",
+   "sheet": "04_switch",
+   "conn": {
+    "21": "P12V_SLOT",
+    "26": "P12V_SLOT",
+    "27": "EN_P0V8_SW",
+    "28": "VR40_VDD5",
+    "4": "VR40_BP1V5",
+    "29": "VR40_MSEL2",
+    "30": "VR40_VSEL",
+    "31": "VR40_ADRSEL",
+    "32": "VR40_MSEL1",
+    "38": "NC_VR40_SYNC",
+    "35": "NC_VR40_VSHARE",
+    "8": "VR40_SW",
+    "7": "VR40_BOOT",
+    "33": "P0V8_SW_SNS",
+    "34": "GND",
+    "1": "PG_P0V8_SW",
+    "2": "PMBUS_DAT",
+    "3": "PMBUS_CLK",
+    "6": "PMBUS_ALERT_N",
+    "39": "NC_VR40_BCXC",
+    "40": "NC_VR40_BCXD",
+    "5": "GND",
+    "37": "GND",
+    "9": "GND",
+    "36": "NC_VR40"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L40",
+   "sym": "L",
+   "value": "0.22uH",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR40_SW",
+    "2": "P0V8_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C46",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR40_BOOT",
+    "2": "VR40_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C47",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR40_VDD5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C48",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR40_BP1V5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R49",
+   "sym": "R",
+   "value": "MSEL1: 650 kHz",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR40_MSEL1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R50",
+   "sym": "R",
+   "value": "MSEL2: 1 ms",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR40_MSEL2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R51",
+   "sym": "R",
+   "value": "VSEL: 0.8 V",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR40_VSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R52",
+   "sym": "R",
+   "value": "ADR 0x20",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR40_ADRSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB4",
+   "sym": "CBANK",
+   "value": "4x 470uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P0V8_SW",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "P0V8_SW"
+   }
+  },
+  {
+   "ref": "CB5",
+   "sym": "CBANK",
+   "value": "8x 100uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P0V8_SW",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "8",
+    "Placement": "at regulator",
+    "Rail": "P0V8_SW"
+   }
+  },
+  {
+   "ref": "CB6",
+   "sym": "CBANK",
+   "value": "20x 22uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P0V8_SW",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "20",
+    "Placement": "around the package",
+    "Rail": "P0V8_SW"
+   }
+  },
+  {
+   "ref": "CB7",
+   "sym": "CBANK",
+   "value": "40x 4.7uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P0V8_SW",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "40",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P0V8_SW"
+   }
+  },
+  {
+   "ref": "CB8",
+   "sym": "CBANK",
+   "value": "60x 1uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P0V8_SW",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "60",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P0V8_SW"
+   }
+  },
+  {
+   "ref": "VR41",
+   "sym": "TPS62933",
+   "value": "TPS62933",
+   "sheet": "04_switch",
+   "conn": {
+    "VIN": "P12V_SLOT",
+    "EN": "EN_P1V8_SW",
+    "SS": "VR41_SS",
+    "FB": "VR41_FB",
+    "RT": "VR41_RT",
+    "SW": "VR41_SW",
+    "BST": "VR41_BST",
+    "PG": "PG_P1V8_SW",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L41",
+   "sym": "L",
+   "value": "2.2uH",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR41_SW",
+    "2": "P1V8_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R53",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P1V8_SW",
+    "2": "VR41_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R54",
+   "sym": "R",
+   "value": "49.9k",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR41_FB",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C49",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR41_BST",
+    "2": "VR41_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C50",
+   "sym": "C",
+   "value": "22nF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR41_SS",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R55",
+   "sym": "R",
+   "value": "33k",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "VR41_RT",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB9",
+   "sym": "CBANK",
+   "value": "2x 47uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P1V8_SW",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V8_SW"
+   }
+  },
+  {
+   "ref": "CB10",
+   "sym": "CBANK",
+   "value": "10x 1uF",
+   "sheet": "04_switch",
+   "conn": {
+    "1": "P1V8_SW",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V8_SW"
+   }
+  },
+  {
+   "ref": "VR00",
+   "sym": "TPS546D24A",
+   "value": "TPS546D24A",
+   "sheet": "10_slice0",
+   "conn": {
+    "21": "P12V_AUX",
+    "26": "P12V_AUX",
+    "27": "EN_G1_S0",
+    "28": "VR00_VDD5",
+    "4": "VR00_BP1V5",
+    "29": "VR00_MSEL2",
+    "30": "VR00_VSEL",
+    "31": "VR00_ADRSEL",
+    "32": "VR00_MSEL1",
+    "38": "NC_VR00_SYNC",
+    "35": "NC_VR00_VSHARE",
+    "8": "VR00_SW",
+    "7": "VR00_BOOT",
+    "33": "VCCL_SNS_P_S0",
+    "34": "VCCL_SNS_N_S0",
+    "1": "PG_VCCL_S0",
+    "2": "SDM_S0_PMB_DAT",
+    "3": "SDM_S0_PMB_CLK",
+    "6": "PMBUS_ALERT_N",
+    "39": "NC_VR00_BCXC",
+    "40": "NC_VR00_BCXD",
+    "5": "GND",
+    "37": "GND",
+    "9": "GND",
+    "36": "NC_VR00"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L00",
+   "sym": "L",
+   "value": "0.22uH",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR00_SW",
+    "2": "VCCL_S0"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C51",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR00_BOOT",
+    "2": "VR00_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C52",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR00_VDD5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C53",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR00_BP1V5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R56",
+   "sym": "R",
+   "value": "MSEL1: 650 kHz",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR00_MSEL1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R57",
+   "sym": "R",
+   "value": "MSEL2: 1 ms",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR00_MSEL2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R58",
+   "sym": "R",
+   "value": "VSEL: 0.8 V (SmartVID)",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR00_VSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R59",
+   "sym": "R",
+   "value": "ADR 0x40",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR00_ADRSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB11",
+   "sym": "CBANK",
+   "value": "4x 470uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VCCL_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "VCCL_S0"
+   }
+  },
+  {
+   "ref": "CB12",
+   "sym": "CBANK",
+   "value": "8x 100uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VCCL_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "8",
+    "Placement": "at regulator",
+    "Rail": "VCCL_S0"
+   }
+  },
+  {
+   "ref": "CB13",
+   "sym": "CBANK",
+   "value": "24x 22uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VCCL_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "24",
+    "Placement": "around the package",
+    "Rail": "VCCL_S0"
+   }
+  },
+  {
+   "ref": "CB14",
+   "sym": "CBANK",
+   "value": "40x 4.7uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VCCL_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "40",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "VCCL_S0"
+   }
+  },
+  {
+   "ref": "CB15",
+   "sym": "CBANK",
+   "value": "60x 1uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VCCL_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "60",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "VCCL_S0"
+   }
+  },
+  {
+   "ref": "C54",
+   "sym": "C",
+   "value": "6x 22uF 25V + 100uF 16V polymer",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "VR01",
+   "sym": "LTM4686",
+   "value": "LTM4686",
+   "sheet": "10_slice0",
+   "conn": {
+    "VIN0": "P12V_AUX",
+    "VIN1": "P12V_AUX",
+    "SVIN": "P12V_AUX",
+    "RUN0": "EN_G2A_S0",
+    "RUN1": "EN_G2B_S0",
+    "SDA": "PMBUS_DAT",
+    "SCL": "PMBUS_CLK",
+    "ALERT": "PMBUS_ALERT_N",
+    "ASEL": "VR01_ASEL",
+    "VOUT0_CFG": "VR01_V0CFG",
+    "VOUT1_CFG": "VR01_V1CFG",
+    "FSWPH_CFG": "VR01_FCFG",
+    "SHARE_CLK": "SHARE_CLK",
+    "SYNC": "SYNC_500K",
+    "VOUT0": "P2V5_S0",
+    "VOUT1": "P1V2_S0",
+    "VOSNS0+": "P2V5_S0_SNS",
+    "VOSNS0-": "GND",
+    "VOSNS1": "P1V2_S0_SNS",
+    "PGOOD0": "PG_P2V5_S0",
+    "PGOOD1": "PG_P1V2_S0",
+    "FAULT0": "SEQ_FAULT_N",
+    "FAULT1": "SEQ_FAULT_N",
+    "INTVCC": "VR01_INTVCC",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R60",
+   "sym": "R",
+   "value": "addr 0x50",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR01_ASEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R61",
+   "sym": "R",
+   "value": "2.5 V",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR01_V0CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R62",
+   "sym": "R",
+   "value": "1.2 V",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR01_V1CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R63",
+   "sym": "R",
+   "value": "500 kHz, 0/180",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR01_FCFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C55",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR01_INTVCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C56",
+   "sym": "C",
+   "value": "4x 22uF 25V + 47uF polymer",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R64",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P2V5_S0",
+    "2": "P2V5_S0_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB16",
+   "sym": "CBANK",
+   "value": "1x 330uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P2V5_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P2V5_S0"
+   }
+  },
+  {
+   "ref": "CB17",
+   "sym": "CBANK",
+   "value": "4x 47uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P2V5_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "P2V5_S0"
+   }
+  },
+  {
+   "ref": "CB18",
+   "sym": "CBANK",
+   "value": "12x 22uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P2V5_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "12",
+    "Placement": "around the package",
+    "Rail": "P2V5_S0"
+   }
+  },
+  {
+   "ref": "CB19",
+   "sym": "CBANK",
+   "value": "24x 1uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P2V5_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "24",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P2V5_S0"
+   }
+  },
+  {
+   "ref": "R65",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V2_S0",
+    "2": "P1V2_S0_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB20",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V2_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V2_S0"
+   }
+  },
+  {
+   "ref": "CB21",
+   "sym": "CBANK",
+   "value": "2x 100uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V2_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V2_S0"
+   }
+  },
+  {
+   "ref": "CB22",
+   "sym": "CBANK",
+   "value": "10x 22uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V2_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "around the package",
+    "Rail": "P1V2_S0"
+   }
+  },
+  {
+   "ref": "CB23",
+   "sym": "CBANK",
+   "value": "30x 1uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V2_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "30",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V2_S0"
+   }
+  },
+  {
+   "ref": "VR02",
+   "sym": "LTM4686",
+   "value": "LTM4686",
+   "sheet": "10_slice0",
+   "conn": {
+    "VIN0": "P12V_AUX",
+    "VIN1": "P12V_AUX",
+    "SVIN": "P12V_AUX",
+    "RUN0": "EN_G2B_S0",
+    "RUN1": "EN_G1_S0",
+    "SDA": "PMBUS_DAT",
+    "SCL": "PMBUS_CLK",
+    "ALERT": "PMBUS_ALERT_N",
+    "ASEL": "VR02_ASEL",
+    "VOUT0_CFG": "VR02_V0CFG",
+    "VOUT1_CFG": "VR02_V1CFG",
+    "FSWPH_CFG": "VR02_FCFG",
+    "SHARE_CLK": "SHARE_CLK",
+    "SYNC": "SYNC_500K",
+    "VOUT0": "P1V1_S0",
+    "VOUT1": "P1V0_S0",
+    "VOSNS0+": "P1V1_S0_SNS",
+    "VOSNS0-": "GND",
+    "VOSNS1": "P1V0_S0_SNS",
+    "PGOOD0": "PG_P1V1_S0",
+    "PGOOD1": "PG_P1V0_S0",
+    "FAULT0": "SEQ_FAULT_N",
+    "FAULT1": "SEQ_FAULT_N",
+    "INTVCC": "VR02_INTVCC",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R66",
+   "sym": "R",
+   "value": "addr 0x50",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR02_ASEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R67",
+   "sym": "R",
+   "value": "1.1 V",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR02_V0CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R68",
+   "sym": "R",
+   "value": "1.0 V",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR02_V1CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R69",
+   "sym": "R",
+   "value": "500 kHz, 0/180",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR02_FCFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C57",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR02_INTVCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C58",
+   "sym": "C",
+   "value": "4x 22uF 25V + 47uF polymer",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R70",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V1_S0",
+    "2": "P1V1_S0_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB24",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V1_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V1_S0"
+   }
+  },
+  {
+   "ref": "CB25",
+   "sym": "CBANK",
+   "value": "2x 100uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V1_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V1_S0"
+   }
+  },
+  {
+   "ref": "CB26",
+   "sym": "CBANK",
+   "value": "10x 22uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V1_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "around the package",
+    "Rail": "P1V1_S0"
+   }
+  },
+  {
+   "ref": "CB27",
+   "sym": "CBANK",
+   "value": "20x 4.7uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V1_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "20",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V1_S0"
+   }
+  },
+  {
+   "ref": "CB28",
+   "sym": "CBANK",
+   "value": "25x 1uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V1_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "25",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V1_S0"
+   }
+  },
+  {
+   "ref": "R71",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V0_S0",
+    "2": "P1V0_S0_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB29",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V0_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V0_S0"
+   }
+  },
+  {
+   "ref": "CB30",
+   "sym": "CBANK",
+   "value": "4x 100uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V0_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "P1V0_S0"
+   }
+  },
+  {
+   "ref": "CB31",
+   "sym": "CBANK",
+   "value": "6x 22uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V0_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "6",
+    "Placement": "around the package",
+    "Rail": "P1V0_S0"
+   }
+  },
+  {
+   "ref": "CB32",
+   "sym": "CBANK",
+   "value": "10x 1uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V0_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V0_S0"
+   }
+  },
+  {
+   "ref": "VR03",
+   "sym": "TPS62933",
+   "value": "TPS62933",
+   "sheet": "10_slice0",
+   "conn": {
+    "VIN": "P12V_AUX",
+    "EN": "EN_G2A_S0",
+    "SS": "VR03_SS",
+    "FB": "VR03_FB",
+    "RT": "VR03_RT",
+    "SW": "VR03_SW",
+    "BST": "VR03_BST",
+    "PG": "PG_P1V8_S0",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L03",
+   "sym": "L",
+   "value": "2.2uH",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR03_SW",
+    "2": "P1V8_S0"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R72",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V8_S0",
+    "2": "VR03_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R73",
+   "sym": "R",
+   "value": "49.9k",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR03_FB",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C59",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR03_BST",
+    "2": "VR03_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C60",
+   "sym": "C",
+   "value": "22nF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR03_SS",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R74",
+   "sym": "R",
+   "value": "33k",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VR03_RT",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB33",
+   "sym": "CBANK",
+   "value": "2x 47uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V8_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V8_S0"
+   }
+  },
+  {
+   "ref": "CB34",
+   "sym": "CBANK",
+   "value": "6x 22uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V8_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "6",
+    "Placement": "around the package",
+    "Rail": "P1V8_S0"
+   }
+  },
+  {
+   "ref": "CB35",
+   "sym": "CBANK",
+   "value": "12x 1uF",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V8_S0",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "12",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V8_S0"
+   }
+  },
+  {
+   "ref": "U2",
+   "sym": "AGILEX5",
+   "value": "A5EC065A B32A (speed grade TBD)",
+   "sheet": "10_slice0",
+   "conn": {
+    "VCC": "VCCL_S0",
+    "VCCP": "VCCL_S0",
+    "VCCL_SDM": "VCCL_S0",
+    "VCC_IO_SDM": "VCCL_S0",
+    "VCCL_ADC_SDM": "VCCL_S0",
+    "VCCL_SENSE_P": "VCCL_SNS_P_S0",
+    "VCCL_SENSE_N": "VCCL_SNS_N_S0",
+    "VCCH_SDM": "P1V0_S0",
+    "VCC_HSSI": "P1V0_S0",
+    "VCCERT_GTS": "P1V0_S0",
+    "VCCPT": "P1V8_S0",
+    "VCCEHT_GTS": "P1V8_S0",
+    "VCCIO_SDM": "P1V8_S0",
+    "VCCADC": "P1V8_S0",
+    "VCCPLL_SDM": "P1V8_S0",
+    "VCCFUSEWR_SDM": "P1V8_S0",
+    "VCCIO_PIO_NAND": "P1V2_S0",
+    "VCCIO_PIO_DDR": "P1V1_S0",
+    "VCCRCORE": "P1V2_S0",
+    "VCCIO_HVIO": "P1V8_S0",
+    "VCCBAT": "GND",
+    "GND": "GND",
+    "GTS_TX[3:0]": "PCIE_S0_DN_RX",
+    "GTS_RX[3:0]": "PCIE_S0_DN_TX",
+    "GTS_REFCLK": "REFCLK_SLICE",
+    "EXP_TX[3:0]": "EXP_S0_TX",
+    "EXP_RX[3:0]": "EXP_S0_RX",
+    "PERST_N": "PERST_DN",
+    "PFAIL_N": "PFAIL_N_FPGA",
+    "OSC_CLK": "CLK_FPGA_OSC",
+    "DDR_REFCLK": "CLK_DDR_REF",
+    "SDM_PMBUS_SCL": "SDM_S0_PMB_CLK",
+    "SDM_PMBUS_SDA": "SDM_S0_PMB_DAT",
+    "AS_QSPI": "QSPI_S0",
+    "nCONFIG": "FPGA_NCONFIG",
+    "nSTATUS": "NSTATUS_S0",
+    "CONF_DONE": "FPGA_CONF_DONE",
+    "JTAG": "JTAG_CHAIN",
+    "UART": "FPGA_UART",
+    "DDR0": "DDR_S0_D0",
+    "DDR1": "DDR_S0_D1",
+    "DDR2": "DDR_S0_D2",
+    "DDR3": "DDR_S0_D3",
+    "DDR4": "DDR_S0_D4",
+    "NAND_CH0": "NAND_S0_CH0",
+    "NAND_CH1": "NAND_S0_CH1",
+    "NAND_CH2": "NAND_S0_CH2",
+    "NAND_CH3": "NAND_S0_CH3",
+    "NAND_CH4": "NAND_S0_CH4",
+    "NAND_CH5": "NAND_S0_CH5",
+    "NAND_CH6": "NAND_S0_CH6",
+    "NAND_CH7": "NAND_S0_CH7",
+    "NAND_CH8": "NAND_S0_CH8",
+    "NAND_CH9": "NAND_S0_CH9",
+    "NAND_CH10": "NAND_S0_CH10",
+    "NAND_CH11": "NAND_S0_CH11",
+    "TEMPDIODE": "TD_S0",
+    "LED": "LED_S0"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R75",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "SDM_S0_PMB_DAT",
+    "2": "P1V8_S0"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R76",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "SDM_S0_PMB_CLK",
+    "2": "P1V8_S0"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R77",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V8_S0",
+    "2": "NSTATUS_S0"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U6",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "10_slice0",
+   "conn": {
+    "VDD": "P1V1_S0",
+    "VDDQ": "P1V1_S0",
+    "VPP": "P1V8_S0",
+    "ZQ": "ZQ_S0_D0",
+    "IF": "DDR_S0_D0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R78",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "ZQ_S0_D0",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U7",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "10_slice0",
+   "conn": {
+    "VDD": "P1V1_S0",
+    "VDDQ": "P1V1_S0",
+    "VPP": "P1V8_S0",
+    "ZQ": "ZQ_S0_D1",
+    "IF": "DDR_S0_D1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R79",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "ZQ_S0_D1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U8",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "10_slice0",
+   "conn": {
+    "VDD": "P1V1_S0",
+    "VDDQ": "P1V1_S0",
+    "VPP": "P1V8_S0",
+    "ZQ": "ZQ_S0_D2",
+    "IF": "DDR_S0_D2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R80",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "ZQ_S0_D2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U9",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "10_slice0",
+   "conn": {
+    "VDD": "P1V1_S0",
+    "VDDQ": "P1V1_S0",
+    "VPP": "P1V8_S0",
+    "ZQ": "ZQ_S0_D3",
+    "IF": "DDR_S0_D3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R81",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "ZQ_S0_D3",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U10",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "10_slice0",
+   "conn": {
+    "VDD": "P1V1_S0",
+    "VDDQ": "P1V1_S0",
+    "VPP": "P1V8_S0",
+    "ZQ": "ZQ_S0_D4",
+    "IF": "DDR_S0_D4",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R82",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "ZQ_S0_D4",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N0",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "10_slice0",
+   "conn": {
+    "VCC": "P2V5_S0",
+    "VCCQ": "P1V2_S0",
+    "VPP": "GND",
+    "CH_A": "NAND_S0_CH0",
+    "CH_B": "NAND_S0_CH1",
+    "WP_N": "P1V2_S0",
+    "ZQ": "NZQ_N0",
+    "VREFQ": "VREFQ_S0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R83",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "NZQ_N0",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N1",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "10_slice0",
+   "conn": {
+    "VCC": "P2V5_S0",
+    "VCCQ": "P1V2_S0",
+    "VPP": "GND",
+    "CH_A": "NAND_S0_CH2",
+    "CH_B": "NAND_S0_CH3",
+    "WP_N": "P1V2_S0",
+    "ZQ": "NZQ_N1",
+    "VREFQ": "VREFQ_S0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R84",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "NZQ_N1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N2",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "10_slice0",
+   "conn": {
+    "VCC": "P2V5_S0",
+    "VCCQ": "P1V2_S0",
+    "VPP": "GND",
+    "CH_A": "NAND_S0_CH4",
+    "CH_B": "NAND_S0_CH5",
+    "WP_N": "P1V2_S0",
+    "ZQ": "NZQ_N2",
+    "VREFQ": "VREFQ_S0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R85",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "NZQ_N2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N3",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "10_slice0",
+   "conn": {
+    "VCC": "P2V5_S0",
+    "VCCQ": "P1V2_S0",
+    "VPP": "GND",
+    "CH_A": "NAND_S0_CH6",
+    "CH_B": "NAND_S0_CH7",
+    "WP_N": "P1V2_S0",
+    "ZQ": "NZQ_N3",
+    "VREFQ": "VREFQ_S0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R86",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "NZQ_N3",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N4",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "10_slice0",
+   "conn": {
+    "VCC": "P2V5_S0",
+    "VCCQ": "P1V2_S0",
+    "VPP": "GND",
+    "CH_A": "NAND_S0_CH8",
+    "CH_B": "NAND_S0_CH9",
+    "WP_N": "P1V2_S0",
+    "ZQ": "NZQ_N4",
+    "VREFQ": "VREFQ_S0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R87",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "NZQ_N4",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N5",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "10_slice0",
+   "conn": {
+    "VCC": "P2V5_S0",
+    "VCCQ": "P1V2_S0",
+    "VPP": "GND",
+    "CH_A": "NAND_S0_CH10",
+    "CH_B": "NAND_S0_CH11",
+    "WP_N": "P1V2_S0",
+    "ZQ": "NZQ_N5",
+    "VREFQ": "VREFQ_S0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R88",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "NZQ_N5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R89",
+   "sym": "R",
+   "value": "1k 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "P1V2_S0",
+    "2": "VREFQ_S0"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R90",
+   "sym": "R",
+   "value": "1k 1%",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "VREFQ_S0",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U50",
+   "sym": "QSPI",
+   "value": "MT25QU01G 1.8 V",
+   "sheet": "10_slice0",
+   "conn": {
+    "VCC": "P1V8_S0",
+    "IF": "QSPI_S0",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U54",
+   "sym": "TEMP",
+   "value": "TMP464 (FPGA diode + local)",
+   "sheet": "10_slice0",
+   "conn": {
+    "VCC": "P3V3_MGMT",
+    "SCL": "PMBUS_CLK",
+    "SDA": "PMBUS_DAT",
+    "ALERT": "PMBUS_ALERT_N",
+    "DXP": "TD_S0",
+    "DXN": "GND",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J30",
+   "sym": "MCIO",
+   "value": "MCIO 4i expansion",
+   "sheet": "10_slice0",
+   "conn": {
+    "TX": "EXP_S0_TX",
+    "RX": "EXP_S0_RX",
+    "REFCLK": "REFCLK_SLICE",
+    "SIDEBAND": "PERST_DN",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "D30",
+   "sym": "LED",
+   "value": "LED",
+   "sheet": "10_slice0",
+   "conn": {
+    "1": "LED_S0",
+    "2": "P1V8_S0"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "VR10",
+   "sym": "TPS546D24A",
+   "value": "TPS546D24A",
+   "sheet": "11_slice1",
+   "conn": {
+    "21": "P12V_AUX",
+    "26": "P12V_AUX",
+    "27": "EN_G1_S1",
+    "28": "VR10_VDD5",
+    "4": "VR10_BP1V5",
+    "29": "VR10_MSEL2",
+    "30": "VR10_VSEL",
+    "31": "VR10_ADRSEL",
+    "32": "VR10_MSEL1",
+    "38": "NC_VR10_SYNC",
+    "35": "NC_VR10_VSHARE",
+    "8": "VR10_SW",
+    "7": "VR10_BOOT",
+    "33": "VCCL_SNS_P_S1",
+    "34": "VCCL_SNS_N_S1",
+    "1": "PG_VCCL_S1",
+    "2": "SDM_S1_PMB_DAT",
+    "3": "SDM_S1_PMB_CLK",
+    "6": "PMBUS_ALERT_N",
+    "39": "NC_VR10_BCXC",
+    "40": "NC_VR10_BCXD",
+    "5": "GND",
+    "37": "GND",
+    "9": "GND",
+    "36": "NC_VR10"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L10",
+   "sym": "L",
+   "value": "0.22uH",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR10_SW",
+    "2": "VCCL_S1"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C61",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR10_BOOT",
+    "2": "VR10_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C62",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR10_VDD5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C63",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR10_BP1V5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R91",
+   "sym": "R",
+   "value": "MSEL1: 650 kHz",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR10_MSEL1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R92",
+   "sym": "R",
+   "value": "MSEL2: 1 ms",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR10_MSEL2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R93",
+   "sym": "R",
+   "value": "VSEL: 0.8 V (SmartVID)",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR10_VSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R94",
+   "sym": "R",
+   "value": "ADR 0x41",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR10_ADRSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB36",
+   "sym": "CBANK",
+   "value": "4x 470uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VCCL_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "VCCL_S1"
+   }
+  },
+  {
+   "ref": "CB37",
+   "sym": "CBANK",
+   "value": "8x 100uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VCCL_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "8",
+    "Placement": "at regulator",
+    "Rail": "VCCL_S1"
+   }
+  },
+  {
+   "ref": "CB38",
+   "sym": "CBANK",
+   "value": "24x 22uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VCCL_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "24",
+    "Placement": "around the package",
+    "Rail": "VCCL_S1"
+   }
+  },
+  {
+   "ref": "CB39",
+   "sym": "CBANK",
+   "value": "40x 4.7uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VCCL_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "40",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "VCCL_S1"
+   }
+  },
+  {
+   "ref": "CB40",
+   "sym": "CBANK",
+   "value": "60x 1uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VCCL_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "60",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "VCCL_S1"
+   }
+  },
+  {
+   "ref": "C64",
+   "sym": "C",
+   "value": "6x 22uF 25V + 100uF 16V polymer",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "VR11",
+   "sym": "LTM4686",
+   "value": "LTM4686",
+   "sheet": "11_slice1",
+   "conn": {
+    "VIN0": "P12V_AUX",
+    "VIN1": "P12V_AUX",
+    "SVIN": "P12V_AUX",
+    "RUN0": "EN_G2A_S1",
+    "RUN1": "EN_G2B_S1",
+    "SDA": "PMBUS_DAT",
+    "SCL": "PMBUS_CLK",
+    "ALERT": "PMBUS_ALERT_N",
+    "ASEL": "VR11_ASEL",
+    "VOUT0_CFG": "VR11_V0CFG",
+    "VOUT1_CFG": "VR11_V1CFG",
+    "FSWPH_CFG": "VR11_FCFG",
+    "SHARE_CLK": "SHARE_CLK",
+    "SYNC": "SYNC_500K",
+    "VOUT0": "P2V5_S1",
+    "VOUT1": "P1V2_S1",
+    "VOSNS0+": "P2V5_S1_SNS",
+    "VOSNS0-": "GND",
+    "VOSNS1": "P1V2_S1_SNS",
+    "PGOOD0": "PG_P2V5_S1",
+    "PGOOD1": "PG_P1V2_S1",
+    "FAULT0": "SEQ_FAULT_N",
+    "FAULT1": "SEQ_FAULT_N",
+    "INTVCC": "VR11_INTVCC",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R95",
+   "sym": "R",
+   "value": "addr 0x51",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR11_ASEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R96",
+   "sym": "R",
+   "value": "2.5 V",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR11_V0CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R97",
+   "sym": "R",
+   "value": "1.2 V",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR11_V1CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R98",
+   "sym": "R",
+   "value": "500 kHz, 0/180",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR11_FCFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C65",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR11_INTVCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C66",
+   "sym": "C",
+   "value": "4x 22uF 25V + 47uF polymer",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R99",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P2V5_S1",
+    "2": "P2V5_S1_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB41",
+   "sym": "CBANK",
+   "value": "1x 330uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P2V5_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P2V5_S1"
+   }
+  },
+  {
+   "ref": "CB42",
+   "sym": "CBANK",
+   "value": "4x 47uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P2V5_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "P2V5_S1"
+   }
+  },
+  {
+   "ref": "CB43",
+   "sym": "CBANK",
+   "value": "12x 22uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P2V5_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "12",
+    "Placement": "around the package",
+    "Rail": "P2V5_S1"
+   }
+  },
+  {
+   "ref": "CB44",
+   "sym": "CBANK",
+   "value": "24x 1uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P2V5_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "24",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P2V5_S1"
+   }
+  },
+  {
+   "ref": "R100",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V2_S1",
+    "2": "P1V2_S1_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB45",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V2_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V2_S1"
+   }
+  },
+  {
+   "ref": "CB46",
+   "sym": "CBANK",
+   "value": "2x 100uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V2_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V2_S1"
+   }
+  },
+  {
+   "ref": "CB47",
+   "sym": "CBANK",
+   "value": "10x 22uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V2_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "around the package",
+    "Rail": "P1V2_S1"
+   }
+  },
+  {
+   "ref": "CB48",
+   "sym": "CBANK",
+   "value": "30x 1uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V2_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "30",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V2_S1"
+   }
+  },
+  {
+   "ref": "VR12",
+   "sym": "LTM4686",
+   "value": "LTM4686",
+   "sheet": "11_slice1",
+   "conn": {
+    "VIN0": "P12V_AUX",
+    "VIN1": "P12V_AUX",
+    "SVIN": "P12V_AUX",
+    "RUN0": "EN_G2B_S1",
+    "RUN1": "EN_G1_S1",
+    "SDA": "PMBUS_DAT",
+    "SCL": "PMBUS_CLK",
+    "ALERT": "PMBUS_ALERT_N",
+    "ASEL": "VR12_ASEL",
+    "VOUT0_CFG": "VR12_V0CFG",
+    "VOUT1_CFG": "VR12_V1CFG",
+    "FSWPH_CFG": "VR12_FCFG",
+    "SHARE_CLK": "SHARE_CLK",
+    "SYNC": "SYNC_500K",
+    "VOUT0": "P1V1_S1",
+    "VOUT1": "P1V0_S1",
+    "VOSNS0+": "P1V1_S1_SNS",
+    "VOSNS0-": "GND",
+    "VOSNS1": "P1V0_S1_SNS",
+    "PGOOD0": "PG_P1V1_S1",
+    "PGOOD1": "PG_P1V0_S1",
+    "FAULT0": "SEQ_FAULT_N",
+    "FAULT1": "SEQ_FAULT_N",
+    "INTVCC": "VR12_INTVCC",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R101",
+   "sym": "R",
+   "value": "addr 0x51",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR12_ASEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R102",
+   "sym": "R",
+   "value": "1.1 V",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR12_V0CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R103",
+   "sym": "R",
+   "value": "1.0 V",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR12_V1CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R104",
+   "sym": "R",
+   "value": "500 kHz, 0/180",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR12_FCFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C67",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR12_INTVCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C68",
+   "sym": "C",
+   "value": "4x 22uF 25V + 47uF polymer",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R105",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V1_S1",
+    "2": "P1V1_S1_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB49",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V1_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V1_S1"
+   }
+  },
+  {
+   "ref": "CB50",
+   "sym": "CBANK",
+   "value": "2x 100uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V1_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V1_S1"
+   }
+  },
+  {
+   "ref": "CB51",
+   "sym": "CBANK",
+   "value": "10x 22uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V1_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "around the package",
+    "Rail": "P1V1_S1"
+   }
+  },
+  {
+   "ref": "CB52",
+   "sym": "CBANK",
+   "value": "20x 4.7uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V1_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "20",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V1_S1"
+   }
+  },
+  {
+   "ref": "CB53",
+   "sym": "CBANK",
+   "value": "25x 1uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V1_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "25",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V1_S1"
+   }
+  },
+  {
+   "ref": "R106",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V0_S1",
+    "2": "P1V0_S1_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB54",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V0_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V0_S1"
+   }
+  },
+  {
+   "ref": "CB55",
+   "sym": "CBANK",
+   "value": "4x 100uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V0_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "P1V0_S1"
+   }
+  },
+  {
+   "ref": "CB56",
+   "sym": "CBANK",
+   "value": "6x 22uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V0_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "6",
+    "Placement": "around the package",
+    "Rail": "P1V0_S1"
+   }
+  },
+  {
+   "ref": "CB57",
+   "sym": "CBANK",
+   "value": "10x 1uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V0_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V0_S1"
+   }
+  },
+  {
+   "ref": "VR13",
+   "sym": "TPS62933",
+   "value": "TPS62933",
+   "sheet": "11_slice1",
+   "conn": {
+    "VIN": "P12V_AUX",
+    "EN": "EN_G2A_S1",
+    "SS": "VR13_SS",
+    "FB": "VR13_FB",
+    "RT": "VR13_RT",
+    "SW": "VR13_SW",
+    "BST": "VR13_BST",
+    "PG": "PG_P1V8_S1",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L13",
+   "sym": "L",
+   "value": "2.2uH",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR13_SW",
+    "2": "P1V8_S1"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R107",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V8_S1",
+    "2": "VR13_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R108",
+   "sym": "R",
+   "value": "49.9k",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR13_FB",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C69",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR13_BST",
+    "2": "VR13_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C70",
+   "sym": "C",
+   "value": "22nF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR13_SS",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R109",
+   "sym": "R",
+   "value": "33k",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VR13_RT",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB58",
+   "sym": "CBANK",
+   "value": "2x 47uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V8_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V8_S1"
+   }
+  },
+  {
+   "ref": "CB59",
+   "sym": "CBANK",
+   "value": "6x 22uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V8_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "6",
+    "Placement": "around the package",
+    "Rail": "P1V8_S1"
+   }
+  },
+  {
+   "ref": "CB60",
+   "sym": "CBANK",
+   "value": "12x 1uF",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V8_S1",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "12",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V8_S1"
+   }
+  },
+  {
+   "ref": "U3",
+   "sym": "AGILEX5",
+   "value": "A5EC065A B32A (speed grade TBD)",
+   "sheet": "11_slice1",
+   "conn": {
+    "VCC": "VCCL_S1",
+    "VCCP": "VCCL_S1",
+    "VCCL_SDM": "VCCL_S1",
+    "VCC_IO_SDM": "VCCL_S1",
+    "VCCL_ADC_SDM": "VCCL_S1",
+    "VCCL_SENSE_P": "VCCL_SNS_P_S1",
+    "VCCL_SENSE_N": "VCCL_SNS_N_S1",
+    "VCCH_SDM": "P1V0_S1",
+    "VCC_HSSI": "P1V0_S1",
+    "VCCERT_GTS": "P1V0_S1",
+    "VCCPT": "P1V8_S1",
+    "VCCEHT_GTS": "P1V8_S1",
+    "VCCIO_SDM": "P1V8_S1",
+    "VCCADC": "P1V8_S1",
+    "VCCPLL_SDM": "P1V8_S1",
+    "VCCFUSEWR_SDM": "P1V8_S1",
+    "VCCIO_PIO_NAND": "P1V2_S1",
+    "VCCIO_PIO_DDR": "P1V1_S1",
+    "VCCRCORE": "P1V2_S1",
+    "VCCIO_HVIO": "P1V8_S1",
+    "VCCBAT": "GND",
+    "GND": "GND",
+    "GTS_TX[3:0]": "PCIE_S1_DN_RX",
+    "GTS_RX[3:0]": "PCIE_S1_DN_TX",
+    "GTS_REFCLK": "REFCLK_SLICE",
+    "EXP_TX[3:0]": "EXP_S1_TX",
+    "EXP_RX[3:0]": "EXP_S1_RX",
+    "PERST_N": "PERST_DN",
+    "PFAIL_N": "PFAIL_N_FPGA",
+    "OSC_CLK": "CLK_FPGA_OSC",
+    "DDR_REFCLK": "CLK_DDR_REF",
+    "SDM_PMBUS_SCL": "SDM_S1_PMB_CLK",
+    "SDM_PMBUS_SDA": "SDM_S1_PMB_DAT",
+    "AS_QSPI": "QSPI_S1",
+    "nCONFIG": "FPGA_NCONFIG",
+    "nSTATUS": "NSTATUS_S1",
+    "CONF_DONE": "FPGA_CONF_DONE",
+    "JTAG": "JTAG_CHAIN",
+    "UART": "FPGA_UART",
+    "DDR0": "DDR_S1_D0",
+    "DDR1": "DDR_S1_D1",
+    "DDR2": "DDR_S1_D2",
+    "DDR3": "DDR_S1_D3",
+    "DDR4": "DDR_S1_D4",
+    "NAND_CH0": "NAND_S1_CH0",
+    "NAND_CH1": "NAND_S1_CH1",
+    "NAND_CH2": "NAND_S1_CH2",
+    "NAND_CH3": "NAND_S1_CH3",
+    "NAND_CH4": "NAND_S1_CH4",
+    "NAND_CH5": "NAND_S1_CH5",
+    "NAND_CH6": "NAND_S1_CH6",
+    "NAND_CH7": "NAND_S1_CH7",
+    "NAND_CH8": "NAND_S1_CH8",
+    "NAND_CH9": "NAND_S1_CH9",
+    "NAND_CH10": "NAND_S1_CH10",
+    "NAND_CH11": "NAND_S1_CH11",
+    "TEMPDIODE": "TD_S1",
+    "LED": "LED_S1"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R110",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "SDM_S1_PMB_DAT",
+    "2": "P1V8_S1"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R111",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "SDM_S1_PMB_CLK",
+    "2": "P1V8_S1"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R112",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V8_S1",
+    "2": "NSTATUS_S1"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U11",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "11_slice1",
+   "conn": {
+    "VDD": "P1V1_S1",
+    "VDDQ": "P1V1_S1",
+    "VPP": "P1V8_S1",
+    "ZQ": "ZQ_S1_D0",
+    "IF": "DDR_S1_D0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R113",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "ZQ_S1_D0",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U12",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "11_slice1",
+   "conn": {
+    "VDD": "P1V1_S1",
+    "VDDQ": "P1V1_S1",
+    "VPP": "P1V8_S1",
+    "ZQ": "ZQ_S1_D1",
+    "IF": "DDR_S1_D1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R114",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "ZQ_S1_D1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U13",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "11_slice1",
+   "conn": {
+    "VDD": "P1V1_S1",
+    "VDDQ": "P1V1_S1",
+    "VPP": "P1V8_S1",
+    "ZQ": "ZQ_S1_D2",
+    "IF": "DDR_S1_D2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R115",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "ZQ_S1_D2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U14",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "11_slice1",
+   "conn": {
+    "VDD": "P1V1_S1",
+    "VDDQ": "P1V1_S1",
+    "VPP": "P1V8_S1",
+    "ZQ": "ZQ_S1_D3",
+    "IF": "DDR_S1_D3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R116",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "ZQ_S1_D3",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U15",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "11_slice1",
+   "conn": {
+    "VDD": "P1V1_S1",
+    "VDDQ": "P1V1_S1",
+    "VPP": "P1V8_S1",
+    "ZQ": "ZQ_S1_D4",
+    "IF": "DDR_S1_D4",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R117",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "ZQ_S1_D4",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N6",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "11_slice1",
+   "conn": {
+    "VCC": "P2V5_S1",
+    "VCCQ": "P1V2_S1",
+    "VPP": "GND",
+    "CH_A": "NAND_S1_CH0",
+    "CH_B": "NAND_S1_CH1",
+    "WP_N": "P1V2_S1",
+    "ZQ": "NZQ_N6",
+    "VREFQ": "VREFQ_S1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R118",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "NZQ_N6",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N7",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "11_slice1",
+   "conn": {
+    "VCC": "P2V5_S1",
+    "VCCQ": "P1V2_S1",
+    "VPP": "GND",
+    "CH_A": "NAND_S1_CH2",
+    "CH_B": "NAND_S1_CH3",
+    "WP_N": "P1V2_S1",
+    "ZQ": "NZQ_N7",
+    "VREFQ": "VREFQ_S1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R119",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "NZQ_N7",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N8",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "11_slice1",
+   "conn": {
+    "VCC": "P2V5_S1",
+    "VCCQ": "P1V2_S1",
+    "VPP": "GND",
+    "CH_A": "NAND_S1_CH4",
+    "CH_B": "NAND_S1_CH5",
+    "WP_N": "P1V2_S1",
+    "ZQ": "NZQ_N8",
+    "VREFQ": "VREFQ_S1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R120",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "NZQ_N8",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N9",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "11_slice1",
+   "conn": {
+    "VCC": "P2V5_S1",
+    "VCCQ": "P1V2_S1",
+    "VPP": "GND",
+    "CH_A": "NAND_S1_CH6",
+    "CH_B": "NAND_S1_CH7",
+    "WP_N": "P1V2_S1",
+    "ZQ": "NZQ_N9",
+    "VREFQ": "VREFQ_S1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R121",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "NZQ_N9",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N10",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "11_slice1",
+   "conn": {
+    "VCC": "P2V5_S1",
+    "VCCQ": "P1V2_S1",
+    "VPP": "GND",
+    "CH_A": "NAND_S1_CH8",
+    "CH_B": "NAND_S1_CH9",
+    "WP_N": "P1V2_S1",
+    "ZQ": "NZQ_N10",
+    "VREFQ": "VREFQ_S1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R122",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "NZQ_N10",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N11",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "11_slice1",
+   "conn": {
+    "VCC": "P2V5_S1",
+    "VCCQ": "P1V2_S1",
+    "VPP": "GND",
+    "CH_A": "NAND_S1_CH10",
+    "CH_B": "NAND_S1_CH11",
+    "WP_N": "P1V2_S1",
+    "ZQ": "NZQ_N11",
+    "VREFQ": "VREFQ_S1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R123",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "NZQ_N11",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R124",
+   "sym": "R",
+   "value": "1k 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "P1V2_S1",
+    "2": "VREFQ_S1"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R125",
+   "sym": "R",
+   "value": "1k 1%",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "VREFQ_S1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U51",
+   "sym": "QSPI",
+   "value": "MT25QU01G 1.8 V",
+   "sheet": "11_slice1",
+   "conn": {
+    "VCC": "P1V8_S1",
+    "IF": "QSPI_S1",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U55",
+   "sym": "TEMP",
+   "value": "TMP464 (FPGA diode + local)",
+   "sheet": "11_slice1",
+   "conn": {
+    "VCC": "P3V3_MGMT",
+    "SCL": "PMBUS_CLK",
+    "SDA": "PMBUS_DAT",
+    "ALERT": "PMBUS_ALERT_N",
+    "DXP": "TD_S1",
+    "DXN": "GND",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J31",
+   "sym": "MCIO",
+   "value": "MCIO 4i expansion",
+   "sheet": "11_slice1",
+   "conn": {
+    "TX": "EXP_S1_TX",
+    "RX": "EXP_S1_RX",
+    "REFCLK": "REFCLK_SLICE",
+    "SIDEBAND": "PERST_DN",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "D31",
+   "sym": "LED",
+   "value": "LED",
+   "sheet": "11_slice1",
+   "conn": {
+    "1": "LED_S1",
+    "2": "P1V8_S1"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "VR20",
+   "sym": "TPS546D24A",
+   "value": "TPS546D24A",
+   "sheet": "12_slice2",
+   "conn": {
+    "21": "P12V_AUX",
+    "26": "P12V_AUX",
+    "27": "EN_G1_S2",
+    "28": "VR20_VDD5",
+    "4": "VR20_BP1V5",
+    "29": "VR20_MSEL2",
+    "30": "VR20_VSEL",
+    "31": "VR20_ADRSEL",
+    "32": "VR20_MSEL1",
+    "38": "NC_VR20_SYNC",
+    "35": "NC_VR20_VSHARE",
+    "8": "VR20_SW",
+    "7": "VR20_BOOT",
+    "33": "VCCL_SNS_P_S2",
+    "34": "VCCL_SNS_N_S2",
+    "1": "PG_VCCL_S2",
+    "2": "SDM_S2_PMB_DAT",
+    "3": "SDM_S2_PMB_CLK",
+    "6": "PMBUS_ALERT_N",
+    "39": "NC_VR20_BCXC",
+    "40": "NC_VR20_BCXD",
+    "5": "GND",
+    "37": "GND",
+    "9": "GND",
+    "36": "NC_VR20"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L20",
+   "sym": "L",
+   "value": "0.22uH",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR20_SW",
+    "2": "VCCL_S2"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C71",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR20_BOOT",
+    "2": "VR20_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C72",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR20_VDD5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C73",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR20_BP1V5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R126",
+   "sym": "R",
+   "value": "MSEL1: 650 kHz",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR20_MSEL1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R127",
+   "sym": "R",
+   "value": "MSEL2: 1 ms",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR20_MSEL2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R128",
+   "sym": "R",
+   "value": "VSEL: 0.8 V (SmartVID)",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR20_VSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R129",
+   "sym": "R",
+   "value": "ADR 0x42",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR20_ADRSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB61",
+   "sym": "CBANK",
+   "value": "4x 470uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VCCL_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "VCCL_S2"
+   }
+  },
+  {
+   "ref": "CB62",
+   "sym": "CBANK",
+   "value": "8x 100uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VCCL_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "8",
+    "Placement": "at regulator",
+    "Rail": "VCCL_S2"
+   }
+  },
+  {
+   "ref": "CB63",
+   "sym": "CBANK",
+   "value": "24x 22uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VCCL_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "24",
+    "Placement": "around the package",
+    "Rail": "VCCL_S2"
+   }
+  },
+  {
+   "ref": "CB64",
+   "sym": "CBANK",
+   "value": "40x 4.7uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VCCL_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "40",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "VCCL_S2"
+   }
+  },
+  {
+   "ref": "CB65",
+   "sym": "CBANK",
+   "value": "60x 1uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VCCL_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "60",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "VCCL_S2"
+   }
+  },
+  {
+   "ref": "C74",
+   "sym": "C",
+   "value": "6x 22uF 25V + 100uF 16V polymer",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "VR21",
+   "sym": "LTM4686",
+   "value": "LTM4686",
+   "sheet": "12_slice2",
+   "conn": {
+    "VIN0": "P12V_AUX",
+    "VIN1": "P12V_AUX",
+    "SVIN": "P12V_AUX",
+    "RUN0": "EN_G2A_S2",
+    "RUN1": "EN_G2B_S2",
+    "SDA": "PMBUS_DAT",
+    "SCL": "PMBUS_CLK",
+    "ALERT": "PMBUS_ALERT_N",
+    "ASEL": "VR21_ASEL",
+    "VOUT0_CFG": "VR21_V0CFG",
+    "VOUT1_CFG": "VR21_V1CFG",
+    "FSWPH_CFG": "VR21_FCFG",
+    "SHARE_CLK": "SHARE_CLK",
+    "SYNC": "SYNC_500K",
+    "VOUT0": "P2V5_S2",
+    "VOUT1": "P1V2_S2",
+    "VOSNS0+": "P2V5_S2_SNS",
+    "VOSNS0-": "GND",
+    "VOSNS1": "P1V2_S2_SNS",
+    "PGOOD0": "PG_P2V5_S2",
+    "PGOOD1": "PG_P1V2_S2",
+    "FAULT0": "SEQ_FAULT_N",
+    "FAULT1": "SEQ_FAULT_N",
+    "INTVCC": "VR21_INTVCC",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R130",
+   "sym": "R",
+   "value": "addr 0x52",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR21_ASEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R131",
+   "sym": "R",
+   "value": "2.5 V",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR21_V0CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R132",
+   "sym": "R",
+   "value": "1.2 V",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR21_V1CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R133",
+   "sym": "R",
+   "value": "500 kHz, 0/180",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR21_FCFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C75",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR21_INTVCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C76",
+   "sym": "C",
+   "value": "4x 22uF 25V + 47uF polymer",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R134",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P2V5_S2",
+    "2": "P2V5_S2_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB66",
+   "sym": "CBANK",
+   "value": "1x 330uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P2V5_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P2V5_S2"
+   }
+  },
+  {
+   "ref": "CB67",
+   "sym": "CBANK",
+   "value": "4x 47uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P2V5_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "P2V5_S2"
+   }
+  },
+  {
+   "ref": "CB68",
+   "sym": "CBANK",
+   "value": "12x 22uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P2V5_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "12",
+    "Placement": "around the package",
+    "Rail": "P2V5_S2"
+   }
+  },
+  {
+   "ref": "CB69",
+   "sym": "CBANK",
+   "value": "24x 1uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P2V5_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "24",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P2V5_S2"
+   }
+  },
+  {
+   "ref": "R135",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V2_S2",
+    "2": "P1V2_S2_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB70",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V2_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V2_S2"
+   }
+  },
+  {
+   "ref": "CB71",
+   "sym": "CBANK",
+   "value": "2x 100uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V2_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V2_S2"
+   }
+  },
+  {
+   "ref": "CB72",
+   "sym": "CBANK",
+   "value": "10x 22uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V2_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "around the package",
+    "Rail": "P1V2_S2"
+   }
+  },
+  {
+   "ref": "CB73",
+   "sym": "CBANK",
+   "value": "30x 1uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V2_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "30",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V2_S2"
+   }
+  },
+  {
+   "ref": "VR22",
+   "sym": "LTM4686",
+   "value": "LTM4686",
+   "sheet": "12_slice2",
+   "conn": {
+    "VIN0": "P12V_AUX",
+    "VIN1": "P12V_AUX",
+    "SVIN": "P12V_AUX",
+    "RUN0": "EN_G2B_S2",
+    "RUN1": "EN_G1_S2",
+    "SDA": "PMBUS_DAT",
+    "SCL": "PMBUS_CLK",
+    "ALERT": "PMBUS_ALERT_N",
+    "ASEL": "VR22_ASEL",
+    "VOUT0_CFG": "VR22_V0CFG",
+    "VOUT1_CFG": "VR22_V1CFG",
+    "FSWPH_CFG": "VR22_FCFG",
+    "SHARE_CLK": "SHARE_CLK",
+    "SYNC": "SYNC_500K",
+    "VOUT0": "P1V1_S2",
+    "VOUT1": "P1V0_S2",
+    "VOSNS0+": "P1V1_S2_SNS",
+    "VOSNS0-": "GND",
+    "VOSNS1": "P1V0_S2_SNS",
+    "PGOOD0": "PG_P1V1_S2",
+    "PGOOD1": "PG_P1V0_S2",
+    "FAULT0": "SEQ_FAULT_N",
+    "FAULT1": "SEQ_FAULT_N",
+    "INTVCC": "VR22_INTVCC",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R136",
+   "sym": "R",
+   "value": "addr 0x52",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR22_ASEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R137",
+   "sym": "R",
+   "value": "1.1 V",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR22_V0CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R138",
+   "sym": "R",
+   "value": "1.0 V",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR22_V1CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R139",
+   "sym": "R",
+   "value": "500 kHz, 0/180",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR22_FCFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C77",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR22_INTVCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C78",
+   "sym": "C",
+   "value": "4x 22uF 25V + 47uF polymer",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R140",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V1_S2",
+    "2": "P1V1_S2_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB74",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V1_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V1_S2"
+   }
+  },
+  {
+   "ref": "CB75",
+   "sym": "CBANK",
+   "value": "2x 100uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V1_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V1_S2"
+   }
+  },
+  {
+   "ref": "CB76",
+   "sym": "CBANK",
+   "value": "10x 22uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V1_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "around the package",
+    "Rail": "P1V1_S2"
+   }
+  },
+  {
+   "ref": "CB77",
+   "sym": "CBANK",
+   "value": "20x 4.7uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V1_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "20",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V1_S2"
+   }
+  },
+  {
+   "ref": "CB78",
+   "sym": "CBANK",
+   "value": "25x 1uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V1_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "25",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V1_S2"
+   }
+  },
+  {
+   "ref": "R141",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V0_S2",
+    "2": "P1V0_S2_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB79",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V0_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V0_S2"
+   }
+  },
+  {
+   "ref": "CB80",
+   "sym": "CBANK",
+   "value": "4x 100uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V0_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "P1V0_S2"
+   }
+  },
+  {
+   "ref": "CB81",
+   "sym": "CBANK",
+   "value": "6x 22uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V0_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "6",
+    "Placement": "around the package",
+    "Rail": "P1V0_S2"
+   }
+  },
+  {
+   "ref": "CB82",
+   "sym": "CBANK",
+   "value": "10x 1uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V0_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V0_S2"
+   }
+  },
+  {
+   "ref": "VR23",
+   "sym": "TPS62933",
+   "value": "TPS62933",
+   "sheet": "12_slice2",
+   "conn": {
+    "VIN": "P12V_AUX",
+    "EN": "EN_G2A_S2",
+    "SS": "VR23_SS",
+    "FB": "VR23_FB",
+    "RT": "VR23_RT",
+    "SW": "VR23_SW",
+    "BST": "VR23_BST",
+    "PG": "PG_P1V8_S2",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L23",
+   "sym": "L",
+   "value": "2.2uH",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR23_SW",
+    "2": "P1V8_S2"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R142",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V8_S2",
+    "2": "VR23_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R143",
+   "sym": "R",
+   "value": "49.9k",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR23_FB",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C79",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR23_BST",
+    "2": "VR23_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C80",
+   "sym": "C",
+   "value": "22nF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR23_SS",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R144",
+   "sym": "R",
+   "value": "33k",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VR23_RT",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB83",
+   "sym": "CBANK",
+   "value": "2x 47uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V8_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V8_S2"
+   }
+  },
+  {
+   "ref": "CB84",
+   "sym": "CBANK",
+   "value": "6x 22uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V8_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "6",
+    "Placement": "around the package",
+    "Rail": "P1V8_S2"
+   }
+  },
+  {
+   "ref": "CB85",
+   "sym": "CBANK",
+   "value": "12x 1uF",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V8_S2",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "12",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V8_S2"
+   }
+  },
+  {
+   "ref": "U4",
+   "sym": "AGILEX5",
+   "value": "A5EC065A B32A (speed grade TBD)",
+   "sheet": "12_slice2",
+   "conn": {
+    "VCC": "VCCL_S2",
+    "VCCP": "VCCL_S2",
+    "VCCL_SDM": "VCCL_S2",
+    "VCC_IO_SDM": "VCCL_S2",
+    "VCCL_ADC_SDM": "VCCL_S2",
+    "VCCL_SENSE_P": "VCCL_SNS_P_S2",
+    "VCCL_SENSE_N": "VCCL_SNS_N_S2",
+    "VCCH_SDM": "P1V0_S2",
+    "VCC_HSSI": "P1V0_S2",
+    "VCCERT_GTS": "P1V0_S2",
+    "VCCPT": "P1V8_S2",
+    "VCCEHT_GTS": "P1V8_S2",
+    "VCCIO_SDM": "P1V8_S2",
+    "VCCADC": "P1V8_S2",
+    "VCCPLL_SDM": "P1V8_S2",
+    "VCCFUSEWR_SDM": "P1V8_S2",
+    "VCCIO_PIO_NAND": "P1V2_S2",
+    "VCCIO_PIO_DDR": "P1V1_S2",
+    "VCCRCORE": "P1V2_S2",
+    "VCCIO_HVIO": "P1V8_S2",
+    "VCCBAT": "GND",
+    "GND": "GND",
+    "GTS_TX[3:0]": "PCIE_S2_DN_RX",
+    "GTS_RX[3:0]": "PCIE_S2_DN_TX",
+    "GTS_REFCLK": "REFCLK_SLICE",
+    "EXP_TX[3:0]": "EXP_S2_TX",
+    "EXP_RX[3:0]": "EXP_S2_RX",
+    "PERST_N": "PERST_DN",
+    "PFAIL_N": "PFAIL_N_FPGA",
+    "OSC_CLK": "CLK_FPGA_OSC",
+    "DDR_REFCLK": "CLK_DDR_REF",
+    "SDM_PMBUS_SCL": "SDM_S2_PMB_CLK",
+    "SDM_PMBUS_SDA": "SDM_S2_PMB_DAT",
+    "AS_QSPI": "QSPI_S2",
+    "nCONFIG": "FPGA_NCONFIG",
+    "nSTATUS": "NSTATUS_S2",
+    "CONF_DONE": "FPGA_CONF_DONE",
+    "JTAG": "JTAG_CHAIN",
+    "UART": "FPGA_UART",
+    "DDR0": "DDR_S2_D0",
+    "DDR1": "DDR_S2_D1",
+    "DDR2": "DDR_S2_D2",
+    "DDR3": "DDR_S2_D3",
+    "DDR4": "DDR_S2_D4",
+    "NAND_CH0": "NAND_S2_CH0",
+    "NAND_CH1": "NAND_S2_CH1",
+    "NAND_CH2": "NAND_S2_CH2",
+    "NAND_CH3": "NAND_S2_CH3",
+    "NAND_CH4": "NAND_S2_CH4",
+    "NAND_CH5": "NAND_S2_CH5",
+    "NAND_CH6": "NAND_S2_CH6",
+    "NAND_CH7": "NAND_S2_CH7",
+    "NAND_CH8": "NAND_S2_CH8",
+    "NAND_CH9": "NAND_S2_CH9",
+    "NAND_CH10": "NAND_S2_CH10",
+    "NAND_CH11": "NAND_S2_CH11",
+    "TEMPDIODE": "TD_S2",
+    "LED": "LED_S2"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R145",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "SDM_S2_PMB_DAT",
+    "2": "P1V8_S2"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R146",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "SDM_S2_PMB_CLK",
+    "2": "P1V8_S2"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R147",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V8_S2",
+    "2": "NSTATUS_S2"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U16",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "12_slice2",
+   "conn": {
+    "VDD": "P1V1_S2",
+    "VDDQ": "P1V1_S2",
+    "VPP": "P1V8_S2",
+    "ZQ": "ZQ_S2_D0",
+    "IF": "DDR_S2_D0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R148",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "ZQ_S2_D0",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U17",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "12_slice2",
+   "conn": {
+    "VDD": "P1V1_S2",
+    "VDDQ": "P1V1_S2",
+    "VPP": "P1V8_S2",
+    "ZQ": "ZQ_S2_D1",
+    "IF": "DDR_S2_D1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R149",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "ZQ_S2_D1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U18",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "12_slice2",
+   "conn": {
+    "VDD": "P1V1_S2",
+    "VDDQ": "P1V1_S2",
+    "VPP": "P1V8_S2",
+    "ZQ": "ZQ_S2_D2",
+    "IF": "DDR_S2_D2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R150",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "ZQ_S2_D2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U19",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "12_slice2",
+   "conn": {
+    "VDD": "P1V1_S2",
+    "VDDQ": "P1V1_S2",
+    "VPP": "P1V8_S2",
+    "ZQ": "ZQ_S2_D3",
+    "IF": "DDR_S2_D3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R151",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "ZQ_S2_D3",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U20",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "12_slice2",
+   "conn": {
+    "VDD": "P1V1_S2",
+    "VDDQ": "P1V1_S2",
+    "VPP": "P1V8_S2",
+    "ZQ": "ZQ_S2_D4",
+    "IF": "DDR_S2_D4",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R152",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "ZQ_S2_D4",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N12",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "12_slice2",
+   "conn": {
+    "VCC": "P2V5_S2",
+    "VCCQ": "P1V2_S2",
+    "VPP": "GND",
+    "CH_A": "NAND_S2_CH0",
+    "CH_B": "NAND_S2_CH1",
+    "WP_N": "P1V2_S2",
+    "ZQ": "NZQ_N12",
+    "VREFQ": "VREFQ_S2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R153",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "NZQ_N12",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N13",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "12_slice2",
+   "conn": {
+    "VCC": "P2V5_S2",
+    "VCCQ": "P1V2_S2",
+    "VPP": "GND",
+    "CH_A": "NAND_S2_CH2",
+    "CH_B": "NAND_S2_CH3",
+    "WP_N": "P1V2_S2",
+    "ZQ": "NZQ_N13",
+    "VREFQ": "VREFQ_S2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R154",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "NZQ_N13",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N14",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "12_slice2",
+   "conn": {
+    "VCC": "P2V5_S2",
+    "VCCQ": "P1V2_S2",
+    "VPP": "GND",
+    "CH_A": "NAND_S2_CH4",
+    "CH_B": "NAND_S2_CH5",
+    "WP_N": "P1V2_S2",
+    "ZQ": "NZQ_N14",
+    "VREFQ": "VREFQ_S2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R155",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "NZQ_N14",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N15",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "12_slice2",
+   "conn": {
+    "VCC": "P2V5_S2",
+    "VCCQ": "P1V2_S2",
+    "VPP": "GND",
+    "CH_A": "NAND_S2_CH6",
+    "CH_B": "NAND_S2_CH7",
+    "WP_N": "P1V2_S2",
+    "ZQ": "NZQ_N15",
+    "VREFQ": "VREFQ_S2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R156",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "NZQ_N15",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N16",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "12_slice2",
+   "conn": {
+    "VCC": "P2V5_S2",
+    "VCCQ": "P1V2_S2",
+    "VPP": "GND",
+    "CH_A": "NAND_S2_CH8",
+    "CH_B": "NAND_S2_CH9",
+    "WP_N": "P1V2_S2",
+    "ZQ": "NZQ_N16",
+    "VREFQ": "VREFQ_S2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R157",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "NZQ_N16",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N17",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "12_slice2",
+   "conn": {
+    "VCC": "P2V5_S2",
+    "VCCQ": "P1V2_S2",
+    "VPP": "GND",
+    "CH_A": "NAND_S2_CH10",
+    "CH_B": "NAND_S2_CH11",
+    "WP_N": "P1V2_S2",
+    "ZQ": "NZQ_N17",
+    "VREFQ": "VREFQ_S2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R158",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "NZQ_N17",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R159",
+   "sym": "R",
+   "value": "1k 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "P1V2_S2",
+    "2": "VREFQ_S2"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R160",
+   "sym": "R",
+   "value": "1k 1%",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "VREFQ_S2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U52",
+   "sym": "QSPI",
+   "value": "MT25QU01G 1.8 V",
+   "sheet": "12_slice2",
+   "conn": {
+    "VCC": "P1V8_S2",
+    "IF": "QSPI_S2",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U56",
+   "sym": "TEMP",
+   "value": "TMP464 (FPGA diode + local)",
+   "sheet": "12_slice2",
+   "conn": {
+    "VCC": "P3V3_MGMT",
+    "SCL": "PMBUS_CLK",
+    "SDA": "PMBUS_DAT",
+    "ALERT": "PMBUS_ALERT_N",
+    "DXP": "TD_S2",
+    "DXN": "GND",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J32",
+   "sym": "MCIO",
+   "value": "MCIO 4i expansion",
+   "sheet": "12_slice2",
+   "conn": {
+    "TX": "EXP_S2_TX",
+    "RX": "EXP_S2_RX",
+    "REFCLK": "REFCLK_SLICE",
+    "SIDEBAND": "PERST_DN",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "D32",
+   "sym": "LED",
+   "value": "LED",
+   "sheet": "12_slice2",
+   "conn": {
+    "1": "LED_S2",
+    "2": "P1V8_S2"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "VR30",
+   "sym": "TPS546D24A",
+   "value": "TPS546D24A",
+   "sheet": "13_slice3",
+   "conn": {
+    "21": "P12V_AUX",
+    "26": "P12V_AUX",
+    "27": "EN_G1_S3",
+    "28": "VR30_VDD5",
+    "4": "VR30_BP1V5",
+    "29": "VR30_MSEL2",
+    "30": "VR30_VSEL",
+    "31": "VR30_ADRSEL",
+    "32": "VR30_MSEL1",
+    "38": "NC_VR30_SYNC",
+    "35": "NC_VR30_VSHARE",
+    "8": "VR30_SW",
+    "7": "VR30_BOOT",
+    "33": "VCCL_SNS_P_S3",
+    "34": "VCCL_SNS_N_S3",
+    "1": "PG_VCCL_S3",
+    "2": "SDM_S3_PMB_DAT",
+    "3": "SDM_S3_PMB_CLK",
+    "6": "PMBUS_ALERT_N",
+    "39": "NC_VR30_BCXC",
+    "40": "NC_VR30_BCXD",
+    "5": "GND",
+    "37": "GND",
+    "9": "GND",
+    "36": "NC_VR30"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L30",
+   "sym": "L",
+   "value": "0.22uH",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR30_SW",
+    "2": "VCCL_S3"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C81",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR30_BOOT",
+    "2": "VR30_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C82",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR30_VDD5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C83",
+   "sym": "C",
+   "value": "1uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR30_BP1V5",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R161",
+   "sym": "R",
+   "value": "MSEL1: 650 kHz",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR30_MSEL1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R162",
+   "sym": "R",
+   "value": "MSEL2: 1 ms",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR30_MSEL2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R163",
+   "sym": "R",
+   "value": "VSEL: 0.8 V (SmartVID)",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR30_VSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R164",
+   "sym": "R",
+   "value": "ADR 0x43",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR30_ADRSEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB86",
+   "sym": "CBANK",
+   "value": "4x 470uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VCCL_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "VCCL_S3"
+   }
+  },
+  {
+   "ref": "CB87",
+   "sym": "CBANK",
+   "value": "8x 100uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VCCL_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "8",
+    "Placement": "at regulator",
+    "Rail": "VCCL_S3"
+   }
+  },
+  {
+   "ref": "CB88",
+   "sym": "CBANK",
+   "value": "24x 22uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VCCL_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "24",
+    "Placement": "around the package",
+    "Rail": "VCCL_S3"
+   }
+  },
+  {
+   "ref": "CB89",
+   "sym": "CBANK",
+   "value": "40x 4.7uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VCCL_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "40",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "VCCL_S3"
+   }
+  },
+  {
+   "ref": "CB90",
+   "sym": "CBANK",
+   "value": "60x 1uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VCCL_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "60",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "VCCL_S3"
+   }
+  },
+  {
+   "ref": "C84",
+   "sym": "C",
+   "value": "6x 22uF 25V + 100uF 16V polymer",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "VR31",
+   "sym": "LTM4686",
+   "value": "LTM4686",
+   "sheet": "13_slice3",
+   "conn": {
+    "VIN0": "P12V_AUX",
+    "VIN1": "P12V_AUX",
+    "SVIN": "P12V_AUX",
+    "RUN0": "EN_G2A_S3",
+    "RUN1": "EN_G2B_S3",
+    "SDA": "PMBUS_DAT",
+    "SCL": "PMBUS_CLK",
+    "ALERT": "PMBUS_ALERT_N",
+    "ASEL": "VR31_ASEL",
+    "VOUT0_CFG": "VR31_V0CFG",
+    "VOUT1_CFG": "VR31_V1CFG",
+    "FSWPH_CFG": "VR31_FCFG",
+    "SHARE_CLK": "SHARE_CLK",
+    "SYNC": "SYNC_500K",
+    "VOUT0": "P2V5_S3",
+    "VOUT1": "P1V2_S3",
+    "VOSNS0+": "P2V5_S3_SNS",
+    "VOSNS0-": "GND",
+    "VOSNS1": "P1V2_S3_SNS",
+    "PGOOD0": "PG_P2V5_S3",
+    "PGOOD1": "PG_P1V2_S3",
+    "FAULT0": "SEQ_FAULT_N",
+    "FAULT1": "SEQ_FAULT_N",
+    "INTVCC": "VR31_INTVCC",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R165",
+   "sym": "R",
+   "value": "addr 0x53",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR31_ASEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R166",
+   "sym": "R",
+   "value": "2.5 V",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR31_V0CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R167",
+   "sym": "R",
+   "value": "1.2 V",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR31_V1CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R168",
+   "sym": "R",
+   "value": "500 kHz, 0/180",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR31_FCFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C85",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR31_INTVCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C86",
+   "sym": "C",
+   "value": "4x 22uF 25V + 47uF polymer",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R169",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P2V5_S3",
+    "2": "P2V5_S3_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB91",
+   "sym": "CBANK",
+   "value": "1x 330uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P2V5_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P2V5_S3"
+   }
+  },
+  {
+   "ref": "CB92",
+   "sym": "CBANK",
+   "value": "4x 47uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P2V5_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "P2V5_S3"
+   }
+  },
+  {
+   "ref": "CB93",
+   "sym": "CBANK",
+   "value": "12x 22uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P2V5_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "12",
+    "Placement": "around the package",
+    "Rail": "P2V5_S3"
+   }
+  },
+  {
+   "ref": "CB94",
+   "sym": "CBANK",
+   "value": "24x 1uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P2V5_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "24",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P2V5_S3"
+   }
+  },
+  {
+   "ref": "R170",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V2_S3",
+    "2": "P1V2_S3_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB95",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V2_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V2_S3"
+   }
+  },
+  {
+   "ref": "CB96",
+   "sym": "CBANK",
+   "value": "2x 100uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V2_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V2_S3"
+   }
+  },
+  {
+   "ref": "CB97",
+   "sym": "CBANK",
+   "value": "10x 22uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V2_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "around the package",
+    "Rail": "P1V2_S3"
+   }
+  },
+  {
+   "ref": "CB98",
+   "sym": "CBANK",
+   "value": "30x 1uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V2_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "30",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V2_S3"
+   }
+  },
+  {
+   "ref": "VR32",
+   "sym": "LTM4686",
+   "value": "LTM4686",
+   "sheet": "13_slice3",
+   "conn": {
+    "VIN0": "P12V_AUX",
+    "VIN1": "P12V_AUX",
+    "SVIN": "P12V_AUX",
+    "RUN0": "EN_G2B_S3",
+    "RUN1": "EN_G1_S3",
+    "SDA": "PMBUS_DAT",
+    "SCL": "PMBUS_CLK",
+    "ALERT": "PMBUS_ALERT_N",
+    "ASEL": "VR32_ASEL",
+    "VOUT0_CFG": "VR32_V0CFG",
+    "VOUT1_CFG": "VR32_V1CFG",
+    "FSWPH_CFG": "VR32_FCFG",
+    "SHARE_CLK": "SHARE_CLK",
+    "SYNC": "SYNC_500K",
+    "VOUT0": "P1V1_S3",
+    "VOUT1": "P1V0_S3",
+    "VOSNS0+": "P1V1_S3_SNS",
+    "VOSNS0-": "GND",
+    "VOSNS1": "P1V0_S3_SNS",
+    "PGOOD0": "PG_P1V1_S3",
+    "PGOOD1": "PG_P1V0_S3",
+    "FAULT0": "SEQ_FAULT_N",
+    "FAULT1": "SEQ_FAULT_N",
+    "INTVCC": "VR32_INTVCC",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R171",
+   "sym": "R",
+   "value": "addr 0x53",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR32_ASEL",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R172",
+   "sym": "R",
+   "value": "1.1 V",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR32_V0CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R173",
+   "sym": "R",
+   "value": "1.0 V",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR32_V1CFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R174",
+   "sym": "R",
+   "value": "500 kHz, 0/180",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR32_FCFG",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C87",
+   "sym": "C",
+   "value": "4.7uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR32_INTVCC",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C88",
+   "sym": "C",
+   "value": "4x 22uF 25V + 47uF polymer",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P12V_AUX",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R175",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V1_S3",
+    "2": "P1V1_S3_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB99",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V1_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V1_S3"
+   }
+  },
+  {
+   "ref": "CB100",
+   "sym": "CBANK",
+   "value": "2x 100uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V1_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V1_S3"
+   }
+  },
+  {
+   "ref": "CB101",
+   "sym": "CBANK",
+   "value": "10x 22uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V1_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "around the package",
+    "Rail": "P1V1_S3"
+   }
+  },
+  {
+   "ref": "CB102",
+   "sym": "CBANK",
+   "value": "20x 4.7uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V1_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "20",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V1_S3"
+   }
+  },
+  {
+   "ref": "CB103",
+   "sym": "CBANK",
+   "value": "25x 1uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V1_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "25",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V1_S3"
+   }
+  },
+  {
+   "ref": "R176",
+   "sym": "R",
+   "value": "0 (sense tap at the far load)",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V0_S3",
+    "2": "P1V0_S3_SNS"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB104",
+   "sym": "CBANK",
+   "value": "1x 470uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V0_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "1",
+    "Placement": "at regulator",
+    "Rail": "P1V0_S3"
+   }
+  },
+  {
+   "ref": "CB105",
+   "sym": "CBANK",
+   "value": "4x 100uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V0_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "4",
+    "Placement": "at regulator",
+    "Rail": "P1V0_S3"
+   }
+  },
+  {
+   "ref": "CB106",
+   "sym": "CBANK",
+   "value": "6x 22uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V0_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "6",
+    "Placement": "around the package",
+    "Rail": "P1V0_S3"
+   }
+  },
+  {
+   "ref": "CB107",
+   "sym": "CBANK",
+   "value": "10x 1uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V0_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "10",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V0_S3"
+   }
+  },
+  {
+   "ref": "VR33",
+   "sym": "TPS62933",
+   "value": "TPS62933",
+   "sheet": "13_slice3",
+   "conn": {
+    "VIN": "P12V_AUX",
+    "EN": "EN_G2A_S3",
+    "SS": "VR33_SS",
+    "FB": "VR33_FB",
+    "RT": "VR33_RT",
+    "SW": "VR33_SW",
+    "BST": "VR33_BST",
+    "PG": "PG_P1V8_S3",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "L33",
+   "sym": "L",
+   "value": "2.2uH",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR33_SW",
+    "2": "P1V8_S3"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R177",
+   "sym": "R",
+   "value": "100k",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V8_S3",
+    "2": "VR33_FB"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R178",
+   "sym": "R",
+   "value": "49.9k",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR33_FB",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C89",
+   "sym": "C",
+   "value": "100nF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR33_BST",
+    "2": "VR33_SW"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "C90",
+   "sym": "C",
+   "value": "22nF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR33_SS",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R179",
+   "sym": "R",
+   "value": "33k",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VR33_RT",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "CB108",
+   "sym": "CBANK",
+   "value": "2x 47uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V8_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "2",
+    "Placement": "at regulator",
+    "Rail": "P1V8_S3"
+   }
+  },
+  {
+   "ref": "CB109",
+   "sym": "CBANK",
+   "value": "6x 22uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V8_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "6",
+    "Placement": "around the package",
+    "Rail": "P1V8_S3"
+   }
+  },
+  {
+   "ref": "CB110",
+   "sym": "CBANK",
+   "value": "12x 1uF",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V8_S3",
+    "2": "GND"
+   },
+   "fields": {
+    "Qty": "12",
+    "Placement": "under the BGA (bottom)",
+    "Rail": "P1V8_S3"
+   }
+  },
+  {
+   "ref": "U5",
+   "sym": "AGILEX5",
+   "value": "A5EC065A B32A (speed grade TBD)",
+   "sheet": "13_slice3",
+   "conn": {
+    "VCC": "VCCL_S3",
+    "VCCP": "VCCL_S3",
+    "VCCL_SDM": "VCCL_S3",
+    "VCC_IO_SDM": "VCCL_S3",
+    "VCCL_ADC_SDM": "VCCL_S3",
+    "VCCL_SENSE_P": "VCCL_SNS_P_S3",
+    "VCCL_SENSE_N": "VCCL_SNS_N_S3",
+    "VCCH_SDM": "P1V0_S3",
+    "VCC_HSSI": "P1V0_S3",
+    "VCCERT_GTS": "P1V0_S3",
+    "VCCPT": "P1V8_S3",
+    "VCCEHT_GTS": "P1V8_S3",
+    "VCCIO_SDM": "P1V8_S3",
+    "VCCADC": "P1V8_S3",
+    "VCCPLL_SDM": "P1V8_S3",
+    "VCCFUSEWR_SDM": "P1V8_S3",
+    "VCCIO_PIO_NAND": "P1V2_S3",
+    "VCCIO_PIO_DDR": "P1V1_S3",
+    "VCCRCORE": "P1V2_S3",
+    "VCCIO_HVIO": "P1V8_S3",
+    "VCCBAT": "GND",
+    "GND": "GND",
+    "GTS_TX[3:0]": "PCIE_S3_DN_RX",
+    "GTS_RX[3:0]": "PCIE_S3_DN_TX",
+    "GTS_REFCLK": "REFCLK_SLICE",
+    "EXP_TX[3:0]": "EXP_S3_TX",
+    "EXP_RX[3:0]": "EXP_S3_RX",
+    "PERST_N": "PERST_DN",
+    "PFAIL_N": "PFAIL_N_FPGA",
+    "OSC_CLK": "CLK_FPGA_OSC",
+    "DDR_REFCLK": "CLK_DDR_REF",
+    "SDM_PMBUS_SCL": "SDM_S3_PMB_CLK",
+    "SDM_PMBUS_SDA": "SDM_S3_PMB_DAT",
+    "AS_QSPI": "QSPI_S3",
+    "nCONFIG": "FPGA_NCONFIG",
+    "nSTATUS": "NSTATUS_S3",
+    "CONF_DONE": "FPGA_CONF_DONE",
+    "JTAG": "JTAG_CHAIN",
+    "UART": "FPGA_UART",
+    "DDR0": "DDR_S3_D0",
+    "DDR1": "DDR_S3_D1",
+    "DDR2": "DDR_S3_D2",
+    "DDR3": "DDR_S3_D3",
+    "DDR4": "DDR_S3_D4",
+    "NAND_CH0": "NAND_S3_CH0",
+    "NAND_CH1": "NAND_S3_CH1",
+    "NAND_CH2": "NAND_S3_CH2",
+    "NAND_CH3": "NAND_S3_CH3",
+    "NAND_CH4": "NAND_S3_CH4",
+    "NAND_CH5": "NAND_S3_CH5",
+    "NAND_CH6": "NAND_S3_CH6",
+    "NAND_CH7": "NAND_S3_CH7",
+    "NAND_CH8": "NAND_S3_CH8",
+    "NAND_CH9": "NAND_S3_CH9",
+    "NAND_CH10": "NAND_S3_CH10",
+    "NAND_CH11": "NAND_S3_CH11",
+    "TEMPDIODE": "TD_S3",
+    "LED": "LED_S3"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R180",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "SDM_S3_PMB_DAT",
+    "2": "P1V8_S3"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R181",
+   "sym": "R",
+   "value": "2.2k",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "SDM_S3_PMB_CLK",
+    "2": "P1V8_S3"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R182",
+   "sym": "R",
+   "value": "10k",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V8_S3",
+    "2": "NSTATUS_S3"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U21",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "13_slice3",
+   "conn": {
+    "VDD": "P1V1_S3",
+    "VDDQ": "P1V1_S3",
+    "VPP": "P1V8_S3",
+    "ZQ": "ZQ_S3_D0",
+    "IF": "DDR_S3_D0",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R183",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "ZQ_S3_D0",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U22",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "13_slice3",
+   "conn": {
+    "VDD": "P1V1_S3",
+    "VDDQ": "P1V1_S3",
+    "VPP": "P1V8_S3",
+    "ZQ": "ZQ_S3_D1",
+    "IF": "DDR_S3_D1",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R184",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "ZQ_S3_D1",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U23",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "13_slice3",
+   "conn": {
+    "VDD": "P1V1_S3",
+    "VDDQ": "P1V1_S3",
+    "VPP": "P1V8_S3",
+    "ZQ": "ZQ_S3_D2",
+    "IF": "DDR_S3_D2",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R185",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "ZQ_S3_D2",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U24",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "13_slice3",
+   "conn": {
+    "VDD": "P1V1_S3",
+    "VDDQ": "P1V1_S3",
+    "VPP": "P1V8_S3",
+    "ZQ": "ZQ_S3_D3",
+    "IF": "DDR_S3_D3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R186",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "ZQ_S3_D3",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U25",
+   "sym": "DDR5_X16",
+   "value": "DDR5 16Gb x16",
+   "sheet": "13_slice3",
+   "conn": {
+    "VDD": "P1V1_S3",
+    "VDDQ": "P1V1_S3",
+    "VPP": "P1V8_S3",
+    "ZQ": "ZQ_S3_D4",
+    "IF": "DDR_S3_D4",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R187",
+   "sym": "R",
+   "value": "240 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "ZQ_S3_D4",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N18",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "13_slice3",
+   "conn": {
+    "VCC": "P2V5_S3",
+    "VCCQ": "P1V2_S3",
+    "VPP": "GND",
+    "CH_A": "NAND_S3_CH0",
+    "CH_B": "NAND_S3_CH1",
+    "WP_N": "P1V2_S3",
+    "ZQ": "NZQ_N18",
+    "VREFQ": "VREFQ_S3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R188",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "NZQ_N18",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N19",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "13_slice3",
+   "conn": {
+    "VCC": "P2V5_S3",
+    "VCCQ": "P1V2_S3",
+    "VPP": "GND",
+    "CH_A": "NAND_S3_CH2",
+    "CH_B": "NAND_S3_CH3",
+    "WP_N": "P1V2_S3",
+    "ZQ": "NZQ_N19",
+    "VREFQ": "VREFQ_S3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R189",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "NZQ_N19",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N20",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "13_slice3",
+   "conn": {
+    "VCC": "P2V5_S3",
+    "VCCQ": "P1V2_S3",
+    "VPP": "GND",
+    "CH_A": "NAND_S3_CH4",
+    "CH_B": "NAND_S3_CH5",
+    "WP_N": "P1V2_S3",
+    "ZQ": "NZQ_N20",
+    "VREFQ": "VREFQ_S3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R190",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "NZQ_N20",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N21",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "13_slice3",
+   "conn": {
+    "VCC": "P2V5_S3",
+    "VCCQ": "P1V2_S3",
+    "VPP": "GND",
+    "CH_A": "NAND_S3_CH6",
+    "CH_B": "NAND_S3_CH7",
+    "WP_N": "P1V2_S3",
+    "ZQ": "NZQ_N21",
+    "VREFQ": "VREFQ_S3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R191",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "NZQ_N21",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N22",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "13_slice3",
+   "conn": {
+    "VCC": "P2V5_S3",
+    "VCCQ": "P1V2_S3",
+    "VPP": "GND",
+    "CH_A": "NAND_S3_CH8",
+    "CH_B": "NAND_S3_CH9",
+    "WP_N": "P1V2_S3",
+    "ZQ": "NZQ_N22",
+    "VREFQ": "VREFQ_S3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R192",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "NZQ_N22",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "N23",
+   "sym": "NAND16",
+   "value": "TLC NAND 16-die (vendor TBD)",
+   "sheet": "13_slice3",
+   "conn": {
+    "VCC": "P2V5_S3",
+    "VCCQ": "P1V2_S3",
+    "VPP": "GND",
+    "CH_A": "NAND_S3_CH10",
+    "CH_B": "NAND_S3_CH11",
+    "WP_N": "P1V2_S3",
+    "ZQ": "NZQ_N23",
+    "VREFQ": "VREFQ_S3",
+    "VSS": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R193",
+   "sym": "R",
+   "value": "300 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "NZQ_N23",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R194",
+   "sym": "R",
+   "value": "1k 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "P1V2_S3",
+    "2": "VREFQ_S3"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "R195",
+   "sym": "R",
+   "value": "1k 1%",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "VREFQ_S3",
+    "2": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U53",
+   "sym": "QSPI",
+   "value": "MT25QU01G 1.8 V",
+   "sheet": "13_slice3",
+   "conn": {
+    "VCC": "P1V8_S3",
+    "IF": "QSPI_S3",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "U57",
+   "sym": "TEMP",
+   "value": "TMP464 (FPGA diode + local)",
+   "sheet": "13_slice3",
+   "conn": {
+    "VCC": "P3V3_MGMT",
+    "SCL": "PMBUS_CLK",
+    "SDA": "PMBUS_DAT",
+    "ALERT": "PMBUS_ALERT_N",
+    "DXP": "TD_S3",
+    "DXN": "GND",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "J33",
+   "sym": "MCIO",
+   "value": "MCIO 4i expansion",
+   "sheet": "13_slice3",
+   "conn": {
+    "TX": "EXP_S3_TX",
+    "RX": "EXP_S3_RX",
+    "REFCLK": "REFCLK_SLICE",
+    "SIDEBAND": "PERST_DN",
+    "GND": "GND"
+   },
+   "fields": {}
+  },
+  {
+   "ref": "D33",
+   "sym": "LED",
+   "value": "LED",
+   "sheet": "13_slice3",
+   "conn": {
+    "1": "LED_S3",
+    "2": "P1V8_S3"
+   },
+   "fields": {}
+  }
+ ]
+}

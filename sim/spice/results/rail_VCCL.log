@@ -1,0 +1,79 @@
+Using SPARSE 1.3 as Direct Linear Solver
+Using SPARSE 1.3 as Direct Linear Solver
+Using SPARSE 1.3 as Direct Linear Solver
+
+Note: No compatibility mode selected!
+
+
+Circuit: * vccl: dc, z(f) and load step at the balls (fpga vcc, vccp, vccl_sdm, vcc_io_sdm, vccl_adc_sdm (smartvid 0.70-0.90 v))
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 1
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 253
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vin_s                                       12
+vin                                    11.9985
+en                                           1
+vin_in0_a                                    0
+vin_in0_b                                    0
+vin_in1_a                                    0
+vin_in1_b                                    0
+r_vr                                    0.8028
+r_c1                                    0.8013
+r_pkg                                   0.8013
+r_c2                                    0.8003
+r_bga                                   0.8003
+r_c3                                       0.8
+r_ball                                     0.8
+r_vr0_a                                      0
+r_vr0_b                                      0
+r_vr1_a                                      0
+r_vr1_b                                      0
+r_pkg2_a                                     0
+r_pkg2_b                                     0
+r_bga3_a                                     0
+r_bga3_b                                     0
+r_bga4_a                                     0
+r_bga4_b                                     0
+xr.vok                                       1
+xr.ti                              0.000721397
+xr.enok                                      1
+xr.ss                                      1.6
+xr.err                             2.22045e-15
+xr.int                                 10.0008
+xr.ic                                  10.0008
+xr.il                                  10.0008
+r_pg                                         1
+b.xr.bpg#branch                              0
+b.xr.bic#branch                              0
+b.xr.berr#branch                             0
+b.xr.benok#branch                            0
+b.xr.bvok#branch                             0
+lr_bga4#branch                               0
+lr_bga3#branch                               0
+lr_pkg2#branch                               0
+lr_vr1#branch                                0
+lr_vr0#branch                                0
+lr_c3#branch                                10
+lr_c2#branch                                10
+lr_c1#branch                                10
+lvin_in1#branch                              0
+lvin_in0#branch                              0
+ven#branch                                   0
+vin#branch                            -0.75184
+
+ Reference value :  3.19162e-04 Reference value :  6.42925e-04
+No. of Data Rows : 35132
+ngspice-42 done

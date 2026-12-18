@@ -1,0 +1,64 @@
+* Flash-card power models. Manish Gajjar and Claude, 2026-12-18. Averaged models, no switching.
+.model DBODY D(IS=1e-12 N=1.05 RS=2m)
+
+* Averaged current-mode buck. vin out sns en pg. The inductor current follows a PI on (ref - sns) through a
+* first-order current loop; the input draws P_out/eta. ref = soft-start ramp, limited by dmax*vin.
+.subckt BUCK vin out sns en pg params: vset=1 tss=1m kp=1 ki=1 tau=1u ilim=10 isink=5 eta=0.9 vinon=4
++ tinit=1m dmax=0.9
+* Timers are linear RC integrators (OP-friendly): x(t) = a(1-exp(-t/a)), a = T/ln2, threshold reached at t = T.
+Bvok vok 0 V = 0.5*(1+tanh((V(vin)-{vinon})/0.05))
+Cti ti 0 1
+Bti 0 ti I = V(vok) - (1-V(vok))*1e3*V(ti)
+Rti ti 0 {tinit/0.6931}
+Benok enok 0 V = V(en)*V(vok)*0.5*(1+tanh((V(ti)-0.7213*{tinit})/({tinit}*0.05)))
+Css ss 0 1
+Bss 0 ss I = V(enok)*{2*vset*0.6931/tss} - (1-V(enok))*1e4*V(ss)
+Rss ss 0 {tss/0.6931}
+Berr err 0 V = min(min(V(ss),{vset}), {dmax}*V(vin)) - V(sns)
+Cint int 0 1
+Bint 0 int I = V(enok)*{ki}*V(err) - 1e5*max(V(int)-{ilim},0) + 1e5*max(-{isink}-V(int),0) - (1-V(enok))*1e5*V(int)
+Rint int 0 1e9
+Bic ic 0 V = max(min({kp}*V(err)+V(int), {ilim}), -{isink})
+Cil il 0 1
+Bil 0 il I = (V(ic)*V(enok)-V(il))/{tau}
+Ril il 0 1e9
+Bout 0 out I = V(il)
+Rleak out 0 1k
+Bin vin 0 I = V(il)*V(out)/({eta}*max(V(vin),1))
+Bpg pg 0 V = V(enok)*0.5*(1+tanh((V(sns)-0.9*{vset})/0.004))
+.ends
+
+* LM25066I hot-swap controller + external FET(s). vin out pgd. Insertion delay after VIN > UV, gate charged by
+* 22 uA into Cg (sets dV/dt), current limit regulates the gate when V(sense) > vcl. Power limit not modelled.
+.subckt HSWAP vin out pgd params: rs=4m vcl=25m ron=1m cg=10n ig=22u tins=6.8m vuv=9.5 vpg=10.5
+Bvok vok 0 V = 0.5*(1+tanh((V(vin)-{vuv})/0.05))
+Cti ti 0 1
+Bti 0 ti I = V(vok) - (1-V(vok))*1e3*V(ti)
+Rti ti 0 {tins/0.6931}
+Ben en 0 V = V(vok)*0.5*(1+tanh((V(ti)-0.7213*{tins})/({tins}*0.02+2e-7)))
+Rs vin s {rs}
+Bfet s out I = (V(s)-V(out))/{ron}*0.5*(1+tanh((V(g)-V(out)-2.5)/0.15))
+Dbd out s DBODY
+Cg g 0 {cg}
+Bg 0 g I = V(en)*{ig}*0.5*(1-tanh((V(g)-V(vin)-7)/0.1)) - 2*max(V(vin)-V(s)-{vcl},0) - (1-V(en))*1e-2*V(g)
+Rg g 0 1e9
+Bpg pgd 0 V = V(en)*0.5*(1+tanh((V(out)-{vpg})/0.05))
+.ends
+
+* LM5050-1 ideal-diode controller + FET: the gate amplifier regulates the forward drop (~22 mV), so the FET is
+* fully on only in forward conduction and turns off as V(a)-V(k) goes to zero or negative (no reverse current).
+.subckt ORFET a k params: ron=0.8m
+Bor a k I = (V(a)-V(k))/{ron}*0.5*(1+tanh((V(a)-V(k)-0.010)/0.004))
+Dbd a k DBODY
+.ends
+
+* Constant-power load (a regulated rail seen from its input): turns on above von (VRM VIN_ON / sequencer start),
+* stays on down to voff (VRM VIN_OFF). Hysteresis kept in node st.
+.subckt CPLOAD p params: pw=10 von=10.5 voff=8.0
+Bup up 0 V = 0.5*(1+tanh((V(p)-{von})/0.05))
+Bdn dn 0 V = 0.5*(1+tanh(({voff}-V(p))/0.05))
+Cst st 0 1u
+Bst 0 st I = V(up) + (1-V(up))*(1-V(dn))*V(st) - V(st)
+Rst st 0 1e9
+Bld p 0 I = V(st)*{pw}/max(V(p),1)
+.ends

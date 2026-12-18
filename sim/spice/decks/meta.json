@@ -1,0 +1,294 @@
+{
+ "rails": {
+  "VCCL": {
+   "rail": "VCCL",
+   "v": 0.8,
+   "i0": 10.0,
+   "step": 10.0,
+   "tol": 0.03,
+   "cout": 0.0031826
+  },
+  "P1V0": {
+   "rail": "P1V0",
+   "v": 1.0,
+   "i0": 1.5,
+   "step": 1.5,
+   "tol": 0.025,
+   "cout": 0.0009112
+  },
+  "P1V8": {
+   "rail": "P1V8",
+   "v": 1.8,
+   "i0": 1.0,
+   "step": 1.0,
+   "tol": 0.025,
+   "cout": 0.00018879999999999998
+  },
+  "P2V5": {
+   "rail": "P2V5",
+   "v": 2.5,
+   "i0": 2.5,
+   "step": 2.5,
+   "tol": 0.05,
+   "cout": 0.0007076
+  },
+  "P1V2": {
+   "rail": "P1V2",
+   "v": 1.2,
+   "i0": 2.5,
+   "step": 2.5,
+   "tol": 0.03,
+   "cout": 0.000844
+  },
+  "P1V1": {
+   "rail": "P1V1",
+   "v": 1.1,
+   "i0": 2.0,
+   "step": 2.0,
+   "tol": 0.03,
+   "cout": 0.0009194
+  },
+  "P0V8_SW": {
+   "rail": "P0V8_SW",
+   "v": 0.8,
+   "i0": 12.5,
+   "step": 12.5,
+   "tol": 0.03,
+   "cout": 0.0031078
+  },
+  "P1V8_SW": {
+   "rail": "P1V8_SW",
+   "v": 1.8,
+   "i0": 1.0,
+   "step": 1.0,
+   "tol": 0.05,
+   "cout": 7.479999999999999e-05
+  }
+ },
+ "plp": {
+  "A_s7_35V": {
+   "case": "A_s7_35V",
+   "vcharge": 35.0,
+   "cscale": 1.0,
+   "esrscale": 1.0,
+   "flush_w": 120.0,
+   "t_fail": 0.04,
+   "cbus": 0.001415
+  },
+  "B_derated_30V": {
+   "case": "B_derated_30V",
+   "vcharge": 30.0,
+   "cscale": 1.0,
+   "esrscale": 1.0,
+   "flush_w": 120.0,
+   "t_fail": 0.04,
+   "cbus": 0.001415
+  },
+  "C_30V_end_of_life": {
+   "case": "C_30V_end_of_life",
+   "vcharge": 30.0,
+   "cscale": 0.8,
+   "esrscale": 2.0,
+   "flush_w": 120.0,
+   "t_fail": 0.04,
+   "cbus": 0.001415
+  },
+  "D_30V_EOL_90W": {
+   "case": "D_30V_EOL_90W",
+   "vcharge": 30.0,
+   "cscale": 0.8,
+   "esrscale": 2.0,
+   "flush_w": 90.0,
+   "t_fail": 0.04,
+   "cbus": 0.001415
+  }
+ },
+ "startup": {
+  "vecs": [
+   "v(slot_in)",
+   "v(aux_in)",
+   "v(p12v_slot)",
+   "v(p12v_aux_hs)",
+   "v(bus_0)",
+   "v(bank)",
+   "i(VSLOT)",
+   "i(VAUX)",
+   "v(P0V8_SW_ball)",
+   "v(P1V8_SW_ball)",
+   "v(P3V3_MGMT_ball)",
+   "v(pg_aux)",
+   "v(pg_slot)",
+   "v(s0_VCCL_ball)",
+   "v(s0_P1V0_ball)",
+   "v(s0_P1V8_ball)",
+   "v(s0_P2V5_ball)",
+   "v(s0_P1V2_ball)",
+   "v(s0_P1V1_ball)",
+   "v(s1_VCCL_ball)",
+   "v(s1_P1V0_ball)",
+   "v(s1_P1V8_ball)",
+   "v(s1_P2V5_ball)",
+   "v(s1_P1V2_ball)",
+   "v(s1_P1V1_ball)",
+   "v(s2_VCCL_ball)",
+   "v(s2_P1V0_ball)",
+   "v(s2_P1V8_ball)",
+   "v(s2_P2V5_ball)",
+   "v(s2_P1V2_ball)",
+   "v(s2_P1V1_ball)",
+   "v(s3_VCCL_ball)",
+   "v(s3_P1V0_ball)",
+   "v(s3_P1V8_ball)",
+   "v(s3_P2V5_ball)",
+   "v(s3_P1V2_ball)",
+   "v(s3_P1V1_ball)"
+  ],
+  "probes": [
+   [
+    0,
+    "VCCL",
+    "G1",
+    "s0_VCCL"
+   ],
+   [
+    0,
+    "P1V0",
+    "G1",
+    "s0_P1V0"
+   ],
+   [
+    0,
+    "P1V8",
+    "G2A",
+    "s0_P1V8"
+   ],
+   [
+    0,
+    "P2V5",
+    "G2A",
+    "s0_P2V5"
+   ],
+   [
+    0,
+    "P1V2",
+    "G2B",
+    "s0_P1V2"
+   ],
+   [
+    0,
+    "P1V1",
+    "G2B",
+    "s0_P1V1"
+   ],
+   [
+    1,
+    "VCCL",
+    "G1",
+    "s1_VCCL"
+   ],
+   [
+    1,
+    "P1V0",
+    "G1",
+    "s1_P1V0"
+   ],
+   [
+    1,
+    "P1V8",
+    "G2A",
+    "s1_P1V8"
+   ],
+   [
+    1,
+    "P2V5",
+    "G2A",
+    "s1_P2V5"
+   ],
+   [
+    1,
+    "P1V2",
+    "G2B",
+    "s1_P1V2"
+   ],
+   [
+    1,
+    "P1V1",
+    "G2B",
+    "s1_P1V1"
+   ],
+   [
+    2,
+    "VCCL",
+    "G1",
+    "s2_VCCL"
+   ],
+   [
+    2,
+    "P1V0",
+    "G1",
+    "s2_P1V0"
+   ],
+   [
+    2,
+    "P1V8",
+    "G2A",
+    "s2_P1V8"
+   ],
+   [
+    2,
+    "P2V5",
+    "G2A",
+    "s2_P2V5"
+   ],
+   [
+    2,
+    "P1V2",
+    "G2B",
+    "s2_P1V2"
+   ],
+   [
+    2,
+    "P1V1",
+    "G2B",
+    "s2_P1V1"
+   ],
+   [
+    3,
+    "VCCL",
+    "G1",
+    "s3_VCCL"
+   ],
+   [
+    3,
+    "P1V0",
+    "G1",
+    "s3_P1V0"
+   ],
+   [
+    3,
+    "P1V8",
+    "G2A",
+    "s3_P1V8"
+   ],
+   [
+    3,
+    "P2V5",
+    "G2A",
+    "s3_P2V5"
+   ],
+   [
+    3,
+    "P1V2",
+    "G2B",
+    "s3_P1V2"
+   ],
+   [
+    3,
+    "P1V1",
+    "G2B",
+    "s3_P1V1"
+   ]
+  ],
+  "t0": 0.001
+ }
+}

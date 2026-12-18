@@ -1,0 +1,13 @@
+Using SPARSE 1.3 as Direct Linear Solver
+
+Note: No compatibility mode selected!
+
+
+Circuit: * whole card power-up: inputs, hot-swap, oring, sequenced slices
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using transient initial conditions
+ Reference value :  4.52500e-03 Reference value :  9.39500e-03 Reference value :  1.42450e-02 Reference value :  1.80667e-02 Reference value :  2.02477e-02 Reference value :  2.49280e-02 Reference value :  2.99325e-02 Reference value :  3.63425e-02 Reference value :  4.24625e-02 Reference value :  4.84925e-02 Reference value :  5.50325e-02 Reference value :  6.17725e-02 Reference value :  6.61379e-02 Reference value :  6.78721e-02 Reference value :  6.92910e-02 Reference value :  7.08675e-02 Reference value :  7.20523e-02 Reference value :  7.39370e-02 Reference value :  7.83187e-02 Reference value :  8.42587e-02
+No. of Data Rows : 10905
+ngspice-42 done

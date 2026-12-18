@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "filename": "flash-card.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "604eb930-6750-5d0e-848a-05592b8b6a5c",
+      ""
+    ],
+    [
+      "3761e5a6-6043-5598-b097-0330b147db75",
+      "01_power_input"
+    ],
+    [
+      "c637b9e0-5b0f-5086-8c0c-46ce09a50fd0",
+      "02_plp"
+    ],
+    [
+      "6b14b3ff-7d97-52f9-b445-45c0a967dbbd",
+      "03_mgmt"
+    ],
+    [
+      "7b70c17e-332e-5a13-a0f1-20104f28f5b6",
+      "04_switch"
+    ],
+    [
+      "8f390bf4-1f3b-58d4-85e9-e6d073d413e1",
+      "10_slice0"
+    ],
+    [
+      "f611ed6f-fe78-59bb-8fa4-975a9aa5c012",
+      "11_slice1"
+    ],
+    [
+      "66b32420-7be3-5440-939a-4150accf4e1a",
+      "12_slice2"
+    ],
+    [
+      "a8cb3d5c-717c-5417-9637-c4fe91833516",
+      "13_slice3"
+    ]
+  ],
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "boards": [],
+  "text_variables": {}
+}
