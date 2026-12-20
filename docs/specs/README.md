@@ -1,0 +1,44 @@
+# Document map
+
+Updated Dec 19, 2026. Start with S0; it points to the owner of every detail.
+
+## System and product
+
+| Doc | What it is | Status |
+| --- | --- | --- |
+| [S0 System specification](S0-system-specification.md) | The whole system on one page: architecture, interfaces, functions, capacity, power, thermal, verification and compliance plan, open decisions | v0.1, Dec 19 |
+| [System block diagram](../diagrams/system-block-diagram.svg) | Card-level block diagram; regenerate with `docs/diagrams/system_block_diagram.py` | Dec 19 |
+| [P0.1 Requirements baseline](P0.1-requirements-baseline.md) | Approved product requirements and bandwidth math | Approved Dec 11 |
+| [P0.3 Board feasibility and FPGA choice](P0.3-board-feasibility-and-fpga-choice.md) | Why 4x Agilex 5 behind a switch | Dec 11 |
+| [P2 Performance model](P2-performance-model.md) | Read, write and IOPS per stage, with binding limits | v0.1, Dec 14 |
+| [Preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD) (claude.ai doc) | NF-6416 datasheet, all values marked as targets or estimates | Rev 0.1, Dec 19 |
+| [Product brief](https://claude.ai/artifact/DCA7uqZYbxisvpZT5Cnyzb) (claude.ai design; source in docs/marketing/brief) | One-page marketing brief, Letter | Dec 19 |
+
+## Block specs
+
+| Doc | Block | Status |
+| --- | --- | --- |
+| [S1 Block decomposition](S1-block-decomposition.md) | Blocks B1-B15 and interfaces I1-I12 | v0.1 |
+| [S2 Host and NVMe front end](S2-host-nvme-frontend.md) | PCIe endpoint, NVMe feature set, vendor commands C1h-C3h | Built in RTL |
+| [S3 NAND channel controller](S3-nand-channel-controller.md) | ONFI sequencer, scheduler, pin budget, ECC | Built in RTL (no PHY, no LDPC) |
+| [S4 Firmware and FTL](S4-firmware-ftl-partition.md) | FTL, GC, endurance and write amplification | Built in C |
+| [S5 DRAM and mapping table](S5-dram-mapping-table.md) | L2P sizing; DDR5 x32+ECC per FPGA | v0.2, Dec 19 |
+| [S6 Near-flash vector engine](S6-near-flash-vector-engine.md) | Filter, KV gather/scatter, MXFP8 | F1, F3, F4 built in RTL |
+| [S7 Power tree and budget](S7-power-tree-and-budget.md) | Card power, rails, input stage | v0.1 + Dec 19 updates |
+| [S8 Clocks, reset, management](S8-clocks-reset-management.md) | Clock tree, configuration, MCU, debug | v0.1 |
+| [S9 Mechanical and thermal](S9-mechanical-thermal.md) | Envelope, airflow, heatsinks, cooling-option sweep | v0.2, Dec 19 |
+| [S11 Feature control and workloads](S11-feature-control-and-workloads.md) | Build x SKU x host feature gating; workload catalogue | v0.1, built |
+
+## Board
+
+| Doc | What it is | Status |
+| --- | --- | --- |
+| [S12 PCB and schematic plan](S12-pcb-schematic-plan.md) | Schematic as code, power SPICE, PLP | Dec 17 + Dec 19 PLP update |
+| [S13 PCBA rev B layout](S13-pcba-revB-layout.md) | Thermal-lane placement, JLCPCB stackup and rules, pours, IR drop; addenda for DDR5 x32, switch package, PLP bank and cooling | Dec 18 + two Dec 19 addenda |
+| [P1 PCBA placement package](P1-pcba-placement-package.md) | Rev A placement. **Superseded by S13 for placement**; sections 4.1-4.3 (pin-out, switch port map, FPGA pin plan) still apply | Rev A |
+
+## Verification
+
+| Doc | What it is | Status |
+| --- | --- | --- |
+| [V1 Verification report](V1-verification-report.md) ([doc](https://claude.ai/artifact/Kup3VeDr3fFzEjiyhWSkg4)) | 49 tests, coverage, 18 mutants, gaps, what is not verified | v1.0, Dec 19 |

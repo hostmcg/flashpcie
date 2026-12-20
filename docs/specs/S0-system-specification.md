@@ -2,7 +2,7 @@
 
 Status: v0.1, Dec 19, 2026. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
 
-Diagram: `docs/diagrams/system-block-diagram.svg` (regenerate with `python3 docs/diagrams/system_block_diagram.py`).
+Diagram: `docs/diagrams/system-block-diagram.svg` ([page](https://claude.ai/artifact/KLbotdAkGxTUcYrsxPg1NR)). Datasheet: [NF-6416 preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD). Verification: V1 (regenerate with `python3 docs/diagrams/system_block_diagram.py`).
 
 ## 1. What the system is
 

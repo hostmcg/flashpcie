@@ -15,7 +15,8 @@ Mike wants status updates, honest numbers, no optimistic projections.
   - 1: 2x x4, ~56 GB/s, same board.
   - 2: Gen6 rev B with Versal Premium Gen 2, ~80 GB/s.
   - 3: SoC, ≥112 GB/s.
-- System spec: docs/specs/S0-system-specification.md; doc map docs/specs/README.md; block diagram docs/diagrams/.
+- System spec: docs/specs/S0-system-specification.md; doc map docs/specs/README.md; block diagram docs/diagrams/; verification docs/specs/V1-verification-report.md (49 tests, coverage, mutants).
+- Datasheet (doc): https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD; product brief (design): https://claude.ai/artifact/DCA7uqZYbxisvpZT5Cnyzb; block diagram page: https://claude.ai/artifact/KLbotdAkGxTUcYrsxPg1NR; V1 doc: https://claude.ai/artifact/Kup3VeDr3fFzEjiyhWSkg4
 - Program plan / status sheet: https://claude.ai/artifact/BcLhX4NUQMC9qn7yvrhvdu. Plan tab rows: P0.1-P0.3 4-6, S1-S10 7-16, SC1-SC7 17-23, R1-R6 24-29, K1-K7 30-36, B1-B4 37-40, C1-C3 41-43. Column E is status, J is notes.
 - Placement review page: https://claude.ai/artifact/E9FbmBdEndXBYZfAcxVCQL
 
@@ -68,7 +69,7 @@ Every feature is gated three ways: build (`FEAT_PRESENT`), SKU (`feat_allow`) an
 - KiCad 7 (pcbnew Python). LibreOffice for xlsx recalculation.
 - Tests:
   - `cd sim/cocotb && QUICK=1 ./run_all.sh`: ~5 min, all unit tops plus the short slice tests.
-  - `./run_all.sh`: full suite, 46 tests (lun_sched_ampi is a 4-plane variant of lun_sched), ~35 min.
+  - `./run_all.sh`: full suite, 49 tests (lun_sched_ampi is a 4-plane variant of lun_sched), ~35 min. `COVERAGE=1` adds line/toggle coverage; `coverage_report.py` merges; `mutation_test.py` runs 18 mutants.
   - The runner fails if any declared test doesn't run.
 - One top: `make TOPLEVEL=<top> [TESTCASE=a,b]`.
 - Lint: `verilator --lint-only -Wall <files> --top-module <top>`. All tops lint clean.
