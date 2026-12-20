@@ -1,0 +1,21 @@
+lun_sched.sv:279 if (s_status[6]) begin                          // our plane is ready
+nand_seq.sv:317 S_DIN_GET: if (din_valid) begin
+nand_seq.sv:375 if (din_valid) begin
+nand_seq.sv:403 default: st <= S_IDLE;
+nvme_ctrl.sv:291 if (fo_count == 4'd0 && fo_last) f_done <= 1'b1;
+nvme_ctrl.sv:317 if (blk_done && blk_fail) blk_fail_r <= 1'b1;
+nvme_ctrl.sv:331 end else if (!reg_wdata[0]) begin            // disable: drop all queu
+nvme_ctrl.sv:345 default: ;
+nvme_ctrl.sv:398 default: status <= ST_BAD_FIELD;
+nvme_ctrl.sv:401 8'h07: cqe0 <= 32'd0;
+nvme_ctrl.sv:462 default: status <= ST_BAD_OPC;
+nvme_ctrl.sv:487 E_BT_REQ: if (dma_rd_ready) begin dma_rd_valid <= 1'b0; est <= E_BT; e
+nvme_ctrl.sv:488 E_BT: if (dma_rd_dvalid) begin
+nvme_ctrl.sv:496 end else if (nlb >= 16'd2) begin                   // 3+ pages: PRP li
+nvme_ctrl.sv:582 if (blk_fail_r) status <= blk_op ? ST_WR_FAULT : ST_RD_ERR;
+nvme_ctrl.sv:606 default: est <= E_IDLE;
+slice_top.sv:340 if (!ls_cpl_fail) begin
+slice_top.sv:348 if (ls_cpl_fail) begin
+slice_top.sv:369 if (has_space(CW'(i))) begin
+vec_filter.sv:130 if (!cfg_mode) begin
+vec_kvgather.sv:176 if (mcpl_fail) err <= 1'b1;

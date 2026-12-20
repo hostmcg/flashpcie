@@ -199,6 +199,8 @@ The slot is swept from 10.8 to 13.2 V (the CEM ±8 % window; the sweep runs 11.0
 | C: derated, end of life | 30 V, C −20 %, ESR ×2 | 27.2 ms | 1.09× | **marginal** |
 | D: as C, flush shed to 90 W | 30 V, EOL | 36.3 ms | 1.45× | pass |
 
+**Dec 19 update (28 caps, S13 addendum):** with CPLP3 grown to 6 caps and CPLP4 (2 caps) added in slice 3, the bank is 28 x 470 µF (13.2 mF). SPICE: A 59.9 ms, B 42.9 ms, **C 34.5 ms (1.38x, pass)**, D 46.0 ms. Recharge to 95 % of 30 V takes 0.52 s.
+
 **PLP takeover and recharge:**
 - PFAIL# asserts 9.5 µs after the input crosses 10.8 V.
 - LM5146 holds the bus at 10.14 V minimum with no gap. Reverse current into the failed input is 0 (LM5050-1).

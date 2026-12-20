@@ -1,0 +1,1 @@
+../../rtl/vec/vec_kvgather.sv:138: ERROR:Invalid nesting of always blocks and/or initializations.

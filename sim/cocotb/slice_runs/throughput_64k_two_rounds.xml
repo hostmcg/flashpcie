@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797738253" />
+    <testcase name="throughput_64k_two_rounds" classname="test_slice_top" file="/home/claude/flash-card/sim/cocotb/test_slice_top.py" lineno="214" time="146.1182780265808" sim_time_ns="5959490.001" ratio_time="40785.38346801412" />
+  </testsuite>
+</testsuites>

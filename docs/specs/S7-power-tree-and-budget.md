@@ -1,6 +1,6 @@
 # S7 Power tree and budget
 
-Status: DRAFT v0.1, Dec 11, 2026. Estimates until vendor tools/datasheets confirm: Quartus Power and Thermal Calculator (free) for the FPGAs; vendor data for NAND, DRAM and switch.
+Status: DRAFT v0.1, Dec 11, 2026; Dec 19 updates: DRAM row (12 parts), PLP bank now 28 x 470 µF (S13 addendum). Estimates until vendor tools/datasheets confirm: Quartus Power and Thermal Calculator (free) for the FPGAs; vendor data for NAND, DRAM and switch.
 
 ## 1. Power budget
 

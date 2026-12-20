@@ -9,6 +9,7 @@
 #   make TOPLEVEL=vec_kvgather   KV-cache gather/scatter (S6 F3)
 #   ./run_all.sh                 everything
 #   make WAVES=1                 also dump an FST waveform
+#   COVERAGE=1 ./run_all.sh      full suite with line/toggle coverage (coverage_<top>.dat)
 SIM ?= verilator
 TOPLEVEL_LANG = verilog
 VERILOG_SOURCES = $(PWD)/../../rtl/nand_ctrl/nand_seq.sv $(PWD)/../../rtl/nand_ctrl/lun_sched.sv \
@@ -26,6 +27,11 @@ endif
 MODULE ?= test_$(TB)
 SIM_BUILD := sim_build_$(TB)
 EXTRA_ARGS += --timing -Wno-fatal
+# COVERAGE=1: Verilator line + toggle coverage; the sim writes coverage.dat; run_all.sh renames it coverage_<top>.dat
+ifeq ($(COVERAGE),1)
+SIM_BUILD := sim_build_cov_$(TB)
+EXTRA_ARGS += --coverage-line --coverage-toggle
+endif
 ifeq ($(WAVES),1)
 EXTRA_ARGS += --trace-fst --trace-structs
 endif

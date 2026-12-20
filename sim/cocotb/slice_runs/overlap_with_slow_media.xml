@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797738407" />
+    <testcase name="overlap_with_slow_media" classname="test_slice_top" file="/home/claude/flash-card/sim/cocotb/test_slice_top.py" lineno="255" time="121.22339177131653" sim_time_ns="5378790.001" ratio_time="44370.89180895787" />
+  </testsuite>
+</testsuites>

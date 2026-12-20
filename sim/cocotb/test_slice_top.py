@@ -712,3 +712,36 @@ async def sustained_random_overwrite_with_gc(dut):
     # Background GC runs later than the model's instant GC, so more pages have gone
     # stale by the time a victim is copied: expect at or a little below the model.
     assert 0.9 * lo <= wa <= hi, f"RTL+firmware WA {wa:.2f} outside the policy model's range {lo:.2f}-{hi:.2f}"
+
+
+@cocotb.test()
+async def vendor_command_argument_errors(dut):
+    """Every argument check on FILTER (C1h), KV GATHER (C2h) and KV SCATTER (C3h) returns its NVMe status
+    without touching the media (V1 coverage closure: only one check per command had a test)."""
+    h, models = await bring_up(dut)
+    buf, table = 0xE0000, 0xD0000
+    for i in range(8):
+        h.w32(table + 4 * i, 4 * (10 + i))
+    cmds_before = sum(len(m.log) for m in models)           # every NAND command byte the dies saw
+    cases = []
+    for opc, name in ((0xC1, "FILTER"), (0xC2, "GATHER"), (0xC3, "SCATTER")):
+        base = dict(prp1=buf, cdw10=(64 if opc == 0xC1 else table), cdw12=3,
+                    cdw13=(7 if opc == 0xC1 else 2), cdw14=0, cdw15=10)
+        cases += [
+            (f"{name} namespace 2", opc, dict(base, nsid=2), 0x0B),
+            (f"{name} 32 blocks", opc, dict(base, cdw12=32), 0x02),
+            (f"{name} buffer not 4 KiB aligned", opc, dict(base, prp1=buf + 0x200), 0x02),
+        ]
+        if opc != 0xC1:
+            cases += [
+                (f"{name} table not dword aligned", opc, dict(base, cdw10=table + 2), 0x02),
+                (f"{name} partial table entry", opc, dict(base, cdw12=2), 0x02),
+            ]
+    cases += [("FILTER past the namespace", 0xC1, dict(prp1=buf, cdw10=4090, cdw12=7, cdw13=7), 0x80)]
+    for i, (what, opc, args, sc) in enumerate(cases):
+        nsid = args.pop("nsid", 1)
+        await h.submit(opc, 0xC0 + i, q=1, nsid=nsid, **args)
+        c = await h.completion(1, timeout=200_000)
+        assert c["sct"] == 0 and c["sc"] == sc, f"{what}: expected sc {sc:#x}, got {c}"
+    assert sum(len(m.log) for m in models) == cmds_before, "a rejected command reached the media"
+    dut._log.info(f"{len(cases)} vendor-command argument checks return the right status")

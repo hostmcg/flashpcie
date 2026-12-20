@@ -1,6 +1,6 @@
 # P1 PCBA placement package (rev A, prototype)
 
-Status: DRAFT v0.1, Dec 12, 2026.
+Status: DRAFT v0.1, Dec 12, 2026. **Rev A. Placement, bands and the thermal map are superseded by S13 (rev B, Dec 18) and its Dec 19 addendum.** Sections 4.1-4.3 (pin-out, switch port map, FPGA pin plan) still apply.
 - Placement source: `hw/kicad/placement.py` → `placement.json` → `make_board.py` builds the KiCad board.
 - Drawings: `hw/kicad/placement-top.svg` and `placement-bottom.svg`.
 - Blocks are courtyard-sized placeholders until vendor footprints arrive. Sizes marked (est) are estimates.

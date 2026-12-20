@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797738703" />
+    <testcase name="gc_copy_erase_reuse" classname="test_slice_top" file="/home/claude/flash-card/sim/cocotb/test_slice_top.py" lineno="294" time="203.0172553062439" sim_time_ns="8856940.001" ratio_time="43626.537988801196" />
+  </testsuite>
+</testsuites>

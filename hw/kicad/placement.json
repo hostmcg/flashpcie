@@ -1190,11 +1190,11 @@
   },
   {
    "ref": "CPLP3",
-   "label": "PLP caps x2",
+   "label": "PLP caps x6 (3 cols x 2 rows; was x2 before Dec 19)",
    "side": "top",
    "x": 207.0,
    "y": 68,
-   "w": 12,
+   "w": 34,
    "h": 22,
    "kind": "cap",
    "zone": "slice2",
@@ -1496,6 +1496,19 @@
    "kind": "dram",
    "zone": "slice3",
    "power_w": 0.4,
+   "note": ""
+  },
+  {
+   "ref": "CPLP4",
+   "label": "PLP caps x2 (Dec 19: bank 22 -> 28 caps for end-of-life hold-up margin)",
+   "side": "top",
+   "x": 247.0,
+   "y": 68,
+   "w": 12,
+   "h": 22,
+   "kind": "cap",
+   "zone": "slice3",
+   "power_w": 0.0,
    "note": ""
   },
   {

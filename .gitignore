@@ -13,3 +13,6 @@ sim/spice/decks/*.log
 sim/spice/decks/dc_*.txt
 hw/schematic/out/*.png
 hw/kicad/renders/*.svg
+sim/cocotb/coverage*.dat
+sim/cocotb/slice_runs/*.dat
+sim/cocotb/slice_runs/*.log

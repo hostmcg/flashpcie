@@ -1,0 +1,247 @@
+{
+ "M07": {
+  "id": "M07",
+  "top": "vec_filter",
+  "what": "LT predicate includes equality",
+  "status": "killed",
+  "tests": 4,
+  "failures": 2,
+  "failed": [
+   "int32_select_and_bitmap",
+   "ragged_lengths"
+  ],
+  "seconds": 14,
+  "detail": ""
+ },
+ "M08": {
+  "id": "M08",
+  "top": "vec_filter",
+  "what": "GE predicate drops equality",
+  "status": "killed",
+  "tests": 4,
+  "failures": 1,
+  "failed": [
+   "int32_select_and_bitmap"
+  ],
+  "seconds": 12,
+  "detail": ""
+ },
+ "M09": {
+  "id": "M09",
+  "top": "vec_fp8",
+  "what": "E4M3 saturation threshold off by one exponent",
+  "status": "killed",
+  "tests": 3,
+  "failures": 2,
+  "failed": [
+   "fp16_and_bf16_bit_exact",
+   "accuracy_and_rate"
+  ],
+  "seconds": 19,
+  "detail": ""
+ },
+ "M10": {
+  "id": "M10",
+  "top": "vec_fp8",
+  "what": "dequantize saturates one binade early",
+  "status": "killed",
+  "tests": 3,
+  "failures": 1,
+  "failed": [
+   "fp16_and_bf16_bit_exact"
+  ],
+  "seconds": 55,
+  "detail": ""
+ },
+ "M11": {
+  "id": "M11",
+  "top": "vec_kvgather",
+  "what": "tag carries the wrong page index",
+  "status": "killed",
+  "tests": 4,
+  "failures": 2,
+  "failed": [
+   "gather_out_of_order",
+   "scatter_then_gather"
+  ],
+  "seconds": 12,
+  "detail": ""
+ },
+ "M12": {
+  "id": "M12",
+  "top": "vec_kvgather",
+  "what": "tag 0 never used (perf only)",
+  "status": "killed",
+  "tests": 4,
+  "failures": 1,
+  "failed": [
+   "gather_out_of_order"
+  ],
+  "seconds": 12,
+  "detail": ""
+ },
+ "M01": {
+  "id": "M01",
+  "top": "nand_seq",
+  "what": "wrong READ confirm opcode (30h -> 31h)",
+  "status": "killed",
+  "tests": 8,
+  "failures": 6,
+  "failed": [
+   "program_and_read_back",
+   "erase_restores_ff",
+   "two_die_interleave",
+   "program_issue_overlaps",
+   "two_plane_read",
+   "ddr_program_and_read_back"
+  ],
+  "seconds": 12,
+  "detail": ""
+ },
+ "M02": {
+  "id": "M02",
+  "top": "nand_seq",
+  "what": "wrong change-read-column confirm (E0h -> E1h)",
+  "status": "killed",
+  "tests": 8,
+  "failures": 1,
+  "failed": [
+   "two_die_interleave"
+  ],
+  "seconds": 12,
+  "detail": ""
+ },
+ "M05": {
+  "id": "M05",
+  "top": "nvme_ctrl",
+  "what": "CQ phase tag not inverted on wrap",
+  "status": "killed",
+  "tests": 7,
+  "failures": 3,
+  "failed": [
+   "errors_and_phase_wrap",
+   "io_errors_and_wrap",
+   "features_get_set_lock"
+  ],
+  "seconds": 26,
+  "detail": ""
+ },
+ "M06": {
+  "id": "M06",
+  "top": "nvme_ctrl",
+  "what": "PRP2 used as a data pointer for 3-page transfers",
+  "status": "killed",
+  "tests": 7,
+  "failures": 2,
+  "failed": [
+   "io_write_read_8k",
+   "io_prp_list_128k"
+  ],
+  "seconds": 15,
+  "detail": ""
+ },
+ "M03": {
+  "id": "M03",
+  "top": "lun_sched_ampi",
+  "what": "plane-1 transfer addresses plane 0",
+  "status": "killed",
+  "tests": 1,
+  "failures": 1,
+  "failed": [
+   "ampi_128"
+  ],
+  "seconds": 29,
+  "detail": ""
+ },
+ "M04": {
+  "id": "M04",
+  "top": "lun_sched_ampi",
+  "what": "status poll re-issued with no back-off (bus hog; perf bug)",
+  "status": "killed",
+  "tests": 1,
+  "failures": 1,
+  "failed": [
+   "ampi_128"
+  ],
+  "seconds": 28,
+  "detail": ""
+ },
+ "M15": {
+  "id": "M15",
+  "top": "nvme_ctrl",
+  "what": "Create I/O CQ accepts a non-contiguous queue",
+  "status": "killed",
+  "tests": 1,
+  "failures": 1,
+  "failed": [
+   "admin_argument_errors_and_registers"
+  ],
+  "seconds": 14,
+  "detail": ""
+ },
+ "M16": {
+  "id": "M16",
+  "top": "slice_top",
+  "what": "KV gather/scatter accept a misaligned block table",
+  "status": "killed",
+  "tests": 1,
+  "failures": 1,
+  "failed": [
+   "vendor_command_argument_errors"
+  ],
+  "seconds": 24,
+  "detail": ""
+ },
+ "M17": {
+  "id": "M17",
+  "top": "slice_top",
+  "what": "FILTER reads past the end of the namespace",
+  "status": "killed",
+  "tests": 1,
+  "failures": 1,
+  "failed": [
+   "vendor_command_argument_errors"
+  ],
+  "seconds": 23,
+  "detail": ""
+ },
+ "M14": {
+  "id": "M14",
+  "top": "slice_top",
+  "what": "overwrite does not invalidate the old copy for GC",
+  "status": "killed",
+  "tests": 1,
+  "failures": 1,
+  "failed": [
+   "overwrite_and_mixed"
+  ],
+  "seconds": 43,
+  "detail": ""
+ },
+ "M13": {
+  "id": "M13",
+  "top": "slice_top",
+  "what": "GC race check ignores the row: a host overwrite during GC copy is lost",
+  "status": "killed",
+  "tests": 1,
+  "failures": 1,
+  "failed": [
+   "gc_copy_erase_reuse"
+  ],
+  "seconds": 43,
+  "detail": ""
+ },
+ "M18": {
+  "id": "M18",
+  "top": "nvme_ctrl",
+  "what": "SQ fetch ignores DMA ready: the request is dropped under backpressure",
+  "status": "killed",
+  "tests": 1,
+  "failures": 1,
+  "failed": [
+   "dma_backpressure_io"
+  ],
+  "seconds": 19,
+  "detail": ""
+ }
+}

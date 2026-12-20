@@ -178,7 +178,7 @@ SEQ = dict(stagger=2e-3, group_delay=0.2e-3, start_after_bus=41e-3)   # UCD90320
 
 # ------------------------------------------------------------------------------------------- PLP
 PLP = dict(
-    n_caps=22, c_each=470e-6, esr_each=0.020, v_rated=35.0,      # 22 caps in placement (CPLP0-4)
+    n_caps=28, c_each=470e-6, esr_each=0.020, v_rated=35.0,      # 28 caps in placement (CPLP1-4); 22 before Dec 19
     v_charge_s7=35.0, v_charge_derated=30.0,                    # S7 as written / 86 % of rating
     flush_power=120.0, flush_window=25e-3,                      # S7 section 5
     backup_vset=10.2, backup_eta=0.95, backup_ilim=16.0, backup_dmax=0.94,   # LM5146 at 400 kHz: 90-94 % max duty

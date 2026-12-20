@@ -103,8 +103,10 @@ for s in range(4):
         add("CPLP2", "PLP caps x10 (2 rows)", "top", x0 + 3, 68, 56, 22, "cap", z)
     elif s == 2:   # PLP power stage at the middle of the bank, away from the switch's hot board area
         add("U29", "PLP charger LTC3643 + backup buck LM5146", "top", x0 + 3, 68, 20, 14, "vrm", z, 1.0)
-        add("CPLP3", "PLP caps x2", "top", x0 + 25, 68, 12, 22, "cap", z)
+        add("CPLP3", "PLP caps x6 (3 cols x 2 rows; was x2 before Dec 19)", "top", x0 + 25, 68, 34, 22, "cap", z)
     else:   # aux input stage under J1: 12V-2x6 -> tail-edge copper strip -> U28 hot-swap -> U42 ORing -> bus
+        add("CPLP4", "PLP caps x2 (Dec 19: bank 22 -> 28 caps for end-of-life hold-up margin)", "top", x0 + 3, 68, 12, 22,
+            "cap", z)
         add("U28", "12V aux hot-swap (2 FETs)", "top", x0 + 46, 68, 14, 11, "vrm", z, 0.6)
         add("U42", "LM5050-1 ORing + 2 FETs (aux path)", "top", x0 + 46, 81, 10, 8, "vrm", z, 0.3)
     # bottom side: 6 x 16-die NAND packages (12 channels) in two rows

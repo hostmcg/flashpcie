@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797738979" />
+    <testcase name="nvme_kv_scatter_then_gather" classname="test_slice_top" file="/home/claude/flash-card/sim/cocotb/test_slice_top.py" lineno="410" time="62.166545391082764" sim_time_ns="2093670.001" ratio_time="33678.40351798474" />
+  </testsuite>
+</testsuites>

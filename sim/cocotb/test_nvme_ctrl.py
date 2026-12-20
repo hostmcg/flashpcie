@@ -29,21 +29,29 @@ class Host:
     def w32(self, a, v): self.mem[a:a + 4] = struct.pack("<I", v & 0xFFFFFFFF)
     def r32(self, a): return struct.unpack("<I", self.mem[a:a + 4])[0]
 
-    async def dma(self):
+    async def dma(self, bp=0.0, seed=0):
+        """DMA responder. bp > 0: each cycle the host drops dma_rd_ready / dma_wr_ready and withholds
+        read data with probability bp (PCIe backpressure); a transfer happens only on valid AND ready."""
+        import random as _r
+        rnd = _r.Random(seed)
         d = self.dut
-        d.dma_rd_ready.value, d.dma_wr_ready.value, d.dma_rd_dvalid.value = 1, 1, 0
+        rd_rdy, wr_rdy = 1, 1
+        d.dma_rd_ready.value, d.dma_wr_ready.value, d.dma_rd_dvalid.value = rd_rdy, wr_rdy, 0
         queue = []
         while True:
             await RisingEdge(d.clk)
-            if int(d.dma_wr_valid.value):
+            if int(d.dma_wr_valid.value) and wr_rdy:
                 self.w32(int(d.dma_wr_addr.value), int(d.dma_wr_data.value))
-            if int(d.dma_rd_valid.value):
+            if int(d.dma_rd_valid.value) and rd_rdy:
                 a, n = int(d.dma_rd_addr.value), int(d.dma_rd_len.value)
                 queue += [self.r32(a + 4 * i) for i in range(n // 4)]
             if int(d.irq.value):
                 self.irqs += 1
                 self.vecs.append(int(d.irq_vec.value))
-            if queue:
+            if bp:
+                rd_rdy, wr_rdy = int(rnd.random() >= bp), int(rnd.random() >= bp)
+                d.dma_rd_ready.value, d.dma_wr_ready.value = rd_rdy, wr_rdy
+            if queue and (not bp or rnd.random() >= bp):
                 d.dma_rd_dvalid.value, d.dma_rd_data.value = 1, queue.pop(0)
             else:
                 d.dma_rd_dvalid.value = 0
@@ -99,14 +107,14 @@ class Host:
         return await self.completion(k.get("q", 0))
 
 
-async def bring_up(dut):
+async def bring_up(dut, bp=0.0):
     cocotb.start_soon(Clock(dut.clk, 4, units="ns").start())      # 250 MHz
     for s in ("reg_wr", "reg_rd", "reg_addr", "reg_wdata"):
         getattr(dut, s).value = 0
     dut.feat_allow.value = 0xFFFF
     dut.rst_n.value = 0
     h = Host(dut)
-    cocotb.start_soon(h.dma())
+    cocotb.start_soon(h.dma(bp=bp))
     await ClockCycles(dut.clk, 4)
     dut.rst_n.value = 1
     await ClockCycles(dut.clk, 2)
@@ -299,3 +307,68 @@ async def features_get_set_lock(dut):
     await h.completion()
     vs = [struct.unpack("<I", h.mem[BUF + 3072 + 4 * i:BUF + 3076 + 4 * i])[0] for i in range(4)]
     assert vs == [0x54414546, 0x0030, 0x0030, 0x80000030], [hex(v) for v in vs]
+
+
+@cocotb.test()
+async def admin_argument_errors_and_registers(dut):
+    """Register read-back after enable, and every argument check on Create I/O CQ / SQ
+    (V1 coverage closure: these status paths had no test)."""
+    h = await bring_up(dut)
+    await enable(h)
+    assert await h.rd(0x14) == (4 << 20) | (6 << 16) | 1, "CC read-back"
+    assert await h.rd(0x24) == ((QSIZE - 1) << 16) | (QSIZE - 1), "AQA read-back"
+    assert (await h.rd(0x28), await h.rd(0x2C)) == (ASQ, 0), "ASQ read-back"
+    assert (await h.rd(0x30), await h.rd(0x34)) == (ACQ, 0), "ACQ read-back"
+    assert await h.rd(0x0C) == 0, "unmapped register reads 0"
+    good_cq = dict(prp1=IOCQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=(5 << 16) | 0b11)
+    want = [  # (what, opcode, args, (sct, sc))
+        ("CQ qid 2", 0x05, dict(good_cq, cdw10=((QSIZE - 1) << 16) | 2), (1, 0x01)),
+        ("CQ size 0", 0x05, dict(good_cq, cdw10=1), (1, 0x02)),
+        ("CQ not contiguous", 0x05, dict(good_cq, cdw11=(5 << 16) | 0b10), (0, 0x02)),
+        ("CQ ok", 0x05, good_cq, (0, 0x00)),
+        ("CQ twice", 0x05, good_cq, (1, 0x01)),
+        ("SQ qid 2", 0x01, dict(prp1=IOSQ, cdw10=((QSIZE - 1) << 16) | 2, cdw11=(1 << 16) | 1), (1, 0x01)),
+        ("SQ on CQ 2", 0x01, dict(prp1=IOSQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=(2 << 16) | 1), (1, 0x00)),
+        ("SQ size 0", 0x01, dict(prp1=IOSQ, cdw10=1, cdw11=(1 << 16) | 1), (1, 0x02)),
+        ("SQ not contiguous", 0x01, dict(prp1=IOSQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=(1 << 16)), (0, 0x02)),
+        ("SQ ok", 0x01, dict(prp1=IOSQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=(1 << 16) | 1), (0, 0x00)),
+        ("SQ twice", 0x01, dict(prp1=IOSQ, cdw10=((QSIZE - 1) << 16) | 1, cdw11=(1 << 16) | 1), (1, 0x01)),
+    ]
+    for i, (what, opc, args, exp) in enumerate(want):
+        c = await h.cmd(opc, 0x60 + i, **args)
+        assert (c["sct"], c["sc"]) == exp, f"{what}: expected sct/sc {exp}, got {c}"
+    dut._log.info(f"{len(want)} Create I/O queue argument cases and 5 register read-backs checked")
+
+
+@cocotb.test()
+async def dma_backpressure_io(dut):
+    """PCIe backpressure (V1 coverage closure): the host drops DMA ready and withholds read data 40 % of
+    cycles. Identify, queue creation, 2-page PRP and 32-page PRP-list writes and reads must still be exact."""
+    h = await bring_up(dut, bp=0.4)
+    await enable(h)
+    await h.submit(0x06, 0x10, prp1=BUF, cdw10=1)
+    c = await h.completion(timeout=200_000)
+    assert c["sc"] == 0 and bytes(h.mem[BUF + 4:BUF + 24]).decode().strip() == "FLASHCARD-PROTO-0001", c
+    await make_io_queues(h)
+    for n, lba in ((2, 5), (32, 20)):
+        src = [0x80000 + k * 0x2000 for k in range(n)]
+        dst = [0xC0000 + k * 0x2000 for k in range(n)]
+        pat = bytes(((i * 7) ^ (i >> 5) ^ n) & 0xFF for i in range(4096 * n))
+        for k, a in enumerate(src):
+            h.mem[a:a + 4096] = pat[4096 * k:4096 * (k + 1)]
+        p2w, p2r = (src[1], dst[1]) if n == 2 else (0x58000, 0x59000)
+        if n > 2:
+            for lst, pages in ((0x58000, src), (0x59000, dst)):
+                for k, a in enumerate(pages[1:]):
+                    h.mem[lst + 8 * k:lst + 8 * k + 8] = struct.pack("<Q", a)
+        await h.submit(0x01, 0x40 + n, q=1, nsid=1, prp1=src[0], prp2=p2w, cdw10=lba, cdw12=n - 1)
+        c = await h.completion(1, timeout=400_000)
+        assert c["sc"] == 0, f"{n}-page write under backpressure: {c}"
+        for a in dst:
+            h.mem[a:a + 4096] = bytes(4096)
+        await h.submit(0x02, 0x50 + n, q=1, nsid=1, prp1=dst[0], prp2=p2r, cdw10=lba, cdw12=n - 1)
+        c = await h.completion(1, timeout=400_000)
+        assert c["sc"] == 0, f"{n}-page read under backpressure: {c}"
+        got = b"".join(bytes(h.mem[a:a + 4096]) for a in dst)
+        assert got == pat, f"{n}-page read-back mismatch under backpressure"
+    dut._log.info("2-page PRP and 32-page PRP-list I/O exact with 40 % DMA backpressure")

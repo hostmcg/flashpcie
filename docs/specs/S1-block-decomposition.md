@@ -10,7 +10,7 @@ Status: DRAFT v0.1, Dec 11, 2026. Assumes the baseline in P0.1.
 | B2 | NVMe front end | Admin/IO queues, doorbells, PRP/SGL, arbitration, namespaces | Our RTL | S2 |
 | B3 | Command scheduler | Splits host commands into NAND ops, QoS, read/write balance | Our RTL | S2/S4 |
 | B4 | FTL | L2P mapping, wear leveling, GC, bad blocks, journaling | Firmware on embedded Arm cores + HW L2P assist | S4 |
-| B5 | DRAM subsystem | L2P table, write buffer, metadata | Vendor DDR4/DDR5 controller | S5 |
+| B5 | DRAM subsystem | L2P table, write buffer, metadata | Agilex 5 hard DDR5 controller, x32 + ECC (Dec 19) | S5 |
 | B6 | Buffer manager + datapath | Data staging, CRC/end-to-end protection | Our RTL | S2 |
 | B7 | ECC (LDPC) | Encode/decode, soft-decode retry | Licensed IP or open LDPC for proto | S3 |
 | B8 | NAND channel controller x48 | ONFI/Toggle sequencer, timing, per-die queues | Our RTL | S3 |

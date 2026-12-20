@@ -6,7 +6,7 @@ Mike wants status updates, honest numbers, no optimistic projections.
 ## Product
 - x16 PCIe NVMe flash card with near-flash compute. 64 GB/s read, 16 GB/s write; stretch over 112 GB/s on Gen6.
 - Prototype board (rev A):
-  - Four identical 62 mm slices, each an Altera Agilex 5 E-Series 065A (B32A) with 5x DDR5 and 6x 16-die TLC NAND packages on the bottom side.
+  - Four identical 62 mm slices, each an Altera Agilex 5 E-Series 065A (B32A) with 3x DDR5 (x32+ECC, 8 GiB) and 6x 16-die TLC NAND packages on the bottom side.
   - Behind a Broadcom PEX89072 72-lane Gen5 switch.
   - 384 x 1 Tb dies: 52.8 TB raw, 48 TB usable.
   - Power ~153 W.
@@ -15,6 +15,7 @@ Mike wants status updates, honest numbers, no optimistic projections.
   - 1: 2x x4, ~56 GB/s, same board.
   - 2: Gen6 rev B with Versal Premium Gen 2, ~80 GB/s.
   - 3: SoC, ≥112 GB/s.
+- System spec: docs/specs/S0-system-specification.md; doc map docs/specs/README.md; block diagram docs/diagrams/.
 - Program plan / status sheet: https://claude.ai/artifact/BcLhX4NUQMC9qn7yvrhvdu. Plan tab rows: P0.1-P0.3 4-6, S1-S10 7-16, SC1-SC7 17-23, R1-R6 24-29, K1-K7 30-36, B1-B4 37-40, C1-C3 41-43. Column E is status, J is notes.
 - Placement review page: https://claude.ai/artifact/E9FbmBdEndXBYZfAcxVCQL
 
@@ -26,6 +27,7 @@ Mike wants status updates, honest numbers, no optimistic projections.
 - Dev-kit allocation deferred.
 - Dec 19: DDR5 x32+ECC per FPGA (3 x16 parts, 32 Gb), keep 12 NAND channels (E-Series limit; S5 v0.2).
 - Dec 19: stay on PEX89072 until Microchip/Astera give clear data (S13 addendum).
+- Dec 19 (optimization, reversible): PLP bank 22 -> 28 caps (CPLP3 x6, CPLP4 x2); EOL hold-up 34.5 ms = 1.38x.
 
 ## Open decisions (waiting on Mike)
 1. FP8 format: E4M3 (built) vs E5M2.

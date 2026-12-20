@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797739115" />
+    <testcase name="sustained_random_overwrite_with_gc" classname="test_slice_top" file="/home/claude/flash-card/sim/cocotb/test_slice_top.py" lineno="651" time="508.7016680240631" sim_time_ns="20237450.001" ratio_time="39782.550899838425" />
+  </testsuite>
+</testsuites>

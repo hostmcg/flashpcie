@@ -1,0 +1,85 @@
+== lun_sched (lun_sched.sv): 6 uncovered line/branch points
+   lun_sched.sv:165 if
+   lun_sched.sv:194 case
+   lun_sched.sv:195 case
+   lun_sched.sv:196 case
+   lun_sched.sv:197 case
+   lun_sched.sv:279 else
+== nand_seq (nand_seq.sv): 10 uncovered line/branch points
+   nand_seq.sv:181 case
+   nand_seq.sv:242 if
+   nand_seq.sv:242 else
+   nand_seq.sv:248 case
+   nand_seq.sv:249 case
+   nand_seq.sv:250 case
+   nand_seq.sv:251 case
+   nand_seq.sv:317 else
+   nand_seq.sv:375 else
+   nand_seq.sv:403 case
+== nvme_ctrl (nvme_ctrl.sv): 33 uncovered line/branch points
+   nvme_ctrl.sv:207 elsif
+   nvme_ctrl.sv:208 if
+   nvme_ctrl.sv:208 else
+   nvme_ctrl.sv:227 else
+   nvme_ctrl.sv:232 else
+   nvme_ctrl.sv:232 if
+   nvme_ctrl.sv:233 if
+   nvme_ctrl.sv:234 if
+   nvme_ctrl.sv:235 if
+   nvme_ctrl.sv:236 if
+   nvme_ctrl.sv:237 if
+   nvme_ctrl.sv:238 if
+   nvme_ctrl.sv:239 if
+   nvme_ctrl.sv:240 if
+   nvme_ctrl.sv:241 if
+   nvme_ctrl.sv:242 if
+   nvme_ctrl.sv:243 if
+   nvme_ctrl.sv:244 if
+   nvme_ctrl.sv:247 if
+   nvme_ctrl.sv:248 if
+   nvme_ctrl.sv:249 if
+   nvme_ctrl.sv:291 if
+   nvme_ctrl.sv:317 if
+   nvme_ctrl.sv:331 else
+   nvme_ctrl.sv:345 case
+   nvme_ctrl.sv:398 case
+   nvme_ctrl.sv:401 case
+   nvme_ctrl.sv:462 case
+   nvme_ctrl.sv:487 else
+   nvme_ctrl.sv:488 else
+   nvme_ctrl.sv:496 else
+   nvme_ctrl.sv:582 if
+   nvme_ctrl.sv:606 case
+== slice_top (slice_top.sv): 3 uncovered line/branch points
+   slice_top.sv:340 else
+   slice_top.sv:348 if
+   slice_top.sv:369 else
+== vec_filter (vec_filter.sv): 12 uncovered line/branch points
+   vec_filter.sv:56 elsif
+   vec_filter.sv:57 else
+   vec_filter.sv:57 if
+   vec_filter.sv:64 case
+   vec_filter.sv:65 case
+   vec_filter.sv:66 case
+   vec_filter.sv:67 case
+   vec_filter.sv:68 case
+   vec_filter.sv:69 case
+   vec_filter.sv:70 case
+   vec_filter.sv:71 case
+   vec_filter.sv:130 else
+== vec_fp8 (vec_fp8.sv): 13 uncovered line/branch points
+   vec_fp8.sv:67 if
+   vec_fp8.sv:68 if
+   vec_fp8.sv:94 if
+   vec_fp8.sv:97 if
+   vec_fp8.sv:97 else
+   vec_fp8.sv:101 if
+   vec_fp8.sv:115 if
+   vec_fp8.sv:118 if
+   vec_fp8.sv:119 if
+   vec_fp8.sv:119 else
+   vec_fp8.sv:121 if
+   vec_fp8.sv:121 else
+   vec_fp8.sv:133 if
+== vec_kvgather (vec_kvgather.sv): 1 uncovered line/branch points
+   vec_kvgather.sv:176 if

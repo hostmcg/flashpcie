@@ -208,3 +208,15 @@ The edge-finger pads are placeholders. Before release, replace them with KiCad's
 | Schematic | 534 parts (was 550), KiCad netlist MATCH (2165 pins); BOM 135 lines, 1945 placements |
 
 NAND temperature is still the binding limit; that decision is unchanged.
+
+## Addendum 2, Dec 19: PLP margin and cooling options
+
+**PLP bank 22 -> 28 caps (reversible):**
+- The DDR5 change freed the lower lane of slices 2 and 3, which is also the coolest part of the card (the air inlet).
+- CPLP3 grows from 2 to 6 caps (x0+25, 34 x 22 mm). The new CPLP4 (2 caps) sits at slice 3 x0+3. The PLP_BANK F.Cu pour is extended to slice 3.
+- End-of-life hold-up rises from 27.2 ms (1.09x, marginal) to **34.5 ms (1.38x)** against the 25 ms flush window, without shedding flush power. Recharge to 95 % is 0.52 s (was 0.41 s).
+- Cost: 6 polymer caps. The 90 W flush-shed option stays available in firmware as a second margin.
+
+**Results after the change:** placement 120 items, 0 overlaps; IR drop 27 rail instances pass; SPICE 8 rails pass; DRC unchanged (0 clearance, short or hole errors); schematic 540 parts, KiCad netlist MATCH (2177 pins); BOM 135 lines, 1951 placements.
+
+**Cooling options:** see S9 section 7. A bottom-air baffle, a 2 mm backplate, 0.5 mm 6 W/mK NAND pads and taller backplate fins bring NAND to 66.5 °C at 35 °C inlet. Nothing passive meets 70 °C at 45 °C inlet.

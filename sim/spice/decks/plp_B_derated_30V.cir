@@ -17,8 +17,8 @@ XLD1 bus CPLOAD params: pw=29.25
 XLD2 bus CPLOAD params: pw=29.25
 XLD3 bus CPLOAD params: pw=29.25
 XLDM bus CPLOAD params: pw=3.0 voff=4.0
-Cbank bank bank_a 0.01034
-Rbank bank_a bank_b 0.0009091
+Cbank bank bank_a 0.01316
+Rbank bank_a bank_b 0.0007143
 Lbank bank_b 0 2n
 Rbleed bank 0 100k
 Bchg_i chg_i 0 V = (1-V(pfail))*min(1.0*0.88*12/max(V(bank),1), 2.0)*0.5*(1-tanh((V(bank)-30.0)/0.2))

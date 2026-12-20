@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797738221" />
+    <testcase name="unaligned_stripe_and_erased_read" classname="test_slice_top" file="/home/claude/flash-card/sim/cocotb/test_slice_top.py" lineno="189" time="27.52171516418457" sim_time_ns="1154340.001" ratio_time="41942.880162578025" />
+  </testsuite>
+</testsuites>

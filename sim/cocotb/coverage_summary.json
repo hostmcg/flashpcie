@@ -1,0 +1,103 @@
+{
+ "files": [
+  "coverage_lun_sched.dat",
+  "coverage_lun_sched_ampi.dat",
+  "coverage_nand_seq.dat",
+  "coverage_nvme_ctrl.dat",
+  "coverage_vec_filter.dat",
+  "coverage_vec_fp8.dat",
+  "coverage_vec_kvgather.dat",
+  "slice_runs/coverage_ddr_with_slow_media.dat",
+  "slice_runs/coverage_feature_control_matrix.dat",
+  "slice_runs/coverage_gc_copy_erase_reuse.dat",
+  "slice_runs/coverage_nvme_admin_args.dat",
+  "slice_runs/coverage_nvme_filter_end_to_end.dat",
+  "slice_runs/coverage_nvme_kv_gather_end_to_end.dat",
+  "slice_runs/coverage_nvme_kv_scatter_then_gather.dat",
+  "slice_runs/coverage_overlap_with_slow_media.dat",
+  "slice_runs/coverage_overwrite_and_mixed.dat",
+  "slice_runs/coverage_sustained_random_overwrite_with_gc.dat",
+  "slice_runs/coverage_throughput_64k_two_rounds.dat",
+  "slice_runs/coverage_unaligned_stripe_and_erased_read.dat",
+  "slice_runs/coverage_vendor_command_argument_errors.dat",
+  "slice_runs/coverage_write_read_32k_across_8_dies.dat"
+ ],
+ "modules": [
+  {
+   "module": "lun_sched",
+   "file": "lun_sched.sv",
+   "line_hit": 49,
+   "line_total": 55,
+   "toggle_hit": 617,
+   "toggle_total": 1391,
+   "line_pct": 89.1,
+   "toggle_pct": 44.4
+  },
+  {
+   "module": "nand_seq",
+   "file": "nand_seq.sv",
+   "line_hit": 169,
+   "line_total": 179,
+   "toggle_hit": 205,
+   "toggle_total": 393,
+   "line_pct": 94.4,
+   "toggle_pct": 52.2
+  },
+  {
+   "module": "nvme_ctrl",
+   "file": "nvme_ctrl.sv",
+   "line_hit": 239,
+   "line_total": 272,
+   "toggle_hit": 1630,
+   "toggle_total": 2746,
+   "line_pct": 87.9,
+   "toggle_pct": 59.4
+  },
+  {
+   "module": "slice_top",
+   "file": "slice_top.sv",
+   "line_hit": 68,
+   "line_total": 71,
+   "toggle_hit": 913,
+   "toggle_total": 2040,
+   "line_pct": 95.8,
+   "toggle_pct": 44.8
+  },
+  {
+   "module": "vec_filter",
+   "file": "vec_filter.sv",
+   "line_hit": 47,
+   "line_total": 59,
+   "toggle_hit": 1184,
+   "toggle_total": 1700,
+   "line_pct": 79.7,
+   "toggle_pct": 69.6
+  },
+  {
+   "module": "vec_fp8",
+   "file": "vec_fp8.sv",
+   "line_hit": 59,
+   "line_total": 72,
+   "toggle_hit": 1304,
+   "toggle_total": 1332,
+   "line_pct": 81.9,
+   "toggle_pct": 97.9
+  },
+  {
+   "module": "vec_kvgather",
+   "file": "vec_kvgather.sv",
+   "line_hit": 36,
+   "line_total": 37,
+   "toggle_hit": 1298,
+   "toggle_total": 1777,
+   "line_pct": 97.3,
+   "toggle_pct": 73.0
+  }
+ ],
+ "total": {
+  "line_hit": 667,
+  "line_total": 745,
+  "toggle_hit": 7151,
+  "toggle_total": 11379
+ }
+}

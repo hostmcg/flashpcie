@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/claude/flash-card/hw/schematic/kicad/flash-card.kicad_sch</source>
-    <date>Sun Dec 20 00:08:32 2026</date>
+    <date>Sun Dec 20 02:51:43 2026</date>
     <tool>Eeschema 7.0.11+dfsg-1build4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -889,44 +889,92 @@
       <tstamps>f1aa0918-5195-544f-ab85-2f5362e94680</tstamps>
     </comp>
     <comp ref="C39">
-      <value>100nF</value>
-      <libsource lib="flash-card" part="C" description=""/>
+      <value>470uF 35V polymer</value>
+      <libsource lib="flash-card" part="CPOL" description=""/>
       <property name="Sheetname" value="02_plp"/>
       <property name="Sheetfile" value="02_plp.kicad_sch"/>
       <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
       <tstamps>bdc7add9-95f9-56c7-9cab-a1aeeead641b</tstamps>
     </comp>
     <comp ref="C40">
-      <value>1uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
+      <value>470uF 35V polymer</value>
+      <libsource lib="flash-card" part="CPOL" description=""/>
       <property name="Sheetname" value="02_plp"/>
       <property name="Sheetfile" value="02_plp.kicad_sch"/>
       <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
       <tstamps>ac272eac-2b0d-514b-b824-01251aa8959b</tstamps>
     </comp>
     <comp ref="C41">
-      <value>2.2nF</value>
-      <libsource lib="flash-card" part="C" description=""/>
+      <value>470uF 35V polymer</value>
+      <libsource lib="flash-card" part="CPOL" description=""/>
       <property name="Sheetname" value="02_plp"/>
       <property name="Sheetfile" value="02_plp.kicad_sch"/>
       <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
       <tstamps>ae682b98-7a53-5fcd-bd81-3e533da46b08</tstamps>
     </comp>
     <comp ref="C42">
-      <value>4.7nF</value>
-      <libsource lib="flash-card" part="C" description=""/>
+      <value>470uF 35V polymer</value>
+      <libsource lib="flash-card" part="CPOL" description=""/>
       <property name="Sheetname" value="02_plp"/>
       <property name="Sheetfile" value="02_plp.kicad_sch"/>
       <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
       <tstamps>c0d4e418-2439-51b8-8d77-97ffc4df08b0</tstamps>
     </comp>
     <comp ref="C43">
+      <value>470uF 35V polymer</value>
+      <libsource lib="flash-card" part="CPOL" description=""/>
+      <property name="Sheetname" value="02_plp"/>
+      <property name="Sheetfile" value="02_plp.kicad_sch"/>
+      <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
+      <tstamps>310b6ac3-ef06-5a20-a626-fac48c3c4090</tstamps>
+    </comp>
+    <comp ref="C44">
+      <value>470uF 35V polymer</value>
+      <libsource lib="flash-card" part="CPOL" description=""/>
+      <property name="Sheetname" value="02_plp"/>
+      <property name="Sheetfile" value="02_plp.kicad_sch"/>
+      <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
+      <tstamps>1f274646-3ff0-5853-bba1-edad70269401</tstamps>
+    </comp>
+    <comp ref="C45">
+      <value>100nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="02_plp"/>
+      <property name="Sheetfile" value="02_plp.kicad_sch"/>
+      <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
+      <tstamps>b1d16c70-fd93-5d86-94b4-8ed3aa6b12e3</tstamps>
+    </comp>
+    <comp ref="C46">
+      <value>1uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="02_plp"/>
+      <property name="Sheetfile" value="02_plp.kicad_sch"/>
+      <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
+      <tstamps>2e7687aa-fd46-5e16-989b-d746431de19c</tstamps>
+    </comp>
+    <comp ref="C47">
+      <value>2.2nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="02_plp"/>
+      <property name="Sheetfile" value="02_plp.kicad_sch"/>
+      <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
+      <tstamps>3f908531-26aa-55cd-bd0c-5d5e161e98cc</tstamps>
+    </comp>
+    <comp ref="C48">
+      <value>4.7nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="02_plp"/>
+      <property name="Sheetfile" value="02_plp.kicad_sch"/>
+      <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
+      <tstamps>63e844be-482e-5b05-8c93-94a7afd38977</tstamps>
+    </comp>
+    <comp ref="C49">
       <value>4x 4.7uF 50V</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="02_plp"/>
       <property name="Sheetfile" value="02_plp.kicad_sch"/>
       <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
-      <tstamps>310b6ac3-ef06-5a20-a626-fac48c3c4090</tstamps>
+      <tstamps>abf49074-ab1a-5965-90e7-866c15c6027f</tstamps>
     </comp>
     <comp ref="L29">
       <value>4.7uH 5A</value>
@@ -1132,13 +1180,13 @@
       <sheetpath names="/02_plp/" tstamps="/c637b9e0-5b0f-5086-8c0c-46ce09a50fd0/"/>
       <tstamps>49e7fc26-2c60-5eeb-9d25-74396a288d46</tstamps>
     </comp>
-    <comp ref="C44">
+    <comp ref="C50">
       <value>100nF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="03_mgmt"/>
       <property name="Sheetfile" value="03_mgmt.kicad_sch"/>
       <sheetpath names="/03_mgmt/" tstamps="/6b14b3ff-7d97-52f9-b445-45c0a967dbbd/"/>
-      <tstamps>e33781af-011f-537d-bb89-bf1c3af0c519</tstamps>
+      <tstamps>509fc062-2c57-5f11-b821-64007d7f8897</tstamps>
     </comp>
     <comp ref="D10">
       <value>LED x5</value>
@@ -1344,56 +1392,8 @@
       <sheetpath names="/03_mgmt/" tstamps="/6b14b3ff-7d97-52f9-b445-45c0a967dbbd/"/>
       <tstamps>f19eca6b-efce-5d12-a1cd-16b7efd62ad2</tstamps>
     </comp>
-    <comp ref="C45">
-      <value>6x 22uF 25V + 100uF 16V polymer</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="04_switch"/>
-      <property name="Sheetfile" value="04_switch.kicad_sch"/>
-      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
-      <tstamps>5ba1203f-b554-5562-a70f-a785c1032069</tstamps>
-    </comp>
-    <comp ref="C46">
-      <value>100nF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="04_switch"/>
-      <property name="Sheetfile" value="04_switch.kicad_sch"/>
-      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
-      <tstamps>05d95a55-07a4-52bb-b562-ade67f8a04ed</tstamps>
-    </comp>
-    <comp ref="C47">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="04_switch"/>
-      <property name="Sheetfile" value="04_switch.kicad_sch"/>
-      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
-      <tstamps>87e2ed88-c855-5ee3-bdaa-11b64742bbe6</tstamps>
-    </comp>
-    <comp ref="C48">
-      <value>1uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="04_switch"/>
-      <property name="Sheetfile" value="04_switch.kicad_sch"/>
-      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
-      <tstamps>c28fe7ac-e2f9-5b62-bc67-31cbff7be07c</tstamps>
-    </comp>
-    <comp ref="C49">
-      <value>100nF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="04_switch"/>
-      <property name="Sheetfile" value="04_switch.kicad_sch"/>
-      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
-      <tstamps>75d5bde1-fe00-5710-b416-29a80b018f57</tstamps>
-    </comp>
-    <comp ref="C50">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="04_switch"/>
-      <property name="Sheetfile" value="04_switch.kicad_sch"/>
-      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
-      <tstamps>dba9fb5e-c7e7-5229-82bf-4fcd9a72a44b</tstamps>
-    </comp>
     <comp ref="C51">
-      <value>1uF</value>
+      <value>6x 22uF 25V + 100uF 16V polymer</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="04_switch"/>
       <property name="Sheetfile" value="04_switch.kicad_sch"/>
@@ -1409,12 +1409,60 @@
       <tstamps>25fb13f3-364b-54f8-9b66-672440edfbca</tstamps>
     </comp>
     <comp ref="C53">
-      <value>22nF</value>
+      <value>4.7uF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="04_switch"/>
       <property name="Sheetfile" value="04_switch.kicad_sch"/>
       <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
       <tstamps>1e418326-aed1-52bb-96d9-bcd948bf0cb1</tstamps>
+    </comp>
+    <comp ref="C54">
+      <value>1uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="04_switch"/>
+      <property name="Sheetfile" value="04_switch.kicad_sch"/>
+      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
+      <tstamps>1997a742-28a0-581c-91d0-2d725cacad3f</tstamps>
+    </comp>
+    <comp ref="C55">
+      <value>100nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="04_switch"/>
+      <property name="Sheetfile" value="04_switch.kicad_sch"/>
+      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
+      <tstamps>a16feeea-2188-5a84-a9e9-1d1c535e49a2</tstamps>
+    </comp>
+    <comp ref="C56">
+      <value>4.7uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="04_switch"/>
+      <property name="Sheetfile" value="04_switch.kicad_sch"/>
+      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
+      <tstamps>6a44ba8b-264b-52e2-8a30-cad527b029d4</tstamps>
+    </comp>
+    <comp ref="C57">
+      <value>1uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="04_switch"/>
+      <property name="Sheetfile" value="04_switch.kicad_sch"/>
+      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
+      <tstamps>5d76ade6-71ca-5169-b9d0-df3de872f6d7</tstamps>
+    </comp>
+    <comp ref="C58">
+      <value>100nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="04_switch"/>
+      <property name="Sheetfile" value="04_switch.kicad_sch"/>
+      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
+      <tstamps>4b40fa2b-0274-5c93-ac5f-0b334aac94bc</tstamps>
+    </comp>
+    <comp ref="C59">
+      <value>22nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="04_switch"/>
+      <property name="Sheetfile" value="04_switch.kicad_sch"/>
+      <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
+      <tstamps>34292239-c3e1-5585-8c12-363a2900bd54</tstamps>
     </comp>
     <comp ref="CB4">
       <value>4x 470uF</value>
@@ -1744,56 +1792,8 @@
       <sheetpath names="/04_switch/" tstamps="/7b70c17e-332e-5a13-a0f1-20104f28f5b6/"/>
       <tstamps>47e90c06-0b78-5e8a-ab24-2867d02c2a0f</tstamps>
     </comp>
-    <comp ref="C54">
-      <value>100nF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>4ea398ca-f759-5737-b9d4-b0ae4df70f35</tstamps>
-    </comp>
-    <comp ref="C55">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>506b4625-cd70-55ac-a022-dcbc98919773</tstamps>
-    </comp>
-    <comp ref="C56">
-      <value>1uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>9f7d49ed-5310-594f-9245-11fa9bd99572</tstamps>
-    </comp>
-    <comp ref="C57">
-      <value>6x 22uF 25V + 100uF 16V polymer</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>3418e8bf-ba2f-5b84-8cc3-046f779d5472</tstamps>
-    </comp>
-    <comp ref="C58">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>70df232a-63d0-5ead-a4e8-ec463b5e4d8e</tstamps>
-    </comp>
-    <comp ref="C59">
-      <value>4x 22uF 25V + 47uF polymer</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>db11c8c4-2e18-5f4d-b6b9-3dfaa071b570</tstamps>
-    </comp>
     <comp ref="C60">
-      <value>4.7uF</value>
+      <value>100nF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="10_slice0"/>
       <property name="Sheetfile" value="10_slice0.kicad_sch"/>
@@ -1801,7 +1801,7 @@
       <tstamps>8e2140d1-910a-567f-a733-da50b3559720</tstamps>
     </comp>
     <comp ref="C61">
-      <value>4x 22uF 25V + 47uF polymer</value>
+      <value>4.7uF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="10_slice0"/>
       <property name="Sheetfile" value="10_slice0.kicad_sch"/>
@@ -1809,7 +1809,7 @@
       <tstamps>3f303cc2-cb03-565f-a05d-77060663c2cc</tstamps>
     </comp>
     <comp ref="C62">
-      <value>100nF</value>
+      <value>1uF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="10_slice0"/>
       <property name="Sheetfile" value="10_slice0.kicad_sch"/>
@@ -1817,12 +1817,60 @@
       <tstamps>d081dd45-8ea2-5b36-bd85-af4c81de5648</tstamps>
     </comp>
     <comp ref="C63">
-      <value>22nF</value>
+      <value>6x 22uF 25V + 100uF 16V polymer</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="10_slice0"/>
       <property name="Sheetfile" value="10_slice0.kicad_sch"/>
       <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
       <tstamps>5c4bc80d-a12f-56f4-b4f6-c361d2c1dee8</tstamps>
+    </comp>
+    <comp ref="C64">
+      <value>4.7uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="10_slice0"/>
+      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
+      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
+      <tstamps>a880f4fb-5803-532b-b83f-36b0fc6b9f56</tstamps>
+    </comp>
+    <comp ref="C65">
+      <value>4x 22uF 25V + 47uF polymer</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="10_slice0"/>
+      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
+      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
+      <tstamps>033999b0-6458-535d-a1b5-cef5985c5b16</tstamps>
+    </comp>
+    <comp ref="C66">
+      <value>4.7uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="10_slice0"/>
+      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
+      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
+      <tstamps>ff1c0aa9-7433-53e5-af6d-a5c8d2adc51a</tstamps>
+    </comp>
+    <comp ref="C67">
+      <value>4x 22uF 25V + 47uF polymer</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="10_slice0"/>
+      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
+      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
+      <tstamps>2c474bb9-b309-5320-8adc-efb4402ea810</tstamps>
+    </comp>
+    <comp ref="C68">
+      <value>100nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="10_slice0"/>
+      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
+      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
+      <tstamps>2ed9e0fb-31e8-5407-af7c-af194c369e5f</tstamps>
+    </comp>
+    <comp ref="C69">
+      <value>22nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="10_slice0"/>
+      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
+      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
+      <tstamps>c3f6b0ee-1955-583f-89db-f988e183c61d</tstamps>
     </comp>
     <comp ref="CB11">
       <value>4x 470uF</value>
@@ -2744,56 +2792,8 @@
       <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
       <tstamps>731b15b2-6311-516e-9eb5-7d37ec508140</tstamps>
     </comp>
-    <comp ref="C64">
-      <value>100nF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>dc06a578-731d-5d43-a6da-20501fee49f3</tstamps>
-    </comp>
-    <comp ref="C65">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>cd829a5f-c7ec-59f4-8147-d364a1548575</tstamps>
-    </comp>
-    <comp ref="C66">
-      <value>1uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>655f96c7-e48d-5b2a-9c56-7b3e7c8dedc4</tstamps>
-    </comp>
-    <comp ref="C67">
-      <value>6x 22uF 25V + 100uF 16V polymer</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>50478352-7db1-5807-a433-4107ec03106a</tstamps>
-    </comp>
-    <comp ref="C68">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>767b750a-91ef-5ce1-aa5a-03f90c845380</tstamps>
-    </comp>
-    <comp ref="C69">
-      <value>4x 22uF 25V + 47uF polymer</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>303cd663-7c2f-59c4-9774-dae326d15914</tstamps>
-    </comp>
     <comp ref="C70">
-      <value>4.7uF</value>
+      <value>100nF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -2801,7 +2801,7 @@
       <tstamps>523a0b9a-9199-5799-aced-042cff62a80e</tstamps>
     </comp>
     <comp ref="C71">
-      <value>4x 22uF 25V + 47uF polymer</value>
+      <value>4.7uF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -2809,7 +2809,7 @@
       <tstamps>b068d6df-8760-58eb-96c6-a18a29a6c8b2</tstamps>
     </comp>
     <comp ref="C72">
-      <value>100nF</value>
+      <value>1uF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -2817,12 +2817,60 @@
       <tstamps>6c196e15-d368-5831-ba8e-caeec7aa8a1b</tstamps>
     </comp>
     <comp ref="C73">
-      <value>22nF</value>
+      <value>6x 22uF 25V + 100uF 16V polymer</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
       <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
       <tstamps>f5f91e48-d5bf-5430-b292-705c2c2d6645</tstamps>
+    </comp>
+    <comp ref="C74">
+      <value>4.7uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="11_slice1"/>
+      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
+      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
+      <tstamps>3e6ae381-939a-541a-a6f4-623400a4787d</tstamps>
+    </comp>
+    <comp ref="C75">
+      <value>4x 22uF 25V + 47uF polymer</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="11_slice1"/>
+      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
+      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
+      <tstamps>4313d901-ce08-5a6b-b8cc-5e2daf8dd584</tstamps>
+    </comp>
+    <comp ref="C76">
+      <value>4.7uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="11_slice1"/>
+      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
+      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
+      <tstamps>ccd0fb30-2a56-5e38-961e-478f805dbf87</tstamps>
+    </comp>
+    <comp ref="C77">
+      <value>4x 22uF 25V + 47uF polymer</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="11_slice1"/>
+      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
+      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
+      <tstamps>909d3446-0ae7-5d80-b4ec-b8bd2cd79f9c</tstamps>
+    </comp>
+    <comp ref="C78">
+      <value>100nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="11_slice1"/>
+      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
+      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
+      <tstamps>743c20aa-bcc4-575e-967d-76ae7ed62e9e</tstamps>
+    </comp>
+    <comp ref="C79">
+      <value>22nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="11_slice1"/>
+      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
+      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
+      <tstamps>96c52648-5e0f-5fa6-b4e5-2f922635e893</tstamps>
     </comp>
     <comp ref="CB38">
       <value>4x 470uF</value>
@@ -3744,56 +3792,8 @@
       <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
       <tstamps>7aa4a79d-1a1d-5e05-8f03-5ac082d2a06a</tstamps>
     </comp>
-    <comp ref="C74">
-      <value>100nF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>092a5784-f157-539e-8b93-db3b4545de45</tstamps>
-    </comp>
-    <comp ref="C75">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>1b6c86be-98cb-51dd-8792-034aa17efe17</tstamps>
-    </comp>
-    <comp ref="C76">
-      <value>1uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>292a2d26-cee8-557b-b37e-7645acfd8b50</tstamps>
-    </comp>
-    <comp ref="C77">
-      <value>6x 22uF 25V + 100uF 16V polymer</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>17b62477-7c6b-5ba3-bd77-1f284d40466c</tstamps>
-    </comp>
-    <comp ref="C78">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>587e5499-17e9-58ea-bd79-07f7844ab294</tstamps>
-    </comp>
-    <comp ref="C79">
-      <value>4x 22uF 25V + 47uF polymer</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>cdf9daaf-661d-5fb5-81a0-6d19bf8f0389</tstamps>
-    </comp>
     <comp ref="C80">
-      <value>4.7uF</value>
+      <value>100nF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -3801,7 +3801,7 @@
       <tstamps>5758b46e-79cb-5d57-9223-cc7f1190253b</tstamps>
     </comp>
     <comp ref="C81">
-      <value>4x 22uF 25V + 47uF polymer</value>
+      <value>4.7uF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -3809,7 +3809,7 @@
       <tstamps>02299a5e-b486-589f-b9c0-e37801ddedb2</tstamps>
     </comp>
     <comp ref="C82">
-      <value>100nF</value>
+      <value>1uF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -3817,12 +3817,60 @@
       <tstamps>cf61b624-96c9-5356-b06e-ec8496543613</tstamps>
     </comp>
     <comp ref="C83">
-      <value>22nF</value>
+      <value>6x 22uF 25V + 100uF 16V polymer</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
       <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
       <tstamps>9917038b-cde0-5e64-a596-35c247117823</tstamps>
+    </comp>
+    <comp ref="C84">
+      <value>4.7uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>b0e8998a-9f03-56ba-8632-618b17a9d471</tstamps>
+    </comp>
+    <comp ref="C85">
+      <value>4x 22uF 25V + 47uF polymer</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>38ee1b84-0dbd-5ce8-9a3d-0f13c9619f70</tstamps>
+    </comp>
+    <comp ref="C86">
+      <value>4.7uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>b7a8aec5-e925-5441-b5e9-4c4d8acf7a68</tstamps>
+    </comp>
+    <comp ref="C87">
+      <value>4x 22uF 25V + 47uF polymer</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>604d5023-18fb-5920-92a3-642e157588cd</tstamps>
+    </comp>
+    <comp ref="C88">
+      <value>100nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>302cd153-9f82-52e1-b8f6-7395bec971a3</tstamps>
+    </comp>
+    <comp ref="C89">
+      <value>22nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>32b57fc4-a4a0-54ed-bfa9-a86f85e671f8</tstamps>
     </comp>
     <comp ref="CB65">
       <value>4x 470uF</value>
@@ -4744,56 +4792,8 @@
       <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
       <tstamps>ded97020-c26d-5dc8-a89f-bd691b740a71</tstamps>
     </comp>
-    <comp ref="C84">
-      <value>100nF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>b14a4498-9fb2-55dd-a633-9e4b1445a6e0</tstamps>
-    </comp>
-    <comp ref="C85">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>1b5c630e-efcb-5d38-8fc2-0d5c54f704b1</tstamps>
-    </comp>
-    <comp ref="C86">
-      <value>1uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>6e2c473f-978b-5715-a179-f16e205bcbe2</tstamps>
-    </comp>
-    <comp ref="C87">
-      <value>6x 22uF 25V + 100uF 16V polymer</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>a8d95033-17bc-5fa1-9a10-ac10d0e2df7c</tstamps>
-    </comp>
-    <comp ref="C88">
-      <value>4.7uF</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>800fa62c-b60a-52c2-82e8-623ef4947d66</tstamps>
-    </comp>
-    <comp ref="C89">
-      <value>4x 22uF 25V + 47uF polymer</value>
-      <libsource lib="flash-card" part="C" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>b720a81a-02f5-5c10-bbfa-6516fcb47b87</tstamps>
-    </comp>
     <comp ref="C90">
-      <value>4.7uF</value>
+      <value>100nF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -4801,7 +4801,7 @@
       <tstamps>fae76308-0c47-5cec-8415-141684ed36bb</tstamps>
     </comp>
     <comp ref="C91">
-      <value>4x 22uF 25V + 47uF polymer</value>
+      <value>4.7uF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -4809,7 +4809,7 @@
       <tstamps>86ac0dd9-67ab-530d-aa5a-adc1aed7b32a</tstamps>
     </comp>
     <comp ref="C92">
-      <value>100nF</value>
+      <value>1uF</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -4817,12 +4817,60 @@
       <tstamps>2dde6837-48f4-56f9-aeee-f3acf3803a2c</tstamps>
     </comp>
     <comp ref="C93">
-      <value>22nF</value>
+      <value>6x 22uF 25V + 100uF 16V polymer</value>
       <libsource lib="flash-card" part="C" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
       <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
       <tstamps>0e83d96c-48fc-535e-adc2-1e8d7e0eddb7</tstamps>
+    </comp>
+    <comp ref="C94">
+      <value>4.7uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>703b8f0d-6d26-5ad6-a746-a6d85e3eccec</tstamps>
+    </comp>
+    <comp ref="C95">
+      <value>4x 22uF 25V + 47uF polymer</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>857379c1-a0a9-535a-be5a-22331d4466d6</tstamps>
+    </comp>
+    <comp ref="C96">
+      <value>4.7uF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>e0f9180f-ba0d-589f-aded-9e379f3ad7ea</tstamps>
+    </comp>
+    <comp ref="C97">
+      <value>4x 22uF 25V + 47uF polymer</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>d1a9f6ec-a434-59ed-aa41-9f9dd5b97ffd</tstamps>
+    </comp>
+    <comp ref="C98">
+      <value>100nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>4e275928-c17b-5c66-ac8c-29e1f19c7fe4</tstamps>
+    </comp>
+    <comp ref="C99">
+      <value>22nF</value>
+      <libsource lib="flash-card" part="C" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>2bcfc967-cb0c-58ef-b088-5c6a62219139</tstamps>
     </comp>
     <comp ref="CB92">
       <value>4x 470uF</value>
@@ -6725,15 +6773,15 @@
       <node ref="U43" pin="REF" pinfunction="REF" pintype="passive"/>
     </net>
     <net code="39" name="/02_plp/PLP_BK_BST">
-      <node ref="C39" pin="1" pintype="passive"/>
+      <node ref="C45" pin="1" pintype="passive"/>
       <node ref="U46" pin="17" pinfunction="BST" pintype="passive"/>
     </net>
     <net code="40" name="/02_plp/PLP_BK_COMP">
-      <node ref="C42" pin="1" pintype="passive"/>
+      <node ref="C48" pin="1" pintype="passive"/>
       <node ref="U46" pin="4" pinfunction="COMP" pintype="output"/>
     </net>
     <net code="41" name="/02_plp/PLP_BK_CZ">
-      <node ref="C42" pin="2" pintype="passive"/>
+      <node ref="C48" pin="2" pintype="passive"/>
       <node ref="R36" pin="1" pintype="passive"/>
     </net>
     <net code="42" name="/02_plp/PLP_BK_EN">
@@ -6765,11 +6813,11 @@
       <node ref="U46" pin="2" pinfunction="RT" pintype="passive"/>
     </net>
     <net code="48" name="/02_plp/PLP_BK_SS">
-      <node ref="C41" pin="1" pintype="passive"/>
+      <node ref="C47" pin="1" pintype="passive"/>
       <node ref="U46" pin="3" pinfunction="SS/TRK" pintype="passive"/>
     </net>
     <net code="49" name="/02_plp/PLP_BK_SW">
-      <node ref="C39" pin="2" pintype="passive"/>
+      <node ref="C45" pin="2" pintype="passive"/>
       <node ref="L46" pin="1" pintype="passive"/>
       <node ref="Q460" pin="2" pinfunction="S" pintype="passive"/>
       <node ref="Q461" pin="3" pinfunction="D" pintype="passive"/>
@@ -6777,7 +6825,7 @@
       <node ref="U46" pin="19" pinfunction="SW" pintype="passive"/>
     </net>
     <net code="50" name="/02_plp/PLP_BK_VCC">
-      <node ref="C40" pin="1" pintype="passive"/>
+      <node ref="C46" pin="1" pintype="passive"/>
       <node ref="U46" pin="14" pinfunction="VCC" pintype="power_out"/>
     </net>
     <net code="51" name="/02_plp/PLP_BOOST">
@@ -6839,7 +6887,7 @@
       <node ref="U32" pin="HSE_CLK" pinfunction="HSE_CLK" pintype="passive"/>
     </net>
     <net code="64" name="/03_mgmt/MCU_NRST">
-      <node ref="C44" pin="1" pintype="passive"/>
+      <node ref="C50" pin="1" pintype="passive"/>
       <node ref="R45" pin="2" pintype="passive"/>
       <node ref="U32" pin="NRST" pinfunction="NRST" pintype="passive"/>
     </net>
@@ -6949,11 +6997,11 @@
       <node ref="VR42" pin="40" pinfunction="BCX_DAT" pintype="bidirectional"/>
     </net>
     <net code="90" name="/04_switch/VR40_BOOT">
-      <node ref="C46" pin="1" pintype="passive"/>
+      <node ref="C52" pin="1" pintype="passive"/>
       <node ref="VR40" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
     <net code="91" name="/04_switch/VR40_BP1V5">
-      <node ref="C48" pin="1" pintype="passive"/>
+      <node ref="C54" pin="1" pintype="passive"/>
       <node ref="VR40" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
     <net code="92" name="/04_switch/VR40_MSEL1">
@@ -6965,7 +7013,7 @@
       <node ref="VR40" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
     <net code="94" name="/04_switch/VR40_SW">
-      <node ref="C46" pin="2" pintype="passive"/>
+      <node ref="C52" pin="2" pintype="passive"/>
       <node ref="L40" pin="1" pintype="passive"/>
       <node ref="VR40" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
@@ -6974,7 +7022,7 @@
       <node ref="VR42" pin="38" pinfunction="SYNC" pintype="bidirectional"/>
     </net>
     <net code="96" name="/04_switch/VR40_VDD5">
-      <node ref="C47" pin="1" pintype="passive"/>
+      <node ref="C53" pin="1" pintype="passive"/>
       <node ref="VR40" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
     <net code="97" name="/04_switch/VR40_VSEL">
@@ -6986,7 +7034,7 @@
       <node ref="VR42" pin="35" pinfunction="VSHARE" pintype="passive"/>
     </net>
     <net code="99" name="/04_switch/VR41_BST">
-      <node ref="C52" pin="1" pintype="passive"/>
+      <node ref="C58" pin="1" pintype="passive"/>
       <node ref="VR41" pin="BST" pinfunction="BST" pintype="passive"/>
     </net>
     <net code="100" name="/04_switch/VR41_FB">
@@ -6999,11 +7047,11 @@
       <node ref="VR41" pin="RT" pinfunction="RT" pintype="passive"/>
     </net>
     <net code="102" name="/04_switch/VR41_SS">
-      <node ref="C53" pin="1" pintype="passive"/>
+      <node ref="C59" pin="1" pintype="passive"/>
       <node ref="VR41" pin="SS" pinfunction="SS" pintype="passive"/>
     </net>
     <net code="103" name="/04_switch/VR41_SW">
-      <node ref="C52" pin="2" pintype="passive"/>
+      <node ref="C58" pin="2" pintype="passive"/>
       <node ref="L41" pin="1" pintype="passive"/>
       <node ref="VR41" pin="SW" pinfunction="SW" pintype="passive"/>
     </net>
@@ -7012,11 +7060,11 @@
       <node ref="VR42" pin="31" pinfunction="ADRSEL" pintype="passive"/>
     </net>
     <net code="105" name="/04_switch/VR42_BOOT">
-      <node ref="C49" pin="1" pintype="passive"/>
+      <node ref="C55" pin="1" pintype="passive"/>
       <node ref="VR42" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
     <net code="106" name="/04_switch/VR42_BP1V5">
-      <node ref="C51" pin="1" pintype="passive"/>
+      <node ref="C57" pin="1" pintype="passive"/>
       <node ref="VR42" pin="34" pinfunction="GOSNS/SLAVE" pintype="input"/>
       <node ref="VR42" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
@@ -7029,12 +7077,12 @@
       <node ref="VR42" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
     <net code="109" name="/04_switch/VR42_SW">
-      <node ref="C49" pin="2" pintype="passive"/>
+      <node ref="C55" pin="2" pintype="passive"/>
       <node ref="L42" pin="1" pintype="passive"/>
       <node ref="VR42" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
     <net code="110" name="/04_switch/VR42_VDD5">
-      <node ref="C50" pin="1" pintype="passive"/>
+      <node ref="C56" pin="1" pintype="passive"/>
       <node ref="VR42" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
     <net code="111" name="/04_switch/VR42_VSEL">
@@ -7188,11 +7236,11 @@
       <node ref="VR00" pin="31" pinfunction="ADRSEL" pintype="passive"/>
     </net>
     <net code="148" name="/10_slice0/VR00_BOOT">
-      <node ref="C54" pin="1" pintype="passive"/>
+      <node ref="C60" pin="1" pintype="passive"/>
       <node ref="VR00" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
     <net code="149" name="/10_slice0/VR00_BP1V5">
-      <node ref="C56" pin="1" pintype="passive"/>
+      <node ref="C62" pin="1" pintype="passive"/>
       <node ref="VR00" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
     <net code="150" name="/10_slice0/VR00_MSEL1">
@@ -7204,12 +7252,12 @@
       <node ref="VR00" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
     <net code="152" name="/10_slice0/VR00_SW">
-      <node ref="C54" pin="2" pintype="passive"/>
+      <node ref="C60" pin="2" pintype="passive"/>
       <node ref="L00" pin="1" pintype="passive"/>
       <node ref="VR00" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
     <net code="153" name="/10_slice0/VR00_VDD5">
-      <node ref="C55" pin="1" pintype="passive"/>
+      <node ref="C61" pin="1" pintype="passive"/>
       <node ref="VR00" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
     <net code="154" name="/10_slice0/VR00_VSEL">
@@ -7225,7 +7273,7 @@
       <node ref="VR01" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
     <net code="157" name="/10_slice0/VR01_INTVCC">
-      <node ref="C58" pin="1" pintype="passive"/>
+      <node ref="C64" pin="1" pintype="passive"/>
       <node ref="VR01" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
     <net code="158" name="/10_slice0/VR01_V0CFG">
@@ -7245,7 +7293,7 @@
       <node ref="VR02" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
     <net code="162" name="/10_slice0/VR02_INTVCC">
-      <node ref="C60" pin="1" pintype="passive"/>
+      <node ref="C66" pin="1" pintype="passive"/>
       <node ref="VR02" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
     <net code="163" name="/10_slice0/VR02_V0CFG">
@@ -7257,7 +7305,7 @@
       <node ref="VR02" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
     <net code="165" name="/10_slice0/VR03_BST">
-      <node ref="C62" pin="1" pintype="passive"/>
+      <node ref="C68" pin="1" pintype="passive"/>
       <node ref="VR03" pin="BST" pinfunction="BST" pintype="passive"/>
     </net>
     <net code="166" name="/10_slice0/VR03_FB">
@@ -7270,11 +7318,11 @@
       <node ref="VR03" pin="RT" pinfunction="RT" pintype="passive"/>
     </net>
     <net code="168" name="/10_slice0/VR03_SS">
-      <node ref="C63" pin="1" pintype="passive"/>
+      <node ref="C69" pin="1" pintype="passive"/>
       <node ref="VR03" pin="SS" pinfunction="SS" pintype="passive"/>
     </net>
     <net code="169" name="/10_slice0/VR03_SW">
-      <node ref="C62" pin="2" pintype="passive"/>
+      <node ref="C68" pin="2" pintype="passive"/>
       <node ref="L03" pin="1" pintype="passive"/>
       <node ref="VR03" pin="SW" pinfunction="SW" pintype="passive"/>
     </net>
@@ -7447,11 +7495,11 @@
       <node ref="VR10" pin="31" pinfunction="ADRSEL" pintype="passive"/>
     </net>
     <net code="210" name="/11_slice1/VR10_BOOT">
-      <node ref="C64" pin="1" pintype="passive"/>
+      <node ref="C70" pin="1" pintype="passive"/>
       <node ref="VR10" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
     <net code="211" name="/11_slice1/VR10_BP1V5">
-      <node ref="C66" pin="1" pintype="passive"/>
+      <node ref="C72" pin="1" pintype="passive"/>
       <node ref="VR10" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
     <net code="212" name="/11_slice1/VR10_MSEL1">
@@ -7463,12 +7511,12 @@
       <node ref="VR10" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
     <net code="214" name="/11_slice1/VR10_SW">
-      <node ref="C64" pin="2" pintype="passive"/>
+      <node ref="C70" pin="2" pintype="passive"/>
       <node ref="L10" pin="1" pintype="passive"/>
       <node ref="VR10" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
     <net code="215" name="/11_slice1/VR10_VDD5">
-      <node ref="C65" pin="1" pintype="passive"/>
+      <node ref="C71" pin="1" pintype="passive"/>
       <node ref="VR10" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
     <net code="216" name="/11_slice1/VR10_VSEL">
@@ -7484,7 +7532,7 @@
       <node ref="VR11" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
     <net code="219" name="/11_slice1/VR11_INTVCC">
-      <node ref="C68" pin="1" pintype="passive"/>
+      <node ref="C74" pin="1" pintype="passive"/>
       <node ref="VR11" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
     <net code="220" name="/11_slice1/VR11_V0CFG">
@@ -7504,7 +7552,7 @@
       <node ref="VR12" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
     <net code="224" name="/11_slice1/VR12_INTVCC">
-      <node ref="C70" pin="1" pintype="passive"/>
+      <node ref="C76" pin="1" pintype="passive"/>
       <node ref="VR12" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
     <net code="225" name="/11_slice1/VR12_V0CFG">
@@ -7516,7 +7564,7 @@
       <node ref="VR12" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
     <net code="227" name="/11_slice1/VR13_BST">
-      <node ref="C72" pin="1" pintype="passive"/>
+      <node ref="C78" pin="1" pintype="passive"/>
       <node ref="VR13" pin="BST" pinfunction="BST" pintype="passive"/>
     </net>
     <net code="228" name="/11_slice1/VR13_FB">
@@ -7529,11 +7577,11 @@
       <node ref="VR13" pin="RT" pinfunction="RT" pintype="passive"/>
     </net>
     <net code="230" name="/11_slice1/VR13_SS">
-      <node ref="C73" pin="1" pintype="passive"/>
+      <node ref="C79" pin="1" pintype="passive"/>
       <node ref="VR13" pin="SS" pinfunction="SS" pintype="passive"/>
     </net>
     <net code="231" name="/11_slice1/VR13_SW">
-      <node ref="C72" pin="2" pintype="passive"/>
+      <node ref="C78" pin="2" pintype="passive"/>
       <node ref="L13" pin="1" pintype="passive"/>
       <node ref="VR13" pin="SW" pinfunction="SW" pintype="passive"/>
     </net>
@@ -7706,11 +7754,11 @@
       <node ref="VR20" pin="31" pinfunction="ADRSEL" pintype="passive"/>
     </net>
     <net code="272" name="/12_slice2/VR20_BOOT">
-      <node ref="C74" pin="1" pintype="passive"/>
+      <node ref="C80" pin="1" pintype="passive"/>
       <node ref="VR20" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
     <net code="273" name="/12_slice2/VR20_BP1V5">
-      <node ref="C76" pin="1" pintype="passive"/>
+      <node ref="C82" pin="1" pintype="passive"/>
       <node ref="VR20" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
     <net code="274" name="/12_slice2/VR20_MSEL1">
@@ -7722,12 +7770,12 @@
       <node ref="VR20" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
     <net code="276" name="/12_slice2/VR20_SW">
-      <node ref="C74" pin="2" pintype="passive"/>
+      <node ref="C80" pin="2" pintype="passive"/>
       <node ref="L20" pin="1" pintype="passive"/>
       <node ref="VR20" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
     <net code="277" name="/12_slice2/VR20_VDD5">
-      <node ref="C75" pin="1" pintype="passive"/>
+      <node ref="C81" pin="1" pintype="passive"/>
       <node ref="VR20" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
     <net code="278" name="/12_slice2/VR20_VSEL">
@@ -7743,7 +7791,7 @@
       <node ref="VR21" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
     <net code="281" name="/12_slice2/VR21_INTVCC">
-      <node ref="C78" pin="1" pintype="passive"/>
+      <node ref="C84" pin="1" pintype="passive"/>
       <node ref="VR21" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
     <net code="282" name="/12_slice2/VR21_V0CFG">
@@ -7763,7 +7811,7 @@
       <node ref="VR22" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
     <net code="286" name="/12_slice2/VR22_INTVCC">
-      <node ref="C80" pin="1" pintype="passive"/>
+      <node ref="C86" pin="1" pintype="passive"/>
       <node ref="VR22" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
     <net code="287" name="/12_slice2/VR22_V0CFG">
@@ -7775,7 +7823,7 @@
       <node ref="VR22" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
     <net code="289" name="/12_slice2/VR23_BST">
-      <node ref="C82" pin="1" pintype="passive"/>
+      <node ref="C88" pin="1" pintype="passive"/>
       <node ref="VR23" pin="BST" pinfunction="BST" pintype="passive"/>
     </net>
     <net code="290" name="/12_slice2/VR23_FB">
@@ -7788,11 +7836,11 @@
       <node ref="VR23" pin="RT" pinfunction="RT" pintype="passive"/>
     </net>
     <net code="292" name="/12_slice2/VR23_SS">
-      <node ref="C83" pin="1" pintype="passive"/>
+      <node ref="C89" pin="1" pintype="passive"/>
       <node ref="VR23" pin="SS" pinfunction="SS" pintype="passive"/>
     </net>
     <net code="293" name="/12_slice2/VR23_SW">
-      <node ref="C82" pin="2" pintype="passive"/>
+      <node ref="C88" pin="2" pintype="passive"/>
       <node ref="L23" pin="1" pintype="passive"/>
       <node ref="VR23" pin="SW" pinfunction="SW" pintype="passive"/>
     </net>
@@ -7965,11 +8013,11 @@
       <node ref="VR30" pin="31" pinfunction="ADRSEL" pintype="passive"/>
     </net>
     <net code="334" name="/13_slice3/VR30_BOOT">
-      <node ref="C84" pin="1" pintype="passive"/>
+      <node ref="C90" pin="1" pintype="passive"/>
       <node ref="VR30" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
     <net code="335" name="/13_slice3/VR30_BP1V5">
-      <node ref="C86" pin="1" pintype="passive"/>
+      <node ref="C92" pin="1" pintype="passive"/>
       <node ref="VR30" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
     <net code="336" name="/13_slice3/VR30_MSEL1">
@@ -7981,12 +8029,12 @@
       <node ref="VR30" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
     <net code="338" name="/13_slice3/VR30_SW">
-      <node ref="C84" pin="2" pintype="passive"/>
+      <node ref="C90" pin="2" pintype="passive"/>
       <node ref="L30" pin="1" pintype="passive"/>
       <node ref="VR30" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
     <net code="339" name="/13_slice3/VR30_VDD5">
-      <node ref="C85" pin="1" pintype="passive"/>
+      <node ref="C91" pin="1" pintype="passive"/>
       <node ref="VR30" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
     <net code="340" name="/13_slice3/VR30_VSEL">
@@ -8002,7 +8050,7 @@
       <node ref="VR31" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
     <net code="343" name="/13_slice3/VR31_INTVCC">
-      <node ref="C88" pin="1" pintype="passive"/>
+      <node ref="C94" pin="1" pintype="passive"/>
       <node ref="VR31" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
     <net code="344" name="/13_slice3/VR31_V0CFG">
@@ -8022,7 +8070,7 @@
       <node ref="VR32" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
     <net code="348" name="/13_slice3/VR32_INTVCC">
-      <node ref="C90" pin="1" pintype="passive"/>
+      <node ref="C96" pin="1" pintype="passive"/>
       <node ref="VR32" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
     <net code="349" name="/13_slice3/VR32_V0CFG">
@@ -8034,7 +8082,7 @@
       <node ref="VR32" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
     <net code="351" name="/13_slice3/VR33_BST">
-      <node ref="C92" pin="1" pintype="passive"/>
+      <node ref="C98" pin="1" pintype="passive"/>
       <node ref="VR33" pin="BST" pinfunction="BST" pintype="passive"/>
     </net>
     <net code="352" name="/13_slice3/VR33_FB">
@@ -8047,11 +8095,11 @@
       <node ref="VR33" pin="RT" pinfunction="RT" pintype="passive"/>
     </net>
     <net code="354" name="/13_slice3/VR33_SS">
-      <node ref="C93" pin="1" pintype="passive"/>
+      <node ref="C99" pin="1" pintype="passive"/>
       <node ref="VR33" pin="SS" pinfunction="SS" pintype="passive"/>
     </net>
     <net code="355" name="/13_slice3/VR33_SW">
-      <node ref="C92" pin="2" pintype="passive"/>
+      <node ref="C98" pin="2" pintype="passive"/>
       <node ref="L33" pin="1" pintype="passive"/>
       <node ref="VR33" pin="SW" pinfunction="SW" pintype="passive"/>
     </net>
@@ -8232,54 +8280,60 @@
       <node ref="C36" pin="2" pinfunction="-" pintype="passive"/>
       <node ref="C37" pin="2" pinfunction="-" pintype="passive"/>
       <node ref="C38" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C39" pin="2" pinfunction="-" pintype="passive"/>
       <node ref="C4" pin="2" pintype="passive"/>
-      <node ref="C40" pin="2" pintype="passive"/>
-      <node ref="C41" pin="2" pintype="passive"/>
-      <node ref="C43" pin="2" pintype="passive"/>
-      <node ref="C44" pin="2" pintype="passive"/>
-      <node ref="C45" pin="2" pintype="passive"/>
+      <node ref="C40" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C41" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C42" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C43" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C44" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C46" pin="2" pintype="passive"/>
       <node ref="C47" pin="2" pintype="passive"/>
-      <node ref="C48" pin="2" pintype="passive"/>
+      <node ref="C49" pin="2" pintype="passive"/>
       <node ref="C5" pin="2" pintype="passive"/>
       <node ref="C50" pin="2" pintype="passive"/>
       <node ref="C51" pin="2" pintype="passive"/>
       <node ref="C53" pin="2" pintype="passive"/>
-      <node ref="C55" pin="2" pintype="passive"/>
+      <node ref="C54" pin="2" pintype="passive"/>
       <node ref="C56" pin="2" pintype="passive"/>
       <node ref="C57" pin="2" pintype="passive"/>
-      <node ref="C58" pin="2" pintype="passive"/>
       <node ref="C59" pin="2" pintype="passive"/>
       <node ref="C6" pin="2" pintype="passive"/>
-      <node ref="C60" pin="2" pintype="passive"/>
       <node ref="C61" pin="2" pintype="passive"/>
+      <node ref="C62" pin="2" pintype="passive"/>
       <node ref="C63" pin="2" pintype="passive"/>
+      <node ref="C64" pin="2" pintype="passive"/>
       <node ref="C65" pin="2" pintype="passive"/>
       <node ref="C66" pin="2" pintype="passive"/>
       <node ref="C67" pin="2" pintype="passive"/>
-      <node ref="C68" pin="2" pintype="passive"/>
       <node ref="C69" pin="2" pintype="passive"/>
       <node ref="C7" pin="2" pintype="passive"/>
-      <node ref="C70" pin="2" pintype="passive"/>
       <node ref="C71" pin="2" pintype="passive"/>
+      <node ref="C72" pin="2" pintype="passive"/>
       <node ref="C73" pin="2" pintype="passive"/>
+      <node ref="C74" pin="2" pintype="passive"/>
       <node ref="C75" pin="2" pintype="passive"/>
       <node ref="C76" pin="2" pintype="passive"/>
       <node ref="C77" pin="2" pintype="passive"/>
-      <node ref="C78" pin="2" pintype="passive"/>
       <node ref="C79" pin="2" pintype="passive"/>
       <node ref="C8" pin="2" pintype="passive"/>
-      <node ref="C80" pin="2" pintype="passive"/>
       <node ref="C81" pin="2" pintype="passive"/>
+      <node ref="C82" pin="2" pintype="passive"/>
       <node ref="C83" pin="2" pintype="passive"/>
+      <node ref="C84" pin="2" pintype="passive"/>
       <node ref="C85" pin="2" pintype="passive"/>
       <node ref="C86" pin="2" pintype="passive"/>
       <node ref="C87" pin="2" pintype="passive"/>
-      <node ref="C88" pin="2" pintype="passive"/>
       <node ref="C89" pin="2" pintype="passive"/>
       <node ref="C9" pin="2" pintype="passive"/>
-      <node ref="C90" pin="2" pintype="passive"/>
       <node ref="C91" pin="2" pintype="passive"/>
+      <node ref="C92" pin="2" pintype="passive"/>
       <node ref="C93" pin="2" pintype="passive"/>
+      <node ref="C94" pin="2" pintype="passive"/>
+      <node ref="C95" pin="2" pintype="passive"/>
+      <node ref="C96" pin="2" pintype="passive"/>
+      <node ref="C97" pin="2" pintype="passive"/>
+      <node ref="C99" pin="2" pintype="passive"/>
       <node ref="CB1" pin="2" pintype="passive"/>
       <node ref="CB10" pin="2" pintype="passive"/>
       <node ref="CB100" pin="2" pintype="passive"/>
@@ -9138,18 +9192,18 @@
     </net>
     <net code="409" name="P12V_AUX">
       <node ref="C13" pin="1" pintype="passive"/>
-      <node ref="C57" pin="1" pintype="passive"/>
-      <node ref="C59" pin="1" pintype="passive"/>
-      <node ref="C61" pin="1" pintype="passive"/>
+      <node ref="C63" pin="1" pintype="passive"/>
+      <node ref="C65" pin="1" pintype="passive"/>
       <node ref="C67" pin="1" pintype="passive"/>
-      <node ref="C69" pin="1" pintype="passive"/>
-      <node ref="C71" pin="1" pintype="passive"/>
+      <node ref="C73" pin="1" pintype="passive"/>
+      <node ref="C75" pin="1" pintype="passive"/>
       <node ref="C77" pin="1" pintype="passive"/>
-      <node ref="C79" pin="1" pintype="passive"/>
-      <node ref="C81" pin="1" pintype="passive"/>
+      <node ref="C83" pin="1" pintype="passive"/>
+      <node ref="C85" pin="1" pintype="passive"/>
       <node ref="C87" pin="1" pintype="passive"/>
-      <node ref="C89" pin="1" pintype="passive"/>
-      <node ref="C91" pin="1" pintype="passive"/>
+      <node ref="C93" pin="1" pintype="passive"/>
+      <node ref="C95" pin="1" pintype="passive"/>
+      <node ref="C97" pin="1" pintype="passive"/>
       <node ref="L46" pin="2" pintype="passive"/>
       <node ref="Q420" pin="3" pinfunction="D" pintype="passive"/>
       <node ref="Q421" pin="3" pinfunction="D" pintype="passive"/>
@@ -9199,7 +9253,7 @@
       <node ref="VR33" pin="VIN" pinfunction="VIN" pintype="passive"/>
     </net>
     <net code="410" name="P12V_SLOT">
-      <node ref="C45" pin="1" pintype="passive"/>
+      <node ref="C51" pin="1" pintype="passive"/>
       <node ref="Q270" pin="2" pinfunction="S" pintype="passive"/>
       <node ref="R41" pin="1" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
@@ -9423,7 +9477,13 @@
       <node ref="C36" pin="1" pinfunction="+" pintype="passive"/>
       <node ref="C37" pin="1" pinfunction="+" pintype="passive"/>
       <node ref="C38" pin="1" pinfunction="+" pintype="passive"/>
-      <node ref="C43" pin="1" pintype="passive"/>
+      <node ref="C39" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C40" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C41" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C42" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C43" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C44" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="C49" pin="1" pintype="passive"/>
       <node ref="Q460" pin="3" pinfunction="D" pintype="passive"/>
       <node ref="R23" pin="1" pintype="passive"/>
       <node ref="R31" pin="1" pintype="passive"/>

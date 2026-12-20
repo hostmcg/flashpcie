@@ -1,19 +1,19 @@
 Symbol,Value,Qty,Pin map,Refs
 AGILEX5,A5EC065A B32A (speed grade TBD),4,functional,U2 U3 U4 U5
-C,100nF,15,pin-accurate,C11 C14 C39 C44 C46 C49 C52 C54 C62 C64 C72 C74 C82 C84 C92
+C,100nF,15,pin-accurate,C11 C14 C45 C50 C52 C55 C58 C60 C68 C70 C78 C80 C88 C90 C98
 C,10nF,1,pin-accurate,C2
 C,10uF 25V,2,pin-accurate,C1 C6
-C,1uF,11,pin-accurate,C4 C5 C9 C10 C40 C48 C51 C56 C66 C76 C86
-C,2.2nF,1,pin-accurate,C41
-C,22nF,9,pin-accurate,C3 C7 C8 C12 C53 C63 C73 C83 C93
+C,1uF,11,pin-accurate,C4 C5 C9 C10 C46 C54 C57 C62 C72 C82 C92
+C,2.2nF,1,pin-accurate,C47
+C,22nF,9,pin-accurate,C3 C7 C8 C12 C59 C69 C79 C89 C99
 C,2x 10uF 25V,1,pin-accurate,C13
-C,4.7nF,1,pin-accurate,C42
-C,4.7uF,15,pin-accurate,C15 C47 C50 C55 C58 C60 C65 C68 C70 C75 C78 C80 C85 C88 C90
+C,4.7nF,1,pin-accurate,C48
+C,4.7uF,15,pin-accurate,C15 C53 C56 C61 C64 C66 C71 C74 C76 C81 C84 C86 C91 C94 C96
 C,470pF,1,pin-accurate,C16
 C,48 MHz XTAL,1,pin-accurate,Y31
-C,4x 22uF 25V + 47uF polymer,8,pin-accurate,C59 C61 C69 C71 C79 C81 C89 C91
-C,4x 4.7uF 50V,1,pin-accurate,C43
-C,6x 22uF 25V + 100uF 16V polymer,5,pin-accurate,C45 C57 C67 C77 C87
+C,4x 22uF 25V + 47uF polymer,8,pin-accurate,C65 C67 C75 C77 C85 C87 C95 C97
+C,4x 4.7uF 50V,1,pin-accurate,C49
+C,6x 22uF 25V + 100uF 16V polymer,5,pin-accurate,C51 C63 C73 C83 C93
 CBANK,10x 0.1uF,10,pin-accurate,CB2
 CBANK,10x 1uF,50,pin-accurate,CB10 CB34 CB61 CB88 CB115
 CBANK,10x 22uF,80,pin-accurate,CB22 CB27 CB49 CB54 CB76 CB81 CB103 CB108
@@ -41,7 +41,7 @@ CBANK,8x 100uF,40,pin-accurate,CB5 CB12 CB39 CB66 CB93
 CONN,RJ45 1GbE mgmt,1,functional,J11
 CONN,USB-C debug,1,functional,J12
 CONN_12V2X6,12V-2x6,1,functional,J1
-CPOL,470uF 35V polymer,22,pin-accurate,C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C37 C38
+CPOL,470uF 35V polymer,28,pin-accurate,C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C37 C38 C39 C40 C41 C42 C43 C44
 D,SMDJ15A,2,pin-accurate,D27 D28
 DDR5_X16,DDR5 32Gb x16,8,functional,U6 U7 U11 U12 U16 U17 U21 U22
 DDR5_X16,DDR5 32Gb x16 (ECC),4,functional,U8 U13 U18 U23

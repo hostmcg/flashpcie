@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797738532" />
+    <testcase name="ddr_with_slow_media" classname="test_slice_top" file="/home/claude/flash-card/sim/cocotb/test_slice_top.py" lineno="263" time="67.40966868400574" sim_time_ns="3085350.001" ratio_time="45770.14041506571" />
+  </testsuite>
+</testsuites>

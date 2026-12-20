@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flash card system block diagram</title>
+<meta name="claude:search" content="System block diagram of an x16 PCIe NVMe flash card prototype with near-flash compute: host link, PCIe switch, four FPGA slices with NAND and DDR5, board management, clocks, power and power-loss protection. A single engineering diagram on a white page with a short key-numbers strip.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#101418,#e8eaee);--muted:light-dark(#4b5563,#a3a9b3);--line:light-dark(#e5e7eb,#2a2f37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Helvetica,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:1760px;margin:0 auto;padding:20px 16px 40px}
+</style></head><body><main>
+<style>
+h1{font-size:clamp(26px,3vw,40px);line-height:1.08;margin:6px 0 8px}
+p.lead{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:900px;height:auto}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.keys div{border-top:3px solid #1d4ed8;padding-top:8px}
+.keys b{display:block;font-size:24px;line-height:1.1}
+.keys span{color:var(--muted);font-size:14px}
+.src{color:var(--muted);font-size:13px}
+</style>
+<h1>Four FPGA slices behind one Gen5 switch, 48 TB in a single x16 slot</h1>
+<p class="lead">System block diagram of the prototype (PCBA rev B, Dec 19, 2026). Each slice is a full NVMe controller with its own NAND, DDR5, firmware and near-flash vector engine. Production folds the switch and the four FPGAs into one SoC.</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1090" role="img" aria-label="System block diagram of the x16 NVMe flash card prototype" font-family="Inter, Helvetica, Arial, sans-serif">
+<defs><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d4ed8"/></marker><marker id="sp" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#1d4ed8"/></marker><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="sw" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#b45309"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/></marker><marker id="sg" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#6b7280"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111827"/></marker><marker id="sm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#111827"/></marker></defs>
+<rect width="1700" height="1090" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="700" fill="#111827">x16 NVMe flash card with near-flash compute: system block diagram</text>
+<text x="30" y="62" font-size="13" fill="#4b5563">FPGA prototype, PCBA rev B (Dec 19, 2026). 4 identical slices behind a Gen5 switch; 384 TLC dies, 48 TB usable. Production replaces the switch and FPGAs with one SoC (stage 3).</text>
+<rect x="30" y="90" width="200" height="820" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.4"/>
+<text x="42" y="112" font-size="14" font-weight="700" fill="#111827">Host server</text>
+<rect x="42" y="120" width="176" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="139" font-size="13" font-weight="700" fill="#111827">CEM x16 slot</text>
+<text x="52" y="160.5" font-size="11.5" fill="#4b5563">REFCLK 100 MHz</text>
+<text x="52" y="176.0" font-size="11.5" fill="#4b5563">PERST#, WAKE#</text>
+<text x="52" y="191.5" font-size="11.5" fill="#4b5563">PRSNT1#/2#</text>
+<rect x="42" y="340" width="176" height="110" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="359" font-size="13" font-weight="700" fill="#111827">PCIe root port</text>
+<text x="52" y="380.5" font-size="11.5" fill="#4b5563">Gen5 x16 today</text>
+<text x="52" y="396.0" font-size="11.5" fill="#4b5563">Gen6 x16 at stage 2+</text>
+<text x="52" y="411.5" font-size="11.5" fill="#4b5563">NVMe driver: 4 ctrl</text>
+<text x="52" y="427.0" font-size="11.5" fill="#4b5563">(1 per slice, proto)</text>
+<rect x="42" y="650" width="176" height="84" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="669" font-size="13" font-weight="700" fill="#111827">BMC</text>
+<text x="52" y="690.5" font-size="11.5" fill="#4b5563">SMBus: NVMe-MI</text>
+<text x="52" y="706.0" font-size="11.5" fill="#4b5563">temp, power, FRU</text>
+<rect x="42" y="800" width="176" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="819" font-size="13" font-weight="700" fill="#111827">Slot power</text>
+<text x="52" y="840.5" font-size="11.5" fill="#4b5563">+12 V, 5.5 A (66 W)</text>
+<text x="52" y="856.0" font-size="11.5" fill="#4b5563">+3.3 V (9.9 W)</text>
+<text x="52" y="871.5" font-size="11.5" fill="#4b5563">3.3 Vaux</text>
+<rect x="30" y="940" width="200" height="96" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
+<text x="40" y="959" font-size="13" font-weight="700" fill="#111827">PSU cable</text>
+<text x="40" y="980.5" font-size="11.5" fill="#4b5563">12V-2x6 aux connector</text>
+<text x="40" y="996.0" font-size="11.5" fill="#4b5563">on the card tail</text>
+<text x="40" y="1011.5" font-size="11.5" fill="#4b5563">slices + PLP, ≤ 250 W</text>
+<rect x="300" y="110" width="260" height="110" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="310" y="129" font-size="13" font-weight="700" fill="#111827">Clocks</text>
+<text x="310" y="150.5" font-size="11.5" fill="#4b5563">Slot refclk to switch (common clock)</text>
+<text x="310" y="166.0" font-size="11.5" fill="#4b5563">Gen5 HCSL fanout to 4 FPGAs</text>
+<text x="310" y="181.5" font-size="11.5" fill="#4b5563">Programmable clock gen per slice</text>
+<text x="310" y="197.0" font-size="11.5" fill="#4b5563">(fabric, EMIF, HPS refs)</text>
+<rect x="300" y="260" width="260" height="230" rx="6" fill="#f0f6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="310" y="279" font-size="13" font-weight="700" fill="#1d4ed8">PCIe switch</text>
+<text x="310" y="300.5" font-size="11.5" fill="#4b5563">Broadcom PEX89072, Gen5, 72 lanes</text>
+<text x="310" y="316.0" font-size="11.5" fill="#4b5563">37.5 mm FCBGA, 29 W typ</text>
+<text x="310" y="331.5" font-size="11.5" fill="#4b5563"></text>
+<text x="310" y="347.0" font-size="11.5" fill="#4b5563">Up A: x16 to the edge</text>
+<text x="310" y="362.5" font-size="11.5" fill="#4b5563">Down 0-3: x8 each to slices</text>
+<text x="310" y="378.0" font-size="11.5" fill="#4b5563">    (x4 active at stage 0)</text>
+<text x="310" y="393.5" font-size="11.5" fill="#4b5563">x16: 2x MCIO 8i (2nd host / exp.)</text>
+<text x="310" y="409.0" font-size="11.5" fill="#4b5563">x8: spare</text>
+<rect x="300" y="520" width="260" height="66" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="310" y="539" font-size="13" font-weight="700" fill="#111827">2x MCIO 8i (J20, J21)</text>
+<text x="310" y="560.5" font-size="11.5" fill="#4b5563">Second x16 host link or expansion</text>
+<text x="310" y="576.0" font-size="11.5" fill="#4b5563">(DNP on proto)</text>
+<rect x="300" y="630" width="260" height="250" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="310" y="649" font-size="13" font-weight="700" fill="#111827">Board management MCU</text>
+<text x="310" y="670.5" font-size="11.5" fill="#4b5563">Arm Cortex-M on 3.3 Vaux</text>
+<text x="310" y="686.0" font-size="11.5" fill="#4b5563">NVMe-MI basic (v0) over SMBus</text>
+<text x="310" y="701.5" font-size="11.5" fill="#4b5563">PMBus: all VRs, hot-swaps, PLP</text>
+<text x="310" y="717.0" font-size="11.5" fill="#4b5563">FPGA config: nCONFIG, DONE, QSPI mux</text>
+<text x="310" y="732.5" font-size="11.5" fill="#4b5563">PFAIL# broadcast to 4 slices</text>
+<text x="310" y="748.0" font-size="11.5" fill="#4b5563">Temp sensors: inlet, outlet,</text>
+<text x="310" y="763.5" font-size="11.5" fill="#4b5563">    switch, per-slice FPGA + NAND</text>
+<text x="310" y="779.0" font-size="11.5" fill="#4b5563">FRU/VPD EEPROM, LEDs</text>
+<text x="310" y="794.5" font-size="11.5" fill="#4b5563">USB debug: JTAG chain, UARTs, SWD</text>
+<text x="310" y="810.0" font-size="11.5" fill="#4b5563">1GbE mgmt (RJ45 on bracket)</text>
+<rect x="630" y="90" width="1040" height="510" rx="10" fill="#fbfcff" stroke="#c7d2fe" stroke-width="1.4"/>
+<text x="642" y="112" font-size="14" font-weight="700" fill="#111827">Slice 0 (slices 1-3 identical)</text>
+<rect x="645" y="122" width="692" height="466" rx="10" fill="#eef4ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="657" y="144" font-size="14" font-weight="700" fill="#111827">Agilex 5 E-Series 065A FPGA (B32A)</text>
+<rect x="658" y="152" width="205" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="668" y="171" font-size="13" font-weight="700" fill="#111827">PCIe GTS hard IP</text>
+<text x="668" y="192.5" font-size="11.5" fill="#4b5563">Gen4 x4 now; x8 routed</text>
+<text x="668" y="208.0" font-size="11.5" fill="#4b5563">endpoint + DMA (B1)</text>
+<text x="668" y="223.5" font-size="11.5" fill="#4b5563">MSI-X</text>
+<rect x="658" y="262" width="205" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="668" y="281" font-size="13" font-weight="700" fill="#111827">HPS: Arm cores</text>
+<text x="668" y="302.5" font-size="11.5" fill="#4b5563">FTL firmware (C99)</text>
+<text x="668" y="318.0" font-size="11.5" fill="#4b5563">GC: greedy, reserve, die mask</text>
+<text x="668" y="333.5" font-size="11.5" fill="#4b5563">telemetry, NVMe log pages</text>
+<rect x="658" y="372" width="205" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="668" y="391" font-size="13" font-weight="700" fill="#111827">SDM: config + security</text>
+<text x="668" y="412.5" font-size="11.5" fill="#4b5563">AS x4 from QSPI flash</text>
+<text x="668" y="428.0" font-size="11.5" fill="#4b5563">nCONFIG / DONE to MCU</text>
+<text x="668" y="443.5" font-size="11.5" fill="#4b5563">remote update via MCU</text>
+<rect x="658" y="482" width="205" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="668" y="501" font-size="13" font-weight="700" fill="#111827">Sensors + I/O (HVIO 3.3 V)</text>
+<text x="668" y="522.5" font-size="11.5" fill="#4b5563">on-die temp, I2C to MCU</text>
+<text x="668" y="538.0" font-size="11.5" fill="#4b5563">PFAIL# in, LEDs, UART</text>
+<rect x="878" y="152" width="225" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="888" y="171" font-size="13" font-weight="700" fill="#111827">NVMe front end</text>
+<text x="888" y="192.5" font-size="11.5" fill="#4b5563">admin + I/O queues, PRP lists</text>
+<text x="888" y="208.0" font-size="11.5" fill="#4b5563">≤ 128 KiB, 8 blocks in flight</text>
+<text x="888" y="223.5" font-size="11.5" fill="#4b5563">vendor ops C1 C2 C3, FDP (planned)</text>
+<rect x="878" y="262" width="225" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="888" y="281" font-size="13" font-weight="700" fill="#111827">Slice datapath</text>
+<text x="888" y="302.5" font-size="11.5" fill="#4b5563">per-die 4 KiB buffers</text>
+<text x="888" y="318.0" font-size="11.5" fill="#4b5563">log-structured L2P map, 16 KiB IU</text>
+<text x="888" y="333.5" font-size="11.5" fill="#4b5563">write allocator, GC copy/erase</text>
+<rect x="878" y="372" width="225" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="888" y="391" font-size="13" font-weight="700" fill="#111827">LDPC ECC</text>
+<text x="888" y="412.5" font-size="11.5" fill="#4b5563">encode / hard + soft decode</text>
+<text x="888" y="428.0" font-size="11.5" fill="#4b5563">sized to the slice link</text>
+<text x="888" y="443.5" font-size="11.5" fill="#4b5563">(IP make/buy: C1)</text>
+<rect x="878" y="482" width="225" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="888" y="501" font-size="13" font-weight="700" fill="#111827">Feature control (S11)</text>
+<text x="888" y="522.5" font-size="11.5" fill="#4b5563">build x SKU x host bits</text>
+<text x="888" y="538.0" font-size="11.5" fill="#4b5563">Set/Get Features C0h/C1h, lock</text>
+<rect x="1118" y="152" width="205" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1128" y="171" font-size="13" font-weight="700" fill="#111827">Near-flash vector engine</text>
+<text x="1128" y="192.5" font-size="11.5" fill="#4b5563">F1 filter: 8 lanes, SELECT/BITMAP</text>
+<text x="1128" y="208.0" font-size="11.5" fill="#4b5563">F3 KV gather / scatter</text>
+<text x="1128" y="223.5" font-size="11.5" fill="#4b5563">F4 MXFP8 E4M3 quant / dequant</text>
+<rect x="1118" y="262" width="205" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1128" y="281" font-size="13" font-weight="700" fill="#111827">EMIF: DDR5 hard controller</text>
+<text x="1128" y="302.5" font-size="11.5" fill="#4b5563">x32 + ECC, one IO96B bank</text>
+<text x="1128" y="318.0" font-size="11.5" fill="#4b5563">DDR5-3600, 14.4 GB/s peak</text>
+<text x="1128" y="333.5" font-size="11.5" fill="#4b5563">L2P table + write buffer</text>
+<rect x="1118" y="372" width="205" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1128" y="391" font-size="13" font-weight="700" fill="#111827">NAND controller x12 ch</text>
+<text x="1128" y="412.5" font-size="11.5" fill="#4b5563">lun_sched: per-die queues,</text>
+<text x="1128" y="428.0" font-size="11.5" fill="#4b5563">4 independent plane reads</text>
+<text x="1128" y="443.5" font-size="11.5" fill="#4b5563">nand_seq: ONFI SDR + NV-DDR</text>
+<rect x="1118" y="482" width="205" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1128" y="501" font-size="13" font-weight="700" fill="#111827">NAND PHY (HSIO 1.2 V)</text>
+<text x="1128" y="522.5" font-size="11.5" fill="#4b5563">3 IO96 banks, ~252 pins</text>
+<text x="1128" y="538.0" font-size="11.5" fill="#4b5563">DQS training (pending pin data)</text>
+<rect x="1372" y="140" width="286" height="92" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<text x="1382" y="159" font-size="13" font-weight="700" fill="#b45309">Slice VRMs</text>
+<text x="1382" y="180.5" font-size="11.5" fill="#4b5563">TPS546D24A: VCCL 0.8 V, 20 A</text>
+<text x="1382" y="196.0" font-size="11.5" fill="#4b5563">2x LTM4686 + bucks: 1.0 to 2.5 V</text>
+<text x="1382" y="211.5" font-size="11.5" fill="#4b5563">remote sense, PMBus</text>
+<rect x="1372" y="262" width="286" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1382" y="281" font-size="13" font-weight="700" fill="#111827">DDR5: 3 x16 parts, 32 Gb</text>
+<text x="1382" y="302.5" font-size="11.5" fill="#4b5563">2 data + 1 ECC = x32 + ECC</text>
+<text x="1382" y="318.0" font-size="11.5" fill="#4b5563">8 GiB per slice, 32 GiB per card</text>
+<text x="1382" y="333.5" font-size="11.5" fill="#4b5563">fly-by row under the FPGA</text>
+<rect x="1372" y="366" width="286" height="118" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1382" y="385" font-size="13" font-weight="700" fill="#111827">NAND: 6 TLC packages (bottom side)</text>
+<text x="1382" y="406.5" font-size="11.5" fill="#4b5563">16 dies each = 96 dies, 1 Tb dies</text>
+<text x="1382" y="422.0" font-size="11.5" fill="#4b5563">12 channels x 8 dies</text>
+<text x="1382" y="437.5" font-size="11.5" fill="#4b5563">13.2 TB raw, 12 TB usable</text>
+<text x="1382" y="453.0" font-size="11.5" fill="#4b5563">board routed to 4800 MT/s rules</text>
+<text x="1382" y="468.5" font-size="11.5" fill="#4b5563">thermal pads to the backplate</text>
+<rect x="1372" y="496" width="286" height="78" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1382" y="515" font-size="13" font-weight="700" fill="#111827">MCIO 4i (J30)</text>
+<text x="1382" y="536.5" font-size="11.5" fill="#4b5563">x4 expansion from the FPGA GTS</text>
+<text x="1382" y="552.0" font-size="11.5" fill="#4b5563">(DNP on proto)</text>
+<rect x="630" y="630" width="336" height="120" rx="6" fill="#eef4ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="640" y="649" font-size="13" font-weight="700" fill="#111827">Slice 1</text>
+<text x="640" y="670.5" font-size="11.5" fill="#4b5563">Agilex 5 065A, 12 NAND ch, 96 dies, 12 TB</text>
+<text x="640" y="686.0" font-size="11.5" fill="#4b5563">DDR5 x32 + ECC, 8 GiB</text>
+<text x="640" y="701.5" font-size="11.5" fill="#4b5563">PCIe x8 to switch (x4 active)</text>
+<text x="640" y="717.0" font-size="11.5" fill="#4b5563">own VRMs, QSPI, temp sensor</text>
+<rect x="982" y="630" width="336" height="120" rx="6" fill="#eef4ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="992" y="649" font-size="13" font-weight="700" fill="#111827">Slice 2</text>
+<text x="992" y="670.5" font-size="11.5" fill="#4b5563">Agilex 5 065A, 12 NAND ch, 96 dies, 12 TB</text>
+<text x="992" y="686.0" font-size="11.5" fill="#4b5563">DDR5 x32 + ECC, 8 GiB</text>
+<text x="992" y="701.5" font-size="11.5" fill="#4b5563">PCIe x8 to switch (x4 active)</text>
+<text x="992" y="717.0" font-size="11.5" fill="#4b5563">own VRMs, QSPI, temp sensor</text>
+<rect x="1334" y="630" width="336" height="120" rx="6" fill="#eef4ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="1344" y="649" font-size="13" font-weight="700" fill="#111827">Slice 3</text>
+<text x="1344" y="670.5" font-size="11.5" fill="#4b5563">Agilex 5 065A, 12 NAND ch, 96 dies, 12 TB</text>
+<text x="1344" y="686.0" font-size="11.5" fill="#4b5563">DDR5 x32 + ECC, 8 GiB</text>
+<text x="1344" y="701.5" font-size="11.5" fill="#4b5563">PCIe x8 to switch (x4 active)</text>
+<text x="1344" y="717.0" font-size="11.5" fill="#4b5563">own VRMs, QSPI, temp sensor</text>
+<rect x="300" y="905" width="1370" height="150" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+<text x="312" y="927" font-size="14" font-weight="700" fill="#111827">Power and power-loss protection</text>
+<rect x="315" y="940" width="200" height="102" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<text x="325" y="959" font-size="13" font-weight="700" fill="#b45309">Slot input</text>
+<text x="325" y="980.5" font-size="11.5" fill="#4b5563">LM25066 hot-swap, ≤ 66 W</text>
+<text x="325" y="996.0" font-size="11.5" fill="#4b5563">-&gt; switch domain only</text>
+<text x="325" y="1011.5" font-size="11.5" fill="#4b5563">VR40 + VR42: 0.8 V, 25 A</text>
+<rect x="530" y="940" width="220" height="102" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<text x="540" y="959" font-size="13" font-weight="700" fill="#b45309">Aux input</text>
+<text x="540" y="980.5" font-size="11.5" fill="#4b5563">hot-swap + LM5050 ORing</text>
+<text x="540" y="996.0" font-size="11.5" fill="#4b5563">-&gt; 12 V slice bus (L6 pour)</text>
+<text x="540" y="1011.5" font-size="11.5" fill="#4b5563">IR drop ≤ 27.6 mV at full load</text>
+<rect x="765" y="940" width="260" height="102" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<text x="775" y="959" font-size="13" font-weight="700" fill="#b45309">PLP bank</text>
+<text x="775" y="980.5" font-size="11.5" fill="#4b5563">LTC3643 charger, 30 V (derated)</text>
+<text x="775" y="996.0" font-size="11.5" fill="#4b5563">28 x 470 µF polymer (13.2 mF)</text>
+<text x="775" y="1011.5" font-size="11.5" fill="#4b5563">recharge to 95 %: 0.52 s</text>
+<rect x="1040" y="940" width="260" height="102" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<text x="1050" y="959" font-size="13" font-weight="700" fill="#b45309">Backup on input loss</text>
+<text x="1050" y="980.5" font-size="11.5" fill="#4b5563">PFAIL# in 9.5 µs; LM5146 holds bus</text>
+<text x="1050" y="996.0" font-size="11.5" fill="#4b5563">hold-up 34.5 ms at end of life</text>
+<text x="1050" y="1011.5" font-size="11.5" fill="#4b5563">vs 25 ms flush window (1.38x)</text>
+<rect x="1315" y="940" width="340" height="102" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<text x="1325" y="959" font-size="13" font-weight="700" fill="#b45309">Card power (prototype estimate)</text>
+<text x="1325" y="980.5" font-size="11.5" fill="#4b5563">~153 W: 4 slices x ~30 W + switch zone ~34 W</text>
+<text x="1325" y="996.0" font-size="11.5" fill="#4b5563">envelope 150-250 W (S7)</text>
+<text x="1325" y="1011.5" font-size="11.5" fill="#4b5563">all 8 rails pass SPICE: DC, Z(f), step</text>
+<path d="M 218 395 L 300 395" fill="none" stroke="#1d4ed8" stroke-width="3.2" marker-end="url(#ap)" marker-start="url(#sp)"/>
+<text x="259" y="378" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">Gen5 x16</text>
+<path d="M 560 300 L 600 300 L 600 200 L 658 200" fill="none" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#ap)" marker-start="url(#sp)"/>
+<text x="616" y="193" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">x8</text>
+<path d="M 560 450 L 605 450 L 605 612 L 1488 612" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+<path d="M 560 450 L 572 444 L 572 456 z" fill="#1d4ed8"/>
+<path d="M 798 612 L 798 630" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#ap)"/>
+<path d="M 1150 612 L 1150 630" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#ap)"/>
+<path d="M 1502 612 L 1502 630" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#ap)"/>
+<text x="1006" y="606" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">x8 to each of slices 1-3</text>
+<path d="M 430 490 L 430 520" fill="none" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#ap)" marker-start="url(#sp)"/>
+<text x="448" y="510" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">x16</text>
+<path d="M 1323 528 L 1372 528" fill="none" stroke="#1d4ed8" stroke-width="2.0" marker-end="url(#ap)" marker-start="url(#sp)"/>
+<text x="1348" y="518" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">x4</text>
+<path d="M 863 200 L 878 200" fill="none" stroke="#1d4ed8" stroke-width="2.0" marker-end="url(#ap)" marker-start="url(#sp)"/>
+<path d="M 1323 310 L 1372 310" fill="none" stroke="#111827" stroke-width="2.0" marker-end="url(#am)" marker-start="url(#sm)"/>
+<path d="M 1323 420 L 1372 420" fill="none" stroke="#111827" stroke-width="2.4" marker-end="url(#am)" marker-start="url(#sm)"/>
+<text x="1348" y="410" font-size="11" font-weight="600" fill="#111827" text-anchor="middle">12 ch</text>
+<path d="M 1103 292 L 1118 292" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#am)" marker-start="url(#sm)"/>
+<path d="M 1103 200 L 1118 200" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#am)" marker-start="url(#sm)"/>
+<path d="M 990 248 L 990 262" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#am)" marker-start="url(#sm)"/>
+<path d="M 990 358 L 990 372" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#am)" marker-start="url(#sm)"/>
+<path d="M 1103 420 L 1118 420" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#am)" marker-start="url(#sm)"/>
+<path d="M 863 310 L 878 310" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#am)" marker-start="url(#sm)"/>
+<path d="M 1220 468 L 1220 482" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#am)" marker-start="url(#sm)"/>
+<path d="M 218 150 L 300 150" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+<text x="259" y="142" font-size="11" font-weight="600" fill="#6b7280" text-anchor="middle">refclk, PERST#</text>
+<path d="M 430 220 L 430 260" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+<path d="M 560 128 L 580 128 L 580 80 L 760 80 L 760 90" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+<text x="772" y="84" font-size="11" font-weight="600" fill="#6b7280" text-anchor="start">refclk + clocks to 4 slices</text>
+<path d="M 218 690 L 300 690" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ag)" marker-start="url(#sg)"/>
+<text x="259" y="682" font-size="11" font-weight="600" fill="#6b7280" text-anchor="middle">SMBus</text>
+<path d="M 560 800 L 620 800 L 620 776 L 1650 776" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+<text x="1640" y="770" font-size="11" font-weight="600" fill="#6b7280" text-anchor="end">I2C, nCONFIG/DONE, PFAIL#, resets to all 4 slices</text>
+<path d="M 620 776 L 620 528 L 658 528" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+<path d="M 548 880 L 548 938" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+<text x="556" y="897" font-size="11" font-weight="600" fill="#6b7280" text-anchor="start">PMBus to all VRs</text>
+<path d="M 130 896 L 130 922 L 290 922 L 290 991 L 315 991" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#aw)"/>
+<path d="M 230 1020 L 290 1020 L 290 1049 L 640 1049 L 640 1043" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#aw)"/>
+<path d="M 750 991 L 765 991" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#aw)"/>
+<path d="M 1025 991 L 1040 991" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#aw)"/>
+<path d="M 640 940 L 640 890 L 1684 890 L 1684 186 L 1658 186" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#aw)"/>
+<text x="1676" y="884" font-size="11" font-weight="600" fill="#b45309" text-anchor="end">12 V slice bus to each slice's VRMs</text>
+<line x1="1258" y1="30" x2="1286" y2="30" stroke="#1d4ed8" stroke-width="2.6"/>
+<text x="1294" y="34" font-size="12" fill="#111827">PCIe</text>
+<line x1="1468" y1="30" x2="1496" y2="30" stroke="#111827" stroke-width="2.6"/>
+<text x="1504" y="34" font-size="12" fill="#111827">memory, NAND, internal data</text>
+<line x1="1258" y1="52" x2="1286" y2="52" stroke="#6b7280" stroke-width="2.6" stroke-dasharray="5 4"/>
+<text x="1294" y="56" font-size="12" fill="#111827">clocks, management</text>
+<line x1="1468" y1="52" x2="1496" y2="52" stroke="#b45309" stroke-width="2.6"/>
+<text x="1504" y="56" font-size="12" fill="#111827">power</text>
+</svg>
+</div>
+<style>.keys{}</style>
+<div class="keys">
+<div><b>384 dies</b><span>TLC, 1 Tb each: 52.8 TB raw, 48 TB usable</span></div>
+<div><b>48 channels</b><span>12 per slice, 8 dies each</span></div>
+<div><b>32 GiB DDR5</b><span>x32 + ECC per slice, DDR5-3600</span></div>
+<div><b>~153 W</b><span>prototype estimate, 150-250 W envelope</span></div>
+<div><b>34.5 ms</b><span>PLP hold-up at end of life vs 25 ms flush</span></div>
+</div>
+<p class="src">Sources in the design repo: S1 blocks, S2/S3/S5/S6 slice internals, S7 and S12 power and PLP, S8 clocks and management, P1 switch port map, S13 rev B layout and its Dec 19 addendum. Generated by docs/diagrams/system_block_diagram.py.</p>
+</main></body></html>

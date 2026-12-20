@@ -22,6 +22,7 @@ class Env:
         self.t_media, self.stall, self.fail_lba = t_media, stall, fail_lba
         self.inflight, self.peak = {}, 0                 # tag -> job
         self.reqs = []                                   # lbas in request order
+        self.tags = set()                                # every tag the engine issued
 
     def beats(self, shift):
         return 1 << shift
@@ -70,6 +71,7 @@ class Env:
                 tag, lba, wr = int(d.mreq_tag.value), int(d.mreq_lba.value), int(d.mreq_write.value)
                 assert tag not in self.inflight, f"tag {tag} reused while in flight"
                 self.inflight[tag] = lba
+                self.tags.add(tag)
                 self.peak = max(self.peak, len(self.inflight))
                 self.reqs.append(lba)
                 if wr:
@@ -152,6 +154,9 @@ async def gather_out_of_order(dut):
         assert got == env.media[l], f"page {i} (LBA {l}) not at base + {i}*PAGE"
     assert env.reqs == lbas, "requests must follow the block table order"
     assert env.peak <= MAXOUT, f"{env.peak} requests in flight"
+    # performance contract (V1): with slow media the engine keeps all MAXOUT tags busy
+    assert env.tags == set(range(MAXOUT)), f"tags used {sorted(env.tags)}, want all {MAXOUT}"
+    assert env.peak == MAXOUT, f"peak {env.peak} in flight, want {MAXOUT}"
     dut._log.info(f"gather 40 pages: {cyc} cycles, peak {env.peak} in flight")
 
 
