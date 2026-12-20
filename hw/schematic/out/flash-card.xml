@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/claude/flash-card/hw/schematic/kicad/flash-card.kicad_sch</source>
-    <date>Fri Dec 18 17:41:32 2026</date>
+    <date>Sun Dec 20 00:08:32 2026</date>
     <tool>Eeschema 7.0.11+dfsg-1build4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -96,7 +96,7 @@
     </sheet>
     <sheet number="6" name="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/">
       <title_block>
-        <title>Slice 0: Agilex 5, VRMs, DDR5 x5, NAND x6</title>
+        <title>Slice 0: Agilex 5, VRMs, DDR5 x3 (x32+ECC), NAND x6</title>
         <company>Manish Gajjar</company>
         <rev>A0</rev>
         <date>2026-12-18</date>
@@ -114,7 +114,7 @@
     </sheet>
     <sheet number="7" name="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/">
       <title_block>
-        <title>Slice 1: Agilex 5, VRMs, DDR5 x5, NAND x6</title>
+        <title>Slice 1: Agilex 5, VRMs, DDR5 x3 (x32+ECC), NAND x6</title>
         <company>Manish Gajjar</company>
         <rev>A0</rev>
         <date>2026-12-18</date>
@@ -132,7 +132,7 @@
     </sheet>
     <sheet number="8" name="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/">
       <title_block>
-        <title>Slice 2: Agilex 5, VRMs, DDR5 x5, NAND x6</title>
+        <title>Slice 2: Agilex 5, VRMs, DDR5 x3 (x32+ECC), NAND x6</title>
         <company>Manish Gajjar</company>
         <rev>A0</rev>
         <date>2026-12-18</date>
@@ -150,7 +150,7 @@
     </sheet>
     <sheet number="9" name="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/">
       <title_block>
-        <title>Slice 3: Agilex 5, VRMs, DDR5 x5, NAND x6</title>
+        <title>Slice 3: Agilex 5, VRMs, DDR5 x3 (x32+ECC), NAND x6</title>
         <company>Manish Gajjar</company>
         <rev>A0</rev>
         <date>2026-12-18</date>
@@ -2565,7 +2565,7 @@
       <tstamps>5ebedf73-3985-530e-b577-3f85cdb28cf3</tstamps>
     </comp>
     <comp ref="R85">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="10_slice0"/>
       <property name="Sheetfile" value="10_slice0.kicad_sch"/>
@@ -2573,7 +2573,7 @@
       <tstamps>2c01ba49-a536-5825-931b-db38a233954e</tstamps>
     </comp>
     <comp ref="R86">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="10_slice0"/>
       <property name="Sheetfile" value="10_slice0.kicad_sch"/>
@@ -2613,7 +2613,7 @@
       <tstamps>9f5ee90f-39f4-5134-b5e9-3990bfdcb844</tstamps>
     </comp>
     <comp ref="R91">
-      <value>300 1%</value>
+      <value>1k 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="10_slice0"/>
       <property name="Sheetfile" value="10_slice0.kicad_sch"/>
@@ -2621,28 +2621,12 @@
       <tstamps>8906be45-7937-50e5-856a-74f5fe447d44</tstamps>
     </comp>
     <comp ref="R92">
-      <value>300 1%</value>
+      <value>1k 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="10_slice0"/>
       <property name="Sheetfile" value="10_slice0.kicad_sch"/>
       <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
       <tstamps>946be273-3fbd-5633-9297-fd83e1504f3b</tstamps>
-    </comp>
-    <comp ref="R93">
-      <value>1k 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>3083a10b-ccef-5bc9-8b85-d6079e6021d2</tstamps>
-    </comp>
-    <comp ref="R94">
-      <value>1k 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>1549b11d-cd42-513a-aee3-905c47ec58d5</tstamps>
     </comp>
     <comp ref="U2">
       <value>A5EC065A B32A (speed grade TBD)</value>
@@ -2657,7 +2641,7 @@
       <tstamps>0e94c0fb-5a30-537d-881a-d12d69933728</tstamps>
     </comp>
     <comp ref="U6">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -2669,7 +2653,7 @@
       <tstamps>98bcb51f-64be-58d9-8cf1-f34e5a2759d7</tstamps>
     </comp>
     <comp ref="U7">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -2681,7 +2665,7 @@
       <tstamps>ebea803f-2ced-5829-a88e-92736e1809df</tstamps>
     </comp>
     <comp ref="U8">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16 (ECC)</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -2691,30 +2675,6 @@
       <property name="Sheetfile" value="10_slice0.kicad_sch"/>
       <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
       <tstamps>681f0b4d-de4d-566b-8524-61cf541f7dfe</tstamps>
-    </comp>
-    <comp ref="U9">
-      <value>DDR5 16Gb x16</value>
-      <fields>
-        <field name="PinMap">FUNCTIONAL</field>
-      </fields>
-      <libsource lib="flash-card" part="DDR5_X16" description=""/>
-      <property name="PinMap" value="FUNCTIONAL"/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>71b8424d-194e-5a23-b34d-82fe281e8f51</tstamps>
-    </comp>
-    <comp ref="U10">
-      <value>DDR5 16Gb x16</value>
-      <fields>
-        <field name="PinMap">FUNCTIONAL</field>
-      </fields>
-      <libsource lib="flash-card" part="DDR5_X16" description=""/>
-      <property name="PinMap" value="FUNCTIONAL"/>
-      <property name="Sheetname" value="10_slice0"/>
-      <property name="Sheetfile" value="10_slice0.kicad_sch"/>
-      <sheetpath names="/10_slice0/" tstamps="/8f390bf4-1f3b-58d4-85e9-e6d073d413e1/"/>
-      <tstamps>b49cf72f-51bc-536c-a049-f4da519f4ddf</tstamps>
     </comp>
     <comp ref="U50">
       <value>MT25QU01G 1.8 V</value>
@@ -3404,8 +3364,24 @@
       <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
       <tstamps>66d0fb43-21da-5861-9ff6-81c9bff992e2</tstamps>
     </comp>
-    <comp ref="R95">
+    <comp ref="R93">
       <value>MSEL1: 650 kHz</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="11_slice1"/>
+      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
+      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
+      <tstamps>cad2be93-3c25-595f-b6b8-8cc4ad974f44</tstamps>
+    </comp>
+    <comp ref="R94">
+      <value>MSEL2: 1 ms</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="11_slice1"/>
+      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
+      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
+      <tstamps>01d223e8-2d82-5570-8cb8-fd331b4118d4</tstamps>
+    </comp>
+    <comp ref="R95">
+      <value>VSEL: 0.8 V (SmartVID)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3413,7 +3389,7 @@
       <tstamps>9e36bf9e-def9-52a9-ae6f-ed9bd585e691</tstamps>
     </comp>
     <comp ref="R96">
-      <value>MSEL2: 1 ms</value>
+      <value>ADR 0x41</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3421,7 +3397,7 @@
       <tstamps>454f30d3-c38c-50b3-baf1-0adbcdbd41a7</tstamps>
     </comp>
     <comp ref="R97">
-      <value>VSEL: 0.8 V (SmartVID)</value>
+      <value>addr 0x51</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3429,7 +3405,7 @@
       <tstamps>120a0db6-6ddc-5f19-b0c1-da64df469232</tstamps>
     </comp>
     <comp ref="R98">
-      <value>ADR 0x41</value>
+      <value>2.5 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3437,7 +3413,7 @@
       <tstamps>0d91831e-257a-55de-98d9-4ff84868613c</tstamps>
     </comp>
     <comp ref="R99">
-      <value>addr 0x51</value>
+      <value>1.2 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3445,7 +3421,7 @@
       <tstamps>819842a2-77c4-589b-b651-2773e06b5d3b</tstamps>
     </comp>
     <comp ref="R100">
-      <value>2.5 V</value>
+      <value>500 kHz, 0/180</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3453,7 +3429,7 @@
       <tstamps>d7e862c6-77ba-5994-9708-6d522acbf376</tstamps>
     </comp>
     <comp ref="R101">
-      <value>1.2 V</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3461,7 +3437,7 @@
       <tstamps>a5fa61bb-5b5d-586f-a317-40f681182ae6</tstamps>
     </comp>
     <comp ref="R102">
-      <value>500 kHz, 0/180</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3469,7 +3445,7 @@
       <tstamps>6a73e547-904d-57f6-965e-b0987d5b2d31</tstamps>
     </comp>
     <comp ref="R103">
-      <value>0 (sense tap at the far load)</value>
+      <value>addr 0x51</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3477,7 +3453,7 @@
       <tstamps>0223f120-f879-5a0c-b7ba-9a330b4dbc39</tstamps>
     </comp>
     <comp ref="R104">
-      <value>0 (sense tap at the far load)</value>
+      <value>1.1 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3485,7 +3461,7 @@
       <tstamps>19a72bdf-94e8-5d44-a47c-3d6252040dc5</tstamps>
     </comp>
     <comp ref="R105">
-      <value>addr 0x51</value>
+      <value>1.0 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3493,7 +3469,7 @@
       <tstamps>488e6869-5116-5ce5-8a1d-b13f82012dca</tstamps>
     </comp>
     <comp ref="R106">
-      <value>1.1 V</value>
+      <value>500 kHz, 0/180</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3501,7 +3477,7 @@
       <tstamps>2987a278-291c-5a5b-a50b-1f06bac70a46</tstamps>
     </comp>
     <comp ref="R107">
-      <value>1.0 V</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3509,7 +3485,7 @@
       <tstamps>2fb40d91-57cb-5092-a29e-c1cf313eae8d</tstamps>
     </comp>
     <comp ref="R108">
-      <value>500 kHz, 0/180</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3517,7 +3493,7 @@
       <tstamps>8c9fd90d-9c6c-5588-a879-566b1cee38a3</tstamps>
     </comp>
     <comp ref="R109">
-      <value>0 (sense tap at the far load)</value>
+      <value>100k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3525,7 +3501,7 @@
       <tstamps>b666172f-ec97-530a-914e-18e777cdb4e2</tstamps>
     </comp>
     <comp ref="R110">
-      <value>0 (sense tap at the far load)</value>
+      <value>49.9k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3533,7 +3509,7 @@
       <tstamps>6e027abe-48c3-5201-98bc-23d7e54d5179</tstamps>
     </comp>
     <comp ref="R111">
-      <value>100k</value>
+      <value>33k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3541,7 +3517,7 @@
       <tstamps>9df80a9a-f65f-5d51-81b2-0cafe4c148d3</tstamps>
     </comp>
     <comp ref="R112">
-      <value>49.9k</value>
+      <value>2.2k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3549,7 +3525,7 @@
       <tstamps>9b05d353-233d-5bb5-9312-45180dfcfb00</tstamps>
     </comp>
     <comp ref="R113">
-      <value>33k</value>
+      <value>2.2k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3557,7 +3533,7 @@
       <tstamps>babc71ed-cc26-53ff-9d96-00f3a43df315</tstamps>
     </comp>
     <comp ref="R114">
-      <value>2.2k</value>
+      <value>10k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3565,7 +3541,7 @@
       <tstamps>70776d15-1342-5e32-b8df-e0ac32bb997b</tstamps>
     </comp>
     <comp ref="R115">
-      <value>2.2k</value>
+      <value>240 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3573,7 +3549,7 @@
       <tstamps>c9ebbce8-a6dc-512f-abd0-b992438279f2</tstamps>
     </comp>
     <comp ref="R116">
-      <value>10k</value>
+      <value>240 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3589,7 +3565,7 @@
       <tstamps>50907153-c5ef-519a-9981-fa39e8f6fc0b</tstamps>
     </comp>
     <comp ref="R118">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3597,7 +3573,7 @@
       <tstamps>74c04e88-35d0-59ee-8fc1-309887719819</tstamps>
     </comp>
     <comp ref="R119">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3605,7 +3581,7 @@
       <tstamps>8b4cd4c9-b88e-58d9-ac05-dc6c3813b38a</tstamps>
     </comp>
     <comp ref="R120">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3613,7 +3589,7 @@
       <tstamps>e52da685-6049-561d-8790-0098b2408c44</tstamps>
     </comp>
     <comp ref="R121">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3637,7 +3613,7 @@
       <tstamps>b4fc6ded-7e3a-5890-b3ad-187c763969b3</tstamps>
     </comp>
     <comp ref="R124">
-      <value>300 1%</value>
+      <value>1k 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
@@ -3645,44 +3621,12 @@
       <tstamps>89d448bf-3b11-5d63-96d0-491dfd76dd4d</tstamps>
     </comp>
     <comp ref="R125">
-      <value>300 1%</value>
+      <value>1k 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="11_slice1"/>
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
       <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
       <tstamps>143afcc2-0e52-53bc-8995-03cdf9731f50</tstamps>
-    </comp>
-    <comp ref="R126">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>ef7ec03f-9755-5e5e-bd99-830aa247c703</tstamps>
-    </comp>
-    <comp ref="R127">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>c2f9f5a6-41d5-5615-9d5c-3cc9366c0c62</tstamps>
-    </comp>
-    <comp ref="R128">
-      <value>1k 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>2c9668e1-d5f8-5e57-aa18-138aadc285e8</tstamps>
-    </comp>
-    <comp ref="R129">
-      <value>1k 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>c4742ed2-35c5-537f-81f8-61fa595453cb</tstamps>
     </comp>
     <comp ref="U3">
       <value>A5EC065A B32A (speed grade TBD)</value>
@@ -3697,7 +3641,7 @@
       <tstamps>72e6e865-6c2a-5a7c-973c-20a294d4627c</tstamps>
     </comp>
     <comp ref="U11">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -3709,7 +3653,7 @@
       <tstamps>6c60097b-75aa-539d-a236-6159a9657fcb</tstamps>
     </comp>
     <comp ref="U12">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -3721,7 +3665,7 @@
       <tstamps>33087368-e5ad-54c6-92e9-f63ab442f33f</tstamps>
     </comp>
     <comp ref="U13">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16 (ECC)</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -3731,30 +3675,6 @@
       <property name="Sheetfile" value="11_slice1.kicad_sch"/>
       <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
       <tstamps>2dd3b8fb-6fac-5558-988e-85b3da1688f8</tstamps>
-    </comp>
-    <comp ref="U14">
-      <value>DDR5 16Gb x16</value>
-      <fields>
-        <field name="PinMap">FUNCTIONAL</field>
-      </fields>
-      <libsource lib="flash-card" part="DDR5_X16" description=""/>
-      <property name="PinMap" value="FUNCTIONAL"/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>22976a01-1b96-5ecc-b14d-43ee3b8c352c</tstamps>
-    </comp>
-    <comp ref="U15">
-      <value>DDR5 16Gb x16</value>
-      <fields>
-        <field name="PinMap">FUNCTIONAL</field>
-      </fields>
-      <libsource lib="flash-card" part="DDR5_X16" description=""/>
-      <property name="PinMap" value="FUNCTIONAL"/>
-      <property name="Sheetname" value="11_slice1"/>
-      <property name="Sheetfile" value="11_slice1.kicad_sch"/>
-      <sheetpath names="/11_slice1/" tstamps="/f611ed6f-fe78-59bb-8fa4-975a9aa5c012/"/>
-      <tstamps>580e6e7e-8a71-58fb-b7bb-e06918d59c87</tstamps>
     </comp>
     <comp ref="U51">
       <value>MT25QU01G 1.8 V</value>
@@ -4444,8 +4364,40 @@
       <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
       <tstamps>75189621-7816-5365-826e-73430901c80b</tstamps>
     </comp>
-    <comp ref="R130">
+    <comp ref="R126">
       <value>MSEL1: 650 kHz</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>77bc3b76-0677-5d61-96df-94cc7796e3e9</tstamps>
+    </comp>
+    <comp ref="R127">
+      <value>MSEL2: 1 ms</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>7b1bd504-1c4c-52c6-830a-6619c512cf5a</tstamps>
+    </comp>
+    <comp ref="R128">
+      <value>VSEL: 0.8 V (SmartVID)</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>6e021a4c-06d1-59e6-aa18-7f436df24d25</tstamps>
+    </comp>
+    <comp ref="R129">
+      <value>ADR 0x42</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="12_slice2"/>
+      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
+      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
+      <tstamps>886dd241-b13f-5148-b9d5-84045960b994</tstamps>
+    </comp>
+    <comp ref="R130">
+      <value>addr 0x52</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4453,7 +4405,7 @@
       <tstamps>572b4b04-f58b-553f-8fe2-6dfeda642955</tstamps>
     </comp>
     <comp ref="R131">
-      <value>MSEL2: 1 ms</value>
+      <value>2.5 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4461,7 +4413,7 @@
       <tstamps>cceec100-0b2e-55ee-b3fa-2a318b7490c8</tstamps>
     </comp>
     <comp ref="R132">
-      <value>VSEL: 0.8 V (SmartVID)</value>
+      <value>1.2 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4469,7 +4421,7 @@
       <tstamps>31905e17-8b26-5d48-a835-96def9451db7</tstamps>
     </comp>
     <comp ref="R133">
-      <value>ADR 0x42</value>
+      <value>500 kHz, 0/180</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4477,7 +4429,7 @@
       <tstamps>84ca57b6-e939-5692-bf0b-dc4af882643d</tstamps>
     </comp>
     <comp ref="R134">
-      <value>addr 0x52</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4485,7 +4437,7 @@
       <tstamps>6376f690-d9a1-585b-8bdf-46e18103a038</tstamps>
     </comp>
     <comp ref="R135">
-      <value>2.5 V</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4493,7 +4445,7 @@
       <tstamps>07f5a851-6ed4-5855-ba06-07224c306c9b</tstamps>
     </comp>
     <comp ref="R136">
-      <value>1.2 V</value>
+      <value>addr 0x52</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4501,7 +4453,7 @@
       <tstamps>495149e6-e6f6-5937-a1f6-5ada22049790</tstamps>
     </comp>
     <comp ref="R137">
-      <value>500 kHz, 0/180</value>
+      <value>1.1 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4509,7 +4461,7 @@
       <tstamps>172c1e27-e632-5997-b0b4-3119ada84cf8</tstamps>
     </comp>
     <comp ref="R138">
-      <value>0 (sense tap at the far load)</value>
+      <value>1.0 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4517,7 +4469,7 @@
       <tstamps>2b304072-d109-5893-ad42-b7ee63765b65</tstamps>
     </comp>
     <comp ref="R139">
-      <value>0 (sense tap at the far load)</value>
+      <value>500 kHz, 0/180</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4525,7 +4477,7 @@
       <tstamps>a6950a5b-375b-5458-a7a1-68757e155835</tstamps>
     </comp>
     <comp ref="R140">
-      <value>addr 0x52</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4533,7 +4485,7 @@
       <tstamps>9e47da02-3ebe-5dc0-8414-5f74f71bd9e2</tstamps>
     </comp>
     <comp ref="R141">
-      <value>1.1 V</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4541,7 +4493,7 @@
       <tstamps>cb2a07bf-0067-52c5-b805-b476f969c90d</tstamps>
     </comp>
     <comp ref="R142">
-      <value>1.0 V</value>
+      <value>100k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4549,7 +4501,7 @@
       <tstamps>e86b969c-d30e-57ba-80e0-9a3bf75573e6</tstamps>
     </comp>
     <comp ref="R143">
-      <value>500 kHz, 0/180</value>
+      <value>49.9k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4557,7 +4509,7 @@
       <tstamps>005464b3-5260-523d-82df-6276ed022fa2</tstamps>
     </comp>
     <comp ref="R144">
-      <value>0 (sense tap at the far load)</value>
+      <value>33k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4565,7 +4517,7 @@
       <tstamps>bbfb0d2c-4c07-58e9-b144-4f970255416a</tstamps>
     </comp>
     <comp ref="R145">
-      <value>0 (sense tap at the far load)</value>
+      <value>2.2k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4573,7 +4525,7 @@
       <tstamps>b61b6441-7ea8-5083-aab5-01df5f64fb28</tstamps>
     </comp>
     <comp ref="R146">
-      <value>100k</value>
+      <value>2.2k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4581,7 +4533,7 @@
       <tstamps>65612df0-73c5-5c8d-b205-44b79a322f41</tstamps>
     </comp>
     <comp ref="R147">
-      <value>49.9k</value>
+      <value>10k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4589,7 +4541,7 @@
       <tstamps>deba6fc9-a310-5206-96ab-0035d139c153</tstamps>
     </comp>
     <comp ref="R148">
-      <value>33k</value>
+      <value>240 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4597,7 +4549,7 @@
       <tstamps>545042f8-4e3a-5632-9ea0-672e828c903c</tstamps>
     </comp>
     <comp ref="R149">
-      <value>2.2k</value>
+      <value>240 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4605,7 +4557,7 @@
       <tstamps>bb949de8-e57b-5ad1-b422-338bdd4f2beb</tstamps>
     </comp>
     <comp ref="R150">
-      <value>2.2k</value>
+      <value>240 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4613,7 +4565,7 @@
       <tstamps>c8c5724f-bbb3-5a21-9f7d-7ee68ae335f8</tstamps>
     </comp>
     <comp ref="R151">
-      <value>10k</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4621,7 +4573,7 @@
       <tstamps>399f4916-8166-5d4d-9706-0fdf600bd0b1</tstamps>
     </comp>
     <comp ref="R152">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4629,7 +4581,7 @@
       <tstamps>02f2c74b-bf3d-5707-8ff3-53cc70348c75</tstamps>
     </comp>
     <comp ref="R153">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4637,7 +4589,7 @@
       <tstamps>20a00392-674c-572c-ad37-fc10730240c8</tstamps>
     </comp>
     <comp ref="R154">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4645,7 +4597,7 @@
       <tstamps>cb50751f-104a-57f9-a401-e040994d7a05</tstamps>
     </comp>
     <comp ref="R155">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4653,7 +4605,7 @@
       <tstamps>6bb173bd-f81b-572f-8a8c-5b0471cc2408</tstamps>
     </comp>
     <comp ref="R156">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4661,7 +4613,7 @@
       <tstamps>2d9e3066-e740-5fd7-ae91-54161bd6a032</tstamps>
     </comp>
     <comp ref="R157">
-      <value>300 1%</value>
+      <value>1k 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
@@ -4669,60 +4621,12 @@
       <tstamps>23cf59ae-dc33-53c8-89c5-ec007747134e</tstamps>
     </comp>
     <comp ref="R158">
-      <value>300 1%</value>
+      <value>1k 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="12_slice2"/>
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
       <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
       <tstamps>9e6badb0-b9c6-5a82-a0e3-3bef35a9e35c</tstamps>
-    </comp>
-    <comp ref="R159">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>a77f9cc9-0012-50ba-b974-9ad59170f680</tstamps>
-    </comp>
-    <comp ref="R160">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>4f1448dd-ddb4-5989-a2b6-3f1dffdd3715</tstamps>
-    </comp>
-    <comp ref="R161">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>56fbd530-369a-52ed-a8ff-1d7914ea8c86</tstamps>
-    </comp>
-    <comp ref="R162">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>6f24591b-3c3f-508d-9aa1-051ce476dc63</tstamps>
-    </comp>
-    <comp ref="R163">
-      <value>1k 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>351f7314-e3d9-5432-9397-58e9959e9e7b</tstamps>
-    </comp>
-    <comp ref="R164">
-      <value>1k 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>aeed8f22-19f8-5423-9d6a-ff9506e79ecd</tstamps>
     </comp>
     <comp ref="U4">
       <value>A5EC065A B32A (speed grade TBD)</value>
@@ -4737,7 +4641,7 @@
       <tstamps>e2d1147e-1531-55f2-9e4d-e2f53b3e4173</tstamps>
     </comp>
     <comp ref="U16">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -4749,7 +4653,7 @@
       <tstamps>ec98af01-f527-57e8-a605-29a9d28f3daa</tstamps>
     </comp>
     <comp ref="U17">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -4761,7 +4665,7 @@
       <tstamps>423bce3a-c84d-5dad-befd-36943784094f</tstamps>
     </comp>
     <comp ref="U18">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16 (ECC)</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -4771,30 +4675,6 @@
       <property name="Sheetfile" value="12_slice2.kicad_sch"/>
       <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
       <tstamps>3ba122b5-073d-5e22-ac2e-7d86d7b68e55</tstamps>
-    </comp>
-    <comp ref="U19">
-      <value>DDR5 16Gb x16</value>
-      <fields>
-        <field name="PinMap">FUNCTIONAL</field>
-      </fields>
-      <libsource lib="flash-card" part="DDR5_X16" description=""/>
-      <property name="PinMap" value="FUNCTIONAL"/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>45c7ffd3-e0fe-5319-9a1d-ce1b804bda19</tstamps>
-    </comp>
-    <comp ref="U20">
-      <value>DDR5 16Gb x16</value>
-      <fields>
-        <field name="PinMap">FUNCTIONAL</field>
-      </fields>
-      <libsource lib="flash-card" part="DDR5_X16" description=""/>
-      <property name="PinMap" value="FUNCTIONAL"/>
-      <property name="Sheetname" value="12_slice2"/>
-      <property name="Sheetfile" value="12_slice2.kicad_sch"/>
-      <sheetpath names="/12_slice2/" tstamps="/66b32420-7be3-5440-939a-4150accf4e1a/"/>
-      <tstamps>6f51efbd-ffb0-5c8a-9e35-b5686a39e26a</tstamps>
     </comp>
     <comp ref="U52">
       <value>MT25QU01G 1.8 V</value>
@@ -5484,8 +5364,56 @@
       <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
       <tstamps>72de7b3e-c2b8-5f38-81ce-8c78ce9cdb92</tstamps>
     </comp>
-    <comp ref="R165">
+    <comp ref="R159">
       <value>MSEL1: 650 kHz</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>34179de9-62fc-5a2c-8f8e-c0836cd7c2db</tstamps>
+    </comp>
+    <comp ref="R160">
+      <value>MSEL2: 1 ms</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>d9abfffb-4362-5d79-bd54-08406d8d88a4</tstamps>
+    </comp>
+    <comp ref="R161">
+      <value>VSEL: 0.8 V (SmartVID)</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>890b60b6-8620-54a6-bb3d-4c59cd6a1e6e</tstamps>
+    </comp>
+    <comp ref="R162">
+      <value>ADR 0x43</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>8f7d23fb-b6c1-5dcd-9480-59678d4de038</tstamps>
+    </comp>
+    <comp ref="R163">
+      <value>addr 0x53</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>860cef14-c0fa-5605-93c9-78ee10b8fc68</tstamps>
+    </comp>
+    <comp ref="R164">
+      <value>2.5 V</value>
+      <libsource lib="flash-card" part="R" description=""/>
+      <property name="Sheetname" value="13_slice3"/>
+      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
+      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
+      <tstamps>9e08ab75-cbb1-5495-8f9a-489ccc4f3b9a</tstamps>
+    </comp>
+    <comp ref="R165">
+      <value>1.2 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5493,7 +5421,7 @@
       <tstamps>9a6280c1-e102-55b1-b5f0-a13da5788e8e</tstamps>
     </comp>
     <comp ref="R166">
-      <value>MSEL2: 1 ms</value>
+      <value>500 kHz, 0/180</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5501,7 +5429,7 @@
       <tstamps>ea656988-1b93-5d1e-98c1-fc9b5e202472</tstamps>
     </comp>
     <comp ref="R167">
-      <value>VSEL: 0.8 V (SmartVID)</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5509,7 +5437,7 @@
       <tstamps>03984052-276c-5584-86a2-88bb21bcb7f8</tstamps>
     </comp>
     <comp ref="R168">
-      <value>ADR 0x43</value>
+      <value>0 (sense tap at the far load)</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5525,7 +5453,7 @@
       <tstamps>230aa3c5-d30a-543b-be2d-1fd992152b69</tstamps>
     </comp>
     <comp ref="R170">
-      <value>2.5 V</value>
+      <value>1.1 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5533,7 +5461,7 @@
       <tstamps>2c9366f2-2679-5d00-ab2c-9e859857acde</tstamps>
     </comp>
     <comp ref="R171">
-      <value>1.2 V</value>
+      <value>1.0 V</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5565,7 +5493,7 @@
       <tstamps>313dfabe-e993-5c89-9209-593d39a7b144</tstamps>
     </comp>
     <comp ref="R175">
-      <value>addr 0x53</value>
+      <value>100k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5573,7 +5501,7 @@
       <tstamps>8d31f4c9-2280-5a02-87b3-9d24ed5593c1</tstamps>
     </comp>
     <comp ref="R176">
-      <value>1.1 V</value>
+      <value>49.9k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5581,7 +5509,7 @@
       <tstamps>5fffaa50-b40b-5afb-ba61-d8b48aa20325</tstamps>
     </comp>
     <comp ref="R177">
-      <value>1.0 V</value>
+      <value>33k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5589,7 +5517,7 @@
       <tstamps>c5f12233-e5c7-577e-845c-96ce9fe86b8c</tstamps>
     </comp>
     <comp ref="R178">
-      <value>500 kHz, 0/180</value>
+      <value>2.2k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5597,7 +5525,7 @@
       <tstamps>4fc5b7dd-7a1c-56f9-a0e3-578de5c154ac</tstamps>
     </comp>
     <comp ref="R179">
-      <value>0 (sense tap at the far load)</value>
+      <value>2.2k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5605,7 +5533,7 @@
       <tstamps>cb233e7d-b6c6-5d2c-ab87-3d1f5100360f</tstamps>
     </comp>
     <comp ref="R180">
-      <value>0 (sense tap at the far load)</value>
+      <value>10k</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5613,7 +5541,7 @@
       <tstamps>a4f8dfd8-776e-5523-9e3c-ad3bef12c56e</tstamps>
     </comp>
     <comp ref="R181">
-      <value>100k</value>
+      <value>240 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5621,7 +5549,7 @@
       <tstamps>3ec5cad2-b720-5770-8bda-3725d9e9ab9a</tstamps>
     </comp>
     <comp ref="R182">
-      <value>49.9k</value>
+      <value>240 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5629,7 +5557,7 @@
       <tstamps>b1224104-77c6-58ef-9c19-408bee7382ad</tstamps>
     </comp>
     <comp ref="R183">
-      <value>33k</value>
+      <value>240 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5637,7 +5565,7 @@
       <tstamps>c081844d-9d2c-55b1-95c5-bef23ddd7f50</tstamps>
     </comp>
     <comp ref="R184">
-      <value>2.2k</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5645,7 +5573,7 @@
       <tstamps>a59e4ecb-f1d7-521e-a52a-1f53cb1aeb7c</tstamps>
     </comp>
     <comp ref="R185">
-      <value>2.2k</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5653,7 +5581,7 @@
       <tstamps>8df84f38-0ff2-57b1-a1e1-9512631145fc</tstamps>
     </comp>
     <comp ref="R186">
-      <value>10k</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5661,7 +5589,7 @@
       <tstamps>0abbfe06-3b06-5409-b9f8-37c0c05de89a</tstamps>
     </comp>
     <comp ref="R187">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5669,7 +5597,7 @@
       <tstamps>e342138e-7ff3-51bd-bcde-a4ca0957903c</tstamps>
     </comp>
     <comp ref="R188">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5677,7 +5605,7 @@
       <tstamps>034813e5-87e4-5fdc-8bd5-96197ed387e1</tstamps>
     </comp>
     <comp ref="R189">
-      <value>240 1%</value>
+      <value>300 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5685,7 +5613,7 @@
       <tstamps>7e7617ad-28bd-5761-86bc-8d324dbc9562</tstamps>
     </comp>
     <comp ref="R190">
-      <value>240 1%</value>
+      <value>1k 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
@@ -5693,76 +5621,12 @@
       <tstamps>f3838eaa-7168-5245-9b3d-1b107a08ad5b</tstamps>
     </comp>
     <comp ref="R191">
-      <value>240 1%</value>
+      <value>1k 1%</value>
       <libsource lib="flash-card" part="R" description=""/>
       <property name="Sheetname" value="13_slice3"/>
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
       <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
       <tstamps>ab1c2c6c-bba9-5944-9021-0088e599b44d</tstamps>
-    </comp>
-    <comp ref="R192">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>5e3ad4fd-88a5-5708-8a37-b7c1f7317f4c</tstamps>
-    </comp>
-    <comp ref="R193">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>ca458260-e84b-5b63-bc8b-4043490561f0</tstamps>
-    </comp>
-    <comp ref="R194">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>28de7a65-503c-59f0-bf08-1d520de9e6ed</tstamps>
-    </comp>
-    <comp ref="R195">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>5a29e6b3-d359-53c2-bb39-7f265721a77a</tstamps>
-    </comp>
-    <comp ref="R196">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>79ffb48e-6ae7-5a87-b7e3-d9774729261b</tstamps>
-    </comp>
-    <comp ref="R197">
-      <value>300 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>c834acc9-12ff-53cd-b8ef-9e839983d385</tstamps>
-    </comp>
-    <comp ref="R198">
-      <value>1k 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>ec859b7a-37cf-5963-8d1f-8f00b5c642ee</tstamps>
-    </comp>
-    <comp ref="R199">
-      <value>1k 1%</value>
-      <libsource lib="flash-card" part="R" description=""/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>00660fce-29d2-5d54-9dd3-8122b1949b69</tstamps>
     </comp>
     <comp ref="U5">
       <value>A5EC065A B32A (speed grade TBD)</value>
@@ -5777,7 +5641,7 @@
       <tstamps>88ae17e9-7798-5a26-9947-8fc9af5cafa2</tstamps>
     </comp>
     <comp ref="U21">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -5789,7 +5653,7 @@
       <tstamps>cf116087-5a7d-5d68-ad80-5a6615263242</tstamps>
     </comp>
     <comp ref="U22">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -5801,7 +5665,7 @@
       <tstamps>c11d3c23-fb7c-5e5d-ae4e-de897fdc00e8</tstamps>
     </comp>
     <comp ref="U23">
-      <value>DDR5 16Gb x16</value>
+      <value>DDR5 32Gb x16 (ECC)</value>
       <fields>
         <field name="PinMap">FUNCTIONAL</field>
       </fields>
@@ -5811,30 +5675,6 @@
       <property name="Sheetfile" value="13_slice3.kicad_sch"/>
       <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
       <tstamps>3439054f-1c92-597c-98a7-708c35f578ad</tstamps>
-    </comp>
-    <comp ref="U24">
-      <value>DDR5 16Gb x16</value>
-      <fields>
-        <field name="PinMap">FUNCTIONAL</field>
-      </fields>
-      <libsource lib="flash-card" part="DDR5_X16" description=""/>
-      <property name="PinMap" value="FUNCTIONAL"/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>d036b01b-1b82-5e15-8a8d-e2d65c05a6cc</tstamps>
-    </comp>
-    <comp ref="U25">
-      <value>DDR5 16Gb x16</value>
-      <fields>
-        <field name="PinMap">FUNCTIONAL</field>
-      </fields>
-      <libsource lib="flash-card" part="DDR5_X16" description=""/>
-      <property name="PinMap" value="FUNCTIONAL"/>
-      <property name="Sheetname" value="13_slice3"/>
-      <property name="Sheetfile" value="13_slice3.kicad_sch"/>
-      <sheetpath names="/13_slice3/" tstamps="/a8cb3d5c-717c-5417-9637-c4fe91833516/"/>
-      <tstamps>808523ca-501f-5424-b9d8-e6bc18fe53b2</tstamps>
     </comp>
     <comp ref="U53">
       <value>MT25QU01G 1.8 V</value>
@@ -5918,8 +5758,6 @@
         <pin num="DDR0" name="DDR0" type="passive"/>
         <pin num="DDR1" name="DDR1" type="passive"/>
         <pin num="DDR2" name="DDR2" type="passive"/>
-        <pin num="DDR3" name="DDR3" type="passive"/>
-        <pin num="DDR4" name="DDR4" type="passive"/>
         <pin num="DDR_REFCLK" name="DDR_REFCLK" type="passive"/>
         <pin num="EXP_RX[3:0]" name="EXP_RX[3:0]" type="passive"/>
         <pin num="EXP_TX[3:0]" name="EXP_TX[3:0]" type="passive"/>
@@ -7215,1219 +7053,1155 @@
       <node ref="U2" pin="DDR2" pinfunction="DDR2" pintype="passive"/>
       <node ref="U8" pin="IF" pinfunction="IF" pintype="passive"/>
     </net>
-    <net code="115" name="/10_slice0/DDR_S0_D3">
-      <node ref="U2" pin="DDR3" pinfunction="DDR3" pintype="passive"/>
-      <node ref="U9" pin="IF" pinfunction="IF" pintype="passive"/>
-    </net>
-    <net code="116" name="/10_slice0/DDR_S0_D4">
-      <node ref="U10" pin="IF" pinfunction="IF" pintype="passive"/>
-      <node ref="U2" pin="DDR4" pinfunction="DDR4" pintype="passive"/>
-    </net>
-    <net code="117" name="/10_slice0/EXP_S0_RX">
+    <net code="115" name="/10_slice0/EXP_S0_RX">
       <node ref="J30" pin="RX" pinfunction="RX" pintype="passive"/>
       <node ref="U2" pin="EXP_RX[3:0]" pinfunction="EXP_RX[3:0]" pintype="passive"/>
     </net>
-    <net code="118" name="/10_slice0/EXP_S0_TX">
+    <net code="116" name="/10_slice0/EXP_S0_TX">
       <node ref="J30" pin="TX" pinfunction="TX" pintype="passive"/>
       <node ref="U2" pin="EXP_TX[3:0]" pinfunction="EXP_TX[3:0]" pintype="passive"/>
     </net>
-    <net code="119" name="/10_slice0/LED_S0">
+    <net code="117" name="/10_slice0/LED_S0">
       <node ref="D30" pin="1" pinfunction="K" pintype="passive"/>
       <node ref="U2" pin="LED" pinfunction="LED" pintype="passive"/>
     </net>
-    <net code="120" name="/10_slice0/NAND_S0_CH0">
+    <net code="118" name="/10_slice0/NAND_S0_CH0">
       <node ref="N0" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U2" pin="NAND_CH0" pinfunction="NAND_CH0" pintype="passive"/>
     </net>
-    <net code="121" name="/10_slice0/NAND_S0_CH1">
+    <net code="119" name="/10_slice0/NAND_S0_CH1">
       <node ref="N0" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U2" pin="NAND_CH1" pinfunction="NAND_CH1" pintype="passive"/>
     </net>
-    <net code="122" name="/10_slice0/NAND_S0_CH2">
+    <net code="120" name="/10_slice0/NAND_S0_CH2">
       <node ref="N1" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U2" pin="NAND_CH2" pinfunction="NAND_CH2" pintype="passive"/>
     </net>
-    <net code="123" name="/10_slice0/NAND_S0_CH3">
+    <net code="121" name="/10_slice0/NAND_S0_CH3">
       <node ref="N1" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U2" pin="NAND_CH3" pinfunction="NAND_CH3" pintype="passive"/>
     </net>
-    <net code="124" name="/10_slice0/NAND_S0_CH4">
+    <net code="122" name="/10_slice0/NAND_S0_CH4">
       <node ref="N2" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U2" pin="NAND_CH4" pinfunction="NAND_CH4" pintype="passive"/>
     </net>
-    <net code="125" name="/10_slice0/NAND_S0_CH5">
+    <net code="123" name="/10_slice0/NAND_S0_CH5">
       <node ref="N2" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U2" pin="NAND_CH5" pinfunction="NAND_CH5" pintype="passive"/>
     </net>
-    <net code="126" name="/10_slice0/NAND_S0_CH6">
+    <net code="124" name="/10_slice0/NAND_S0_CH6">
       <node ref="N3" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U2" pin="NAND_CH6" pinfunction="NAND_CH6" pintype="passive"/>
     </net>
-    <net code="127" name="/10_slice0/NAND_S0_CH7">
+    <net code="125" name="/10_slice0/NAND_S0_CH7">
       <node ref="N3" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U2" pin="NAND_CH7" pinfunction="NAND_CH7" pintype="passive"/>
     </net>
-    <net code="128" name="/10_slice0/NAND_S0_CH8">
+    <net code="126" name="/10_slice0/NAND_S0_CH8">
       <node ref="N4" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U2" pin="NAND_CH8" pinfunction="NAND_CH8" pintype="passive"/>
     </net>
-    <net code="129" name="/10_slice0/NAND_S0_CH9">
+    <net code="127" name="/10_slice0/NAND_S0_CH9">
       <node ref="N4" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U2" pin="NAND_CH9" pinfunction="NAND_CH9" pintype="passive"/>
     </net>
-    <net code="130" name="/10_slice0/NAND_S0_CH10">
+    <net code="128" name="/10_slice0/NAND_S0_CH10">
       <node ref="N5" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U2" pin="NAND_CH10" pinfunction="NAND_CH10" pintype="passive"/>
     </net>
-    <net code="131" name="/10_slice0/NAND_S0_CH11">
+    <net code="129" name="/10_slice0/NAND_S0_CH11">
       <node ref="N5" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U2" pin="NAND_CH11" pinfunction="NAND_CH11" pintype="passive"/>
     </net>
-    <net code="132" name="/10_slice0/NSTATUS_S0">
+    <net code="130" name="/10_slice0/NSTATUS_S0">
       <node ref="R81" pin="2" pintype="passive"/>
       <node ref="U2" pin="nSTATUS" pinfunction="nSTATUS" pintype="passive"/>
     </net>
-    <net code="133" name="/10_slice0/NZQ_N0">
+    <net code="131" name="/10_slice0/NZQ_N0">
       <node ref="N0" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+      <node ref="R85" pin="1" pintype="passive"/>
+    </net>
+    <net code="132" name="/10_slice0/NZQ_N1">
+      <node ref="N1" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+      <node ref="R86" pin="1" pintype="passive"/>
+    </net>
+    <net code="133" name="/10_slice0/NZQ_N2">
+      <node ref="N2" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
       <node ref="R87" pin="1" pintype="passive"/>
     </net>
-    <net code="134" name="/10_slice0/NZQ_N1">
-      <node ref="N1" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+    <net code="134" name="/10_slice0/NZQ_N3">
+      <node ref="N3" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
       <node ref="R88" pin="1" pintype="passive"/>
     </net>
-    <net code="135" name="/10_slice0/NZQ_N2">
-      <node ref="N2" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+    <net code="135" name="/10_slice0/NZQ_N4">
+      <node ref="N4" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
       <node ref="R89" pin="1" pintype="passive"/>
     </net>
-    <net code="136" name="/10_slice0/NZQ_N3">
-      <node ref="N3" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+    <net code="136" name="/10_slice0/NZQ_N5">
+      <node ref="N5" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
       <node ref="R90" pin="1" pintype="passive"/>
     </net>
-    <net code="137" name="/10_slice0/NZQ_N4">
-      <node ref="N4" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R91" pin="1" pintype="passive"/>
-    </net>
-    <net code="138" name="/10_slice0/NZQ_N5">
-      <node ref="N5" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R92" pin="1" pintype="passive"/>
-    </net>
-    <net code="139" name="/10_slice0/P1V0_S0_SNS">
+    <net code="137" name="/10_slice0/P1V0_S0_SNS">
       <node ref="R75" pin="2" pintype="passive"/>
       <node ref="VR02" pin="VOSNS1" pinfunction="VOSNS1" pintype="passive"/>
     </net>
-    <net code="140" name="/10_slice0/P1V1_S0_SNS">
+    <net code="138" name="/10_slice0/P1V1_S0_SNS">
       <node ref="R74" pin="2" pintype="passive"/>
       <node ref="VR02" pin="VOSNS0+" pinfunction="VOSNS0+" pintype="passive"/>
     </net>
-    <net code="141" name="/10_slice0/P1V2_S0_SNS">
+    <net code="139" name="/10_slice0/P1V2_S0_SNS">
       <node ref="R69" pin="2" pintype="passive"/>
       <node ref="VR01" pin="VOSNS1" pinfunction="VOSNS1" pintype="passive"/>
     </net>
-    <net code="142" name="/10_slice0/P2V5_S0_SNS">
+    <net code="140" name="/10_slice0/P2V5_S0_SNS">
       <node ref="R68" pin="2" pintype="passive"/>
       <node ref="VR01" pin="VOSNS0+" pinfunction="VOSNS0+" pintype="passive"/>
     </net>
-    <net code="143" name="/10_slice0/QSPI_S0">
+    <net code="141" name="/10_slice0/QSPI_S0">
       <node ref="U2" pin="AS_QSPI" pinfunction="AS_QSPI" pintype="passive"/>
       <node ref="U50" pin="IF" pinfunction="IF" pintype="passive"/>
     </net>
-    <net code="144" name="/10_slice0/SDM_S0_PMB_CLK">
+    <net code="142" name="/10_slice0/SDM_S0_PMB_CLK">
       <node ref="R80" pin="1" pintype="passive"/>
       <node ref="U2" pin="SDM_PMBUS_SCL" pinfunction="SDM_PMBUS_SCL" pintype="passive"/>
       <node ref="VR00" pin="3" pinfunction="PMB_CLK" pintype="input"/>
     </net>
-    <net code="145" name="/10_slice0/SDM_S0_PMB_DAT">
+    <net code="143" name="/10_slice0/SDM_S0_PMB_DAT">
       <node ref="R79" pin="1" pintype="passive"/>
       <node ref="U2" pin="SDM_PMBUS_SDA" pinfunction="SDM_PMBUS_SDA" pintype="passive"/>
       <node ref="VR00" pin="2" pinfunction="PMB_DATA" pintype="bidirectional"/>
     </net>
-    <net code="146" name="/10_slice0/TD_S0">
+    <net code="144" name="/10_slice0/TD_S0">
       <node ref="U2" pin="TEMPDIODE" pinfunction="TEMPDIODE" pintype="passive"/>
       <node ref="U54" pin="DXP" pinfunction="DXP" pintype="passive"/>
     </net>
-    <net code="147" name="/10_slice0/VCCL_SNS_N_S0">
+    <net code="145" name="/10_slice0/VCCL_SNS_N_S0">
       <node ref="U2" pin="VCCL_SENSE_N" pinfunction="VCCL_SENSE_N" pintype="passive"/>
       <node ref="VR00" pin="34" pinfunction="GOSNS/SLAVE" pintype="input"/>
     </net>
-    <net code="148" name="/10_slice0/VCCL_SNS_P_S0">
+    <net code="146" name="/10_slice0/VCCL_SNS_P_S0">
       <node ref="U2" pin="VCCL_SENSE_P" pinfunction="VCCL_SENSE_P" pintype="passive"/>
       <node ref="VR00" pin="33" pinfunction="VOSNS" pintype="input"/>
     </net>
-    <net code="149" name="/10_slice0/VR00_ADRSEL">
+    <net code="147" name="/10_slice0/VR00_ADRSEL">
       <node ref="R63" pin="1" pintype="passive"/>
       <node ref="VR00" pin="31" pinfunction="ADRSEL" pintype="passive"/>
     </net>
-    <net code="150" name="/10_slice0/VR00_BOOT">
+    <net code="148" name="/10_slice0/VR00_BOOT">
       <node ref="C54" pin="1" pintype="passive"/>
       <node ref="VR00" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
-    <net code="151" name="/10_slice0/VR00_BP1V5">
+    <net code="149" name="/10_slice0/VR00_BP1V5">
       <node ref="C56" pin="1" pintype="passive"/>
       <node ref="VR00" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
-    <net code="152" name="/10_slice0/VR00_MSEL1">
+    <net code="150" name="/10_slice0/VR00_MSEL1">
       <node ref="R60" pin="1" pintype="passive"/>
       <node ref="VR00" pin="32" pinfunction="MSEL1" pintype="passive"/>
     </net>
-    <net code="153" name="/10_slice0/VR00_MSEL2">
+    <net code="151" name="/10_slice0/VR00_MSEL2">
       <node ref="R61" pin="1" pintype="passive"/>
       <node ref="VR00" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
-    <net code="154" name="/10_slice0/VR00_SW">
+    <net code="152" name="/10_slice0/VR00_SW">
       <node ref="C54" pin="2" pintype="passive"/>
       <node ref="L00" pin="1" pintype="passive"/>
       <node ref="VR00" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
-    <net code="155" name="/10_slice0/VR00_VDD5">
+    <net code="153" name="/10_slice0/VR00_VDD5">
       <node ref="C55" pin="1" pintype="passive"/>
       <node ref="VR00" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
-    <net code="156" name="/10_slice0/VR00_VSEL">
+    <net code="154" name="/10_slice0/VR00_VSEL">
       <node ref="R62" pin="1" pintype="passive"/>
       <node ref="VR00" pin="30" pinfunction="VSEL" pintype="passive"/>
     </net>
-    <net code="157" name="/10_slice0/VR01_ASEL">
+    <net code="155" name="/10_slice0/VR01_ASEL">
       <node ref="R64" pin="1" pintype="passive"/>
       <node ref="VR01" pin="ASEL" pinfunction="ASEL" pintype="passive"/>
     </net>
-    <net code="158" name="/10_slice0/VR01_FCFG">
+    <net code="156" name="/10_slice0/VR01_FCFG">
       <node ref="R67" pin="1" pintype="passive"/>
       <node ref="VR01" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
-    <net code="159" name="/10_slice0/VR01_INTVCC">
+    <net code="157" name="/10_slice0/VR01_INTVCC">
       <node ref="C58" pin="1" pintype="passive"/>
       <node ref="VR01" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
-    <net code="160" name="/10_slice0/VR01_V0CFG">
+    <net code="158" name="/10_slice0/VR01_V0CFG">
       <node ref="R65" pin="1" pintype="passive"/>
       <node ref="VR01" pin="VOUT0_CFG" pinfunction="VOUT0_CFG" pintype="passive"/>
     </net>
-    <net code="161" name="/10_slice0/VR01_V1CFG">
+    <net code="159" name="/10_slice0/VR01_V1CFG">
       <node ref="R66" pin="1" pintype="passive"/>
       <node ref="VR01" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
-    <net code="162" name="/10_slice0/VR02_ASEL">
+    <net code="160" name="/10_slice0/VR02_ASEL">
       <node ref="R70" pin="1" pintype="passive"/>
       <node ref="VR02" pin="ASEL" pinfunction="ASEL" pintype="passive"/>
     </net>
-    <net code="163" name="/10_slice0/VR02_FCFG">
+    <net code="161" name="/10_slice0/VR02_FCFG">
       <node ref="R73" pin="1" pintype="passive"/>
       <node ref="VR02" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
-    <net code="164" name="/10_slice0/VR02_INTVCC">
+    <net code="162" name="/10_slice0/VR02_INTVCC">
       <node ref="C60" pin="1" pintype="passive"/>
       <node ref="VR02" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
-    <net code="165" name="/10_slice0/VR02_V0CFG">
+    <net code="163" name="/10_slice0/VR02_V0CFG">
       <node ref="R71" pin="1" pintype="passive"/>
       <node ref="VR02" pin="VOUT0_CFG" pinfunction="VOUT0_CFG" pintype="passive"/>
     </net>
-    <net code="166" name="/10_slice0/VR02_V1CFG">
+    <net code="164" name="/10_slice0/VR02_V1CFG">
       <node ref="R72" pin="1" pintype="passive"/>
       <node ref="VR02" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
-    <net code="167" name="/10_slice0/VR03_BST">
+    <net code="165" name="/10_slice0/VR03_BST">
       <node ref="C62" pin="1" pintype="passive"/>
       <node ref="VR03" pin="BST" pinfunction="BST" pintype="passive"/>
     </net>
-    <net code="168" name="/10_slice0/VR03_FB">
+    <net code="166" name="/10_slice0/VR03_FB">
       <node ref="R76" pin="2" pintype="passive"/>
       <node ref="R77" pin="1" pintype="passive"/>
       <node ref="VR03" pin="FB" pinfunction="FB" pintype="passive"/>
     </net>
-    <net code="169" name="/10_slice0/VR03_RT">
+    <net code="167" name="/10_slice0/VR03_RT">
       <node ref="R78" pin="1" pintype="passive"/>
       <node ref="VR03" pin="RT" pinfunction="RT" pintype="passive"/>
     </net>
-    <net code="170" name="/10_slice0/VR03_SS">
+    <net code="168" name="/10_slice0/VR03_SS">
       <node ref="C63" pin="1" pintype="passive"/>
       <node ref="VR03" pin="SS" pinfunction="SS" pintype="passive"/>
     </net>
-    <net code="171" name="/10_slice0/VR03_SW">
+    <net code="169" name="/10_slice0/VR03_SW">
       <node ref="C62" pin="2" pintype="passive"/>
       <node ref="L03" pin="1" pintype="passive"/>
       <node ref="VR03" pin="SW" pinfunction="SW" pintype="passive"/>
     </net>
-    <net code="172" name="/10_slice0/VREFQ_S0">
+    <net code="170" name="/10_slice0/VREFQ_S0">
       <node ref="N0" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N1" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N2" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N3" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N4" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N5" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
-      <node ref="R93" pin="2" pintype="passive"/>
-      <node ref="R94" pin="1" pintype="passive"/>
+      <node ref="R91" pin="2" pintype="passive"/>
+      <node ref="R92" pin="1" pintype="passive"/>
     </net>
-    <net code="173" name="/10_slice0/ZQ_S0_D0">
+    <net code="171" name="/10_slice0/ZQ_S0_D0">
       <node ref="R82" pin="1" pintype="passive"/>
       <node ref="U6" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="174" name="/10_slice0/ZQ_S0_D1">
+    <net code="172" name="/10_slice0/ZQ_S0_D1">
       <node ref="R83" pin="1" pintype="passive"/>
       <node ref="U7" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="175" name="/10_slice0/ZQ_S0_D2">
+    <net code="173" name="/10_slice0/ZQ_S0_D2">
       <node ref="R84" pin="1" pintype="passive"/>
       <node ref="U8" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="176" name="/10_slice0/ZQ_S0_D3">
-      <node ref="R85" pin="1" pintype="passive"/>
-      <node ref="U9" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-    </net>
-    <net code="177" name="/10_slice0/ZQ_S0_D4">
-      <node ref="R86" pin="1" pintype="passive"/>
-      <node ref="U10" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-    </net>
-    <net code="178" name="/11_slice1/DDR_S1_D0">
+    <net code="174" name="/11_slice1/DDR_S1_D0">
       <node ref="U11" pin="IF" pinfunction="IF" pintype="passive"/>
       <node ref="U3" pin="DDR0" pinfunction="DDR0" pintype="passive"/>
     </net>
-    <net code="179" name="/11_slice1/DDR_S1_D1">
+    <net code="175" name="/11_slice1/DDR_S1_D1">
       <node ref="U12" pin="IF" pinfunction="IF" pintype="passive"/>
       <node ref="U3" pin="DDR1" pinfunction="DDR1" pintype="passive"/>
     </net>
-    <net code="180" name="/11_slice1/DDR_S1_D2">
+    <net code="176" name="/11_slice1/DDR_S1_D2">
       <node ref="U13" pin="IF" pinfunction="IF" pintype="passive"/>
       <node ref="U3" pin="DDR2" pinfunction="DDR2" pintype="passive"/>
     </net>
-    <net code="181" name="/11_slice1/DDR_S1_D3">
-      <node ref="U14" pin="IF" pinfunction="IF" pintype="passive"/>
-      <node ref="U3" pin="DDR3" pinfunction="DDR3" pintype="passive"/>
-    </net>
-    <net code="182" name="/11_slice1/DDR_S1_D4">
-      <node ref="U15" pin="IF" pinfunction="IF" pintype="passive"/>
-      <node ref="U3" pin="DDR4" pinfunction="DDR4" pintype="passive"/>
-    </net>
-    <net code="183" name="/11_slice1/EXP_S1_RX">
+    <net code="177" name="/11_slice1/EXP_S1_RX">
       <node ref="J31" pin="RX" pinfunction="RX" pintype="passive"/>
       <node ref="U3" pin="EXP_RX[3:0]" pinfunction="EXP_RX[3:0]" pintype="passive"/>
     </net>
-    <net code="184" name="/11_slice1/EXP_S1_TX">
+    <net code="178" name="/11_slice1/EXP_S1_TX">
       <node ref="J31" pin="TX" pinfunction="TX" pintype="passive"/>
       <node ref="U3" pin="EXP_TX[3:0]" pinfunction="EXP_TX[3:0]" pintype="passive"/>
     </net>
-    <net code="185" name="/11_slice1/LED_S1">
+    <net code="179" name="/11_slice1/LED_S1">
       <node ref="D31" pin="1" pinfunction="K" pintype="passive"/>
       <node ref="U3" pin="LED" pinfunction="LED" pintype="passive"/>
     </net>
-    <net code="186" name="/11_slice1/NAND_S1_CH0">
+    <net code="180" name="/11_slice1/NAND_S1_CH0">
       <node ref="N6" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U3" pin="NAND_CH0" pinfunction="NAND_CH0" pintype="passive"/>
     </net>
-    <net code="187" name="/11_slice1/NAND_S1_CH1">
+    <net code="181" name="/11_slice1/NAND_S1_CH1">
       <node ref="N6" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U3" pin="NAND_CH1" pinfunction="NAND_CH1" pintype="passive"/>
     </net>
-    <net code="188" name="/11_slice1/NAND_S1_CH2">
+    <net code="182" name="/11_slice1/NAND_S1_CH2">
       <node ref="N7" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U3" pin="NAND_CH2" pinfunction="NAND_CH2" pintype="passive"/>
     </net>
-    <net code="189" name="/11_slice1/NAND_S1_CH3">
+    <net code="183" name="/11_slice1/NAND_S1_CH3">
       <node ref="N7" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U3" pin="NAND_CH3" pinfunction="NAND_CH3" pintype="passive"/>
     </net>
-    <net code="190" name="/11_slice1/NAND_S1_CH4">
+    <net code="184" name="/11_slice1/NAND_S1_CH4">
       <node ref="N8" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U3" pin="NAND_CH4" pinfunction="NAND_CH4" pintype="passive"/>
     </net>
-    <net code="191" name="/11_slice1/NAND_S1_CH5">
+    <net code="185" name="/11_slice1/NAND_S1_CH5">
       <node ref="N8" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U3" pin="NAND_CH5" pinfunction="NAND_CH5" pintype="passive"/>
     </net>
-    <net code="192" name="/11_slice1/NAND_S1_CH6">
+    <net code="186" name="/11_slice1/NAND_S1_CH6">
       <node ref="N9" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U3" pin="NAND_CH6" pinfunction="NAND_CH6" pintype="passive"/>
     </net>
-    <net code="193" name="/11_slice1/NAND_S1_CH7">
+    <net code="187" name="/11_slice1/NAND_S1_CH7">
       <node ref="N9" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U3" pin="NAND_CH7" pinfunction="NAND_CH7" pintype="passive"/>
     </net>
-    <net code="194" name="/11_slice1/NAND_S1_CH8">
+    <net code="188" name="/11_slice1/NAND_S1_CH8">
       <node ref="N10" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U3" pin="NAND_CH8" pinfunction="NAND_CH8" pintype="passive"/>
     </net>
-    <net code="195" name="/11_slice1/NAND_S1_CH9">
+    <net code="189" name="/11_slice1/NAND_S1_CH9">
       <node ref="N10" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U3" pin="NAND_CH9" pinfunction="NAND_CH9" pintype="passive"/>
     </net>
-    <net code="196" name="/11_slice1/NAND_S1_CH10">
+    <net code="190" name="/11_slice1/NAND_S1_CH10">
       <node ref="N11" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U3" pin="NAND_CH10" pinfunction="NAND_CH10" pintype="passive"/>
     </net>
-    <net code="197" name="/11_slice1/NAND_S1_CH11">
+    <net code="191" name="/11_slice1/NAND_S1_CH11">
       <node ref="N11" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U3" pin="NAND_CH11" pinfunction="NAND_CH11" pintype="passive"/>
     </net>
-    <net code="198" name="/11_slice1/NSTATUS_S1">
-      <node ref="R116" pin="2" pintype="passive"/>
+    <net code="192" name="/11_slice1/NSTATUS_S1">
+      <node ref="R114" pin="2" pintype="passive"/>
       <node ref="U3" pin="nSTATUS" pinfunction="nSTATUS" pintype="passive"/>
     </net>
-    <net code="199" name="/11_slice1/NZQ_N6">
+    <net code="193" name="/11_slice1/NZQ_N6">
       <node ref="N6" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+      <node ref="R118" pin="1" pintype="passive"/>
+    </net>
+    <net code="194" name="/11_slice1/NZQ_N7">
+      <node ref="N7" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+      <node ref="R119" pin="1" pintype="passive"/>
+    </net>
+    <net code="195" name="/11_slice1/NZQ_N8">
+      <node ref="N8" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+      <node ref="R120" pin="1" pintype="passive"/>
+    </net>
+    <net code="196" name="/11_slice1/NZQ_N9">
+      <node ref="N9" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+      <node ref="R121" pin="1" pintype="passive"/>
+    </net>
+    <net code="197" name="/11_slice1/NZQ_N10">
+      <node ref="N10" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
       <node ref="R122" pin="1" pintype="passive"/>
     </net>
-    <net code="200" name="/11_slice1/NZQ_N7">
-      <node ref="N7" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
+    <net code="198" name="/11_slice1/NZQ_N11">
+      <node ref="N11" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
       <node ref="R123" pin="1" pintype="passive"/>
     </net>
-    <net code="201" name="/11_slice1/NZQ_N8">
-      <node ref="N8" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R124" pin="1" pintype="passive"/>
-    </net>
-    <net code="202" name="/11_slice1/NZQ_N9">
-      <node ref="N9" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R125" pin="1" pintype="passive"/>
-    </net>
-    <net code="203" name="/11_slice1/NZQ_N10">
-      <node ref="N10" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R126" pin="1" pintype="passive"/>
-    </net>
-    <net code="204" name="/11_slice1/NZQ_N11">
-      <node ref="N11" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R127" pin="1" pintype="passive"/>
-    </net>
-    <net code="205" name="/11_slice1/P1V0_S1_SNS">
-      <node ref="R110" pin="2" pintype="passive"/>
+    <net code="199" name="/11_slice1/P1V0_S1_SNS">
+      <node ref="R108" pin="2" pintype="passive"/>
       <node ref="VR12" pin="VOSNS1" pinfunction="VOSNS1" pintype="passive"/>
     </net>
-    <net code="206" name="/11_slice1/P1V1_S1_SNS">
-      <node ref="R109" pin="2" pintype="passive"/>
+    <net code="200" name="/11_slice1/P1V1_S1_SNS">
+      <node ref="R107" pin="2" pintype="passive"/>
       <node ref="VR12" pin="VOSNS0+" pinfunction="VOSNS0+" pintype="passive"/>
     </net>
-    <net code="207" name="/11_slice1/P1V2_S1_SNS">
-      <node ref="R104" pin="2" pintype="passive"/>
+    <net code="201" name="/11_slice1/P1V2_S1_SNS">
+      <node ref="R102" pin="2" pintype="passive"/>
       <node ref="VR11" pin="VOSNS1" pinfunction="VOSNS1" pintype="passive"/>
     </net>
-    <net code="208" name="/11_slice1/P2V5_S1_SNS">
-      <node ref="R103" pin="2" pintype="passive"/>
+    <net code="202" name="/11_slice1/P2V5_S1_SNS">
+      <node ref="R101" pin="2" pintype="passive"/>
       <node ref="VR11" pin="VOSNS0+" pinfunction="VOSNS0+" pintype="passive"/>
     </net>
-    <net code="209" name="/11_slice1/QSPI_S1">
+    <net code="203" name="/11_slice1/QSPI_S1">
       <node ref="U3" pin="AS_QSPI" pinfunction="AS_QSPI" pintype="passive"/>
       <node ref="U51" pin="IF" pinfunction="IF" pintype="passive"/>
     </net>
-    <net code="210" name="/11_slice1/SDM_S1_PMB_CLK">
-      <node ref="R115" pin="1" pintype="passive"/>
+    <net code="204" name="/11_slice1/SDM_S1_PMB_CLK">
+      <node ref="R113" pin="1" pintype="passive"/>
       <node ref="U3" pin="SDM_PMBUS_SCL" pinfunction="SDM_PMBUS_SCL" pintype="passive"/>
       <node ref="VR10" pin="3" pinfunction="PMB_CLK" pintype="input"/>
     </net>
-    <net code="211" name="/11_slice1/SDM_S1_PMB_DAT">
-      <node ref="R114" pin="1" pintype="passive"/>
+    <net code="205" name="/11_slice1/SDM_S1_PMB_DAT">
+      <node ref="R112" pin="1" pintype="passive"/>
       <node ref="U3" pin="SDM_PMBUS_SDA" pinfunction="SDM_PMBUS_SDA" pintype="passive"/>
       <node ref="VR10" pin="2" pinfunction="PMB_DATA" pintype="bidirectional"/>
     </net>
-    <net code="212" name="/11_slice1/TD_S1">
+    <net code="206" name="/11_slice1/TD_S1">
       <node ref="U3" pin="TEMPDIODE" pinfunction="TEMPDIODE" pintype="passive"/>
       <node ref="U55" pin="DXP" pinfunction="DXP" pintype="passive"/>
     </net>
-    <net code="213" name="/11_slice1/VCCL_SNS_N_S1">
+    <net code="207" name="/11_slice1/VCCL_SNS_N_S1">
       <node ref="U3" pin="VCCL_SENSE_N" pinfunction="VCCL_SENSE_N" pintype="passive"/>
       <node ref="VR10" pin="34" pinfunction="GOSNS/SLAVE" pintype="input"/>
     </net>
-    <net code="214" name="/11_slice1/VCCL_SNS_P_S1">
+    <net code="208" name="/11_slice1/VCCL_SNS_P_S1">
       <node ref="U3" pin="VCCL_SENSE_P" pinfunction="VCCL_SENSE_P" pintype="passive"/>
       <node ref="VR10" pin="33" pinfunction="VOSNS" pintype="input"/>
     </net>
-    <net code="215" name="/11_slice1/VR10_ADRSEL">
-      <node ref="R98" pin="1" pintype="passive"/>
+    <net code="209" name="/11_slice1/VR10_ADRSEL">
+      <node ref="R96" pin="1" pintype="passive"/>
       <node ref="VR10" pin="31" pinfunction="ADRSEL" pintype="passive"/>
     </net>
-    <net code="216" name="/11_slice1/VR10_BOOT">
+    <net code="210" name="/11_slice1/VR10_BOOT">
       <node ref="C64" pin="1" pintype="passive"/>
       <node ref="VR10" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
-    <net code="217" name="/11_slice1/VR10_BP1V5">
+    <net code="211" name="/11_slice1/VR10_BP1V5">
       <node ref="C66" pin="1" pintype="passive"/>
       <node ref="VR10" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
-    <net code="218" name="/11_slice1/VR10_MSEL1">
-      <node ref="R95" pin="1" pintype="passive"/>
+    <net code="212" name="/11_slice1/VR10_MSEL1">
+      <node ref="R93" pin="1" pintype="passive"/>
       <node ref="VR10" pin="32" pinfunction="MSEL1" pintype="passive"/>
     </net>
-    <net code="219" name="/11_slice1/VR10_MSEL2">
-      <node ref="R96" pin="1" pintype="passive"/>
+    <net code="213" name="/11_slice1/VR10_MSEL2">
+      <node ref="R94" pin="1" pintype="passive"/>
       <node ref="VR10" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
-    <net code="220" name="/11_slice1/VR10_SW">
+    <net code="214" name="/11_slice1/VR10_SW">
       <node ref="C64" pin="2" pintype="passive"/>
       <node ref="L10" pin="1" pintype="passive"/>
       <node ref="VR10" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
-    <net code="221" name="/11_slice1/VR10_VDD5">
+    <net code="215" name="/11_slice1/VR10_VDD5">
       <node ref="C65" pin="1" pintype="passive"/>
       <node ref="VR10" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
-    <net code="222" name="/11_slice1/VR10_VSEL">
-      <node ref="R97" pin="1" pintype="passive"/>
+    <net code="216" name="/11_slice1/VR10_VSEL">
+      <node ref="R95" pin="1" pintype="passive"/>
       <node ref="VR10" pin="30" pinfunction="VSEL" pintype="passive"/>
     </net>
-    <net code="223" name="/11_slice1/VR11_ASEL">
-      <node ref="R99" pin="1" pintype="passive"/>
+    <net code="217" name="/11_slice1/VR11_ASEL">
+      <node ref="R97" pin="1" pintype="passive"/>
       <node ref="VR11" pin="ASEL" pinfunction="ASEL" pintype="passive"/>
     </net>
-    <net code="224" name="/11_slice1/VR11_FCFG">
-      <node ref="R102" pin="1" pintype="passive"/>
+    <net code="218" name="/11_slice1/VR11_FCFG">
+      <node ref="R100" pin="1" pintype="passive"/>
       <node ref="VR11" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
-    <net code="225" name="/11_slice1/VR11_INTVCC">
+    <net code="219" name="/11_slice1/VR11_INTVCC">
       <node ref="C68" pin="1" pintype="passive"/>
       <node ref="VR11" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
-    <net code="226" name="/11_slice1/VR11_V0CFG">
-      <node ref="R100" pin="1" pintype="passive"/>
+    <net code="220" name="/11_slice1/VR11_V0CFG">
+      <node ref="R98" pin="1" pintype="passive"/>
       <node ref="VR11" pin="VOUT0_CFG" pinfunction="VOUT0_CFG" pintype="passive"/>
     </net>
-    <net code="227" name="/11_slice1/VR11_V1CFG">
-      <node ref="R101" pin="1" pintype="passive"/>
+    <net code="221" name="/11_slice1/VR11_V1CFG">
+      <node ref="R99" pin="1" pintype="passive"/>
       <node ref="VR11" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
-    <net code="228" name="/11_slice1/VR12_ASEL">
-      <node ref="R105" pin="1" pintype="passive"/>
+    <net code="222" name="/11_slice1/VR12_ASEL">
+      <node ref="R103" pin="1" pintype="passive"/>
       <node ref="VR12" pin="ASEL" pinfunction="ASEL" pintype="passive"/>
     </net>
-    <net code="229" name="/11_slice1/VR12_FCFG">
-      <node ref="R108" pin="1" pintype="passive"/>
+    <net code="223" name="/11_slice1/VR12_FCFG">
+      <node ref="R106" pin="1" pintype="passive"/>
       <node ref="VR12" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
-    <net code="230" name="/11_slice1/VR12_INTVCC">
+    <net code="224" name="/11_slice1/VR12_INTVCC">
       <node ref="C70" pin="1" pintype="passive"/>
       <node ref="VR12" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
-    <net code="231" name="/11_slice1/VR12_V0CFG">
-      <node ref="R106" pin="1" pintype="passive"/>
+    <net code="225" name="/11_slice1/VR12_V0CFG">
+      <node ref="R104" pin="1" pintype="passive"/>
       <node ref="VR12" pin="VOUT0_CFG" pinfunction="VOUT0_CFG" pintype="passive"/>
     </net>
-    <net code="232" name="/11_slice1/VR12_V1CFG">
-      <node ref="R107" pin="1" pintype="passive"/>
+    <net code="226" name="/11_slice1/VR12_V1CFG">
+      <node ref="R105" pin="1" pintype="passive"/>
       <node ref="VR12" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
-    <net code="233" name="/11_slice1/VR13_BST">
+    <net code="227" name="/11_slice1/VR13_BST">
       <node ref="C72" pin="1" pintype="passive"/>
       <node ref="VR13" pin="BST" pinfunction="BST" pintype="passive"/>
     </net>
-    <net code="234" name="/11_slice1/VR13_FB">
-      <node ref="R111" pin="2" pintype="passive"/>
-      <node ref="R112" pin="1" pintype="passive"/>
+    <net code="228" name="/11_slice1/VR13_FB">
+      <node ref="R109" pin="2" pintype="passive"/>
+      <node ref="R110" pin="1" pintype="passive"/>
       <node ref="VR13" pin="FB" pinfunction="FB" pintype="passive"/>
     </net>
-    <net code="235" name="/11_slice1/VR13_RT">
-      <node ref="R113" pin="1" pintype="passive"/>
+    <net code="229" name="/11_slice1/VR13_RT">
+      <node ref="R111" pin="1" pintype="passive"/>
       <node ref="VR13" pin="RT" pinfunction="RT" pintype="passive"/>
     </net>
-    <net code="236" name="/11_slice1/VR13_SS">
+    <net code="230" name="/11_slice1/VR13_SS">
       <node ref="C73" pin="1" pintype="passive"/>
       <node ref="VR13" pin="SS" pinfunction="SS" pintype="passive"/>
     </net>
-    <net code="237" name="/11_slice1/VR13_SW">
+    <net code="231" name="/11_slice1/VR13_SW">
       <node ref="C72" pin="2" pintype="passive"/>
       <node ref="L13" pin="1" pintype="passive"/>
       <node ref="VR13" pin="SW" pinfunction="SW" pintype="passive"/>
     </net>
-    <net code="238" name="/11_slice1/VREFQ_S1">
+    <net code="232" name="/11_slice1/VREFQ_S1">
       <node ref="N10" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N11" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N6" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N7" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N8" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N9" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
-      <node ref="R128" pin="2" pintype="passive"/>
-      <node ref="R129" pin="1" pintype="passive"/>
+      <node ref="R124" pin="2" pintype="passive"/>
+      <node ref="R125" pin="1" pintype="passive"/>
     </net>
-    <net code="239" name="/11_slice1/ZQ_S1_D0">
-      <node ref="R117" pin="1" pintype="passive"/>
+    <net code="233" name="/11_slice1/ZQ_S1_D0">
+      <node ref="R115" pin="1" pintype="passive"/>
       <node ref="U11" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="240" name="/11_slice1/ZQ_S1_D1">
-      <node ref="R118" pin="1" pintype="passive"/>
+    <net code="234" name="/11_slice1/ZQ_S1_D1">
+      <node ref="R116" pin="1" pintype="passive"/>
       <node ref="U12" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="241" name="/11_slice1/ZQ_S1_D2">
-      <node ref="R119" pin="1" pintype="passive"/>
+    <net code="235" name="/11_slice1/ZQ_S1_D2">
+      <node ref="R117" pin="1" pintype="passive"/>
       <node ref="U13" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="242" name="/11_slice1/ZQ_S1_D3">
-      <node ref="R120" pin="1" pintype="passive"/>
-      <node ref="U14" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-    </net>
-    <net code="243" name="/11_slice1/ZQ_S1_D4">
-      <node ref="R121" pin="1" pintype="passive"/>
-      <node ref="U15" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-    </net>
-    <net code="244" name="/12_slice2/DDR_S2_D0">
+    <net code="236" name="/12_slice2/DDR_S2_D0">
       <node ref="U16" pin="IF" pinfunction="IF" pintype="passive"/>
       <node ref="U4" pin="DDR0" pinfunction="DDR0" pintype="passive"/>
     </net>
-    <net code="245" name="/12_slice2/DDR_S2_D1">
+    <net code="237" name="/12_slice2/DDR_S2_D1">
       <node ref="U17" pin="IF" pinfunction="IF" pintype="passive"/>
       <node ref="U4" pin="DDR1" pinfunction="DDR1" pintype="passive"/>
     </net>
-    <net code="246" name="/12_slice2/DDR_S2_D2">
+    <net code="238" name="/12_slice2/DDR_S2_D2">
       <node ref="U18" pin="IF" pinfunction="IF" pintype="passive"/>
       <node ref="U4" pin="DDR2" pinfunction="DDR2" pintype="passive"/>
     </net>
-    <net code="247" name="/12_slice2/DDR_S2_D3">
-      <node ref="U19" pin="IF" pinfunction="IF" pintype="passive"/>
-      <node ref="U4" pin="DDR3" pinfunction="DDR3" pintype="passive"/>
-    </net>
-    <net code="248" name="/12_slice2/DDR_S2_D4">
-      <node ref="U20" pin="IF" pinfunction="IF" pintype="passive"/>
-      <node ref="U4" pin="DDR4" pinfunction="DDR4" pintype="passive"/>
-    </net>
-    <net code="249" name="/12_slice2/EXP_S2_RX">
+    <net code="239" name="/12_slice2/EXP_S2_RX">
       <node ref="J32" pin="RX" pinfunction="RX" pintype="passive"/>
       <node ref="U4" pin="EXP_RX[3:0]" pinfunction="EXP_RX[3:0]" pintype="passive"/>
     </net>
-    <net code="250" name="/12_slice2/EXP_S2_TX">
+    <net code="240" name="/12_slice2/EXP_S2_TX">
       <node ref="J32" pin="TX" pinfunction="TX" pintype="passive"/>
       <node ref="U4" pin="EXP_TX[3:0]" pinfunction="EXP_TX[3:0]" pintype="passive"/>
     </net>
-    <net code="251" name="/12_slice2/LED_S2">
+    <net code="241" name="/12_slice2/LED_S2">
       <node ref="D32" pin="1" pinfunction="K" pintype="passive"/>
       <node ref="U4" pin="LED" pinfunction="LED" pintype="passive"/>
     </net>
-    <net code="252" name="/12_slice2/NAND_S2_CH0">
+    <net code="242" name="/12_slice2/NAND_S2_CH0">
       <node ref="N12" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U4" pin="NAND_CH0" pinfunction="NAND_CH0" pintype="passive"/>
     </net>
-    <net code="253" name="/12_slice2/NAND_S2_CH1">
+    <net code="243" name="/12_slice2/NAND_S2_CH1">
       <node ref="N12" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U4" pin="NAND_CH1" pinfunction="NAND_CH1" pintype="passive"/>
     </net>
-    <net code="254" name="/12_slice2/NAND_S2_CH2">
+    <net code="244" name="/12_slice2/NAND_S2_CH2">
       <node ref="N13" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U4" pin="NAND_CH2" pinfunction="NAND_CH2" pintype="passive"/>
     </net>
-    <net code="255" name="/12_slice2/NAND_S2_CH3">
+    <net code="245" name="/12_slice2/NAND_S2_CH3">
       <node ref="N13" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U4" pin="NAND_CH3" pinfunction="NAND_CH3" pintype="passive"/>
     </net>
-    <net code="256" name="/12_slice2/NAND_S2_CH4">
+    <net code="246" name="/12_slice2/NAND_S2_CH4">
       <node ref="N14" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U4" pin="NAND_CH4" pinfunction="NAND_CH4" pintype="passive"/>
     </net>
-    <net code="257" name="/12_slice2/NAND_S2_CH5">
+    <net code="247" name="/12_slice2/NAND_S2_CH5">
       <node ref="N14" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U4" pin="NAND_CH5" pinfunction="NAND_CH5" pintype="passive"/>
     </net>
-    <net code="258" name="/12_slice2/NAND_S2_CH6">
+    <net code="248" name="/12_slice2/NAND_S2_CH6">
       <node ref="N15" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U4" pin="NAND_CH6" pinfunction="NAND_CH6" pintype="passive"/>
     </net>
-    <net code="259" name="/12_slice2/NAND_S2_CH7">
+    <net code="249" name="/12_slice2/NAND_S2_CH7">
       <node ref="N15" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U4" pin="NAND_CH7" pinfunction="NAND_CH7" pintype="passive"/>
     </net>
-    <net code="260" name="/12_slice2/NAND_S2_CH8">
+    <net code="250" name="/12_slice2/NAND_S2_CH8">
       <node ref="N16" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U4" pin="NAND_CH8" pinfunction="NAND_CH8" pintype="passive"/>
     </net>
-    <net code="261" name="/12_slice2/NAND_S2_CH9">
+    <net code="251" name="/12_slice2/NAND_S2_CH9">
       <node ref="N16" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U4" pin="NAND_CH9" pinfunction="NAND_CH9" pintype="passive"/>
     </net>
-    <net code="262" name="/12_slice2/NAND_S2_CH10">
+    <net code="252" name="/12_slice2/NAND_S2_CH10">
       <node ref="N17" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U4" pin="NAND_CH10" pinfunction="NAND_CH10" pintype="passive"/>
     </net>
-    <net code="263" name="/12_slice2/NAND_S2_CH11">
+    <net code="253" name="/12_slice2/NAND_S2_CH11">
       <node ref="N17" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U4" pin="NAND_CH11" pinfunction="NAND_CH11" pintype="passive"/>
     </net>
-    <net code="264" name="/12_slice2/NSTATUS_S2">
-      <node ref="R151" pin="2" pintype="passive"/>
+    <net code="254" name="/12_slice2/NSTATUS_S2">
+      <node ref="R147" pin="2" pintype="passive"/>
       <node ref="U4" pin="nSTATUS" pinfunction="nSTATUS" pintype="passive"/>
     </net>
-    <net code="265" name="/12_slice2/NZQ_N12">
+    <net code="255" name="/12_slice2/NZQ_N12">
       <node ref="N12" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R157" pin="1" pintype="passive"/>
+      <node ref="R151" pin="1" pintype="passive"/>
     </net>
-    <net code="266" name="/12_slice2/NZQ_N13">
+    <net code="256" name="/12_slice2/NZQ_N13">
       <node ref="N13" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R158" pin="1" pintype="passive"/>
+      <node ref="R152" pin="1" pintype="passive"/>
     </net>
-    <net code="267" name="/12_slice2/NZQ_N14">
+    <net code="257" name="/12_slice2/NZQ_N14">
       <node ref="N14" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R159" pin="1" pintype="passive"/>
+      <node ref="R153" pin="1" pintype="passive"/>
     </net>
-    <net code="268" name="/12_slice2/NZQ_N15">
+    <net code="258" name="/12_slice2/NZQ_N15">
       <node ref="N15" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R160" pin="1" pintype="passive"/>
+      <node ref="R154" pin="1" pintype="passive"/>
     </net>
-    <net code="269" name="/12_slice2/NZQ_N16">
+    <net code="259" name="/12_slice2/NZQ_N16">
       <node ref="N16" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R161" pin="1" pintype="passive"/>
+      <node ref="R155" pin="1" pintype="passive"/>
     </net>
-    <net code="270" name="/12_slice2/NZQ_N17">
+    <net code="260" name="/12_slice2/NZQ_N17">
       <node ref="N17" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R162" pin="1" pintype="passive"/>
+      <node ref="R156" pin="1" pintype="passive"/>
     </net>
-    <net code="271" name="/12_slice2/P1V0_S2_SNS">
-      <node ref="R145" pin="2" pintype="passive"/>
+    <net code="261" name="/12_slice2/P1V0_S2_SNS">
+      <node ref="R141" pin="2" pintype="passive"/>
       <node ref="VR22" pin="VOSNS1" pinfunction="VOSNS1" pintype="passive"/>
     </net>
-    <net code="272" name="/12_slice2/P1V1_S2_SNS">
-      <node ref="R144" pin="2" pintype="passive"/>
+    <net code="262" name="/12_slice2/P1V1_S2_SNS">
+      <node ref="R140" pin="2" pintype="passive"/>
       <node ref="VR22" pin="VOSNS0+" pinfunction="VOSNS0+" pintype="passive"/>
     </net>
-    <net code="273" name="/12_slice2/P1V2_S2_SNS">
-      <node ref="R139" pin="2" pintype="passive"/>
+    <net code="263" name="/12_slice2/P1V2_S2_SNS">
+      <node ref="R135" pin="2" pintype="passive"/>
       <node ref="VR21" pin="VOSNS1" pinfunction="VOSNS1" pintype="passive"/>
     </net>
-    <net code="274" name="/12_slice2/P2V5_S2_SNS">
-      <node ref="R138" pin="2" pintype="passive"/>
+    <net code="264" name="/12_slice2/P2V5_S2_SNS">
+      <node ref="R134" pin="2" pintype="passive"/>
       <node ref="VR21" pin="VOSNS0+" pinfunction="VOSNS0+" pintype="passive"/>
     </net>
-    <net code="275" name="/12_slice2/QSPI_S2">
+    <net code="265" name="/12_slice2/QSPI_S2">
       <node ref="U4" pin="AS_QSPI" pinfunction="AS_QSPI" pintype="passive"/>
       <node ref="U52" pin="IF" pinfunction="IF" pintype="passive"/>
     </net>
-    <net code="276" name="/12_slice2/SDM_S2_PMB_CLK">
-      <node ref="R150" pin="1" pintype="passive"/>
+    <net code="266" name="/12_slice2/SDM_S2_PMB_CLK">
+      <node ref="R146" pin="1" pintype="passive"/>
       <node ref="U4" pin="SDM_PMBUS_SCL" pinfunction="SDM_PMBUS_SCL" pintype="passive"/>
       <node ref="VR20" pin="3" pinfunction="PMB_CLK" pintype="input"/>
     </net>
-    <net code="277" name="/12_slice2/SDM_S2_PMB_DAT">
-      <node ref="R149" pin="1" pintype="passive"/>
+    <net code="267" name="/12_slice2/SDM_S2_PMB_DAT">
+      <node ref="R145" pin="1" pintype="passive"/>
       <node ref="U4" pin="SDM_PMBUS_SDA" pinfunction="SDM_PMBUS_SDA" pintype="passive"/>
       <node ref="VR20" pin="2" pinfunction="PMB_DATA" pintype="bidirectional"/>
     </net>
-    <net code="278" name="/12_slice2/TD_S2">
+    <net code="268" name="/12_slice2/TD_S2">
       <node ref="U4" pin="TEMPDIODE" pinfunction="TEMPDIODE" pintype="passive"/>
       <node ref="U56" pin="DXP" pinfunction="DXP" pintype="passive"/>
     </net>
-    <net code="279" name="/12_slice2/VCCL_SNS_N_S2">
+    <net code="269" name="/12_slice2/VCCL_SNS_N_S2">
       <node ref="U4" pin="VCCL_SENSE_N" pinfunction="VCCL_SENSE_N" pintype="passive"/>
       <node ref="VR20" pin="34" pinfunction="GOSNS/SLAVE" pintype="input"/>
     </net>
-    <net code="280" name="/12_slice2/VCCL_SNS_P_S2">
+    <net code="270" name="/12_slice2/VCCL_SNS_P_S2">
       <node ref="U4" pin="VCCL_SENSE_P" pinfunction="VCCL_SENSE_P" pintype="passive"/>
       <node ref="VR20" pin="33" pinfunction="VOSNS" pintype="input"/>
     </net>
-    <net code="281" name="/12_slice2/VR20_ADRSEL">
-      <node ref="R133" pin="1" pintype="passive"/>
+    <net code="271" name="/12_slice2/VR20_ADRSEL">
+      <node ref="R129" pin="1" pintype="passive"/>
       <node ref="VR20" pin="31" pinfunction="ADRSEL" pintype="passive"/>
     </net>
-    <net code="282" name="/12_slice2/VR20_BOOT">
+    <net code="272" name="/12_slice2/VR20_BOOT">
       <node ref="C74" pin="1" pintype="passive"/>
       <node ref="VR20" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
-    <net code="283" name="/12_slice2/VR20_BP1V5">
+    <net code="273" name="/12_slice2/VR20_BP1V5">
       <node ref="C76" pin="1" pintype="passive"/>
       <node ref="VR20" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
-    <net code="284" name="/12_slice2/VR20_MSEL1">
-      <node ref="R130" pin="1" pintype="passive"/>
+    <net code="274" name="/12_slice2/VR20_MSEL1">
+      <node ref="R126" pin="1" pintype="passive"/>
       <node ref="VR20" pin="32" pinfunction="MSEL1" pintype="passive"/>
     </net>
-    <net code="285" name="/12_slice2/VR20_MSEL2">
-      <node ref="R131" pin="1" pintype="passive"/>
+    <net code="275" name="/12_slice2/VR20_MSEL2">
+      <node ref="R127" pin="1" pintype="passive"/>
       <node ref="VR20" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
-    <net code="286" name="/12_slice2/VR20_SW">
+    <net code="276" name="/12_slice2/VR20_SW">
       <node ref="C74" pin="2" pintype="passive"/>
       <node ref="L20" pin="1" pintype="passive"/>
       <node ref="VR20" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
-    <net code="287" name="/12_slice2/VR20_VDD5">
+    <net code="277" name="/12_slice2/VR20_VDD5">
       <node ref="C75" pin="1" pintype="passive"/>
       <node ref="VR20" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
-    <net code="288" name="/12_slice2/VR20_VSEL">
-      <node ref="R132" pin="1" pintype="passive"/>
+    <net code="278" name="/12_slice2/VR20_VSEL">
+      <node ref="R128" pin="1" pintype="passive"/>
       <node ref="VR20" pin="30" pinfunction="VSEL" pintype="passive"/>
     </net>
-    <net code="289" name="/12_slice2/VR21_ASEL">
-      <node ref="R134" pin="1" pintype="passive"/>
+    <net code="279" name="/12_slice2/VR21_ASEL">
+      <node ref="R130" pin="1" pintype="passive"/>
       <node ref="VR21" pin="ASEL" pinfunction="ASEL" pintype="passive"/>
     </net>
-    <net code="290" name="/12_slice2/VR21_FCFG">
-      <node ref="R137" pin="1" pintype="passive"/>
+    <net code="280" name="/12_slice2/VR21_FCFG">
+      <node ref="R133" pin="1" pintype="passive"/>
       <node ref="VR21" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
-    <net code="291" name="/12_slice2/VR21_INTVCC">
+    <net code="281" name="/12_slice2/VR21_INTVCC">
       <node ref="C78" pin="1" pintype="passive"/>
       <node ref="VR21" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
-    <net code="292" name="/12_slice2/VR21_V0CFG">
-      <node ref="R135" pin="1" pintype="passive"/>
+    <net code="282" name="/12_slice2/VR21_V0CFG">
+      <node ref="R131" pin="1" pintype="passive"/>
       <node ref="VR21" pin="VOUT0_CFG" pinfunction="VOUT0_CFG" pintype="passive"/>
     </net>
-    <net code="293" name="/12_slice2/VR21_V1CFG">
-      <node ref="R136" pin="1" pintype="passive"/>
+    <net code="283" name="/12_slice2/VR21_V1CFG">
+      <node ref="R132" pin="1" pintype="passive"/>
       <node ref="VR21" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
-    <net code="294" name="/12_slice2/VR22_ASEL">
-      <node ref="R140" pin="1" pintype="passive"/>
+    <net code="284" name="/12_slice2/VR22_ASEL">
+      <node ref="R136" pin="1" pintype="passive"/>
       <node ref="VR22" pin="ASEL" pinfunction="ASEL" pintype="passive"/>
     </net>
-    <net code="295" name="/12_slice2/VR22_FCFG">
-      <node ref="R143" pin="1" pintype="passive"/>
+    <net code="285" name="/12_slice2/VR22_FCFG">
+      <node ref="R139" pin="1" pintype="passive"/>
       <node ref="VR22" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
-    <net code="296" name="/12_slice2/VR22_INTVCC">
+    <net code="286" name="/12_slice2/VR22_INTVCC">
       <node ref="C80" pin="1" pintype="passive"/>
       <node ref="VR22" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
-    <net code="297" name="/12_slice2/VR22_V0CFG">
-      <node ref="R141" pin="1" pintype="passive"/>
+    <net code="287" name="/12_slice2/VR22_V0CFG">
+      <node ref="R137" pin="1" pintype="passive"/>
       <node ref="VR22" pin="VOUT0_CFG" pinfunction="VOUT0_CFG" pintype="passive"/>
     </net>
-    <net code="298" name="/12_slice2/VR22_V1CFG">
-      <node ref="R142" pin="1" pintype="passive"/>
+    <net code="288" name="/12_slice2/VR22_V1CFG">
+      <node ref="R138" pin="1" pintype="passive"/>
       <node ref="VR22" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
-    <net code="299" name="/12_slice2/VR23_BST">
+    <net code="289" name="/12_slice2/VR23_BST">
       <node ref="C82" pin="1" pintype="passive"/>
       <node ref="VR23" pin="BST" pinfunction="BST" pintype="passive"/>
     </net>
-    <net code="300" name="/12_slice2/VR23_FB">
-      <node ref="R146" pin="2" pintype="passive"/>
-      <node ref="R147" pin="1" pintype="passive"/>
+    <net code="290" name="/12_slice2/VR23_FB">
+      <node ref="R142" pin="2" pintype="passive"/>
+      <node ref="R143" pin="1" pintype="passive"/>
       <node ref="VR23" pin="FB" pinfunction="FB" pintype="passive"/>
     </net>
-    <net code="301" name="/12_slice2/VR23_RT">
-      <node ref="R148" pin="1" pintype="passive"/>
+    <net code="291" name="/12_slice2/VR23_RT">
+      <node ref="R144" pin="1" pintype="passive"/>
       <node ref="VR23" pin="RT" pinfunction="RT" pintype="passive"/>
     </net>
-    <net code="302" name="/12_slice2/VR23_SS">
+    <net code="292" name="/12_slice2/VR23_SS">
       <node ref="C83" pin="1" pintype="passive"/>
       <node ref="VR23" pin="SS" pinfunction="SS" pintype="passive"/>
     </net>
-    <net code="303" name="/12_slice2/VR23_SW">
+    <net code="293" name="/12_slice2/VR23_SW">
       <node ref="C82" pin="2" pintype="passive"/>
       <node ref="L23" pin="1" pintype="passive"/>
       <node ref="VR23" pin="SW" pinfunction="SW" pintype="passive"/>
     </net>
-    <net code="304" name="/12_slice2/VREFQ_S2">
+    <net code="294" name="/12_slice2/VREFQ_S2">
       <node ref="N12" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N13" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N14" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N15" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N16" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N17" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
-      <node ref="R163" pin="2" pintype="passive"/>
-      <node ref="R164" pin="1" pintype="passive"/>
+      <node ref="R157" pin="2" pintype="passive"/>
+      <node ref="R158" pin="1" pintype="passive"/>
     </net>
-    <net code="305" name="/12_slice2/ZQ_S2_D0">
-      <node ref="R152" pin="1" pintype="passive"/>
+    <net code="295" name="/12_slice2/ZQ_S2_D0">
+      <node ref="R148" pin="1" pintype="passive"/>
       <node ref="U16" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="306" name="/12_slice2/ZQ_S2_D1">
-      <node ref="R153" pin="1" pintype="passive"/>
+    <net code="296" name="/12_slice2/ZQ_S2_D1">
+      <node ref="R149" pin="1" pintype="passive"/>
       <node ref="U17" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="307" name="/12_slice2/ZQ_S2_D2">
-      <node ref="R154" pin="1" pintype="passive"/>
+    <net code="297" name="/12_slice2/ZQ_S2_D2">
+      <node ref="R150" pin="1" pintype="passive"/>
       <node ref="U18" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="308" name="/12_slice2/ZQ_S2_D3">
-      <node ref="R155" pin="1" pintype="passive"/>
-      <node ref="U19" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-    </net>
-    <net code="309" name="/12_slice2/ZQ_S2_D4">
-      <node ref="R156" pin="1" pintype="passive"/>
-      <node ref="U20" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-    </net>
-    <net code="310" name="/13_slice3/DDR_S3_D0">
+    <net code="298" name="/13_slice3/DDR_S3_D0">
       <node ref="U21" pin="IF" pinfunction="IF" pintype="passive"/>
       <node ref="U5" pin="DDR0" pinfunction="DDR0" pintype="passive"/>
     </net>
-    <net code="311" name="/13_slice3/DDR_S3_D1">
+    <net code="299" name="/13_slice3/DDR_S3_D1">
       <node ref="U22" pin="IF" pinfunction="IF" pintype="passive"/>
       <node ref="U5" pin="DDR1" pinfunction="DDR1" pintype="passive"/>
     </net>
-    <net code="312" name="/13_slice3/DDR_S3_D2">
+    <net code="300" name="/13_slice3/DDR_S3_D2">
       <node ref="U23" pin="IF" pinfunction="IF" pintype="passive"/>
       <node ref="U5" pin="DDR2" pinfunction="DDR2" pintype="passive"/>
     </net>
-    <net code="313" name="/13_slice3/DDR_S3_D3">
-      <node ref="U24" pin="IF" pinfunction="IF" pintype="passive"/>
-      <node ref="U5" pin="DDR3" pinfunction="DDR3" pintype="passive"/>
-    </net>
-    <net code="314" name="/13_slice3/DDR_S3_D4">
-      <node ref="U25" pin="IF" pinfunction="IF" pintype="passive"/>
-      <node ref="U5" pin="DDR4" pinfunction="DDR4" pintype="passive"/>
-    </net>
-    <net code="315" name="/13_slice3/EXP_S3_RX">
+    <net code="301" name="/13_slice3/EXP_S3_RX">
       <node ref="J33" pin="RX" pinfunction="RX" pintype="passive"/>
       <node ref="U5" pin="EXP_RX[3:0]" pinfunction="EXP_RX[3:0]" pintype="passive"/>
     </net>
-    <net code="316" name="/13_slice3/EXP_S3_TX">
+    <net code="302" name="/13_slice3/EXP_S3_TX">
       <node ref="J33" pin="TX" pinfunction="TX" pintype="passive"/>
       <node ref="U5" pin="EXP_TX[3:0]" pinfunction="EXP_TX[3:0]" pintype="passive"/>
     </net>
-    <net code="317" name="/13_slice3/LED_S3">
+    <net code="303" name="/13_slice3/LED_S3">
       <node ref="D33" pin="1" pinfunction="K" pintype="passive"/>
       <node ref="U5" pin="LED" pinfunction="LED" pintype="passive"/>
     </net>
-    <net code="318" name="/13_slice3/NAND_S3_CH0">
+    <net code="304" name="/13_slice3/NAND_S3_CH0">
       <node ref="N18" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U5" pin="NAND_CH0" pinfunction="NAND_CH0" pintype="passive"/>
     </net>
-    <net code="319" name="/13_slice3/NAND_S3_CH1">
+    <net code="305" name="/13_slice3/NAND_S3_CH1">
       <node ref="N18" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U5" pin="NAND_CH1" pinfunction="NAND_CH1" pintype="passive"/>
     </net>
-    <net code="320" name="/13_slice3/NAND_S3_CH2">
+    <net code="306" name="/13_slice3/NAND_S3_CH2">
       <node ref="N19" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U5" pin="NAND_CH2" pinfunction="NAND_CH2" pintype="passive"/>
     </net>
-    <net code="321" name="/13_slice3/NAND_S3_CH3">
+    <net code="307" name="/13_slice3/NAND_S3_CH3">
       <node ref="N19" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U5" pin="NAND_CH3" pinfunction="NAND_CH3" pintype="passive"/>
     </net>
-    <net code="322" name="/13_slice3/NAND_S3_CH4">
+    <net code="308" name="/13_slice3/NAND_S3_CH4">
       <node ref="N20" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U5" pin="NAND_CH4" pinfunction="NAND_CH4" pintype="passive"/>
     </net>
-    <net code="323" name="/13_slice3/NAND_S3_CH5">
+    <net code="309" name="/13_slice3/NAND_S3_CH5">
       <node ref="N20" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U5" pin="NAND_CH5" pinfunction="NAND_CH5" pintype="passive"/>
     </net>
-    <net code="324" name="/13_slice3/NAND_S3_CH6">
+    <net code="310" name="/13_slice3/NAND_S3_CH6">
       <node ref="N21" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U5" pin="NAND_CH6" pinfunction="NAND_CH6" pintype="passive"/>
     </net>
-    <net code="325" name="/13_slice3/NAND_S3_CH7">
+    <net code="311" name="/13_slice3/NAND_S3_CH7">
       <node ref="N21" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U5" pin="NAND_CH7" pinfunction="NAND_CH7" pintype="passive"/>
     </net>
-    <net code="326" name="/13_slice3/NAND_S3_CH8">
+    <net code="312" name="/13_slice3/NAND_S3_CH8">
       <node ref="N22" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U5" pin="NAND_CH8" pinfunction="NAND_CH8" pintype="passive"/>
     </net>
-    <net code="327" name="/13_slice3/NAND_S3_CH9">
+    <net code="313" name="/13_slice3/NAND_S3_CH9">
       <node ref="N22" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U5" pin="NAND_CH9" pinfunction="NAND_CH9" pintype="passive"/>
     </net>
-    <net code="328" name="/13_slice3/NAND_S3_CH10">
+    <net code="314" name="/13_slice3/NAND_S3_CH10">
       <node ref="N23" pin="CH_A" pinfunction="CH_A" pintype="passive"/>
       <node ref="U5" pin="NAND_CH10" pinfunction="NAND_CH10" pintype="passive"/>
     </net>
-    <net code="329" name="/13_slice3/NAND_S3_CH11">
+    <net code="315" name="/13_slice3/NAND_S3_CH11">
       <node ref="N23" pin="CH_B" pinfunction="CH_B" pintype="passive"/>
       <node ref="U5" pin="NAND_CH11" pinfunction="NAND_CH11" pintype="passive"/>
     </net>
-    <net code="330" name="/13_slice3/NSTATUS_S3">
-      <node ref="R186" pin="2" pintype="passive"/>
+    <net code="316" name="/13_slice3/NSTATUS_S3">
+      <node ref="R180" pin="2" pintype="passive"/>
       <node ref="U5" pin="nSTATUS" pinfunction="nSTATUS" pintype="passive"/>
     </net>
-    <net code="331" name="/13_slice3/NZQ_N18">
+    <net code="317" name="/13_slice3/NZQ_N18">
       <node ref="N18" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R192" pin="1" pintype="passive"/>
+      <node ref="R184" pin="1" pintype="passive"/>
     </net>
-    <net code="332" name="/13_slice3/NZQ_N19">
+    <net code="318" name="/13_slice3/NZQ_N19">
       <node ref="N19" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R193" pin="1" pintype="passive"/>
+      <node ref="R185" pin="1" pintype="passive"/>
     </net>
-    <net code="333" name="/13_slice3/NZQ_N20">
+    <net code="319" name="/13_slice3/NZQ_N20">
       <node ref="N20" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R194" pin="1" pintype="passive"/>
+      <node ref="R186" pin="1" pintype="passive"/>
     </net>
-    <net code="334" name="/13_slice3/NZQ_N21">
+    <net code="320" name="/13_slice3/NZQ_N21">
       <node ref="N21" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R195" pin="1" pintype="passive"/>
+      <node ref="R187" pin="1" pintype="passive"/>
     </net>
-    <net code="335" name="/13_slice3/NZQ_N22">
+    <net code="321" name="/13_slice3/NZQ_N22">
       <node ref="N22" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R196" pin="1" pintype="passive"/>
+      <node ref="R188" pin="1" pintype="passive"/>
     </net>
-    <net code="336" name="/13_slice3/NZQ_N23">
+    <net code="322" name="/13_slice3/NZQ_N23">
       <node ref="N23" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-      <node ref="R197" pin="1" pintype="passive"/>
+      <node ref="R189" pin="1" pintype="passive"/>
     </net>
-    <net code="337" name="/13_slice3/P1V0_S3_SNS">
-      <node ref="R180" pin="2" pintype="passive"/>
+    <net code="323" name="/13_slice3/P1V0_S3_SNS">
+      <node ref="R174" pin="2" pintype="passive"/>
       <node ref="VR32" pin="VOSNS1" pinfunction="VOSNS1" pintype="passive"/>
     </net>
-    <net code="338" name="/13_slice3/P1V1_S3_SNS">
-      <node ref="R179" pin="2" pintype="passive"/>
+    <net code="324" name="/13_slice3/P1V1_S3_SNS">
+      <node ref="R173" pin="2" pintype="passive"/>
       <node ref="VR32" pin="VOSNS0+" pinfunction="VOSNS0+" pintype="passive"/>
     </net>
-    <net code="339" name="/13_slice3/P1V2_S3_SNS">
-      <node ref="R174" pin="2" pintype="passive"/>
+    <net code="325" name="/13_slice3/P1V2_S3_SNS">
+      <node ref="R168" pin="2" pintype="passive"/>
       <node ref="VR31" pin="VOSNS1" pinfunction="VOSNS1" pintype="passive"/>
     </net>
-    <net code="340" name="/13_slice3/P2V5_S3_SNS">
-      <node ref="R173" pin="2" pintype="passive"/>
+    <net code="326" name="/13_slice3/P2V5_S3_SNS">
+      <node ref="R167" pin="2" pintype="passive"/>
       <node ref="VR31" pin="VOSNS0+" pinfunction="VOSNS0+" pintype="passive"/>
     </net>
-    <net code="341" name="/13_slice3/QSPI_S3">
+    <net code="327" name="/13_slice3/QSPI_S3">
       <node ref="U5" pin="AS_QSPI" pinfunction="AS_QSPI" pintype="passive"/>
       <node ref="U53" pin="IF" pinfunction="IF" pintype="passive"/>
     </net>
-    <net code="342" name="/13_slice3/SDM_S3_PMB_CLK">
-      <node ref="R185" pin="1" pintype="passive"/>
+    <net code="328" name="/13_slice3/SDM_S3_PMB_CLK">
+      <node ref="R179" pin="1" pintype="passive"/>
       <node ref="U5" pin="SDM_PMBUS_SCL" pinfunction="SDM_PMBUS_SCL" pintype="passive"/>
       <node ref="VR30" pin="3" pinfunction="PMB_CLK" pintype="input"/>
     </net>
-    <net code="343" name="/13_slice3/SDM_S3_PMB_DAT">
-      <node ref="R184" pin="1" pintype="passive"/>
+    <net code="329" name="/13_slice3/SDM_S3_PMB_DAT">
+      <node ref="R178" pin="1" pintype="passive"/>
       <node ref="U5" pin="SDM_PMBUS_SDA" pinfunction="SDM_PMBUS_SDA" pintype="passive"/>
       <node ref="VR30" pin="2" pinfunction="PMB_DATA" pintype="bidirectional"/>
     </net>
-    <net code="344" name="/13_slice3/TD_S3">
+    <net code="330" name="/13_slice3/TD_S3">
       <node ref="U5" pin="TEMPDIODE" pinfunction="TEMPDIODE" pintype="passive"/>
       <node ref="U57" pin="DXP" pinfunction="DXP" pintype="passive"/>
     </net>
-    <net code="345" name="/13_slice3/VCCL_SNS_N_S3">
+    <net code="331" name="/13_slice3/VCCL_SNS_N_S3">
       <node ref="U5" pin="VCCL_SENSE_N" pinfunction="VCCL_SENSE_N" pintype="passive"/>
       <node ref="VR30" pin="34" pinfunction="GOSNS/SLAVE" pintype="input"/>
     </net>
-    <net code="346" name="/13_slice3/VCCL_SNS_P_S3">
+    <net code="332" name="/13_slice3/VCCL_SNS_P_S3">
       <node ref="U5" pin="VCCL_SENSE_P" pinfunction="VCCL_SENSE_P" pintype="passive"/>
       <node ref="VR30" pin="33" pinfunction="VOSNS" pintype="input"/>
     </net>
-    <net code="347" name="/13_slice3/VR30_ADRSEL">
-      <node ref="R168" pin="1" pintype="passive"/>
+    <net code="333" name="/13_slice3/VR30_ADRSEL">
+      <node ref="R162" pin="1" pintype="passive"/>
       <node ref="VR30" pin="31" pinfunction="ADRSEL" pintype="passive"/>
     </net>
-    <net code="348" name="/13_slice3/VR30_BOOT">
+    <net code="334" name="/13_slice3/VR30_BOOT">
       <node ref="C84" pin="1" pintype="passive"/>
       <node ref="VR30" pin="7" pinfunction="BOOT" pintype="passive"/>
     </net>
-    <net code="349" name="/13_slice3/VR30_BP1V5">
+    <net code="335" name="/13_slice3/VR30_BP1V5">
       <node ref="C86" pin="1" pintype="passive"/>
       <node ref="VR30" pin="4" pinfunction="BP1V5" pintype="power_out"/>
     </net>
-    <net code="350" name="/13_slice3/VR30_MSEL1">
-      <node ref="R165" pin="1" pintype="passive"/>
+    <net code="336" name="/13_slice3/VR30_MSEL1">
+      <node ref="R159" pin="1" pintype="passive"/>
       <node ref="VR30" pin="32" pinfunction="MSEL1" pintype="passive"/>
     </net>
-    <net code="351" name="/13_slice3/VR30_MSEL2">
-      <node ref="R166" pin="1" pintype="passive"/>
+    <net code="337" name="/13_slice3/VR30_MSEL2">
+      <node ref="R160" pin="1" pintype="passive"/>
       <node ref="VR30" pin="29" pinfunction="MSEL2" pintype="passive"/>
     </net>
-    <net code="352" name="/13_slice3/VR30_SW">
+    <net code="338" name="/13_slice3/VR30_SW">
       <node ref="C84" pin="2" pintype="passive"/>
       <node ref="L30" pin="1" pintype="passive"/>
       <node ref="VR30" pin="8" pinfunction="SW" pintype="power_out"/>
     </net>
-    <net code="353" name="/13_slice3/VR30_VDD5">
+    <net code="339" name="/13_slice3/VR30_VDD5">
       <node ref="C85" pin="1" pintype="passive"/>
       <node ref="VR30" pin="28" pinfunction="VDD5" pintype="power_out"/>
     </net>
-    <net code="354" name="/13_slice3/VR30_VSEL">
-      <node ref="R167" pin="1" pintype="passive"/>
+    <net code="340" name="/13_slice3/VR30_VSEL">
+      <node ref="R161" pin="1" pintype="passive"/>
       <node ref="VR30" pin="30" pinfunction="VSEL" pintype="passive"/>
     </net>
-    <net code="355" name="/13_slice3/VR31_ASEL">
-      <node ref="R169" pin="1" pintype="passive"/>
+    <net code="341" name="/13_slice3/VR31_ASEL">
+      <node ref="R163" pin="1" pintype="passive"/>
       <node ref="VR31" pin="ASEL" pinfunction="ASEL" pintype="passive"/>
     </net>
-    <net code="356" name="/13_slice3/VR31_FCFG">
-      <node ref="R172" pin="1" pintype="passive"/>
+    <net code="342" name="/13_slice3/VR31_FCFG">
+      <node ref="R166" pin="1" pintype="passive"/>
       <node ref="VR31" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
-    <net code="357" name="/13_slice3/VR31_INTVCC">
+    <net code="343" name="/13_slice3/VR31_INTVCC">
       <node ref="C88" pin="1" pintype="passive"/>
       <node ref="VR31" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
-    <net code="358" name="/13_slice3/VR31_V0CFG">
-      <node ref="R170" pin="1" pintype="passive"/>
+    <net code="344" name="/13_slice3/VR31_V0CFG">
+      <node ref="R164" pin="1" pintype="passive"/>
       <node ref="VR31" pin="VOUT0_CFG" pinfunction="VOUT0_CFG" pintype="passive"/>
     </net>
-    <net code="359" name="/13_slice3/VR31_V1CFG">
-      <node ref="R171" pin="1" pintype="passive"/>
+    <net code="345" name="/13_slice3/VR31_V1CFG">
+      <node ref="R165" pin="1" pintype="passive"/>
       <node ref="VR31" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
-    <net code="360" name="/13_slice3/VR32_ASEL">
-      <node ref="R175" pin="1" pintype="passive"/>
+    <net code="346" name="/13_slice3/VR32_ASEL">
+      <node ref="R169" pin="1" pintype="passive"/>
       <node ref="VR32" pin="ASEL" pinfunction="ASEL" pintype="passive"/>
     </net>
-    <net code="361" name="/13_slice3/VR32_FCFG">
-      <node ref="R178" pin="1" pintype="passive"/>
+    <net code="347" name="/13_slice3/VR32_FCFG">
+      <node ref="R172" pin="1" pintype="passive"/>
       <node ref="VR32" pin="FSWPH_CFG" pinfunction="FSWPH_CFG" pintype="passive"/>
     </net>
-    <net code="362" name="/13_slice3/VR32_INTVCC">
+    <net code="348" name="/13_slice3/VR32_INTVCC">
       <node ref="C90" pin="1" pintype="passive"/>
       <node ref="VR32" pin="INTVCC" pinfunction="INTVCC" pintype="passive"/>
     </net>
-    <net code="363" name="/13_slice3/VR32_V0CFG">
-      <node ref="R176" pin="1" pintype="passive"/>
+    <net code="349" name="/13_slice3/VR32_V0CFG">
+      <node ref="R170" pin="1" pintype="passive"/>
       <node ref="VR32" pin="VOUT0_CFG" pinfunction="VOUT0_CFG" pintype="passive"/>
     </net>
-    <net code="364" name="/13_slice3/VR32_V1CFG">
-      <node ref="R177" pin="1" pintype="passive"/>
+    <net code="350" name="/13_slice3/VR32_V1CFG">
+      <node ref="R171" pin="1" pintype="passive"/>
       <node ref="VR32" pin="VOUT1_CFG" pinfunction="VOUT1_CFG" pintype="passive"/>
     </net>
-    <net code="365" name="/13_slice3/VR33_BST">
+    <net code="351" name="/13_slice3/VR33_BST">
       <node ref="C92" pin="1" pintype="passive"/>
       <node ref="VR33" pin="BST" pinfunction="BST" pintype="passive"/>
     </net>
-    <net code="366" name="/13_slice3/VR33_FB">
-      <node ref="R181" pin="2" pintype="passive"/>
-      <node ref="R182" pin="1" pintype="passive"/>
+    <net code="352" name="/13_slice3/VR33_FB">
+      <node ref="R175" pin="2" pintype="passive"/>
+      <node ref="R176" pin="1" pintype="passive"/>
       <node ref="VR33" pin="FB" pinfunction="FB" pintype="passive"/>
     </net>
-    <net code="367" name="/13_slice3/VR33_RT">
-      <node ref="R183" pin="1" pintype="passive"/>
+    <net code="353" name="/13_slice3/VR33_RT">
+      <node ref="R177" pin="1" pintype="passive"/>
       <node ref="VR33" pin="RT" pinfunction="RT" pintype="passive"/>
     </net>
-    <net code="368" name="/13_slice3/VR33_SS">
+    <net code="354" name="/13_slice3/VR33_SS">
       <node ref="C93" pin="1" pintype="passive"/>
       <node ref="VR33" pin="SS" pinfunction="SS" pintype="passive"/>
     </net>
-    <net code="369" name="/13_slice3/VR33_SW">
+    <net code="355" name="/13_slice3/VR33_SW">
       <node ref="C92" pin="2" pintype="passive"/>
       <node ref="L33" pin="1" pintype="passive"/>
       <node ref="VR33" pin="SW" pinfunction="SW" pintype="passive"/>
     </net>
-    <net code="370" name="/13_slice3/VREFQ_S3">
+    <net code="356" name="/13_slice3/VREFQ_S3">
       <node ref="N18" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N19" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N20" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N21" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N22" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
       <node ref="N23" pin="VREFQ" pinfunction="VREFQ" pintype="passive"/>
-      <node ref="R198" pin="2" pintype="passive"/>
-      <node ref="R199" pin="1" pintype="passive"/>
+      <node ref="R190" pin="2" pintype="passive"/>
+      <node ref="R191" pin="1" pintype="passive"/>
     </net>
-    <net code="371" name="/13_slice3/ZQ_S3_D0">
-      <node ref="R187" pin="1" pintype="passive"/>
+    <net code="357" name="/13_slice3/ZQ_S3_D0">
+      <node ref="R181" pin="1" pintype="passive"/>
       <node ref="U21" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="372" name="/13_slice3/ZQ_S3_D1">
-      <node ref="R188" pin="1" pintype="passive"/>
+    <net code="358" name="/13_slice3/ZQ_S3_D1">
+      <node ref="R182" pin="1" pintype="passive"/>
       <node ref="U22" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="373" name="/13_slice3/ZQ_S3_D2">
-      <node ref="R189" pin="1" pintype="passive"/>
+    <net code="359" name="/13_slice3/ZQ_S3_D2">
+      <node ref="R183" pin="1" pintype="passive"/>
       <node ref="U23" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
     </net>
-    <net code="374" name="/13_slice3/ZQ_S3_D3">
-      <node ref="R190" pin="1" pintype="passive"/>
-      <node ref="U24" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-    </net>
-    <net code="375" name="/13_slice3/ZQ_S3_D4">
-      <node ref="R191" pin="1" pintype="passive"/>
-      <node ref="U25" pin="ZQ" pinfunction="ZQ" pintype="passive"/>
-    </net>
-    <net code="376" name="AUX_CBL_PRES_N">
+    <net code="360" name="AUX_CBL_PRES_N">
       <node ref="J1" pin="CARD_CBL_PRES#" pinfunction="CARD_CBL_PRES#" pintype="output"/>
       <node ref="U32" pin="AUX_CBL_PRES_N" pinfunction="AUX_CBL_PRES_N" pintype="passive"/>
     </net>
-    <net code="377" name="AUX_PWR_STABLE">
+    <net code="361" name="AUX_PWR_STABLE">
       <node ref="J1" pin="CARD_PWR_STABLE" pinfunction="CARD_PWR_STABLE" pintype="input"/>
       <node ref="U32" pin="AUX_STABLE" pinfunction="AUX_STABLE" pintype="passive"/>
     </net>
-    <net code="378" name="AUX_SENSE0">
+    <net code="362" name="AUX_SENSE0">
       <node ref="J1" pin="SENSE0" pinfunction="SENSE0" pintype="output"/>
       <node ref="U32" pin="AUX_SENSE0" pinfunction="AUX_SENSE0" pintype="passive"/>
     </net>
-    <net code="379" name="AUX_SENSE1">
+    <net code="363" name="AUX_SENSE1">
       <node ref="J1" pin="SENSE1" pinfunction="SENSE1" pintype="output"/>
       <node ref="U32" pin="AUX_SENSE1" pinfunction="AUX_SENSE1" pintype="passive"/>
     </net>
-    <net code="380" name="CLK_DDR_REF">
+    <net code="364" name="CLK_DDR_REF">
       <node ref="U2" pin="DDR_REFCLK" pinfunction="DDR_REFCLK" pintype="passive"/>
       <node ref="U3" pin="DDR_REFCLK" pinfunction="DDR_REFCLK" pintype="passive"/>
       <node ref="U31" pin="CLK_DDR_REF[3:0]" pinfunction="CLK_DDR_REF[3:0]" pintype="passive"/>
       <node ref="U4" pin="DDR_REFCLK" pinfunction="DDR_REFCLK" pintype="passive"/>
       <node ref="U5" pin="DDR_REFCLK" pinfunction="DDR_REFCLK" pintype="passive"/>
     </net>
-    <net code="381" name="CLK_FPGA_OSC">
+    <net code="365" name="CLK_FPGA_OSC">
       <node ref="U2" pin="OSC_CLK" pinfunction="OSC_CLK" pintype="passive"/>
       <node ref="U3" pin="OSC_CLK" pinfunction="OSC_CLK" pintype="passive"/>
       <node ref="U31" pin="CLK_FPGA[3:0]" pinfunction="CLK_FPGA[3:0]" pintype="passive"/>
       <node ref="U4" pin="OSC_CLK" pinfunction="OSC_CLK" pintype="passive"/>
       <node ref="U5" pin="OSC_CLK" pinfunction="OSC_CLK" pintype="passive"/>
     </net>
-    <net code="382" name="CLK_SW_100M">
+    <net code="366" name="CLK_SW_100M">
       <node ref="U1" pin="REFCLK" pinfunction="REFCLK" pintype="passive"/>
       <node ref="U31" pin="CLK_PCIE_SW" pinfunction="CLK_PCIE_SW" pintype="passive"/>
     </net>
-    <net code="383" name="EN_G1_S0">
+    <net code="367" name="EN_G1_S0">
       <node ref="U26" pin="GPIO_EN3" pinfunction="GPIO_EN3" pintype="passive"/>
       <node ref="VR00" pin="27" pinfunction="EN/UVLO" pintype="input"/>
       <node ref="VR02" pin="RUN1" pinfunction="RUN1" pintype="passive"/>
     </net>
-    <net code="384" name="EN_G1_S1">
+    <net code="368" name="EN_G1_S1">
       <node ref="U26" pin="GPIO_EN6" pinfunction="GPIO_EN6" pintype="passive"/>
       <node ref="VR10" pin="27" pinfunction="EN/UVLO" pintype="input"/>
       <node ref="VR12" pin="RUN1" pinfunction="RUN1" pintype="passive"/>
     </net>
-    <net code="385" name="EN_G1_S2">
+    <net code="369" name="EN_G1_S2">
       <node ref="U26" pin="GPIO_EN9" pinfunction="GPIO_EN9" pintype="passive"/>
       <node ref="VR20" pin="27" pinfunction="EN/UVLO" pintype="input"/>
       <node ref="VR22" pin="RUN1" pinfunction="RUN1" pintype="passive"/>
     </net>
-    <net code="386" name="EN_G1_S3">
+    <net code="370" name="EN_G1_S3">
       <node ref="U26" pin="GPIO_EN12" pinfunction="GPIO_EN12" pintype="passive"/>
       <node ref="VR30" pin="27" pinfunction="EN/UVLO" pintype="input"/>
       <node ref="VR32" pin="RUN1" pinfunction="RUN1" pintype="passive"/>
     </net>
-    <net code="387" name="EN_G2A_S0">
+    <net code="371" name="EN_G2A_S0">
       <node ref="U26" pin="GPIO_EN4" pinfunction="GPIO_EN4" pintype="passive"/>
       <node ref="VR01" pin="RUN0" pinfunction="RUN0" pintype="passive"/>
       <node ref="VR03" pin="EN" pinfunction="EN" pintype="passive"/>
     </net>
-    <net code="388" name="EN_G2A_S1">
+    <net code="372" name="EN_G2A_S1">
       <node ref="U26" pin="GPIO_EN7" pinfunction="GPIO_EN7" pintype="passive"/>
       <node ref="VR11" pin="RUN0" pinfunction="RUN0" pintype="passive"/>
       <node ref="VR13" pin="EN" pinfunction="EN" pintype="passive"/>
     </net>
-    <net code="389" name="EN_G2A_S2">
+    <net code="373" name="EN_G2A_S2">
       <node ref="U26" pin="GPIO_EN10" pinfunction="GPIO_EN10" pintype="passive"/>
       <node ref="VR21" pin="RUN0" pinfunction="RUN0" pintype="passive"/>
       <node ref="VR23" pin="EN" pinfunction="EN" pintype="passive"/>
     </net>
-    <net code="390" name="EN_G2A_S3">
+    <net code="374" name="EN_G2A_S3">
       <node ref="U26" pin="GPIO_EN13" pinfunction="GPIO_EN13" pintype="passive"/>
       <node ref="VR31" pin="RUN0" pinfunction="RUN0" pintype="passive"/>
       <node ref="VR33" pin="EN" pinfunction="EN" pintype="passive"/>
     </net>
-    <net code="391" name="EN_G2B_S0">
+    <net code="375" name="EN_G2B_S0">
       <node ref="U26" pin="GPIO_EN5" pinfunction="GPIO_EN5" pintype="passive"/>
       <node ref="VR01" pin="RUN1" pinfunction="RUN1" pintype="passive"/>
       <node ref="VR02" pin="RUN0" pinfunction="RUN0" pintype="passive"/>
     </net>
-    <net code="392" name="EN_G2B_S1">
+    <net code="376" name="EN_G2B_S1">
       <node ref="U26" pin="GPIO_EN8" pinfunction="GPIO_EN8" pintype="passive"/>
       <node ref="VR11" pin="RUN1" pinfunction="RUN1" pintype="passive"/>
       <node ref="VR12" pin="RUN0" pinfunction="RUN0" pintype="passive"/>
     </net>
-    <net code="393" name="EN_G2B_S2">
+    <net code="377" name="EN_G2B_S2">
       <node ref="U26" pin="GPIO_EN11" pinfunction="GPIO_EN11" pintype="passive"/>
       <node ref="VR21" pin="RUN1" pinfunction="RUN1" pintype="passive"/>
       <node ref="VR22" pin="RUN0" pinfunction="RUN0" pintype="passive"/>
     </net>
-    <net code="394" name="EN_G2B_S3">
+    <net code="378" name="EN_G2B_S3">
       <node ref="U26" pin="GPIO_EN14" pinfunction="GPIO_EN14" pintype="passive"/>
       <node ref="VR31" pin="RUN1" pinfunction="RUN1" pintype="passive"/>
       <node ref="VR32" pin="RUN0" pinfunction="RUN0" pintype="passive"/>
     </net>
-    <net code="395" name="EN_P0V8_SW">
+    <net code="379" name="EN_P0V8_SW">
       <node ref="U26" pin="GPIO_EN1" pinfunction="GPIO_EN1" pintype="passive"/>
       <node ref="VR40" pin="27" pinfunction="EN/UVLO" pintype="input"/>
       <node ref="VR42" pin="27" pinfunction="EN/UVLO" pintype="input"/>
     </net>
-    <net code="396" name="EN_P1V8_SW">
+    <net code="380" name="EN_P1V8_SW">
       <node ref="U26" pin="GPIO_EN2" pinfunction="GPIO_EN2" pintype="passive"/>
       <node ref="VR41" pin="EN" pinfunction="EN" pintype="passive"/>
     </net>
-    <net code="397" name="FPGA_CONF_DONE">
+    <net code="381" name="FPGA_CONF_DONE">
       <node ref="U2" pin="CONF_DONE" pinfunction="CONF_DONE" pintype="passive"/>
       <node ref="U3" pin="CONF_DONE" pinfunction="CONF_DONE" pintype="passive"/>
       <node ref="U32" pin="FPGA_CONF_DONE[3:0]" pinfunction="FPGA_CONF_DONE[3:0]" pintype="passive"/>
       <node ref="U4" pin="CONF_DONE" pinfunction="CONF_DONE" pintype="passive"/>
       <node ref="U5" pin="CONF_DONE" pinfunction="CONF_DONE" pintype="passive"/>
     </net>
-    <net code="398" name="FPGA_NCONFIG">
+    <net code="382" name="FPGA_NCONFIG">
       <node ref="U2" pin="nCONFIG" pinfunction="nCONFIG" pintype="passive"/>
       <node ref="U3" pin="nCONFIG" pinfunction="nCONFIG" pintype="passive"/>
       <node ref="U32" pin="FPGA_nCONFIG[3:0]" pinfunction="FPGA_nCONFIG[3:0]" pintype="passive"/>
       <node ref="U4" pin="nCONFIG" pinfunction="nCONFIG" pintype="passive"/>
       <node ref="U5" pin="nCONFIG" pinfunction="nCONFIG" pintype="passive"/>
     </net>
-    <net code="399" name="FPGA_UART">
+    <net code="383" name="FPGA_UART">
       <node ref="U2" pin="UART" pinfunction="UART" pintype="passive"/>
       <node ref="U3" pin="UART" pinfunction="UART" pintype="passive"/>
       <node ref="U4" pin="UART" pinfunction="UART" pintype="passive"/>
       <node ref="U40" pin="UART_FPGA" pinfunction="UART_FPGA" pintype="passive"/>
       <node ref="U5" pin="UART" pinfunction="UART" pintype="passive"/>
     </net>
-    <net code="400" name="GND">
+    <net code="384" name="GND">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C10" pin="2" pintype="passive"/>
       <node ref="C12" pin="2" pintype="passive"/>
@@ -8690,15 +8464,15 @@
       <node ref="Q461" pin="2" pinfunction="S" pintype="passive"/>
       <node ref="Q462" pin="2" pinfunction="S" pintype="passive"/>
       <node ref="R100" pin="2" pintype="passive"/>
-      <node ref="R101" pin="2" pintype="passive"/>
-      <node ref="R102" pin="2" pintype="passive"/>
+      <node ref="R103" pin="2" pintype="passive"/>
+      <node ref="R104" pin="2" pintype="passive"/>
       <node ref="R105" pin="2" pintype="passive"/>
       <node ref="R106" pin="2" pintype="passive"/>
-      <node ref="R107" pin="2" pintype="passive"/>
-      <node ref="R108" pin="2" pintype="passive"/>
       <node ref="R11" pin="2" pintype="passive"/>
-      <node ref="R112" pin="2" pintype="passive"/>
-      <node ref="R113" pin="2" pintype="passive"/>
+      <node ref="R110" pin="2" pintype="passive"/>
+      <node ref="R111" pin="2" pintype="passive"/>
+      <node ref="R115" pin="2" pintype="passive"/>
+      <node ref="R116" pin="2" pintype="passive"/>
       <node ref="R117" pin="2" pintype="passive"/>
       <node ref="R118" pin="2" pintype="passive"/>
       <node ref="R119" pin="2" pintype="passive"/>
@@ -8707,66 +8481,58 @@
       <node ref="R121" pin="2" pintype="passive"/>
       <node ref="R122" pin="2" pintype="passive"/>
       <node ref="R123" pin="2" pintype="passive"/>
-      <node ref="R124" pin="2" pintype="passive"/>
       <node ref="R125" pin="2" pintype="passive"/>
       <node ref="R126" pin="2" pintype="passive"/>
       <node ref="R127" pin="2" pintype="passive"/>
+      <node ref="R128" pin="2" pintype="passive"/>
       <node ref="R129" pin="2" pintype="passive"/>
       <node ref="R130" pin="2" pintype="passive"/>
       <node ref="R131" pin="2" pintype="passive"/>
       <node ref="R132" pin="2" pintype="passive"/>
       <node ref="R133" pin="2" pintype="passive"/>
-      <node ref="R134" pin="2" pintype="passive"/>
-      <node ref="R135" pin="2" pintype="passive"/>
       <node ref="R136" pin="2" pintype="passive"/>
       <node ref="R137" pin="2" pintype="passive"/>
+      <node ref="R138" pin="2" pintype="passive"/>
+      <node ref="R139" pin="2" pintype="passive"/>
       <node ref="R14" pin="2" pintype="passive"/>
-      <node ref="R140" pin="2" pintype="passive"/>
-      <node ref="R141" pin="2" pintype="passive"/>
-      <node ref="R142" pin="2" pintype="passive"/>
       <node ref="R143" pin="2" pintype="passive"/>
-      <node ref="R147" pin="2" pintype="passive"/>
+      <node ref="R144" pin="2" pintype="passive"/>
       <node ref="R148" pin="2" pintype="passive"/>
+      <node ref="R149" pin="2" pintype="passive"/>
+      <node ref="R150" pin="2" pintype="passive"/>
+      <node ref="R151" pin="2" pintype="passive"/>
       <node ref="R152" pin="2" pintype="passive"/>
       <node ref="R153" pin="2" pintype="passive"/>
       <node ref="R154" pin="2" pintype="passive"/>
       <node ref="R155" pin="2" pintype="passive"/>
       <node ref="R156" pin="2" pintype="passive"/>
-      <node ref="R157" pin="2" pintype="passive"/>
       <node ref="R158" pin="2" pintype="passive"/>
       <node ref="R159" pin="2" pintype="passive"/>
       <node ref="R16" pin="2" pintype="passive"/>
       <node ref="R160" pin="2" pintype="passive"/>
       <node ref="R161" pin="2" pintype="passive"/>
       <node ref="R162" pin="2" pintype="passive"/>
+      <node ref="R163" pin="2" pintype="passive"/>
       <node ref="R164" pin="2" pintype="passive"/>
       <node ref="R165" pin="2" pintype="passive"/>
       <node ref="R166" pin="2" pintype="passive"/>
-      <node ref="R167" pin="2" pintype="passive"/>
-      <node ref="R168" pin="2" pintype="passive"/>
       <node ref="R169" pin="2" pintype="passive"/>
       <node ref="R170" pin="2" pintype="passive"/>
       <node ref="R171" pin="2" pintype="passive"/>
       <node ref="R172" pin="2" pintype="passive"/>
-      <node ref="R175" pin="2" pintype="passive"/>
       <node ref="R176" pin="2" pintype="passive"/>
       <node ref="R177" pin="2" pintype="passive"/>
-      <node ref="R178" pin="2" pintype="passive"/>
+      <node ref="R181" pin="2" pintype="passive"/>
       <node ref="R182" pin="2" pintype="passive"/>
       <node ref="R183" pin="2" pintype="passive"/>
+      <node ref="R184" pin="2" pintype="passive"/>
+      <node ref="R185" pin="2" pintype="passive"/>
+      <node ref="R186" pin="2" pintype="passive"/>
       <node ref="R187" pin="2" pintype="passive"/>
       <node ref="R188" pin="2" pintype="passive"/>
       <node ref="R189" pin="2" pintype="passive"/>
       <node ref="R19" pin="2" pintype="passive"/>
-      <node ref="R190" pin="2" pintype="passive"/>
       <node ref="R191" pin="2" pintype="passive"/>
-      <node ref="R192" pin="2" pintype="passive"/>
-      <node ref="R193" pin="2" pintype="passive"/>
-      <node ref="R194" pin="2" pintype="passive"/>
-      <node ref="R195" pin="2" pintype="passive"/>
-      <node ref="R196" pin="2" pintype="passive"/>
-      <node ref="R197" pin="2" pintype="passive"/>
-      <node ref="R199" pin="2" pintype="passive"/>
       <node ref="R21" pin="2" pintype="passive"/>
       <node ref="R24" pin="2" pintype="passive"/>
       <node ref="R26" pin="2" pintype="passive"/>
@@ -8814,8 +8580,8 @@
       <node ref="R88" pin="2" pintype="passive"/>
       <node ref="R89" pin="2" pintype="passive"/>
       <node ref="R90" pin="2" pintype="passive"/>
-      <node ref="R91" pin="2" pintype="passive"/>
       <node ref="R92" pin="2" pintype="passive"/>
+      <node ref="R93" pin="2" pintype="passive"/>
       <node ref="R94" pin="2" pintype="passive"/>
       <node ref="R95" pin="2" pintype="passive"/>
       <node ref="R96" pin="2" pintype="passive"/>
@@ -8823,24 +8589,17 @@
       <node ref="R98" pin="2" pintype="passive"/>
       <node ref="R99" pin="2" pintype="passive"/>
       <node ref="U1" pin="GND" pinfunction="GND" pintype="passive"/>
-      <node ref="U10" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U11" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U12" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U13" pin="VSS" pinfunction="VSS" pintype="passive"/>
-      <node ref="U14" pin="VSS" pinfunction="VSS" pintype="passive"/>
-      <node ref="U15" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U16" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U17" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U18" pin="VSS" pinfunction="VSS" pintype="passive"/>
-      <node ref="U19" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U2" pin="GND" pinfunction="GND" pintype="passive"/>
       <node ref="U2" pin="VCCBAT" pinfunction="VCCBAT" pintype="passive"/>
-      <node ref="U20" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U21" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U22" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U23" pin="VSS" pinfunction="VSS" pintype="passive"/>
-      <node ref="U24" pin="VSS" pinfunction="VSS" pintype="passive"/>
-      <node ref="U25" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U26" pin="GND" pinfunction="GND" pintype="passive"/>
       <node ref="U27" pin="1" pinfunction="ADR2" pintype="input"/>
       <node ref="U27" pin="18" pinfunction="GND" pintype="power_in"/>
@@ -8906,7 +8665,6 @@
       <node ref="U6" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U7" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="U8" pin="VSS" pinfunction="VSS" pintype="passive"/>
-      <node ref="U9" pin="VSS" pinfunction="VSS" pintype="passive"/>
       <node ref="VR00" pin="37" pinfunction="AGND" pintype="power_in"/>
       <node ref="VR00" pin="5" pinfunction="DRTN" pintype="passive"/>
       <node ref="VR00" pin="9" pinfunction="PGND" pintype="power_in"/>
@@ -8948,7 +8706,7 @@
       <node ref="VR42" pin="5" pinfunction="DRTN" pintype="passive"/>
       <node ref="VR42" pin="9" pinfunction="PGND" pintype="power_in"/>
     </net>
-    <net code="401" name="JTAG_CHAIN">
+    <net code="385" name="JTAG_CHAIN">
       <node ref="J22" pin="JTAG" pinfunction="JTAG" pintype="passive"/>
       <node ref="U1" pin="JTAG" pinfunction="JTAG" pintype="passive"/>
       <node ref="U2" pin="JTAG" pinfunction="JTAG" pintype="passive"/>
@@ -8957,7 +8715,7 @@
       <node ref="U40" pin="JTAG" pinfunction="JTAG" pintype="passive"/>
       <node ref="U5" pin="JTAG" pinfunction="JTAG" pintype="passive"/>
     </net>
-    <net code="402" name="P0V8_SW">
+    <net code="386" name="P0V8_SW">
       <node ref="CB4" pin="1" pintype="passive"/>
       <node ref="CB5" pin="1" pintype="passive"/>
       <node ref="CB6" pin="1" pintype="passive"/>
@@ -8969,7 +8727,7 @@
       <node ref="U1" pin="VDD_CORE" pinfunction="VDD_CORE" pintype="passive"/>
       <node ref="U26" pin="MON5" pinfunction="MON5" pintype="passive"/>
     </net>
-    <net code="403" name="P1V0_S0">
+    <net code="387" name="P1V0_S0">
       <node ref="CB30" pin="1" pintype="passive"/>
       <node ref="CB31" pin="1" pintype="passive"/>
       <node ref="CB32" pin="1" pintype="passive"/>
@@ -8982,54 +8740,52 @@
       <node ref="U26" pin="MON8" pinfunction="MON8" pintype="passive"/>
       <node ref="VR02" pin="VOUT1" pinfunction="VOUT1" pintype="passive"/>
     </net>
-    <net code="404" name="P1V0_S1">
+    <net code="388" name="P1V0_S1">
       <node ref="CB57" pin="1" pintype="passive"/>
       <node ref="CB58" pin="1" pintype="passive"/>
       <node ref="CB59" pin="1" pintype="passive"/>
       <node ref="CB60" pin="1" pintype="passive"/>
       <node ref="CB61" pin="1" pintype="passive"/>
-      <node ref="R110" pin="1" pintype="passive"/>
+      <node ref="R108" pin="1" pintype="passive"/>
       <node ref="U26" pin="MON14" pinfunction="MON14" pintype="passive"/>
       <node ref="U3" pin="VCCERT_GTS" pinfunction="VCCERT_GTS" pintype="passive"/>
       <node ref="U3" pin="VCCH_SDM" pinfunction="VCCH_SDM" pintype="passive"/>
       <node ref="U3" pin="VCC_HSSI" pinfunction="VCC_HSSI" pintype="passive"/>
       <node ref="VR12" pin="VOUT1" pinfunction="VOUT1" pintype="passive"/>
     </net>
-    <net code="405" name="P1V0_S2">
+    <net code="389" name="P1V0_S2">
       <node ref="CB84" pin="1" pintype="passive"/>
       <node ref="CB85" pin="1" pintype="passive"/>
       <node ref="CB86" pin="1" pintype="passive"/>
       <node ref="CB87" pin="1" pintype="passive"/>
       <node ref="CB88" pin="1" pintype="passive"/>
-      <node ref="R145" pin="1" pintype="passive"/>
+      <node ref="R141" pin="1" pintype="passive"/>
       <node ref="U26" pin="MON20" pinfunction="MON20" pintype="passive"/>
       <node ref="U4" pin="VCCERT_GTS" pinfunction="VCCERT_GTS" pintype="passive"/>
       <node ref="U4" pin="VCCH_SDM" pinfunction="VCCH_SDM" pintype="passive"/>
       <node ref="U4" pin="VCC_HSSI" pinfunction="VCC_HSSI" pintype="passive"/>
       <node ref="VR22" pin="VOUT1" pinfunction="VOUT1" pintype="passive"/>
     </net>
-    <net code="406" name="P1V0_S3">
+    <net code="390" name="P1V0_S3">
       <node ref="CB111" pin="1" pintype="passive"/>
       <node ref="CB112" pin="1" pintype="passive"/>
       <node ref="CB113" pin="1" pintype="passive"/>
       <node ref="CB114" pin="1" pintype="passive"/>
       <node ref="CB115" pin="1" pintype="passive"/>
-      <node ref="R180" pin="1" pintype="passive"/>
+      <node ref="R174" pin="1" pintype="passive"/>
       <node ref="U26" pin="MON26" pinfunction="MON26" pintype="passive"/>
       <node ref="U5" pin="VCCERT_GTS" pinfunction="VCCERT_GTS" pintype="passive"/>
       <node ref="U5" pin="VCCH_SDM" pinfunction="VCCH_SDM" pintype="passive"/>
       <node ref="U5" pin="VCC_HSSI" pinfunction="VCC_HSSI" pintype="passive"/>
       <node ref="VR32" pin="VOUT1" pinfunction="VOUT1" pintype="passive"/>
     </net>
-    <net code="407" name="P1V1_S0">
+    <net code="391" name="P1V1_S0">
       <node ref="CB25" pin="1" pintype="passive"/>
       <node ref="CB26" pin="1" pintype="passive"/>
       <node ref="CB27" pin="1" pintype="passive"/>
       <node ref="CB28" pin="1" pintype="passive"/>
       <node ref="CB29" pin="1" pintype="passive"/>
       <node ref="R74" pin="1" pintype="passive"/>
-      <node ref="U10" pin="VDD" pinfunction="VDD" pintype="passive"/>
-      <node ref="U10" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U2" pin="VCCIO_PIO_DDR" pinfunction="VCCIO_PIO_DDR" pintype="passive"/>
       <node ref="U26" pin="MON12" pinfunction="MON12" pintype="passive"/>
       <node ref="U6" pin="VDD" pinfunction="VDD" pintype="passive"/>
@@ -9038,74 +8794,60 @@
       <node ref="U7" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U8" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U8" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
-      <node ref="U9" pin="VDD" pinfunction="VDD" pintype="passive"/>
-      <node ref="U9" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="VR02" pin="VOUT0" pinfunction="VOUT0" pintype="passive"/>
     </net>
-    <net code="408" name="P1V1_S1">
+    <net code="392" name="P1V1_S1">
       <node ref="CB52" pin="1" pintype="passive"/>
       <node ref="CB53" pin="1" pintype="passive"/>
       <node ref="CB54" pin="1" pintype="passive"/>
       <node ref="CB55" pin="1" pintype="passive"/>
       <node ref="CB56" pin="1" pintype="passive"/>
-      <node ref="R109" pin="1" pintype="passive"/>
+      <node ref="R107" pin="1" pintype="passive"/>
       <node ref="U11" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U11" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U12" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U12" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U13" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U13" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
-      <node ref="U14" pin="VDD" pinfunction="VDD" pintype="passive"/>
-      <node ref="U14" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
-      <node ref="U15" pin="VDD" pinfunction="VDD" pintype="passive"/>
-      <node ref="U15" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U26" pin="MON18" pinfunction="MON18" pintype="passive"/>
       <node ref="U3" pin="VCCIO_PIO_DDR" pinfunction="VCCIO_PIO_DDR" pintype="passive"/>
       <node ref="VR12" pin="VOUT0" pinfunction="VOUT0" pintype="passive"/>
     </net>
-    <net code="409" name="P1V1_S2">
+    <net code="393" name="P1V1_S2">
       <node ref="CB79" pin="1" pintype="passive"/>
       <node ref="CB80" pin="1" pintype="passive"/>
       <node ref="CB81" pin="1" pintype="passive"/>
       <node ref="CB82" pin="1" pintype="passive"/>
       <node ref="CB83" pin="1" pintype="passive"/>
-      <node ref="R144" pin="1" pintype="passive"/>
+      <node ref="R140" pin="1" pintype="passive"/>
       <node ref="U16" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U16" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U17" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U17" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U18" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U18" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
-      <node ref="U19" pin="VDD" pinfunction="VDD" pintype="passive"/>
-      <node ref="U19" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
-      <node ref="U20" pin="VDD" pinfunction="VDD" pintype="passive"/>
-      <node ref="U20" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U26" pin="MON24" pinfunction="MON24" pintype="passive"/>
       <node ref="U4" pin="VCCIO_PIO_DDR" pinfunction="VCCIO_PIO_DDR" pintype="passive"/>
       <node ref="VR22" pin="VOUT0" pinfunction="VOUT0" pintype="passive"/>
     </net>
-    <net code="410" name="P1V1_S3">
+    <net code="394" name="P1V1_S3">
       <node ref="CB106" pin="1" pintype="passive"/>
       <node ref="CB107" pin="1" pintype="passive"/>
       <node ref="CB108" pin="1" pintype="passive"/>
       <node ref="CB109" pin="1" pintype="passive"/>
       <node ref="CB110" pin="1" pintype="passive"/>
-      <node ref="R179" pin="1" pintype="passive"/>
+      <node ref="R173" pin="1" pintype="passive"/>
       <node ref="U21" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U21" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U22" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U22" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U23" pin="VDD" pinfunction="VDD" pintype="passive"/>
       <node ref="U23" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
-      <node ref="U24" pin="VDD" pinfunction="VDD" pintype="passive"/>
-      <node ref="U24" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
-      <node ref="U25" pin="VDD" pinfunction="VDD" pintype="passive"/>
-      <node ref="U25" pin="VDDQ" pinfunction="VDDQ" pintype="passive"/>
       <node ref="U26" pin="MON30" pinfunction="MON30" pintype="passive"/>
       <node ref="U5" pin="VCCIO_PIO_DDR" pinfunction="VCCIO_PIO_DDR" pintype="passive"/>
       <node ref="VR32" pin="VOUT0" pinfunction="VOUT0" pintype="passive"/>
     </net>
-    <net code="411" name="P1V2_S0">
+    <net code="395" name="P1V2_S0">
       <node ref="CB20" pin="1" pintype="passive"/>
       <node ref="CB21" pin="1" pintype="passive"/>
       <node ref="CB22" pin="1" pintype="passive"/>
@@ -9124,13 +8866,13 @@
       <node ref="N5" pin="VCCQ" pinfunction="VCCQ" pintype="passive"/>
       <node ref="N5" pin="WP_N" pinfunction="WP_N" pintype="passive"/>
       <node ref="R69" pin="1" pintype="passive"/>
-      <node ref="R93" pin="1" pintype="passive"/>
+      <node ref="R91" pin="1" pintype="passive"/>
       <node ref="U2" pin="VCCIO_PIO_NAND" pinfunction="VCCIO_PIO_NAND" pintype="passive"/>
       <node ref="U2" pin="VCCRCORE" pinfunction="VCCRCORE" pintype="passive"/>
       <node ref="U26" pin="MON11" pinfunction="MON11" pintype="passive"/>
       <node ref="VR01" pin="VOUT1" pinfunction="VOUT1" pintype="passive"/>
     </net>
-    <net code="412" name="P1V2_S1">
+    <net code="396" name="P1V2_S1">
       <node ref="CB47" pin="1" pintype="passive"/>
       <node ref="CB48" pin="1" pintype="passive"/>
       <node ref="CB49" pin="1" pintype="passive"/>
@@ -9148,14 +8890,14 @@
       <node ref="N8" pin="WP_N" pinfunction="WP_N" pintype="passive"/>
       <node ref="N9" pin="VCCQ" pinfunction="VCCQ" pintype="passive"/>
       <node ref="N9" pin="WP_N" pinfunction="WP_N" pintype="passive"/>
-      <node ref="R104" pin="1" pintype="passive"/>
-      <node ref="R128" pin="1" pintype="passive"/>
+      <node ref="R102" pin="1" pintype="passive"/>
+      <node ref="R124" pin="1" pintype="passive"/>
       <node ref="U26" pin="MON17" pinfunction="MON17" pintype="passive"/>
       <node ref="U3" pin="VCCIO_PIO_NAND" pinfunction="VCCIO_PIO_NAND" pintype="passive"/>
       <node ref="U3" pin="VCCRCORE" pinfunction="VCCRCORE" pintype="passive"/>
       <node ref="VR11" pin="VOUT1" pinfunction="VOUT1" pintype="passive"/>
     </net>
-    <net code="413" name="P1V2_S2">
+    <net code="397" name="P1V2_S2">
       <node ref="CB74" pin="1" pintype="passive"/>
       <node ref="CB75" pin="1" pintype="passive"/>
       <node ref="CB76" pin="1" pintype="passive"/>
@@ -9173,14 +8915,14 @@
       <node ref="N16" pin="WP_N" pinfunction="WP_N" pintype="passive"/>
       <node ref="N17" pin="VCCQ" pinfunction="VCCQ" pintype="passive"/>
       <node ref="N17" pin="WP_N" pinfunction="WP_N" pintype="passive"/>
-      <node ref="R139" pin="1" pintype="passive"/>
-      <node ref="R163" pin="1" pintype="passive"/>
+      <node ref="R135" pin="1" pintype="passive"/>
+      <node ref="R157" pin="1" pintype="passive"/>
       <node ref="U26" pin="MON23" pinfunction="MON23" pintype="passive"/>
       <node ref="U4" pin="VCCIO_PIO_NAND" pinfunction="VCCIO_PIO_NAND" pintype="passive"/>
       <node ref="U4" pin="VCCRCORE" pinfunction="VCCRCORE" pintype="passive"/>
       <node ref="VR21" pin="VOUT1" pinfunction="VOUT1" pintype="passive"/>
     </net>
-    <net code="414" name="P1V2_S3">
+    <net code="398" name="P1V2_S3">
       <node ref="CB101" pin="1" pintype="passive"/>
       <node ref="CB102" pin="1" pintype="passive"/>
       <node ref="CB103" pin="1" pintype="passive"/>
@@ -9198,14 +8940,14 @@
       <node ref="N22" pin="WP_N" pinfunction="WP_N" pintype="passive"/>
       <node ref="N23" pin="VCCQ" pinfunction="VCCQ" pintype="passive"/>
       <node ref="N23" pin="WP_N" pinfunction="WP_N" pintype="passive"/>
-      <node ref="R174" pin="1" pintype="passive"/>
-      <node ref="R198" pin="1" pintype="passive"/>
+      <node ref="R168" pin="1" pintype="passive"/>
+      <node ref="R190" pin="1" pintype="passive"/>
       <node ref="U26" pin="MON29" pinfunction="MON29" pintype="passive"/>
       <node ref="U5" pin="VCCIO_PIO_NAND" pinfunction="VCCIO_PIO_NAND" pintype="passive"/>
       <node ref="U5" pin="VCCRCORE" pinfunction="VCCRCORE" pintype="passive"/>
       <node ref="VR31" pin="VOUT1" pinfunction="VOUT1" pintype="passive"/>
     </net>
-    <net code="415" name="P1V8_S0">
+    <net code="399" name="P1V8_S0">
       <node ref="CB35" pin="1" pintype="passive"/>
       <node ref="CB36" pin="1" pintype="passive"/>
       <node ref="CB37" pin="1" pintype="passive"/>
@@ -9215,7 +8957,6 @@
       <node ref="R79" pin="2" pintype="passive"/>
       <node ref="R80" pin="2" pintype="passive"/>
       <node ref="R81" pin="1" pintype="passive"/>
-      <node ref="U10" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U2" pin="VCCADC" pinfunction="VCCADC" pintype="passive"/>
       <node ref="U2" pin="VCCEHT_GTS" pinfunction="VCCEHT_GTS" pintype="passive"/>
       <node ref="U2" pin="VCCFUSEWR_SDM" pinfunction="VCCFUSEWR_SDM" pintype="passive"/>
@@ -9228,23 +8969,20 @@
       <node ref="U6" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U7" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U8" pin="VPP" pinfunction="VPP" pintype="passive"/>
-      <node ref="U9" pin="VPP" pinfunction="VPP" pintype="passive"/>
     </net>
-    <net code="416" name="P1V8_S1">
+    <net code="400" name="P1V8_S1">
       <node ref="CB62" pin="1" pintype="passive"/>
       <node ref="CB63" pin="1" pintype="passive"/>
       <node ref="CB64" pin="1" pintype="passive"/>
       <node ref="D31" pin="2" pinfunction="A" pintype="passive"/>
       <node ref="L13" pin="2" pintype="passive"/>
-      <node ref="R111" pin="1" pintype="passive"/>
-      <node ref="R114" pin="2" pintype="passive"/>
-      <node ref="R115" pin="2" pintype="passive"/>
-      <node ref="R116" pin="1" pintype="passive"/>
+      <node ref="R109" pin="1" pintype="passive"/>
+      <node ref="R112" pin="2" pintype="passive"/>
+      <node ref="R113" pin="2" pintype="passive"/>
+      <node ref="R114" pin="1" pintype="passive"/>
       <node ref="U11" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U12" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U13" pin="VPP" pinfunction="VPP" pintype="passive"/>
-      <node ref="U14" pin="VPP" pinfunction="VPP" pintype="passive"/>
-      <node ref="U15" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U26" pin="MON15" pinfunction="MON15" pintype="passive"/>
       <node ref="U3" pin="VCCADC" pinfunction="VCCADC" pintype="passive"/>
       <node ref="U3" pin="VCCEHT_GTS" pinfunction="VCCEHT_GTS" pintype="passive"/>
@@ -9255,21 +8993,19 @@
       <node ref="U3" pin="VCCPT" pinfunction="VCCPT" pintype="passive"/>
       <node ref="U51" pin="VCC" pinfunction="VCC" pintype="passive"/>
     </net>
-    <net code="417" name="P1V8_S2">
+    <net code="401" name="P1V8_S2">
       <node ref="CB89" pin="1" pintype="passive"/>
       <node ref="CB90" pin="1" pintype="passive"/>
       <node ref="CB91" pin="1" pintype="passive"/>
       <node ref="D32" pin="2" pinfunction="A" pintype="passive"/>
       <node ref="L23" pin="2" pintype="passive"/>
-      <node ref="R146" pin="1" pintype="passive"/>
-      <node ref="R149" pin="2" pintype="passive"/>
-      <node ref="R150" pin="2" pintype="passive"/>
-      <node ref="R151" pin="1" pintype="passive"/>
+      <node ref="R142" pin="1" pintype="passive"/>
+      <node ref="R145" pin="2" pintype="passive"/>
+      <node ref="R146" pin="2" pintype="passive"/>
+      <node ref="R147" pin="1" pintype="passive"/>
       <node ref="U16" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U17" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U18" pin="VPP" pinfunction="VPP" pintype="passive"/>
-      <node ref="U19" pin="VPP" pinfunction="VPP" pintype="passive"/>
-      <node ref="U20" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U26" pin="MON21" pinfunction="MON21" pintype="passive"/>
       <node ref="U4" pin="VCCADC" pinfunction="VCCADC" pintype="passive"/>
       <node ref="U4" pin="VCCEHT_GTS" pinfunction="VCCEHT_GTS" pintype="passive"/>
@@ -9280,21 +9016,19 @@
       <node ref="U4" pin="VCCPT" pinfunction="VCCPT" pintype="passive"/>
       <node ref="U52" pin="VCC" pinfunction="VCC" pintype="passive"/>
     </net>
-    <net code="418" name="P1V8_S3">
+    <net code="402" name="P1V8_S3">
       <node ref="CB116" pin="1" pintype="passive"/>
       <node ref="CB117" pin="1" pintype="passive"/>
       <node ref="CB118" pin="1" pintype="passive"/>
       <node ref="D33" pin="2" pinfunction="A" pintype="passive"/>
       <node ref="L33" pin="2" pintype="passive"/>
-      <node ref="R181" pin="1" pintype="passive"/>
-      <node ref="R184" pin="2" pintype="passive"/>
-      <node ref="R185" pin="2" pintype="passive"/>
-      <node ref="R186" pin="1" pintype="passive"/>
+      <node ref="R175" pin="1" pintype="passive"/>
+      <node ref="R178" pin="2" pintype="passive"/>
+      <node ref="R179" pin="2" pintype="passive"/>
+      <node ref="R180" pin="1" pintype="passive"/>
       <node ref="U21" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U22" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U23" pin="VPP" pinfunction="VPP" pintype="passive"/>
-      <node ref="U24" pin="VPP" pinfunction="VPP" pintype="passive"/>
-      <node ref="U25" pin="VPP" pinfunction="VPP" pintype="passive"/>
       <node ref="U26" pin="MON27" pinfunction="MON27" pintype="passive"/>
       <node ref="U5" pin="VCCADC" pinfunction="VCCADC" pintype="passive"/>
       <node ref="U5" pin="VCCEHT_GTS" pinfunction="VCCEHT_GTS" pintype="passive"/>
@@ -9305,7 +9039,7 @@
       <node ref="U5" pin="VCCPT" pinfunction="VCCPT" pintype="passive"/>
       <node ref="U53" pin="VCC" pinfunction="VCC" pintype="passive"/>
     </net>
-    <net code="419" name="P1V8_SW">
+    <net code="403" name="P1V8_SW">
       <node ref="CB10" pin="1" pintype="passive"/>
       <node ref="CB9" pin="1" pintype="passive"/>
       <node ref="L41" pin="2" pintype="passive"/>
@@ -9314,7 +9048,7 @@
       <node ref="U26" pin="MON6" pinfunction="MON6" pintype="passive"/>
       <node ref="U33" pin="VCC" pinfunction="VCC" pintype="passive"/>
     </net>
-    <net code="420" name="P2V5_S0">
+    <net code="404" name="P2V5_S0">
       <node ref="CB16" pin="1" pintype="passive"/>
       <node ref="CB17" pin="1" pintype="passive"/>
       <node ref="CB18" pin="1" pintype="passive"/>
@@ -9329,7 +9063,7 @@
       <node ref="U26" pin="MON10" pinfunction="MON10" pintype="passive"/>
       <node ref="VR01" pin="VOUT0" pinfunction="VOUT0" pintype="passive"/>
     </net>
-    <net code="421" name="P2V5_S1">
+    <net code="405" name="P2V5_S1">
       <node ref="CB43" pin="1" pintype="passive"/>
       <node ref="CB44" pin="1" pintype="passive"/>
       <node ref="CB45" pin="1" pintype="passive"/>
@@ -9340,11 +9074,11 @@
       <node ref="N7" pin="VCC" pinfunction="VCC" pintype="passive"/>
       <node ref="N8" pin="VCC" pinfunction="VCC" pintype="passive"/>
       <node ref="N9" pin="VCC" pinfunction="VCC" pintype="passive"/>
-      <node ref="R103" pin="1" pintype="passive"/>
+      <node ref="R101" pin="1" pintype="passive"/>
       <node ref="U26" pin="MON16" pinfunction="MON16" pintype="passive"/>
       <node ref="VR11" pin="VOUT0" pinfunction="VOUT0" pintype="passive"/>
     </net>
-    <net code="422" name="P2V5_S2">
+    <net code="406" name="P2V5_S2">
       <node ref="CB70" pin="1" pintype="passive"/>
       <node ref="CB71" pin="1" pintype="passive"/>
       <node ref="CB72" pin="1" pintype="passive"/>
@@ -9355,11 +9089,11 @@
       <node ref="N15" pin="VCC" pinfunction="VCC" pintype="passive"/>
       <node ref="N16" pin="VCC" pinfunction="VCC" pintype="passive"/>
       <node ref="N17" pin="VCC" pinfunction="VCC" pintype="passive"/>
-      <node ref="R138" pin="1" pintype="passive"/>
+      <node ref="R134" pin="1" pintype="passive"/>
       <node ref="U26" pin="MON22" pinfunction="MON22" pintype="passive"/>
       <node ref="VR21" pin="VOUT0" pinfunction="VOUT0" pintype="passive"/>
     </net>
-    <net code="423" name="P2V5_S3">
+    <net code="407" name="P2V5_S3">
       <node ref="CB100" pin="1" pintype="passive"/>
       <node ref="CB97" pin="1" pintype="passive"/>
       <node ref="CB98" pin="1" pintype="passive"/>
@@ -9370,11 +9104,11 @@
       <node ref="N21" pin="VCC" pinfunction="VCC" pintype="passive"/>
       <node ref="N22" pin="VCC" pinfunction="VCC" pintype="passive"/>
       <node ref="N23" pin="VCC" pinfunction="VCC" pintype="passive"/>
-      <node ref="R173" pin="1" pintype="passive"/>
+      <node ref="R167" pin="1" pintype="passive"/>
       <node ref="U26" pin="MON28" pinfunction="MON28" pintype="passive"/>
       <node ref="VR31" pin="VOUT0" pinfunction="VOUT0" pintype="passive"/>
     </net>
-    <net code="424" name="P3V3_MGMT">
+    <net code="408" name="P3V3_MGMT">
       <node ref="CB1" pin="1" pintype="passive"/>
       <node ref="CB2" pin="1" pintype="passive"/>
       <node ref="D10" pin="2" pinfunction="A" pintype="passive"/>
@@ -9402,7 +9136,7 @@
       <node ref="U56" pin="VCC" pinfunction="VCC" pintype="passive"/>
       <node ref="U57" pin="VCC" pinfunction="VCC" pintype="passive"/>
     </net>
-    <net code="425" name="P12V_AUX">
+    <net code="409" name="P12V_AUX">
       <node ref="C13" pin="1" pintype="passive"/>
       <node ref="C57" pin="1" pintype="passive"/>
       <node ref="C59" pin="1" pintype="passive"/>
@@ -9464,7 +9198,7 @@
       <node ref="VR32" pin="VIN1" pinfunction="VIN1" pintype="passive"/>
       <node ref="VR33" pin="VIN" pinfunction="VIN" pintype="passive"/>
     </net>
-    <net code="426" name="P12V_SLOT">
+    <net code="410" name="P12V_SLOT">
       <node ref="C45" pin="1" pintype="passive"/>
       <node ref="Q270" pin="2" pinfunction="S" pintype="passive"/>
       <node ref="R41" pin="1" pintype="passive"/>
@@ -9476,47 +9210,47 @@
       <node ref="VR42" pin="21" pinfunction="PVIN" pintype="power_in"/>
       <node ref="VR42" pin="26" pinfunction="AVIN" pintype="power_in"/>
     </net>
-    <net code="427" name="PCIE_REFCLK_N">
+    <net code="411" name="PCIE_REFCLK_N">
       <node ref="J0" pin="A14" pinfunction="REFCLK-" pintype="output"/>
       <node ref="U30" pin="CLK_IN_N" pinfunction="CLK_IN_N" pintype="passive"/>
     </net>
-    <net code="428" name="PCIE_REFCLK_P">
+    <net code="412" name="PCIE_REFCLK_P">
       <node ref="J0" pin="A13" pinfunction="REFCLK+" pintype="output"/>
       <node ref="U30" pin="CLK_IN_P" pinfunction="CLK_IN_P" pintype="passive"/>
     </net>
-    <net code="429" name="PCIE_S0_DN_RX">
+    <net code="413" name="PCIE_S0_DN_RX">
       <node ref="U1" pin="DN0_RX[3:0]" pinfunction="DN0_RX[3:0]" pintype="passive"/>
       <node ref="U2" pin="GTS_TX[3:0]" pinfunction="GTS_TX[3:0]" pintype="passive"/>
     </net>
-    <net code="430" name="PCIE_S0_DN_TX">
+    <net code="414" name="PCIE_S0_DN_TX">
       <node ref="U1" pin="DN0_TX[3:0]" pinfunction="DN0_TX[3:0]" pintype="passive"/>
       <node ref="U2" pin="GTS_RX[3:0]" pinfunction="GTS_RX[3:0]" pintype="passive"/>
     </net>
-    <net code="431" name="PCIE_S1_DN_RX">
+    <net code="415" name="PCIE_S1_DN_RX">
       <node ref="U1" pin="DN1_RX[3:0]" pinfunction="DN1_RX[3:0]" pintype="passive"/>
       <node ref="U3" pin="GTS_TX[3:0]" pinfunction="GTS_TX[3:0]" pintype="passive"/>
     </net>
-    <net code="432" name="PCIE_S1_DN_TX">
+    <net code="416" name="PCIE_S1_DN_TX">
       <node ref="U1" pin="DN1_TX[3:0]" pinfunction="DN1_TX[3:0]" pintype="passive"/>
       <node ref="U3" pin="GTS_RX[3:0]" pinfunction="GTS_RX[3:0]" pintype="passive"/>
     </net>
-    <net code="433" name="PCIE_S2_DN_RX">
+    <net code="417" name="PCIE_S2_DN_RX">
       <node ref="U1" pin="DN2_RX[3:0]" pinfunction="DN2_RX[3:0]" pintype="passive"/>
       <node ref="U4" pin="GTS_TX[3:0]" pinfunction="GTS_TX[3:0]" pintype="passive"/>
     </net>
-    <net code="434" name="PCIE_S2_DN_TX">
+    <net code="418" name="PCIE_S2_DN_TX">
       <node ref="U1" pin="DN2_TX[3:0]" pinfunction="DN2_TX[3:0]" pintype="passive"/>
       <node ref="U4" pin="GTS_RX[3:0]" pinfunction="GTS_RX[3:0]" pintype="passive"/>
     </net>
-    <net code="435" name="PCIE_S3_DN_RX">
+    <net code="419" name="PCIE_S3_DN_RX">
       <node ref="U1" pin="DN3_RX[3:0]" pinfunction="DN3_RX[3:0]" pintype="passive"/>
       <node ref="U5" pin="GTS_TX[3:0]" pinfunction="GTS_TX[3:0]" pintype="passive"/>
     </net>
-    <net code="436" name="PCIE_S3_DN_TX">
+    <net code="420" name="PCIE_S3_DN_TX">
       <node ref="U1" pin="DN3_TX[3:0]" pinfunction="DN3_TX[3:0]" pintype="passive"/>
       <node ref="U5" pin="GTS_RX[3:0]" pinfunction="GTS_RX[3:0]" pintype="passive"/>
     </net>
-    <net code="437" name="PERST_DN">
+    <net code="421" name="PERST_DN">
       <node ref="J20" pin="SIDEBAND" pinfunction="SIDEBAND" pintype="passive"/>
       <node ref="J21" pin="SIDEBAND" pinfunction="SIDEBAND" pintype="passive"/>
       <node ref="J30" pin="SIDEBAND" pinfunction="SIDEBAND" pintype="passive"/>
@@ -9529,7 +9263,7 @@
       <node ref="U4" pin="PERST_N" pinfunction="PERST_N" pintype="passive"/>
       <node ref="U5" pin="PERST_N" pinfunction="PERST_N" pintype="passive"/>
     </net>
-    <net code="438" name="PFAIL_N">
+    <net code="422" name="PFAIL_N">
       <node ref="R17" pin="1" pintype="passive"/>
       <node ref="R18" pin="2" pintype="passive"/>
       <node ref="R29" pin="2" pintype="passive"/>
@@ -9537,136 +9271,136 @@
       <node ref="U32" pin="PFAIL_IRQ" pinfunction="PFAIL_IRQ" pintype="passive"/>
       <node ref="U44" pin="OUT" pinfunction="OUT" pintype="passive"/>
     </net>
-    <net code="439" name="PFAIL_N_FPGA">
+    <net code="423" name="PFAIL_N_FPGA">
       <node ref="U2" pin="PFAIL_N" pinfunction="PFAIL_N" pintype="passive"/>
       <node ref="U3" pin="PFAIL_N" pinfunction="PFAIL_N" pintype="passive"/>
       <node ref="U32" pin="PFAIL_N_OUT" pinfunction="PFAIL_N_OUT" pintype="passive"/>
       <node ref="U4" pin="PFAIL_N" pinfunction="PFAIL_N" pintype="passive"/>
       <node ref="U5" pin="PFAIL_N" pinfunction="PFAIL_N" pintype="passive"/>
     </net>
-    <net code="440" name="PG_3V3">
+    <net code="424" name="PG_3V3">
       <node ref="U26" pin="GPI3" pinfunction="GPI3" pintype="passive"/>
       <node ref="U45" pin="PG" pinfunction="PG" pintype="passive"/>
     </net>
-    <net code="441" name="PG_AUX">
+    <net code="425" name="PG_AUX">
       <node ref="U26" pin="GPI2" pinfunction="GPI2" pintype="passive"/>
       <node ref="U28" pin="11" pinfunction="PGD" pintype="open_collector"/>
       <node ref="U45" pin="EN" pinfunction="EN" pintype="passive"/>
     </net>
-    <net code="442" name="PG_P0V8_SW">
+    <net code="426" name="PG_P0V8_SW">
       <node ref="U26" pin="GPI4" pinfunction="GPI4" pintype="passive"/>
       <node ref="VR40" pin="1" pinfunction="PGD/RST_B" pintype="open_collector"/>
       <node ref="VR42" pin="1" pinfunction="PGD/RST_B" pintype="open_collector"/>
     </net>
-    <net code="443" name="PG_P1V0_S0">
+    <net code="427" name="PG_P1V0_S0">
       <node ref="U26" pin="GPI9" pinfunction="GPI9" pintype="passive"/>
       <node ref="VR02" pin="PGOOD1" pinfunction="PGOOD1" pintype="passive"/>
     </net>
-    <net code="444" name="PG_P1V0_S1">
+    <net code="428" name="PG_P1V0_S1">
       <node ref="U26" pin="GPI15" pinfunction="GPI15" pintype="passive"/>
       <node ref="VR12" pin="PGOOD1" pinfunction="PGOOD1" pintype="passive"/>
     </net>
-    <net code="445" name="PG_P1V0_S2">
+    <net code="429" name="PG_P1V0_S2">
       <node ref="U26" pin="GPI21" pinfunction="GPI21" pintype="passive"/>
       <node ref="VR22" pin="PGOOD1" pinfunction="PGOOD1" pintype="passive"/>
     </net>
-    <net code="446" name="PG_P1V0_S3">
+    <net code="430" name="PG_P1V0_S3">
       <node ref="U26" pin="GPI27" pinfunction="GPI27" pintype="passive"/>
       <node ref="VR32" pin="PGOOD1" pinfunction="PGOOD1" pintype="passive"/>
     </net>
-    <net code="447" name="PG_P1V1_S0">
+    <net code="431" name="PG_P1V1_S0">
       <node ref="U26" pin="GPI13" pinfunction="GPI13" pintype="passive"/>
       <node ref="VR02" pin="PGOOD0" pinfunction="PGOOD0" pintype="passive"/>
     </net>
-    <net code="448" name="PG_P1V1_S1">
+    <net code="432" name="PG_P1V1_S1">
       <node ref="U26" pin="GPI19" pinfunction="GPI19" pintype="passive"/>
       <node ref="VR12" pin="PGOOD0" pinfunction="PGOOD0" pintype="passive"/>
     </net>
-    <net code="449" name="PG_P1V1_S2">
+    <net code="433" name="PG_P1V1_S2">
       <node ref="U26" pin="GPI25" pinfunction="GPI25" pintype="passive"/>
       <node ref="VR22" pin="PGOOD0" pinfunction="PGOOD0" pintype="passive"/>
     </net>
-    <net code="450" name="PG_P1V1_S3">
+    <net code="434" name="PG_P1V1_S3">
       <node ref="U26" pin="GPI31" pinfunction="GPI31" pintype="passive"/>
       <node ref="VR32" pin="PGOOD0" pinfunction="PGOOD0" pintype="passive"/>
     </net>
-    <net code="451" name="PG_P1V2_S0">
+    <net code="435" name="PG_P1V2_S0">
       <node ref="U26" pin="GPI12" pinfunction="GPI12" pintype="passive"/>
       <node ref="VR01" pin="PGOOD1" pinfunction="PGOOD1" pintype="passive"/>
     </net>
-    <net code="452" name="PG_P1V2_S1">
+    <net code="436" name="PG_P1V2_S1">
       <node ref="U26" pin="GPI18" pinfunction="GPI18" pintype="passive"/>
       <node ref="VR11" pin="PGOOD1" pinfunction="PGOOD1" pintype="passive"/>
     </net>
-    <net code="453" name="PG_P1V2_S2">
+    <net code="437" name="PG_P1V2_S2">
       <node ref="U26" pin="GPI24" pinfunction="GPI24" pintype="passive"/>
       <node ref="VR21" pin="PGOOD1" pinfunction="PGOOD1" pintype="passive"/>
     </net>
-    <net code="454" name="PG_P1V2_S3">
+    <net code="438" name="PG_P1V2_S3">
       <node ref="U26" pin="GPI30" pinfunction="GPI30" pintype="passive"/>
       <node ref="VR31" pin="PGOOD1" pinfunction="PGOOD1" pintype="passive"/>
     </net>
-    <net code="455" name="PG_P1V8_S0">
+    <net code="439" name="PG_P1V8_S0">
       <node ref="U26" pin="GPI10" pinfunction="GPI10" pintype="passive"/>
       <node ref="VR03" pin="PG" pinfunction="PG" pintype="passive"/>
     </net>
-    <net code="456" name="PG_P1V8_S1">
+    <net code="440" name="PG_P1V8_S1">
       <node ref="U26" pin="GPI16" pinfunction="GPI16" pintype="passive"/>
       <node ref="VR13" pin="PG" pinfunction="PG" pintype="passive"/>
     </net>
-    <net code="457" name="PG_P1V8_S2">
+    <net code="441" name="PG_P1V8_S2">
       <node ref="U26" pin="GPI22" pinfunction="GPI22" pintype="passive"/>
       <node ref="VR23" pin="PG" pinfunction="PG" pintype="passive"/>
     </net>
-    <net code="458" name="PG_P1V8_S3">
+    <net code="442" name="PG_P1V8_S3">
       <node ref="U26" pin="GPI28" pinfunction="GPI28" pintype="passive"/>
       <node ref="VR33" pin="PG" pinfunction="PG" pintype="passive"/>
     </net>
-    <net code="459" name="PG_P1V8_SW">
+    <net code="443" name="PG_P1V8_SW">
       <node ref="U26" pin="GPI5" pinfunction="GPI5" pintype="passive"/>
       <node ref="VR41" pin="PG" pinfunction="PG" pintype="passive"/>
     </net>
-    <net code="460" name="PG_P2V5_S0">
+    <net code="444" name="PG_P2V5_S0">
       <node ref="U26" pin="GPI11" pinfunction="GPI11" pintype="passive"/>
       <node ref="VR01" pin="PGOOD0" pinfunction="PGOOD0" pintype="passive"/>
     </net>
-    <net code="461" name="PG_P2V5_S1">
+    <net code="445" name="PG_P2V5_S1">
       <node ref="U26" pin="GPI17" pinfunction="GPI17" pintype="passive"/>
       <node ref="VR11" pin="PGOOD0" pinfunction="PGOOD0" pintype="passive"/>
     </net>
-    <net code="462" name="PG_P2V5_S2">
+    <net code="446" name="PG_P2V5_S2">
       <node ref="U26" pin="GPI23" pinfunction="GPI23" pintype="passive"/>
       <node ref="VR21" pin="PGOOD0" pinfunction="PGOOD0" pintype="passive"/>
     </net>
-    <net code="463" name="PG_P2V5_S3">
+    <net code="447" name="PG_P2V5_S3">
       <node ref="U26" pin="GPI29" pinfunction="GPI29" pintype="passive"/>
       <node ref="VR31" pin="PGOOD0" pinfunction="PGOOD0" pintype="passive"/>
     </net>
-    <net code="464" name="PG_SLOT">
+    <net code="448" name="PG_SLOT">
       <node ref="U26" pin="GPI1" pinfunction="GPI1" pintype="passive"/>
       <node ref="U27" pin="11" pinfunction="PGD" pintype="open_collector"/>
     </net>
-    <net code="465" name="PG_VCCL_S0">
+    <net code="449" name="PG_VCCL_S0">
       <node ref="U26" pin="GPI8" pinfunction="GPI8" pintype="passive"/>
       <node ref="VR00" pin="1" pinfunction="PGD/RST_B" pintype="open_collector"/>
     </net>
-    <net code="466" name="PG_VCCL_S1">
+    <net code="450" name="PG_VCCL_S1">
       <node ref="U26" pin="GPI14" pinfunction="GPI14" pintype="passive"/>
       <node ref="VR10" pin="1" pinfunction="PGD/RST_B" pintype="open_collector"/>
     </net>
-    <net code="467" name="PG_VCCL_S2">
+    <net code="451" name="PG_VCCL_S2">
       <node ref="U26" pin="GPI20" pinfunction="GPI20" pintype="passive"/>
       <node ref="VR20" pin="1" pinfunction="PGD/RST_B" pintype="open_collector"/>
     </net>
-    <net code="468" name="PG_VCCL_S3">
+    <net code="452" name="PG_VCCL_S3">
       <node ref="U26" pin="GPI26" pinfunction="GPI26" pintype="passive"/>
       <node ref="VR30" pin="1" pinfunction="PGD/RST_B" pintype="open_collector"/>
     </net>
-    <net code="469" name="PLP_ARM">
+    <net code="453" name="PLP_ARM">
       <node ref="U26" pin="GPIO_PLP_ARM" pinfunction="GPIO_PLP_ARM" pintype="passive"/>
       <node ref="U43" pin="IN-" pinfunction="IN-" pintype="passive"/>
     </net>
-    <net code="470" name="PLP_BANK">
+    <net code="454" name="PLP_BANK">
       <node ref="C17" pin="1" pinfunction="+" pintype="passive"/>
       <node ref="C18" pin="1" pinfunction="+" pintype="passive"/>
       <node ref="C19" pin="1" pinfunction="+" pintype="passive"/>
@@ -9698,15 +9432,15 @@
       <node ref="U29" pin="3" pinfunction="CAP" pintype="power_out"/>
       <node ref="U46" pin="20" pinfunction="VIN" pintype="power_in"/>
     </net>
-    <net code="471" name="PLP_BK_PG">
+    <net code="455" name="PLP_BK_PG">
       <node ref="U26" pin="GPI7" pinfunction="GPI7" pintype="passive"/>
       <node ref="U46" pin="10" pinfunction="PGOOD" pintype="open_collector"/>
     </net>
-    <net code="472" name="PLP_PFO">
+    <net code="456" name="PLP_PFO">
       <node ref="U26" pin="GPI6" pinfunction="GPI6" pintype="passive"/>
       <node ref="U29" pin="12" pinfunction="PFO" pintype="open_collector"/>
     </net>
-    <net code="473" name="PMBUS_ALERT_N">
+    <net code="457" name="PMBUS_ALERT_N">
       <node ref="R48" pin="2" pintype="passive"/>
       <node ref="U26" pin="PMBUS_ALERT" pinfunction="PMBUS_ALERT" pintype="passive"/>
       <node ref="U27" pin="21" pinfunction="SMBA" pintype="open_collector"/>
@@ -9730,7 +9464,7 @@
       <node ref="VR40" pin="6" pinfunction="SMB_ALRT" pintype="open_collector"/>
       <node ref="VR42" pin="6" pinfunction="SMB_ALRT" pintype="open_collector"/>
     </net>
-    <net code="474" name="PMBUS_CLK">
+    <net code="458" name="PMBUS_CLK">
       <node ref="R46" pin="2" pintype="passive"/>
       <node ref="U26" pin="PMBUS_CLK" pinfunction="PMBUS_CLK" pintype="passive"/>
       <node ref="U27" pin="20" pinfunction="SCL" pintype="input"/>
@@ -9753,7 +9487,7 @@
       <node ref="VR40" pin="3" pinfunction="PMB_CLK" pintype="input"/>
       <node ref="VR42" pin="3" pinfunction="PMB_CLK" pintype="input"/>
     </net>
-    <net code="475" name="PMBUS_DAT">
+    <net code="459" name="PMBUS_DAT">
       <node ref="R47" pin="2" pintype="passive"/>
       <node ref="U26" pin="PMBUS_DATA" pinfunction="PMBUS_DATA" pintype="passive"/>
       <node ref="U27" pin="19" pinfunction="SDA" pintype="bidirectional"/>
@@ -9776,12 +9510,12 @@
       <node ref="VR40" pin="2" pinfunction="PMB_DATA" pintype="bidirectional"/>
       <node ref="VR42" pin="2" pinfunction="PMB_DATA" pintype="bidirectional"/>
     </net>
-    <net code="476" name="REFCLK_MCIO">
+    <net code="460" name="REFCLK_MCIO">
       <node ref="J20" pin="REFCLK" pinfunction="REFCLK" pintype="passive"/>
       <node ref="J21" pin="REFCLK" pinfunction="REFCLK" pintype="passive"/>
       <node ref="U30" pin="REFCLK_MCIO[1:0]" pinfunction="REFCLK_MCIO[1:0]" pintype="passive"/>
     </net>
-    <net code="477" name="REFCLK_SLICE">
+    <net code="461" name="REFCLK_SLICE">
       <node ref="J30" pin="REFCLK" pinfunction="REFCLK" pintype="passive"/>
       <node ref="J31" pin="REFCLK" pinfunction="REFCLK" pintype="passive"/>
       <node ref="J32" pin="REFCLK" pinfunction="REFCLK" pintype="passive"/>
@@ -9792,7 +9526,7 @@
       <node ref="U4" pin="GTS_REFCLK" pinfunction="GTS_REFCLK" pintype="passive"/>
       <node ref="U5" pin="GTS_REFCLK" pinfunction="GTS_REFCLK" pintype="passive"/>
     </net>
-    <net code="478" name="SEQ_FAULT_N">
+    <net code="462" name="SEQ_FAULT_N">
       <node ref="U26" pin="GPIO_FAULT" pinfunction="GPIO_FAULT" pintype="passive"/>
       <node ref="VR01" pin="FAULT0" pinfunction="FAULT0" pintype="passive"/>
       <node ref="VR01" pin="FAULT1" pinfunction="FAULT1" pintype="passive"/>
@@ -9811,7 +9545,7 @@
       <node ref="VR32" pin="FAULT0" pinfunction="FAULT0" pintype="passive"/>
       <node ref="VR32" pin="FAULT1" pinfunction="FAULT1" pintype="passive"/>
     </net>
-    <net code="479" name="SHARE_CLK">
+    <net code="463" name="SHARE_CLK">
       <node ref="VR01" pin="SHARE_CLK" pinfunction="SHARE_CLK" pintype="passive"/>
       <node ref="VR02" pin="SHARE_CLK" pinfunction="SHARE_CLK" pintype="passive"/>
       <node ref="VR11" pin="SHARE_CLK" pinfunction="SHARE_CLK" pintype="passive"/>
@@ -9821,19 +9555,19 @@
       <node ref="VR31" pin="SHARE_CLK" pinfunction="SHARE_CLK" pintype="passive"/>
       <node ref="VR32" pin="SHARE_CLK" pinfunction="SHARE_CLK" pintype="passive"/>
     </net>
-    <net code="480" name="SMB_HOST_CLK">
+    <net code="464" name="SMB_HOST_CLK">
       <node ref="J0" pin="B5" pinfunction="SMCLK" pintype="bidirectional"/>
       <node ref="U1" pin="SMB_SCL" pinfunction="SMB_SCL" pintype="passive"/>
       <node ref="U32" pin="SMB_SCL" pinfunction="SMB_SCL" pintype="passive"/>
       <node ref="U41" pin="SCL" pinfunction="SCL" pintype="passive"/>
     </net>
-    <net code="481" name="SMB_HOST_DAT">
+    <net code="465" name="SMB_HOST_DAT">
       <node ref="J0" pin="B6" pinfunction="SMDAT" pintype="bidirectional"/>
       <node ref="U1" pin="SMB_SDA" pinfunction="SMB_SDA" pintype="passive"/>
       <node ref="U32" pin="SMB_SDA" pinfunction="SMB_SDA" pintype="passive"/>
       <node ref="U41" pin="SDA" pinfunction="SDA" pintype="passive"/>
     </net>
-    <net code="482" name="SYNC_500K">
+    <net code="466" name="SYNC_500K">
       <node ref="VR01" pin="SYNC" pinfunction="SYNC" pintype="passive"/>
       <node ref="VR02" pin="SYNC" pinfunction="SYNC" pintype="passive"/>
       <node ref="VR11" pin="SYNC" pinfunction="SYNC" pintype="passive"/>
@@ -9843,7 +9577,7 @@
       <node ref="VR31" pin="SYNC" pinfunction="SYNC" pintype="passive"/>
       <node ref="VR32" pin="SYNC" pinfunction="SYNC" pintype="passive"/>
     </net>
-    <net code="483" name="VCCL_S0">
+    <net code="467" name="VCCL_S0">
       <node ref="CB11" pin="1" pintype="passive"/>
       <node ref="CB12" pin="1" pintype="passive"/>
       <node ref="CB13" pin="1" pintype="passive"/>
@@ -9857,7 +9591,7 @@
       <node ref="U2" pin="VCC_IO_SDM" pinfunction="VCC_IO_SDM" pintype="passive"/>
       <node ref="U26" pin="MON7" pinfunction="MON7" pintype="passive"/>
     </net>
-    <net code="484" name="VCCL_S1">
+    <net code="468" name="VCCL_S1">
       <node ref="CB38" pin="1" pintype="passive"/>
       <node ref="CB39" pin="1" pintype="passive"/>
       <node ref="CB40" pin="1" pintype="passive"/>
@@ -9871,7 +9605,7 @@
       <node ref="U3" pin="VCCP" pinfunction="VCCP" pintype="passive"/>
       <node ref="U3" pin="VCC_IO_SDM" pinfunction="VCC_IO_SDM" pintype="passive"/>
     </net>
-    <net code="485" name="VCCL_S2">
+    <net code="469" name="VCCL_S2">
       <node ref="CB65" pin="1" pintype="passive"/>
       <node ref="CB66" pin="1" pintype="passive"/>
       <node ref="CB67" pin="1" pintype="passive"/>
@@ -9885,7 +9619,7 @@
       <node ref="U4" pin="VCCP" pinfunction="VCCP" pintype="passive"/>
       <node ref="U4" pin="VCC_IO_SDM" pinfunction="VCC_IO_SDM" pintype="passive"/>
     </net>
-    <net code="486" name="VCCL_S3">
+    <net code="470" name="VCCL_S3">
       <node ref="CB92" pin="1" pintype="passive"/>
       <node ref="CB93" pin="1" pintype="passive"/>
       <node ref="CB94" pin="1" pintype="passive"/>
@@ -9899,133 +9633,133 @@
       <node ref="U5" pin="VCCP" pinfunction="VCCP" pintype="passive"/>
       <node ref="U5" pin="VCC_IO_SDM" pinfunction="VCC_IO_SDM" pintype="passive"/>
     </net>
-    <net code="487" name="unconnected-(J0-WAKE#-PadB11)">
+    <net code="471" name="unconnected-(J0-WAKE#-PadB11)">
       <node ref="J0" pin="B11" pinfunction="WAKE#" pintype="open_collector+no_connect"/>
     </net>
-    <net code="488" name="unconnected-(U26-PadGPIO_EN15)">
+    <net code="472" name="unconnected-(U26-PadGPIO_EN15)">
       <node ref="U26" pin="GPIO_EN15" pinfunction="GPIO_EN15" pintype="passive+no_connect"/>
     </net>
-    <net code="489" name="unconnected-(U26-PadGPIO_EN16)">
+    <net code="473" name="unconnected-(U26-PadGPIO_EN16)">
       <node ref="U26" pin="GPIO_EN16" pinfunction="GPIO_EN16" pintype="passive+no_connect"/>
     </net>
-    <net code="490" name="unconnected-(U26-PadGPIO_EN17)">
+    <net code="474" name="unconnected-(U26-PadGPIO_EN17)">
       <node ref="U26" pin="GPIO_EN17" pinfunction="GPIO_EN17" pintype="passive+no_connect"/>
     </net>
-    <net code="491" name="unconnected-(U26-PadGPIO_EN18)">
+    <net code="475" name="unconnected-(U26-PadGPIO_EN18)">
       <node ref="U26" pin="GPIO_EN18" pinfunction="GPIO_EN18" pintype="passive+no_connect"/>
     </net>
-    <net code="492" name="unconnected-(U26-PadGPIO_EN19)">
+    <net code="476" name="unconnected-(U26-PadGPIO_EN19)">
       <node ref="U26" pin="GPIO_EN19" pinfunction="GPIO_EN19" pintype="passive+no_connect"/>
     </net>
-    <net code="493" name="unconnected-(U26-PadGPIO_EN20)">
+    <net code="477" name="unconnected-(U26-PadGPIO_EN20)">
       <node ref="U26" pin="GPIO_EN20" pinfunction="GPIO_EN20" pintype="passive+no_connect"/>
     </net>
-    <net code="494" name="unconnected-(U26-PadGPIO_EN21)">
+    <net code="478" name="unconnected-(U26-PadGPIO_EN21)">
       <node ref="U26" pin="GPIO_EN21" pinfunction="GPIO_EN21" pintype="passive+no_connect"/>
     </net>
-    <net code="495" name="unconnected-(U26-PadGPIO_EN22)">
+    <net code="479" name="unconnected-(U26-PadGPIO_EN22)">
       <node ref="U26" pin="GPIO_EN22" pinfunction="GPIO_EN22" pintype="passive+no_connect"/>
     </net>
-    <net code="496" name="unconnected-(U26-PadGPIO_EN23)">
+    <net code="480" name="unconnected-(U26-PadGPIO_EN23)">
       <node ref="U26" pin="GPIO_EN23" pinfunction="GPIO_EN23" pintype="passive+no_connect"/>
     </net>
-    <net code="497" name="unconnected-(U26-PadGPIO_EN24)">
+    <net code="481" name="unconnected-(U26-PadGPIO_EN24)">
       <node ref="U26" pin="GPIO_EN24" pinfunction="GPIO_EN24" pintype="passive+no_connect"/>
     </net>
-    <net code="498" name="unconnected-(U26-PadGPIO_HS_EN)">
+    <net code="482" name="unconnected-(U26-PadGPIO_HS_EN)">
       <node ref="U26" pin="GPIO_HS_EN" pinfunction="GPIO_HS_EN" pintype="passive+no_connect"/>
     </net>
-    <net code="499" name="unconnected-(U26-PadPMBUS_CNTRL)">
+    <net code="483" name="unconnected-(U26-PadPMBUS_CNTRL)">
       <node ref="U26" pin="PMBUS_CNTRL" pinfunction="PMBUS_CNTRL" pintype="passive+no_connect"/>
     </net>
-    <net code="500" name="unconnected-(U29-GATE-Pad6)">
+    <net code="484" name="unconnected-(U29-GATE-Pad6)">
       <node ref="U29" pin="6" pinfunction="GATE" pintype="output+no_connect"/>
     </net>
-    <net code="501" name="unconnected-(U29-NC22-Pad22)">
+    <net code="485" name="unconnected-(U29-NC22-Pad22)">
       <node ref="U29" pin="22" pinfunction="NC22" pintype="no_connect"/>
     </net>
-    <net code="502" name="unconnected-(U29-NC23-Pad23)">
+    <net code="486" name="unconnected-(U29-NC23-Pad23)">
       <node ref="U29" pin="23" pinfunction="NC23" pintype="no_connect"/>
     </net>
-    <net code="503" name="unconnected-(U46-NC9-Pad9)">
+    <net code="487" name="unconnected-(U46-NC9-Pad9)">
       <node ref="U46" pin="9" pinfunction="NC9" pintype="no_connect"/>
     </net>
-    <net code="504" name="unconnected-(U46-NC16-Pad16)">
+    <net code="488" name="unconnected-(U46-NC16-Pad16)">
       <node ref="U46" pin="16" pinfunction="NC16" pintype="no_connect"/>
     </net>
-    <net code="505" name="unconnected-(U46-SYNCOUT-Pad7)">
+    <net code="489" name="unconnected-(U46-SYNCOUT-Pad7)">
       <node ref="U46" pin="7" pinfunction="SYNCOUT" pintype="output+no_connect"/>
     </net>
-    <net code="506" name="unconnected-(U47-PadST)">
+    <net code="490" name="unconnected-(U47-PadST)">
       <node ref="U47" pin="ST" pinfunction="ST" pintype="passive+no_connect"/>
     </net>
-    <net code="507" name="unconnected-(U48-PadST)">
+    <net code="491" name="unconnected-(U48-PadST)">
       <node ref="U48" pin="ST" pinfunction="ST" pintype="passive+no_connect"/>
     </net>
-    <net code="508" name="unconnected-(VR00-BCX_CLK-Pad39)">
+    <net code="492" name="unconnected-(VR00-BCX_CLK-Pad39)">
       <node ref="VR00" pin="39" pinfunction="BCX_CLK" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="509" name="unconnected-(VR00-BCX_DAT-Pad40)">
+    <net code="493" name="unconnected-(VR00-BCX_DAT-Pad40)">
       <node ref="VR00" pin="40" pinfunction="BCX_DAT" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="510" name="unconnected-(VR00-NC-Pad36)">
+    <net code="494" name="unconnected-(VR00-NC-Pad36)">
       <node ref="VR00" pin="36" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="511" name="unconnected-(VR00-SYNC-Pad38)">
+    <net code="495" name="unconnected-(VR00-SYNC-Pad38)">
       <node ref="VR00" pin="38" pinfunction="SYNC" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="512" name="unconnected-(VR00-VSHARE-Pad35)">
+    <net code="496" name="unconnected-(VR00-VSHARE-Pad35)">
       <node ref="VR00" pin="35" pinfunction="VSHARE" pintype="passive+no_connect"/>
     </net>
-    <net code="513" name="unconnected-(VR10-BCX_CLK-Pad39)">
+    <net code="497" name="unconnected-(VR10-BCX_CLK-Pad39)">
       <node ref="VR10" pin="39" pinfunction="BCX_CLK" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="514" name="unconnected-(VR10-BCX_DAT-Pad40)">
+    <net code="498" name="unconnected-(VR10-BCX_DAT-Pad40)">
       <node ref="VR10" pin="40" pinfunction="BCX_DAT" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="515" name="unconnected-(VR10-NC-Pad36)">
+    <net code="499" name="unconnected-(VR10-NC-Pad36)">
       <node ref="VR10" pin="36" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="516" name="unconnected-(VR10-SYNC-Pad38)">
+    <net code="500" name="unconnected-(VR10-SYNC-Pad38)">
       <node ref="VR10" pin="38" pinfunction="SYNC" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="517" name="unconnected-(VR10-VSHARE-Pad35)">
+    <net code="501" name="unconnected-(VR10-VSHARE-Pad35)">
       <node ref="VR10" pin="35" pinfunction="VSHARE" pintype="passive+no_connect"/>
     </net>
-    <net code="518" name="unconnected-(VR20-BCX_CLK-Pad39)">
+    <net code="502" name="unconnected-(VR20-BCX_CLK-Pad39)">
       <node ref="VR20" pin="39" pinfunction="BCX_CLK" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="519" name="unconnected-(VR20-BCX_DAT-Pad40)">
+    <net code="503" name="unconnected-(VR20-BCX_DAT-Pad40)">
       <node ref="VR20" pin="40" pinfunction="BCX_DAT" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="520" name="unconnected-(VR20-NC-Pad36)">
+    <net code="504" name="unconnected-(VR20-NC-Pad36)">
       <node ref="VR20" pin="36" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="521" name="unconnected-(VR20-SYNC-Pad38)">
+    <net code="505" name="unconnected-(VR20-SYNC-Pad38)">
       <node ref="VR20" pin="38" pinfunction="SYNC" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="522" name="unconnected-(VR20-VSHARE-Pad35)">
+    <net code="506" name="unconnected-(VR20-VSHARE-Pad35)">
       <node ref="VR20" pin="35" pinfunction="VSHARE" pintype="passive+no_connect"/>
     </net>
-    <net code="523" name="unconnected-(VR30-BCX_CLK-Pad39)">
+    <net code="507" name="unconnected-(VR30-BCX_CLK-Pad39)">
       <node ref="VR30" pin="39" pinfunction="BCX_CLK" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="524" name="unconnected-(VR30-BCX_DAT-Pad40)">
+    <net code="508" name="unconnected-(VR30-BCX_DAT-Pad40)">
       <node ref="VR30" pin="40" pinfunction="BCX_DAT" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="525" name="unconnected-(VR30-NC-Pad36)">
+    <net code="509" name="unconnected-(VR30-NC-Pad36)">
       <node ref="VR30" pin="36" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="526" name="unconnected-(VR30-SYNC-Pad38)">
+    <net code="510" name="unconnected-(VR30-SYNC-Pad38)">
       <node ref="VR30" pin="38" pinfunction="SYNC" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="527" name="unconnected-(VR30-VSHARE-Pad35)">
+    <net code="511" name="unconnected-(VR30-VSHARE-Pad35)">
       <node ref="VR30" pin="35" pinfunction="VSHARE" pintype="passive+no_connect"/>
     </net>
-    <net code="528" name="unconnected-(VR40-NC-Pad36)">
+    <net code="512" name="unconnected-(VR40-NC-Pad36)">
       <node ref="VR40" pin="36" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="529" name="unconnected-(VR42-NC-Pad36)">
+    <net code="513" name="unconnected-(VR42-NC-Pad36)">
       <node ref="VR42" pin="36" pinfunction="NC" pintype="no_connect"/>
     </net>
   </nets>

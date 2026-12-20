@@ -14,7 +14,7 @@ Status: DRAFT v0.1, Dec 12, 2026.
 | --- | --- | --- |
 | Bracket | 0-15 | RJ45 1GbE management, USB-C debug, status LEDs (QSFP28 dropped Dec 12) |
 | Management + switch | 15-58 | PCIe switch, MCU, sequencer, clocks, switch VRM, PLP charger/discharger, USB bridge, slot hot-swap, 4 PLP caps, 2x MCIO 8i on top edge |
-| Slice 0-3 | 58-306, 62 mm each | Identical: FPGA, VRMs, 5x DDR5, PLP caps (top); 6 NAND packages (bottom); MCIO 4i on top edge |
+| Slice 0-3 | 58-306, 62 mm each | Identical: FPGA, VRMs, 3x DDR5 (x32+ECC since Dec 19), PLP caps (top); 6 NAND packages (bottom); MCIO 4i on top edge |
 | Tail | 306-312 | Clearance |
 
 ## 2. One slice (repeat x4, route once, replicate)
@@ -25,7 +25,7 @@ Status: DRAFT v0.1, Dec 12, 2026.
 | 5-19 | — | NAND row A: 3 x 16-die packages (channels 0-5) |
 | 10-22 | Core VRM, 2x LTM4686, small bucks | (under VRMs: NAND row A) |
 | 26-62 | Agilex 5 B32A at x+15..47, y 28-60; QSPI and temp sensor at left; test points at right | FPGA decoupling keepout, 36 x 36 mm |
-| 66-79 | 5x DDR5 in a row facing the FPGA's memory bank | DDR5 decoupling |
+| 66-79 | 3x DDR5 (was 5) in a row facing the FPGA's memory bank | DDR5 decoupling |
 | 84-98 | PLP caps (slice 3: 12 V aux hot-swap + caps) | NAND row B: 3 x 16-die packages (channels 6-11) |
 
 **Decided Dec 12: 16-die NAND packages, 6 per slice (24 per card).** Forty-eight 8-die packages won't fit around the FPGA's back-side decoupling keepout. 2 Tb dies in the same footprints reach ~105 TB raw, so no separate "extra bank" footprints are needed. This becomes a selection rule for SC5.
@@ -87,7 +87,7 @@ Why 72 lanes: 48 lanes (PEX89048) can't carry x8 per slice and the second x16 at
 | --- | --- | --- | --- |
 | NAND ch 0-5 | ~126 | HSIO, 1.2 V | Top edge, toward NAND row A |
 | NAND ch 6-11 | ~126 | HSIO, 1.2 V | Bottom edge, toward NAND row B |
-| DDR5 x72 + ECC | ~120 | HSIO + hard memory controller | Bottom edge, toward the DDR5 row |
+| DDR5 x32 + ECC (Dec 19; x72 is not supported on E-Series) | one IO96B bank, 96 | HSIO + hard memory controller | Bottom edge, toward the DDR5 row |
 | PCIe x8 (2x x4) to switch | 8 transceiver pairs + refclk | GTS transceivers | Left edge, toward the switch |
 | Expansion x4 (MCIO 4i) | 4 transceiver pairs | GTS | Right/top, toward J3x |
 | MCU link (I2C, IRQ, reset), LEDs | ~16 | HVIO, 3.3 V | Any |

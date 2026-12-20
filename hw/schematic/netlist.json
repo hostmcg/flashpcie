@@ -4,10 +4,10 @@
   "02_plp": "Power-loss protection: charger, bank, backup buck",
   "03_mgmt": "Sequencer, MCU, clocks, debug, FRU",
   "04_switch": "PCIe edge, PEX89072 switch and its rails, MCIO",
-  "10_slice0": "Slice 0: Agilex 5, VRMs, DDR5 x5, NAND x6",
-  "11_slice1": "Slice 1: Agilex 5, VRMs, DDR5 x5, NAND x6",
-  "12_slice2": "Slice 2: Agilex 5, VRMs, DDR5 x5, NAND x6",
-  "13_slice3": "Slice 3: Agilex 5, VRMs, DDR5 x5, NAND x6"
+  "10_slice0": "Slice 0: Agilex 5, VRMs, DDR5 x3 (x32+ECC), NAND x6",
+  "11_slice1": "Slice 1: Agilex 5, VRMs, DDR5 x3 (x32+ECC), NAND x6",
+  "12_slice2": "Slice 2: Agilex 5, VRMs, DDR5 x3 (x32+ECC), NAND x6",
+  "13_slice3": "Slice 3: Agilex 5, VRMs, DDR5 x3 (x32+ECC), NAND x6"
  },
  "symbols": {
   "R": {
@@ -2819,18 +2819,6 @@
     [
      "DDR2",
      "DDR2",
-     "R",
-     "passive"
-    ],
-    [
-     "DDR3",
-     "DDR3",
-     "R",
-     "passive"
-    ],
-    [
-     "DDR4",
-     "DDR4",
      "R",
      "passive"
     ],
@@ -6273,8 +6261,6 @@
     "DDR0": "DDR_S0_D0",
     "DDR1": "DDR_S0_D1",
     "DDR2": "DDR_S0_D2",
-    "DDR3": "DDR_S0_D3",
-    "DDR4": "DDR_S0_D4",
     "NAND_CH0": "NAND_S0_CH0",
     "NAND_CH1": "NAND_S0_CH1",
     "NAND_CH2": "NAND_S0_CH2",
@@ -6328,7 +6314,7 @@
   {
    "ref": "U6",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16",
    "sheet": "10_slice0",
    "conn": {
     "VDD": "P1V1_S0",
@@ -6354,7 +6340,7 @@
   {
    "ref": "U7",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16",
    "sheet": "10_slice0",
    "conn": {
     "VDD": "P1V1_S0",
@@ -6380,7 +6366,7 @@
   {
    "ref": "U8",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16 (ECC)",
    "sheet": "10_slice0",
    "conn": {
     "VDD": "P1V1_S0",
@@ -6404,58 +6390,6 @@
    "fields": {}
   },
   {
-   "ref": "U9",
-   "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
-   "sheet": "10_slice0",
-   "conn": {
-    "VDD": "P1V1_S0",
-    "VDDQ": "P1V1_S0",
-    "VPP": "P1V8_S0",
-    "ZQ": "ZQ_S0_D3",
-    "IF": "DDR_S0_D3",
-    "VSS": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "R85",
-   "sym": "R",
-   "value": "240 1%",
-   "sheet": "10_slice0",
-   "conn": {
-    "1": "ZQ_S0_D3",
-    "2": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "U10",
-   "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
-   "sheet": "10_slice0",
-   "conn": {
-    "VDD": "P1V1_S0",
-    "VDDQ": "P1V1_S0",
-    "VPP": "P1V8_S0",
-    "ZQ": "ZQ_S0_D4",
-    "IF": "DDR_S0_D4",
-    "VSS": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "R86",
-   "sym": "R",
-   "value": "240 1%",
-   "sheet": "10_slice0",
-   "conn": {
-    "1": "ZQ_S0_D4",
-    "2": "GND"
-   },
-   "fields": {}
-  },
-  {
    "ref": "N0",
    "sym": "NAND16",
    "value": "TLC NAND 16-die (vendor TBD)",
@@ -6474,7 +6408,7 @@
    "fields": {}
   },
   {
-   "ref": "R87",
+   "ref": "R85",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6503,7 +6437,7 @@
    "fields": {}
   },
   {
-   "ref": "R88",
+   "ref": "R86",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6532,7 +6466,7 @@
    "fields": {}
   },
   {
-   "ref": "R89",
+   "ref": "R87",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6561,7 +6495,7 @@
    "fields": {}
   },
   {
-   "ref": "R90",
+   "ref": "R88",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6590,7 +6524,7 @@
    "fields": {}
   },
   {
-   "ref": "R91",
+   "ref": "R89",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6619,7 +6553,7 @@
    "fields": {}
   },
   {
-   "ref": "R92",
+   "ref": "R90",
    "sym": "R",
    "value": "300 1%",
    "sheet": "10_slice0",
@@ -6630,7 +6564,7 @@
    "fields": {}
   },
   {
-   "ref": "R93",
+   "ref": "R91",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "10_slice0",
@@ -6641,7 +6575,7 @@
    "fields": {}
   },
   {
-   "ref": "R94",
+   "ref": "R92",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "10_slice0",
@@ -6783,7 +6717,7 @@
    "fields": {}
   },
   {
-   "ref": "R95",
+   "ref": "R93",
    "sym": "R",
    "value": "MSEL1: 650 kHz",
    "sheet": "11_slice1",
@@ -6794,7 +6728,7 @@
    "fields": {}
   },
   {
-   "ref": "R96",
+   "ref": "R94",
    "sym": "R",
    "value": "MSEL2: 1 ms",
    "sheet": "11_slice1",
@@ -6805,7 +6739,7 @@
    "fields": {}
   },
   {
-   "ref": "R97",
+   "ref": "R95",
    "sym": "R",
    "value": "VSEL: 0.8 V (SmartVID)",
    "sheet": "11_slice1",
@@ -6816,7 +6750,7 @@
    "fields": {}
   },
   {
-   "ref": "R98",
+   "ref": "R96",
    "sym": "R",
    "value": "ADR 0x41",
    "sheet": "11_slice1",
@@ -6947,7 +6881,7 @@
    "fields": {}
   },
   {
-   "ref": "R99",
+   "ref": "R97",
    "sym": "R",
    "value": "addr 0x51",
    "sheet": "11_slice1",
@@ -6958,7 +6892,7 @@
    "fields": {}
   },
   {
-   "ref": "R100",
+   "ref": "R98",
    "sym": "R",
    "value": "2.5 V",
    "sheet": "11_slice1",
@@ -6969,7 +6903,7 @@
    "fields": {}
   },
   {
-   "ref": "R101",
+   "ref": "R99",
    "sym": "R",
    "value": "1.2 V",
    "sheet": "11_slice1",
@@ -6980,7 +6914,7 @@
    "fields": {}
   },
   {
-   "ref": "R102",
+   "ref": "R100",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "11_slice1",
@@ -7013,7 +6947,7 @@
    "fields": {}
   },
   {
-   "ref": "R103",
+   "ref": "R101",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "11_slice1",
@@ -7084,7 +7018,7 @@
    }
   },
   {
-   "ref": "R104",
+   "ref": "R102",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "11_slice1",
@@ -7204,7 +7138,7 @@
    "fields": {}
   },
   {
-   "ref": "R105",
+   "ref": "R103",
    "sym": "R",
    "value": "addr 0x51",
    "sheet": "11_slice1",
@@ -7215,7 +7149,7 @@
    "fields": {}
   },
   {
-   "ref": "R106",
+   "ref": "R104",
    "sym": "R",
    "value": "1.1 V",
    "sheet": "11_slice1",
@@ -7226,7 +7160,7 @@
    "fields": {}
   },
   {
-   "ref": "R107",
+   "ref": "R105",
    "sym": "R",
    "value": "1.0 V",
    "sheet": "11_slice1",
@@ -7237,7 +7171,7 @@
    "fields": {}
   },
   {
-   "ref": "R108",
+   "ref": "R106",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "11_slice1",
@@ -7270,7 +7204,7 @@
    "fields": {}
   },
   {
-   "ref": "R109",
+   "ref": "R107",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "11_slice1",
@@ -7356,7 +7290,7 @@
    }
   },
   {
-   "ref": "R110",
+   "ref": "R108",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "11_slice1",
@@ -7471,7 +7405,7 @@
    "fields": {}
   },
   {
-   "ref": "R111",
+   "ref": "R109",
    "sym": "R",
    "value": "100k",
    "sheet": "11_slice1",
@@ -7482,7 +7416,7 @@
    "fields": {}
   },
   {
-   "ref": "R112",
+   "ref": "R110",
    "sym": "R",
    "value": "49.9k",
    "sheet": "11_slice1",
@@ -7515,7 +7449,7 @@
    "fields": {}
   },
   {
-   "ref": "R113",
+   "ref": "R111",
    "sym": "R",
    "value": "33k",
    "sheet": "11_slice1",
@@ -7618,8 +7552,6 @@
     "DDR0": "DDR_S1_D0",
     "DDR1": "DDR_S1_D1",
     "DDR2": "DDR_S1_D2",
-    "DDR3": "DDR_S1_D3",
-    "DDR4": "DDR_S1_D4",
     "NAND_CH0": "NAND_S1_CH0",
     "NAND_CH1": "NAND_S1_CH1",
     "NAND_CH2": "NAND_S1_CH2",
@@ -7638,7 +7570,7 @@
    "fields": {}
   },
   {
-   "ref": "R114",
+   "ref": "R112",
    "sym": "R",
    "value": "2.2k",
    "sheet": "11_slice1",
@@ -7649,7 +7581,7 @@
    "fields": {}
   },
   {
-   "ref": "R115",
+   "ref": "R113",
    "sym": "R",
    "value": "2.2k",
    "sheet": "11_slice1",
@@ -7660,7 +7592,7 @@
    "fields": {}
   },
   {
-   "ref": "R116",
+   "ref": "R114",
    "sym": "R",
    "value": "10k",
    "sheet": "11_slice1",
@@ -7673,7 +7605,7 @@
   {
    "ref": "U11",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16",
    "sheet": "11_slice1",
    "conn": {
     "VDD": "P1V1_S1",
@@ -7686,7 +7618,7 @@
    "fields": {}
   },
   {
-   "ref": "R117",
+   "ref": "R115",
    "sym": "R",
    "value": "240 1%",
    "sheet": "11_slice1",
@@ -7699,7 +7631,7 @@
   {
    "ref": "U12",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16",
    "sheet": "11_slice1",
    "conn": {
     "VDD": "P1V1_S1",
@@ -7712,7 +7644,7 @@
    "fields": {}
   },
   {
-   "ref": "R118",
+   "ref": "R116",
    "sym": "R",
    "value": "240 1%",
    "sheet": "11_slice1",
@@ -7725,7 +7657,7 @@
   {
    "ref": "U13",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16 (ECC)",
    "sheet": "11_slice1",
    "conn": {
     "VDD": "P1V1_S1",
@@ -7738,64 +7670,12 @@
    "fields": {}
   },
   {
-   "ref": "R119",
+   "ref": "R117",
    "sym": "R",
    "value": "240 1%",
    "sheet": "11_slice1",
    "conn": {
     "1": "ZQ_S1_D2",
-    "2": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "U14",
-   "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
-   "sheet": "11_slice1",
-   "conn": {
-    "VDD": "P1V1_S1",
-    "VDDQ": "P1V1_S1",
-    "VPP": "P1V8_S1",
-    "ZQ": "ZQ_S1_D3",
-    "IF": "DDR_S1_D3",
-    "VSS": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "R120",
-   "sym": "R",
-   "value": "240 1%",
-   "sheet": "11_slice1",
-   "conn": {
-    "1": "ZQ_S1_D3",
-    "2": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "U15",
-   "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
-   "sheet": "11_slice1",
-   "conn": {
-    "VDD": "P1V1_S1",
-    "VDDQ": "P1V1_S1",
-    "VPP": "P1V8_S1",
-    "ZQ": "ZQ_S1_D4",
-    "IF": "DDR_S1_D4",
-    "VSS": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "R121",
-   "sym": "R",
-   "value": "240 1%",
-   "sheet": "11_slice1",
-   "conn": {
-    "1": "ZQ_S1_D4",
     "2": "GND"
    },
    "fields": {}
@@ -7819,7 +7699,7 @@
    "fields": {}
   },
   {
-   "ref": "R122",
+   "ref": "R118",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7848,7 +7728,7 @@
    "fields": {}
   },
   {
-   "ref": "R123",
+   "ref": "R119",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7877,7 +7757,7 @@
    "fields": {}
   },
   {
-   "ref": "R124",
+   "ref": "R120",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7906,7 +7786,7 @@
    "fields": {}
   },
   {
-   "ref": "R125",
+   "ref": "R121",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7935,7 +7815,7 @@
    "fields": {}
   },
   {
-   "ref": "R126",
+   "ref": "R122",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7964,7 +7844,7 @@
    "fields": {}
   },
   {
-   "ref": "R127",
+   "ref": "R123",
    "sym": "R",
    "value": "300 1%",
    "sheet": "11_slice1",
@@ -7975,7 +7855,7 @@
    "fields": {}
   },
   {
-   "ref": "R128",
+   "ref": "R124",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "11_slice1",
@@ -7986,7 +7866,7 @@
    "fields": {}
   },
   {
-   "ref": "R129",
+   "ref": "R125",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "11_slice1",
@@ -8128,7 +8008,7 @@
    "fields": {}
   },
   {
-   "ref": "R130",
+   "ref": "R126",
    "sym": "R",
    "value": "MSEL1: 650 kHz",
    "sheet": "12_slice2",
@@ -8139,7 +8019,7 @@
    "fields": {}
   },
   {
-   "ref": "R131",
+   "ref": "R127",
    "sym": "R",
    "value": "MSEL2: 1 ms",
    "sheet": "12_slice2",
@@ -8150,7 +8030,7 @@
    "fields": {}
   },
   {
-   "ref": "R132",
+   "ref": "R128",
    "sym": "R",
    "value": "VSEL: 0.8 V (SmartVID)",
    "sheet": "12_slice2",
@@ -8161,7 +8041,7 @@
    "fields": {}
   },
   {
-   "ref": "R133",
+   "ref": "R129",
    "sym": "R",
    "value": "ADR 0x42",
    "sheet": "12_slice2",
@@ -8292,7 +8172,7 @@
    "fields": {}
   },
   {
-   "ref": "R134",
+   "ref": "R130",
    "sym": "R",
    "value": "addr 0x52",
    "sheet": "12_slice2",
@@ -8303,7 +8183,7 @@
    "fields": {}
   },
   {
-   "ref": "R135",
+   "ref": "R131",
    "sym": "R",
    "value": "2.5 V",
    "sheet": "12_slice2",
@@ -8314,7 +8194,7 @@
    "fields": {}
   },
   {
-   "ref": "R136",
+   "ref": "R132",
    "sym": "R",
    "value": "1.2 V",
    "sheet": "12_slice2",
@@ -8325,7 +8205,7 @@
    "fields": {}
   },
   {
-   "ref": "R137",
+   "ref": "R133",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "12_slice2",
@@ -8358,7 +8238,7 @@
    "fields": {}
   },
   {
-   "ref": "R138",
+   "ref": "R134",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "12_slice2",
@@ -8429,7 +8309,7 @@
    }
   },
   {
-   "ref": "R139",
+   "ref": "R135",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "12_slice2",
@@ -8549,7 +8429,7 @@
    "fields": {}
   },
   {
-   "ref": "R140",
+   "ref": "R136",
    "sym": "R",
    "value": "addr 0x52",
    "sheet": "12_slice2",
@@ -8560,7 +8440,7 @@
    "fields": {}
   },
   {
-   "ref": "R141",
+   "ref": "R137",
    "sym": "R",
    "value": "1.1 V",
    "sheet": "12_slice2",
@@ -8571,7 +8451,7 @@
    "fields": {}
   },
   {
-   "ref": "R142",
+   "ref": "R138",
    "sym": "R",
    "value": "1.0 V",
    "sheet": "12_slice2",
@@ -8582,7 +8462,7 @@
    "fields": {}
   },
   {
-   "ref": "R143",
+   "ref": "R139",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "12_slice2",
@@ -8615,7 +8495,7 @@
    "fields": {}
   },
   {
-   "ref": "R144",
+   "ref": "R140",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "12_slice2",
@@ -8701,7 +8581,7 @@
    }
   },
   {
-   "ref": "R145",
+   "ref": "R141",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "12_slice2",
@@ -8816,7 +8696,7 @@
    "fields": {}
   },
   {
-   "ref": "R146",
+   "ref": "R142",
    "sym": "R",
    "value": "100k",
    "sheet": "12_slice2",
@@ -8827,7 +8707,7 @@
    "fields": {}
   },
   {
-   "ref": "R147",
+   "ref": "R143",
    "sym": "R",
    "value": "49.9k",
    "sheet": "12_slice2",
@@ -8860,7 +8740,7 @@
    "fields": {}
   },
   {
-   "ref": "R148",
+   "ref": "R144",
    "sym": "R",
    "value": "33k",
    "sheet": "12_slice2",
@@ -8963,8 +8843,6 @@
     "DDR0": "DDR_S2_D0",
     "DDR1": "DDR_S2_D1",
     "DDR2": "DDR_S2_D2",
-    "DDR3": "DDR_S2_D3",
-    "DDR4": "DDR_S2_D4",
     "NAND_CH0": "NAND_S2_CH0",
     "NAND_CH1": "NAND_S2_CH1",
     "NAND_CH2": "NAND_S2_CH2",
@@ -8983,7 +8861,7 @@
    "fields": {}
   },
   {
-   "ref": "R149",
+   "ref": "R145",
    "sym": "R",
    "value": "2.2k",
    "sheet": "12_slice2",
@@ -8994,7 +8872,7 @@
    "fields": {}
   },
   {
-   "ref": "R150",
+   "ref": "R146",
    "sym": "R",
    "value": "2.2k",
    "sheet": "12_slice2",
@@ -9005,7 +8883,7 @@
    "fields": {}
   },
   {
-   "ref": "R151",
+   "ref": "R147",
    "sym": "R",
    "value": "10k",
    "sheet": "12_slice2",
@@ -9018,7 +8896,7 @@
   {
    "ref": "U16",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16",
    "sheet": "12_slice2",
    "conn": {
     "VDD": "P1V1_S2",
@@ -9031,7 +8909,7 @@
    "fields": {}
   },
   {
-   "ref": "R152",
+   "ref": "R148",
    "sym": "R",
    "value": "240 1%",
    "sheet": "12_slice2",
@@ -9044,7 +8922,7 @@
   {
    "ref": "U17",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16",
    "sheet": "12_slice2",
    "conn": {
     "VDD": "P1V1_S2",
@@ -9057,7 +8935,7 @@
    "fields": {}
   },
   {
-   "ref": "R153",
+   "ref": "R149",
    "sym": "R",
    "value": "240 1%",
    "sheet": "12_slice2",
@@ -9070,7 +8948,7 @@
   {
    "ref": "U18",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16 (ECC)",
    "sheet": "12_slice2",
    "conn": {
     "VDD": "P1V1_S2",
@@ -9083,64 +8961,12 @@
    "fields": {}
   },
   {
-   "ref": "R154",
+   "ref": "R150",
    "sym": "R",
    "value": "240 1%",
    "sheet": "12_slice2",
    "conn": {
     "1": "ZQ_S2_D2",
-    "2": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "U19",
-   "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
-   "sheet": "12_slice2",
-   "conn": {
-    "VDD": "P1V1_S2",
-    "VDDQ": "P1V1_S2",
-    "VPP": "P1V8_S2",
-    "ZQ": "ZQ_S2_D3",
-    "IF": "DDR_S2_D3",
-    "VSS": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "R155",
-   "sym": "R",
-   "value": "240 1%",
-   "sheet": "12_slice2",
-   "conn": {
-    "1": "ZQ_S2_D3",
-    "2": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "U20",
-   "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
-   "sheet": "12_slice2",
-   "conn": {
-    "VDD": "P1V1_S2",
-    "VDDQ": "P1V1_S2",
-    "VPP": "P1V8_S2",
-    "ZQ": "ZQ_S2_D4",
-    "IF": "DDR_S2_D4",
-    "VSS": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "R156",
-   "sym": "R",
-   "value": "240 1%",
-   "sheet": "12_slice2",
-   "conn": {
-    "1": "ZQ_S2_D4",
     "2": "GND"
    },
    "fields": {}
@@ -9164,7 +8990,7 @@
    "fields": {}
   },
   {
-   "ref": "R157",
+   "ref": "R151",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9193,7 +9019,7 @@
    "fields": {}
   },
   {
-   "ref": "R158",
+   "ref": "R152",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9222,7 +9048,7 @@
    "fields": {}
   },
   {
-   "ref": "R159",
+   "ref": "R153",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9251,7 +9077,7 @@
    "fields": {}
   },
   {
-   "ref": "R160",
+   "ref": "R154",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9280,7 +9106,7 @@
    "fields": {}
   },
   {
-   "ref": "R161",
+   "ref": "R155",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9309,7 +9135,7 @@
    "fields": {}
   },
   {
-   "ref": "R162",
+   "ref": "R156",
    "sym": "R",
    "value": "300 1%",
    "sheet": "12_slice2",
@@ -9320,7 +9146,7 @@
    "fields": {}
   },
   {
-   "ref": "R163",
+   "ref": "R157",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "12_slice2",
@@ -9331,7 +9157,7 @@
    "fields": {}
   },
   {
-   "ref": "R164",
+   "ref": "R158",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "12_slice2",
@@ -9473,7 +9299,7 @@
    "fields": {}
   },
   {
-   "ref": "R165",
+   "ref": "R159",
    "sym": "R",
    "value": "MSEL1: 650 kHz",
    "sheet": "13_slice3",
@@ -9484,7 +9310,7 @@
    "fields": {}
   },
   {
-   "ref": "R166",
+   "ref": "R160",
    "sym": "R",
    "value": "MSEL2: 1 ms",
    "sheet": "13_slice3",
@@ -9495,7 +9321,7 @@
    "fields": {}
   },
   {
-   "ref": "R167",
+   "ref": "R161",
    "sym": "R",
    "value": "VSEL: 0.8 V (SmartVID)",
    "sheet": "13_slice3",
@@ -9506,7 +9332,7 @@
    "fields": {}
   },
   {
-   "ref": "R168",
+   "ref": "R162",
    "sym": "R",
    "value": "ADR 0x43",
    "sheet": "13_slice3",
@@ -9637,7 +9463,7 @@
    "fields": {}
   },
   {
-   "ref": "R169",
+   "ref": "R163",
    "sym": "R",
    "value": "addr 0x53",
    "sheet": "13_slice3",
@@ -9648,7 +9474,7 @@
    "fields": {}
   },
   {
-   "ref": "R170",
+   "ref": "R164",
    "sym": "R",
    "value": "2.5 V",
    "sheet": "13_slice3",
@@ -9659,7 +9485,7 @@
    "fields": {}
   },
   {
-   "ref": "R171",
+   "ref": "R165",
    "sym": "R",
    "value": "1.2 V",
    "sheet": "13_slice3",
@@ -9670,7 +9496,7 @@
    "fields": {}
   },
   {
-   "ref": "R172",
+   "ref": "R166",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "13_slice3",
@@ -9703,7 +9529,7 @@
    "fields": {}
   },
   {
-   "ref": "R173",
+   "ref": "R167",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "13_slice3",
@@ -9774,7 +9600,7 @@
    }
   },
   {
-   "ref": "R174",
+   "ref": "R168",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "13_slice3",
@@ -9894,7 +9720,7 @@
    "fields": {}
   },
   {
-   "ref": "R175",
+   "ref": "R169",
    "sym": "R",
    "value": "addr 0x53",
    "sheet": "13_slice3",
@@ -9905,7 +9731,7 @@
    "fields": {}
   },
   {
-   "ref": "R176",
+   "ref": "R170",
    "sym": "R",
    "value": "1.1 V",
    "sheet": "13_slice3",
@@ -9916,7 +9742,7 @@
    "fields": {}
   },
   {
-   "ref": "R177",
+   "ref": "R171",
    "sym": "R",
    "value": "1.0 V",
    "sheet": "13_slice3",
@@ -9927,7 +9753,7 @@
    "fields": {}
   },
   {
-   "ref": "R178",
+   "ref": "R172",
    "sym": "R",
    "value": "500 kHz, 0/180",
    "sheet": "13_slice3",
@@ -9960,7 +9786,7 @@
    "fields": {}
   },
   {
-   "ref": "R179",
+   "ref": "R173",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "13_slice3",
@@ -10046,7 +9872,7 @@
    }
   },
   {
-   "ref": "R180",
+   "ref": "R174",
    "sym": "R",
    "value": "0 (sense tap at the far load)",
    "sheet": "13_slice3",
@@ -10161,7 +9987,7 @@
    "fields": {}
   },
   {
-   "ref": "R181",
+   "ref": "R175",
    "sym": "R",
    "value": "100k",
    "sheet": "13_slice3",
@@ -10172,7 +9998,7 @@
    "fields": {}
   },
   {
-   "ref": "R182",
+   "ref": "R176",
    "sym": "R",
    "value": "49.9k",
    "sheet": "13_slice3",
@@ -10205,7 +10031,7 @@
    "fields": {}
   },
   {
-   "ref": "R183",
+   "ref": "R177",
    "sym": "R",
    "value": "33k",
    "sheet": "13_slice3",
@@ -10308,8 +10134,6 @@
     "DDR0": "DDR_S3_D0",
     "DDR1": "DDR_S3_D1",
     "DDR2": "DDR_S3_D2",
-    "DDR3": "DDR_S3_D3",
-    "DDR4": "DDR_S3_D4",
     "NAND_CH0": "NAND_S3_CH0",
     "NAND_CH1": "NAND_S3_CH1",
     "NAND_CH2": "NAND_S3_CH2",
@@ -10328,7 +10152,7 @@
    "fields": {}
   },
   {
-   "ref": "R184",
+   "ref": "R178",
    "sym": "R",
    "value": "2.2k",
    "sheet": "13_slice3",
@@ -10339,7 +10163,7 @@
    "fields": {}
   },
   {
-   "ref": "R185",
+   "ref": "R179",
    "sym": "R",
    "value": "2.2k",
    "sheet": "13_slice3",
@@ -10350,7 +10174,7 @@
    "fields": {}
   },
   {
-   "ref": "R186",
+   "ref": "R180",
    "sym": "R",
    "value": "10k",
    "sheet": "13_slice3",
@@ -10363,7 +10187,7 @@
   {
    "ref": "U21",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16",
    "sheet": "13_slice3",
    "conn": {
     "VDD": "P1V1_S3",
@@ -10376,7 +10200,7 @@
    "fields": {}
   },
   {
-   "ref": "R187",
+   "ref": "R181",
    "sym": "R",
    "value": "240 1%",
    "sheet": "13_slice3",
@@ -10389,7 +10213,7 @@
   {
    "ref": "U22",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16",
    "sheet": "13_slice3",
    "conn": {
     "VDD": "P1V1_S3",
@@ -10402,7 +10226,7 @@
    "fields": {}
   },
   {
-   "ref": "R188",
+   "ref": "R182",
    "sym": "R",
    "value": "240 1%",
    "sheet": "13_slice3",
@@ -10415,7 +10239,7 @@
   {
    "ref": "U23",
    "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
+   "value": "DDR5 32Gb x16 (ECC)",
    "sheet": "13_slice3",
    "conn": {
     "VDD": "P1V1_S3",
@@ -10428,64 +10252,12 @@
    "fields": {}
   },
   {
-   "ref": "R189",
+   "ref": "R183",
    "sym": "R",
    "value": "240 1%",
    "sheet": "13_slice3",
    "conn": {
     "1": "ZQ_S3_D2",
-    "2": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "U24",
-   "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
-   "sheet": "13_slice3",
-   "conn": {
-    "VDD": "P1V1_S3",
-    "VDDQ": "P1V1_S3",
-    "VPP": "P1V8_S3",
-    "ZQ": "ZQ_S3_D3",
-    "IF": "DDR_S3_D3",
-    "VSS": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "R190",
-   "sym": "R",
-   "value": "240 1%",
-   "sheet": "13_slice3",
-   "conn": {
-    "1": "ZQ_S3_D3",
-    "2": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "U25",
-   "sym": "DDR5_X16",
-   "value": "DDR5 16Gb x16",
-   "sheet": "13_slice3",
-   "conn": {
-    "VDD": "P1V1_S3",
-    "VDDQ": "P1V1_S3",
-    "VPP": "P1V8_S3",
-    "ZQ": "ZQ_S3_D4",
-    "IF": "DDR_S3_D4",
-    "VSS": "GND"
-   },
-   "fields": {}
-  },
-  {
-   "ref": "R191",
-   "sym": "R",
-   "value": "240 1%",
-   "sheet": "13_slice3",
-   "conn": {
-    "1": "ZQ_S3_D4",
     "2": "GND"
    },
    "fields": {}
@@ -10509,7 +10281,7 @@
    "fields": {}
   },
   {
-   "ref": "R192",
+   "ref": "R184",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10538,7 +10310,7 @@
    "fields": {}
   },
   {
-   "ref": "R193",
+   "ref": "R185",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10567,7 +10339,7 @@
    "fields": {}
   },
   {
-   "ref": "R194",
+   "ref": "R186",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10596,7 +10368,7 @@
    "fields": {}
   },
   {
-   "ref": "R195",
+   "ref": "R187",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10625,7 +10397,7 @@
    "fields": {}
   },
   {
-   "ref": "R196",
+   "ref": "R188",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10654,7 +10426,7 @@
    "fields": {}
   },
   {
-   "ref": "R197",
+   "ref": "R189",
    "sym": "R",
    "value": "300 1%",
    "sheet": "13_slice3",
@@ -10665,7 +10437,7 @@
    "fields": {}
   },
   {
-   "ref": "R198",
+   "ref": "R190",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "13_slice3",
@@ -10676,7 +10448,7 @@
    "fields": {}
   },
   {
-   "ref": "R199",
+   "ref": "R191",
    "sym": "R",
    "value": "1k 1%",
    "sheet": "13_slice3",

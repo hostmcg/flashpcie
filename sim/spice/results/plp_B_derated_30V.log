@@ -8,6 +8,6 @@ Circuit: * plp hold-up, case b_derated_30v: bank 30.0 v x1.0 c, esr x1.0, flush 
 Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
 
 Using transient initial conditions
- Reference value :  1.01163e-01
+ Reference value :  1.02763e-01
 No. of Data Rows : 6187
 ngspice-42 done

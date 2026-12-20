@@ -180,3 +180,31 @@ The edge-finger pads are placeholders. Before release, replace them with KiCad's
 4. CEM edge footprint and key notch.
 5. Heatsink mounting-hole pattern from the chosen heatsink vendor (2 per FPGA, 2 per switch are placeholders).
 6. Production fab and laminate.
+
+
+## Addendum, Dec 19: DDR5 x32+ECC and the real switch package
+
+**Decisions (Mike, Dec 19):**
+- DDR5 is x32+ECC per FPGA: 3 x16 parts (2 data, 1 ECC), 32 Gb. 12 NAND channels are kept. Why: Agilex 5 E-Series Group A supports at most x32+ECC per interface, one per IO96B bank (S5 v0.2).
+- Stay on the Broadcom PEX89072 until Microchip or Astera give clear data. Candidates on file: Microchip Switchtec PM50068 (Gen5, 68 lanes, x1-x16 bifurcation) and its Gen6 64-lane parts; Astera Scorpio PF50641L / PF60641L (64 lanes, 29 mm; port widths unpublished).
+
+**Layout changes:**
+- DDR5 row: 3 parts per slice, centred under the FPGA at x0+19.9 + 11.6 d. Refs U{6+5s+d}, d = 0-2; U{9,10}+5s are retired.
+- Switch footprint corrected to 37.5 x 37.5 mm (Broadcom BC00-0445EN; rev B had assumed 35 mm), 29 W typ. U1 is now at (18.0, 55.75). Heatsink [15.75, 53.5, 42, 42].
+- Switch heatsink holes moved: H1 at (19.5, 51.0), top-left; H2 at (58.25, 74.5), on the right edge between the switch and slice 0.
+- P0V8_SW load and sense region shifted 2 mm to follow the package.
+- P1V1 per slice: 3.0 A max (was 4.0 A).
+
+**Results:**
+
+| Check | Result |
+| --- | --- |
+| Placement | 119 items, 0 overlaps |
+| IR drop | 27 rail instances pass; P0V8_SW 5.5 mV (0.6 mV at the sense point); P1V1 5.5 mV against 10 mV |
+| SPICE | 8 rails pass; P1V1 Z 5.05 mΩ against a 14.7 mΩ target; PLP unchanged (case C still marginal) |
+| Thermal, full package, 35 °C | FPGA 70.4, switch 84.8, NAND 71.3 (N3), DDR5 70.5, VRM 91.4 °C |
+| Thermal, full package, 45 °C | NAND 81.3, switch 94.8, VRM 101.4 °C |
+| KiCad DRC | 0 clearance, short or hole errors; expected items unchanged (82 isolated pours, 77 finger pads, silkscreen) |
+| Schematic | 534 parts (was 550), KiCad netlist MATCH (2165 pins); BOM 135 lines, 1945 placements |
+
+NAND temperature is still the binding limit; that decision is unchanged.

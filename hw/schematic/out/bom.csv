@@ -43,7 +43,8 @@ CONN,USB-C debug,1,functional,J12
 CONN_12V2X6,12V-2x6,1,functional,J1
 CPOL,470uF 35V polymer,22,pin-accurate,C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C37 C38
 D,SMDJ15A,2,pin-accurate,D27 D28
-DDR5_X16,DDR5 16Gb x16,20,functional,U6 U7 U8 U9 U10 U11 U12 U13 U14 U15 U16 U17 U18 U19 U20 U21 U22 U23 U24 U25
+DDR5_X16,DDR5 32Gb x16,8,functional,U6 U7 U11 U12 U16 U17 U21 U22
+DDR5_X16,DDR5 32Gb x16 (ECC),4,functional,U8 U13 U18 U23
 EEPROM,24AA02 FRU,1,functional,U41
 FT4232H,FT4232H,1,functional,U40
 HDR,Debug header 2x10,1,functional,J22
@@ -75,55 +76,55 @@ PCIE_X16,PCIe x16 edge,1,pin-accurate,J0
 PEX89072,PEX89072,1,functional,U1
 QSPI,MT25QU01G 1.8 V,4,functional,U50 U51 U52 U53
 R,0 (charger off on power fail),1,pin-accurate,R29
-R,0 (sense tap at the far load),16,pin-accurate,R68 R69 R74 R75 R103 R104 R109 R110 R138 R139 R144 R145 R173 R174 R179 R180
-R,1.0 V,4,pin-accurate,R72 R107 R142 R177
-R,1.1 V,4,pin-accurate,R71 R106 R141 R176
-R,1.2 V,4,pin-accurate,R66 R101 R136 R171
+R,0 (sense tap at the far load),16,pin-accurate,R68 R69 R74 R75 R101 R102 R107 R108 R134 R135 R140 R141 R167 R168 R173 R174
+R,1.0 V,4,pin-accurate,R72 R105 R138 R171
+R,1.1 V,4,pin-accurate,R71 R104 R137 R170
+R,1.2 V,4,pin-accurate,R66 R99 R132 R165
 R,1.5k,1,pin-accurate,R33
 R,10,2,pin-accurate,R1 R8
-R,100k,10,pin-accurate,R2 R9 R19 R20 R31 R57 R76 R111 R146 R181
+R,100k,10,pin-accurate,R2 R9 R19 R20 R31 R57 R76 R109 R142 R175
 R,102k,1,pin-accurate,R25
-R,10k,17,pin-accurate,R7 R14 R18 R24 R26 R28 R30 R35 R36 R38 R40 R45 R48 R81 R116 R151 R186
+R,10k,17,pin-accurate,R7 R14 R18 R24 R26 R28 R30 R35 R36 R38 R40 R45 R48 R81 R114 R147 R180
 R,10k 0.1%,3,pin-accurate,R16 R42 R44
 R,118k,1,pin-accurate,R34
 R,11k,2,pin-accurate,R4 R11
 R,120k,1,pin-accurate,R39
 R,1M,1,pin-accurate,R17
 R,1k,2,pin-accurate,R3 R10
-R,1k 1%,8,pin-accurate,R93 R94 R128 R129 R163 R164 R198 R199
+R,1k 1%,8,pin-accurate,R91 R92 R124 R125 R157 R158 R190 R191
 R,1m 1% 2512,1,pin-accurate,R280
-R,2.2k,10,pin-accurate,R46 R47 R79 R80 R114 R115 R149 R150 R184 R185
-R,2.5 V,4,pin-accurate,R65 R100 R135 R170
+R,2.2k,10,pin-accurate,R46 R47 R79 R80 R112 R113 R145 R146 R178 R179
+R,2.5 V,4,pin-accurate,R65 R98 R131 R164
 R,200k,1,pin-accurate,R37
 R,22.1k,1,pin-accurate,R21
 R,24.9k,2,pin-accurate,R27 R32
-R,240 1%,20,pin-accurate,R82 R83 R84 R85 R86 R117 R118 R119 R120 R121 R152 R153 R154 R155 R156 R187 R188 R189 R190 R191
-R,300 1%,24,pin-accurate,R87 R88 R89 R90 R91 R92 R122 R123 R124 R125 R126 R127 R157 R158 R159 R160 R161 R162 R192 R193 R194 R195 R196 R197
-R,33k,5,pin-accurate,R59 R78 R113 R148 R183
+R,240 1%,12,pin-accurate,R82 R83 R84 R115 R116 R117 R148 R149 R150 R181 R182 R183
+R,300 1%,24,pin-accurate,R85 R86 R87 R88 R89 R90 R118 R119 R120 R121 R122 R123 R151 R152 R153 R154 R155 R156 R184 R185 R186 R187 R188 R189
+R,33k,5,pin-accurate,R59 R78 R111 R144 R177
 R,34k,2,pin-accurate,R5 R12
 R,39k 0.1%,2,pin-accurate,R41 R43
 R,487k,1,pin-accurate,R23
-R,49.9k,5,pin-accurate,R58 R77 R112 R147 R182
+R,49.9k,5,pin-accurate,R58 R77 R110 R143 R176
 R,4m 1% 2512,1,pin-accurate,R270
-R,"500 kHz, 0/180",8,pin-accurate,R67 R73 R102 R108 R137 R143 R172 R178
+R,"500 kHz, 0/180",8,pin-accurate,R67 R73 R100 R106 R133 R139 R166 R172
 R,50m 1%,1,pin-accurate,R22
 R,76.8k 0.1%,1,pin-accurate,R15
 R,82k,2,pin-accurate,R6 R13
 R,ADR 0x20,1,pin-accurate,R52
 R,ADR 0x21,1,pin-accurate,R56
 R,ADR 0x40,1,pin-accurate,R63
-R,ADR 0x41,1,pin-accurate,R98
-R,ADR 0x42,1,pin-accurate,R133
-R,ADR 0x43,1,pin-accurate,R168
-R,MSEL1: 650 kHz,5,pin-accurate,R49 R60 R95 R130 R165
+R,ADR 0x41,1,pin-accurate,R96
+R,ADR 0x42,1,pin-accurate,R129
+R,ADR 0x43,1,pin-accurate,R162
+R,MSEL1: 650 kHz,5,pin-accurate,R49 R60 R93 R126 R159
 R,"MSEL1: 650 kHz, stack 2",1,pin-accurate,R53
-R,MSEL2: 1 ms,6,pin-accurate,R50 R54 R61 R96 R131 R166
+R,MSEL2: 1 ms,6,pin-accurate,R50 R54 R61 R94 R127 R160
 R,VSEL: 0.8 V,2,pin-accurate,R51 R55
-R,VSEL: 0.8 V (SmartVID),4,pin-accurate,R62 R97 R132 R167
+R,VSEL: 0.8 V (SmartVID),4,pin-accurate,R62 R95 R128 R161
 R,addr 0x50,2,pin-accurate,R64 R70
-R,addr 0x51,2,pin-accurate,R99 R105
-R,addr 0x52,2,pin-accurate,R134 R140
-R,addr 0x53,2,pin-accurate,R169 R175
+R,addr 0x51,2,pin-accurate,R97 R103
+R,addr 0x52,2,pin-accurate,R130 R136
+R,addr 0x53,2,pin-accurate,R163 R169
 REFBUF,9DBL0855 class,1,functional,U30
 SI5332,Si5332,1,functional,U31
 SPIMEM,SPI flash (switch config),1,functional,U33

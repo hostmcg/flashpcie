@@ -29,7 +29,7 @@ SHEETS = collections.OrderedDict([
     ("02_plp", "Power-loss protection: charger, bank, backup buck"),
     ("03_mgmt", "Sequencer, MCU, clocks, debug, FRU"),
     ("04_switch", "PCIe edge, PEX89072 switch and its rails, MCIO"),
-    *[(f"1{s}_slice{s}", f"Slice {s}: Agilex 5, VRMs, DDR5 x5, NAND x6") for s in range(T.N_SLICES)],
+    *[(f"1{s}_slice{s}", f"Slice {s}: Agilex 5, VRMs, DDR5 x3 (x32+ECC), NAND x6") for s in range(T.N_SLICES)],
 ])
 
 
@@ -172,7 +172,7 @@ sym("AGILEX5", fn(
      "VCCIO_PIO_DDR", "VCCRCORE", "VCCIO_HVIO", "VCCBAT", "GND"],
     ["GTS_TX[3:0]", "GTS_RX[3:0]", "GTS_REFCLK", "EXP_TX[3:0]", "EXP_RX[3:0]", "PERST_N", "PFAIL_N", "OSC_CLK",
      "DDR_REFCLK", "SDM_PMBUS_SCL", "SDM_PMBUS_SDA", "AS_QSPI", "nCONFIG", "nSTATUS", "CONF_DONE", "JTAG", "UART"] +
-    [f"DDR{d}" for d in range(5)] + [f"NAND_CH{c}" for c in range(12)] + ["TEMPDIODE", "LED"]),
+    [f"DDR{d}" for d in range(3)] + [f"NAND_CH{c}" for c in range(12)] + ["TEMPDIODE", "LED"]),
     "Altera Agilex 5 E-Series 065A, B32A package. Pin-out file pending (power pins grouped by rail)",
     functional=True)
 sym("DDR5_X16", fn(["VDD", "VDDQ", "VPP", "ZQ"], ["IF", "VSS"]),
@@ -464,12 +464,12 @@ for s in range(T.N_SLICES):
         "PERST_N": "PERST_DN", "PFAIL_N": "PFAIL_N_FPGA", "OSC_CLK": "CLK_FPGA_OSC", "DDR_REFCLK": "CLK_DDR_REF",
         "SDM_PMBUS_SCL": f"SDM_S{s}_PMB_CLK", "SDM_PMBUS_SDA": f"SDM_S{s}_PMB_DAT", "AS_QSPI": f"QSPI_S{s}", "nCONFIG": "FPGA_NCONFIG", "nSTATUS": f"NSTATUS_S{s}",
         "CONF_DONE": "FPGA_CONF_DONE", "JTAG": "JTAG_CHAIN", "UART": "FPGA_UART",
-        **{f"DDR{d}": f"DDR_S{s}_D{d}" for d in range(5)}, **{f"NAND_CH{c}": f"NAND_S{s}_CH{c}" for c in range(12)},
+        **{f"DDR{d}": f"DDR_S{s}_D{d}" for d in range(3)}, **{f"NAND_CH{c}": f"NAND_S{s}_CH{c}" for c in range(12)},
         "TEMPDIODE": f"TD_S{s}", "LED": f"LED_S{s}"})
     R(S, f"SDM_S{s}_PMB_DAT", n("P1V8"), "2.2k"); R(S, f"SDM_S{s}_PMB_CLK", n("P1V8"), "2.2k")
     R(S, n("P1V8"), f"NSTATUS_S{s}", "10k")
-    for d in range(5):
-        part(f"U{6+s*5+d}", "DDR5_X16", "DDR5 16Gb x16", S, {
+    for d in range(3):   # x32 + ECC: d0, d1 data, d2 ECC (Agilex 5 E-Series Group A limit)
+        part(f"U{6+s*5+d}", "DDR5_X16", "DDR5 32Gb x16" + (" (ECC)" if d == 2 else ""), S, {
             "VDD": n("P1V1"), "VDDQ": n("P1V1"), "VPP": n("P1V8"), "ZQ": f"ZQ_S{s}_D{d}", "IF": f"DDR_S{s}_D{d}",
             "VSS": "GND"})
         R(S, f"ZQ_S{s}_D{d}", "GND", "240 1%")

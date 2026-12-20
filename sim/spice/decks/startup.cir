@@ -218,7 +218,7 @@ Cs0_P1V1_bga4 s0_P1V1_vr s0_P1V1_bga4_a 2.25e-05
 Rs0_P1V1_bga4 s0_P1V1_bga4_a s0_P1V1_bga4_b 0.0004
 Ls0_P1V1_bga4 s0_P1V1_bga4_b 0 2e-11
 Xs0_P1V1 bus_0 s0_P1V1_vr s0_P1V1_ball en_G2B_0 s0_P1V1_pg BUCK params: vset=1.1 tss=0.001 kp=288.84 ki=2.2685e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
-Rld_s0_P1V1 s0_P1V1_ball 0 0.44
+Rld_s0_P1V1 s0_P1V1_ball 0 0.6111
 Cs1vr0_in0 bus_1 s1vr0_in0_a 5.94e-05
 Rs1vr0_in0 s1vr0_in0_a s1vr0_in0_b 0.0005
 Ls1vr0_in0 s1vr0_in0_b 0 1.167e-10
@@ -358,7 +358,7 @@ Cs1_P1V1_bga4 s1_P1V1_vr s1_P1V1_bga4_a 2.25e-05
 Rs1_P1V1_bga4 s1_P1V1_bga4_a s1_P1V1_bga4_b 0.0004
 Ls1_P1V1_bga4 s1_P1V1_bga4_b 0 2e-11
 Xs1_P1V1 bus_1 s1_P1V1_vr s1_P1V1_ball en_G2B_1 s1_P1V1_pg BUCK params: vset=1.1 tss=0.001 kp=288.84 ki=2.2685e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
-Rld_s1_P1V1 s1_P1V1_ball 0 0.44
+Rld_s1_P1V1 s1_P1V1_ball 0 0.6111
 Cs2vr0_in0 bus_2 s2vr0_in0_a 5.94e-05
 Rs2vr0_in0 s2vr0_in0_a s2vr0_in0_b 0.0005
 Ls2vr0_in0 s2vr0_in0_b 0 1.167e-10
@@ -498,7 +498,7 @@ Cs2_P1V1_bga4 s2_P1V1_vr s2_P1V1_bga4_a 2.25e-05
 Rs2_P1V1_bga4 s2_P1V1_bga4_a s2_P1V1_bga4_b 0.0004
 Ls2_P1V1_bga4 s2_P1V1_bga4_b 0 2e-11
 Xs2_P1V1 bus_2 s2_P1V1_vr s2_P1V1_ball en_G2B_2 s2_P1V1_pg BUCK params: vset=1.1 tss=0.001 kp=288.84 ki=2.2685e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
-Rld_s2_P1V1 s2_P1V1_ball 0 0.44
+Rld_s2_P1V1 s2_P1V1_ball 0 0.6111
 Cs3vr0_in0 bus_3 s3vr0_in0_a 5.94e-05
 Rs3vr0_in0 s3vr0_in0_a s3vr0_in0_b 0.0005
 Ls3vr0_in0 s3vr0_in0_b 0 1.167e-10
@@ -638,7 +638,7 @@ Cs3_P1V1_bga4 s3_P1V1_vr s3_P1V1_bga4_a 2.25e-05
 Rs3_P1V1_bga4 s3_P1V1_bga4_a s3_P1V1_bga4_b 0.0004
 Ls3_P1V1_bga4 s3_P1V1_bga4_b 0 2e-11
 Xs3_P1V1 bus_3 s3_P1V1_vr s3_P1V1_ball en_G2B_3 s3_P1V1_pg BUCK params: vset=1.1 tss=0.001 kp=288.84 ki=2.2685e+07 tau=1.273e-06 ilim=12.0 isink=6.0 eta=0.85 vinon=5.5 tinit=0.039 dmax=0.9
-Rld_s3_P1V1 s3_P1V1_ball 0 0.44
+Rld_s3_P1V1 s3_P1V1_ball 0 0.6111
 .control
 set wr_singlescale
 set wr_vecnames

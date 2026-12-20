@@ -5,7 +5,7 @@ Using SPARSE 1.3 as Direct Linear Solver
 Note: No compatibility mode selected!
 
 
-Circuit: * p1v8: dc, z(f) and load step at the balls (vccpt, vcceht_gts (tight +/-2.5 %), vccio_sdm, vccadc, vccpll_sdm, ddr5 vpp x5, qspi)
+Circuit: * p1v8: dc, z(f) and load step at the balls (vccpt, vcceht_gts (tight +/-2.5 %), vccio_sdm, vccadc, vccpll_sdm, ddr5 vpp x3, qspi)
 
 Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
 
@@ -65,6 +65,6 @@ lvin_in0#branch                              0
 ven#branch                                   0
 vin#branch                            -0.17686
 
- Reference value :  3.25421e-04 Reference value :  6.16646e-04
+ Reference value :  3.24501e-04 Reference value :  6.81686e-04
 No. of Data Rows : 35098
 ngspice-42 done

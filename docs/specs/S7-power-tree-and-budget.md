@@ -9,7 +9,7 @@ Status: DRAFT v0.1, Dec 11, 2026. Estimates until vendor tools/datasheets confir
 | Controller(s) | 4 x ~15 W = 60 W | 60-90 W |
 | PCIe switch | ~20 W | none (single SoC) |
 | NAND, 384 dies + I/O | 25-40 W | 60-80 W |
-| DRAM, 20 DDR5 parts | 8-10 W | 12-15 W |
+| DRAM, 12 DDR5 parts (x32+ECC per FPGA, Dec 19; was 20) | 5-6 W | 7-9 W |
 | Vector engine | Inside FPGA (counted above) | 30-50 W |
 | MCU, clocks, sensors, fans-off | ~5 W | ~5 W |
 | **Subtotal** | **~120-135 W** | **~170-240 W** |
@@ -38,7 +38,7 @@ Per slice (x4):
 | Transceiver rails (~1.0-1.1 V) | FPGA PCIe | 2-3 A |
 | 1.2 V | NAND VCCQ + FPGA HSIO | 3-5 A |
 | 1.8 V | FPGA aux, DDR5 VPP | 1-2 A |
-| 1.1 V | DDR5 VDD/VDDQ | 3-4 A |
+| 1.1 V | DDR5 VDD/VDDQ (3 parts) | 2-3 A |
 | 2.5 V or 3.3 V (vendor) | NAND VCC | 3-5 A peaks during program |
 
 Common:

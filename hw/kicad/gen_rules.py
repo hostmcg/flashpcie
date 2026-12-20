@@ -96,7 +96,7 @@ def rules():
                        f" (constraint skew (max {mm(R['nand_package_skew_max_mm'])})))")
     # DDR5: per byte lane, CA with CK per device
     for s in range(4):
-        for d in range(5):
+        for d in range(3):
             for bt in range(2):
                 out.append(f"(rule \"DDR5 S{s} D{d} byte {bt}\" (condition \"A.NetName == '*DDR_S{s}_D{d}_B{bt}_*'\")"
                            f" (constraint skew (max {mm(R['ddr5_byte_skew_max_mm'])})))")

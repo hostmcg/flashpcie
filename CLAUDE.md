@@ -24,6 +24,8 @@ Mike wants status updates, honest numbers, no optimistic projections.
 - No encryption. Max random-read IOPS. PLP if needed. Second x16 if needed (2x MCIO 8i).
 - 72-lane switch. 16-die NAND packages. No QSFP28.
 - Dev-kit allocation deferred.
+- Dec 19: DDR5 x32+ECC per FPGA (3 x16 parts, 32 Gb), keep 12 NAND channels (E-Series limit; S5 v0.2).
+- Dec 19: stay on PEX89072 until Microchip/Astera give clear data (S13 addendum).
 
 ## Open decisions (waiting on Mike)
 1. FP8 format: E4M3 (built) vs E5M2.

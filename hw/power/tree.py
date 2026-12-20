@@ -55,13 +55,13 @@ SLICE_RAILS = {
     "P1V0":  dict(v=1.00, i_typ=2.0, i_max=3.0, grp="G1", reg="VR{s}2", ch=1, tol=0.025,
                   loads="VCCH_SDM, VCC_HSSI, VCCERT_GTS (P1V0_GR1)"),
     "P1V8":  dict(v=1.80, i_typ=1.2, i_max=2.0, grp="G2A", reg="VR{s}3", ch=0, tol=0.025,
-                  loads="VCCPT, VCCEHT_GTS (tight +/-2.5 %), VCCIO_SDM, VCCADC, VCCPLL_SDM, DDR5 VPP x5, QSPI"),
+                  loads="VCCPT, VCCEHT_GTS (tight +/-2.5 %), VCCIO_SDM, VCCADC, VCCPLL_SDM, DDR5 VPP x3, QSPI"),
     "P2V5":  dict(v=2.50, i_typ=3.0, i_max=5.0, grp="G2A", reg="VR{s}1", ch=0, tol=0.050,
                   loads="NAND VCC x6 packages (vendor: 2.5 or 3.3 V, NDA)"),
     "P1V2":  dict(v=1.20, i_typ=3.0, i_max=5.0, grp="G2B", reg="VR{s}1", ch=1, tol=0.030,
                   loads="VCCIO_PIO (NAND banks), VCCRCORE, NAND VCCQ x6"),
-    "P1V1":  dict(v=1.10, i_typ=2.5, i_max=4.0, grp="G2B", reg="VR{s}2", ch=0, tol=0.030,
-                  loads="VCCIO_PIO (DDR5 banks), DDR5 VDD/VDDQ x5 (DDR5 window 1.067-1.166 V)"),
+    "P1V1":  dict(v=1.10, i_typ=1.8, i_max=3.0, grp="G2B", reg="VR{s}2", ch=0, tol=0.030,
+                  loads="VCCIO_PIO (DDR5 banks), DDR5 VDD/VDDQ x3 (x32+ECC) (DDR5 window 1.067-1.166 V)"),
 }
 GROUP_ORDER = ["G1", "G2A", "G2B"]
 VR_ACC = 0.005       # +/-0.5 % DC accuracy (TPS546D24A 0-85 C, LTM4686 max over temp)

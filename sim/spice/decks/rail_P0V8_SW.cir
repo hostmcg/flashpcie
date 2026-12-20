@@ -12,9 +12,9 @@ Cvin_in1 vin vin_in1_a 0.0001
 Rvin_in1 vin_in1_a vin_in1_b 0.025
 Lvin_in1 vin_in1_b 0 2e-09
 * ---- r: P0V8_SW 0.8 V from TPS546D24A
-Rr_c1 r_vr r_c1 0.0001101
+Rr_c1 r_vr r_c1 0.0001104
 Lr_c1 r_c1 r_pkg 6e-11
-Rr_c2 r_pkg r_c2 7.341e-05
+Rr_c2 r_pkg r_c2 7.359e-05
 Lr_c2 r_c2 r_bga 2.5e-11
 Rr_c3 r_bga r_c3 3e-05
 Lr_c3 r_c3 r_ball 8e-12

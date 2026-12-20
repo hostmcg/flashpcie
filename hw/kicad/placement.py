@@ -56,12 +56,12 @@ add("U45", "Mgmt 3.3 V buck + ORing", "top", 36, 25, 8, 8, "vrm", "mgmt", 0.4)
 add("U44", "PFAIL# comparator", "top", 46, 35, 4, 4, "ic", "mgmt")
 add("VR40", "Switch core VRM TPS546D24A, phase 1 of 2", "top", 23, 42, 15, 12, "vrm", "mgmt", 1.5)
 add("VR42", "Switch core VRM TPS546D24A, phase 2 of 2 (stacked)", "top", 39, 42, 15, 12, "vrm", "mgmt", 1.5)
-add("U1", "PCIe switch PEX89072, 72 lanes (package est 35 mm)", "top", 21, 57, 35, 35, "ic", "mgmt", 28.0,
-    "lower lane: only passives upstream", heatsink=[18, 54, 41, 41], r_sa=1.9, r_jc=0.15, r_jb=3.0,
+add("U1", "PCIe switch PEX89072, 72 lanes (37.5 mm FCBGA per Broadcom BC00-0445EN, 29 W typ)", "top", 18.0, 55.75, 37.5, 37.5,
+    "ic", "mgmt", 29.0, "lower lane: only passives upstream", heatsink=[15.75, 53.5, 42, 42], r_sa=1.9, r_jc=0.15, r_jb=3.0,
     hs_full=[17, 41, 42, 56])
-add("BU1", "Switch back-side decoupling", "bottom", 22, 58, 33, 33, "keepout", "mgmt")
-hole("H1", 57.5, 54.0, "mgmt", ko=5.0)
-hole("H2", 18.5, 95.5, "mgmt")
+add("BU1", "Switch back-side decoupling", "bottom", 19.0, 56.75, 35.5, 35.5, "keepout", "mgmt")
+hole("H1", 19.5, 51.0, "mgmt", ko=5.0)   # top-left of the 37.5 mm switch
+hole("H2", 58.25, 74.5, "mgmt", ko=5.0)  # right edge, between switch and slice 0
 add("U27", "12V slot hot-swap (over the +12V fingers B1-B3/A2-A3)", "top", 38, 93.5, 12, 9, "vrm", "mgmt", 0.5)
 add("U41", "FRU EEPROM", "top", 52, 94, 5, 4, "ic", "mgmt")
 add("J22", "Debug header 2x10", "top", 24, 97.5, 11, 3.5, "conn", "mgmt")
@@ -92,9 +92,10 @@ for s in range(4):
     add(f"U5{s}", "QSPI config", "top", x0 + 54, 24, 7, 6, "ic", z)
     add(f"U5{s+4}", "Temp sensor", "top", x0 + 54, 31, 4, 4, "ic", z)
     add(f"TP{s}", "NAND LA test points" if s == 0 else "Test points", "top", x0 + 54, 36, 7, 9, "tp", z)
-    # DDR5 row just below the FPGA (fly-by, ~8 mm to the nearest device)
-    for d in range(5):
-        add(f"U{6+s*5+d}", "DDR5 x16", "top", x0 + 4 + d * 11.6, 52, 9, 13, "dram", z, 0.4)
+    # DDR5 x32+ECC (Agilex 5 E-Series Group A limit, one IO96B bank), centred under the FPGA:
+    # d0/d1 = x16 data, d2 = ECC device. Refs keep the U{6+5s+d} scheme; U{9,10}+5s are retired.
+    for d in range(3):
+        add(f"U{6+s*5+d}", "DDR5 x16" + (" (ECC)" if d == 2 else ""), "top", x0 + 19.9 + d * 11.6, 52, 9, 13, "dram", z, 0.4)
     # lower lane: passive PLP bank, PLP power stage, aux hot-swap
     if s == 0:
         add("CPLP1", "PLP caps x10 (470 uF 35 V polymer, 2 rows)", "top", x0 + 3, 68, 56, 22, "cap", z)
