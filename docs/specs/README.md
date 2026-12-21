@@ -1,12 +1,13 @@
 # Document map
 
-Updated Dec 19, 2026. Start with S0; it points to the owner of every detail.
+Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the owner of every detail.
 
 ## System and product
 
 | Doc | What it is | Status |
 | --- | --- | --- |
-| [S0 System specification](S0-system-specification.md) | The whole system on one page: architecture, interfaces, functions, capacity, power, thermal, verification and compliance plan, open decisions | v0.1, Dec 19 |
+| [S0 System specification](S0-system-specification.md) | The whole system on one page: architecture, interfaces, functions, capacity, power, thermal, verification and compliance plan, open decisions | v0.2, Dec 20 |
+| [Design readiness review](https://claude.ai/artifact/YPgfkzJou6o6vhMXaFR5ye) (claude.ai doc) | Critical path, missing vendor data, analyses, tests, tools, order of work | Dec 20 |
 | [System block diagram](../diagrams/system-block-diagram.svg) | Card-level block diagram; regenerate with `docs/diagrams/system_block_diagram.py` | Dec 19 |
 | [P0.1 Requirements baseline](P0.1-requirements-baseline.md) | Approved product requirements and bandwidth math | Approved Dec 11 |
 | [P0.3 Board feasibility and FPGA choice](P0.3-board-feasibility-and-fpga-choice.md) | Why 4x Agilex 5 behind a switch | Dec 11 |
@@ -26,7 +27,7 @@ Updated Dec 19, 2026. Start with S0; it points to the owner of every detail.
 | [S6 Near-flash vector engine](S6-near-flash-vector-engine.md) | Filter, KV gather/scatter, MXFP8 | F1, F3, F4 built in RTL |
 | [S7 Power tree and budget](S7-power-tree-and-budget.md) | Card power, rails, input stage | v0.1 + Dec 19 updates |
 | [S8 Clocks, reset, management](S8-clocks-reset-management.md) | Clock tree, configuration, MCU, debug | v0.1 |
-| [S9 Mechanical and thermal](S9-mechanical-thermal.md) | Envelope, airflow, heatsinks, cooling-option sweep | v0.2, Dec 19 |
+| [S9 Mechanical and thermal](S9-mechanical-thermal.md) | Envelope, airflow, heatsinks, cooling sweep, rev C cooling and NAND package model | v0.3, Dec 20 |
 | [S11 Feature control and workloads](S11-feature-control-and-workloads.md) | Build x SKU x host feature gating; workload catalogue | v0.1, built |
 
 ## Board
