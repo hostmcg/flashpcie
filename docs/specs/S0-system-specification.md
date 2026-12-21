@@ -1,6 +1,6 @@
 # S0 System specification: Moonlight, x16 NVMe flash card with near-flash compute
 
-Status: v0.2, Dec 20, 2026 (product named Moonlight; rev C cooling, NAND thermal model refined). v0.1 Dec 19. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
+Status: v0.3, Dec 20, 2026 (section 12 roadmap: CXL memory joint use, Host Memory Buffer, NAND die and stacked-flash options; M1, S14). v0.2 Dec 20 (product named Moonlight; rev C cooling, NAND thermal model refined). v0.1 Dec 19. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
 
 Diagram: `docs/diagrams/system-block-diagram.svg` ([page](https://claude.ai/artifact/KLbotdAkGxTUcYrsxPg1NR)). Datasheet: [Moonlight preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD). Verification: V1 (regenerate with `python3 docs/diagrams/system_block_diagram.py`).
 
@@ -135,7 +135,26 @@ All performance numbers are model outputs (`sim/perf/perf_model.py`), with NAND 
    - PEX89072 and NAND ball maps (NDA);
    - the B32A ball-coordinates file (`altera-pbc-b32a-a5e.xlsx`).
 7. Switch alternatives (Microchip PM50068, Astera PF5/PF60641L): staying on the PEX89072 until those vendors provide data.
+8. **CXL memory mode (Moonlight-M) in the production SoC**, or NVMe-only with CXL partners (M1 section 6). Recommendation: NVMe-only first, PCIe 6 controller option kept open for CXL.
+9. **NAND form for production:** vendor packages (recommended) or custom packages from known-good die or wafers at volume (S14).
 
 ## 11. Document map
 
 See `docs/specs/README.md` for every spec, its status and what it supersedes.
+
+## 12. Roadmap beyond the stage table
+
+Moonlight is positioned as the capacity tier behind CXL memory expanders, not as a DRAM replacement (M1). NAND stays in vendor packages through the first production SoC; the die roadmap sets SoC requirements (S14).
+
+| Item | Stage | What it is | Owner |
+| --- | --- | --- | --- |
+| R1 Tier behind CXL DRAM | 0 | Hot KV in GPU, warm in DRAM + CXL, cold in Moonlight via Dynamo KVBM / LMCache; stock NVMe and GDS | M1 J1 |
+| R2 DMA into CXL memory | 1 | NVMe reads and KV GATHER (C2h) into buffers pinned on the CXL NUMA node; demo and benchmark | M1 J2 |
+| R3 FP8 on eviction | 1 | KV evicted from CXL DRAM stored as MXFP8, widened on the way back | M1 J3, S6 |
+| R4 Host Memory Buffer | 2 | L2P table (4 KiB mode, or capacity beyond 96 TB) kept in host memory placed on the CXL node; on-card DDR5 keeps a mapping cache and 16 KiB mode | M1 section 5, S5 |
+| R5 Filter into a CXL accelerator | Partner demo | Filter output written into a Marvell Structera A's DRAM | M1 J5 |
+| R6 SoC NAND interface | 3 | 4.8 GT/s or faster; Toggle DDR 6.0 with SCA and ONFI NV-LPDDR4; at least 8 CE per channel (16 for 32-die packages) | S14 section 5 |
+| R7 Denser NAND | 3 | 96 TB with 2 Tb dies or 32-die packages; DDR5 or HMB sized for the mapping table | S14 sections 3, 6 |
+| R8 Custom NAND packages | 3+ (volume) | Known-good die or wafers packaged by an OSAT, if volume earns supply | S14 section 4 |
+| R9 Stacked flash in the SoC package | 4 (about 2028) | HBF-class stacks (up to 512 GB, 0.4–3.0 TB/s) on UCIe as a hot read tier; reserve a UCIe port | S14 section 5 |
+| R10 CXL memory mode | Decision | Moonlight-M: flash as CXL.mem behind a DRAM cache | M1 section 6 |

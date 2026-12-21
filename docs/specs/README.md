@@ -6,13 +6,14 @@ Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the o
 
 | Doc | What it is | Status |
 | --- | --- | --- |
-| [S0 System specification](S0-system-specification.md) | The whole system on one page: architecture, interfaces, functions, capacity, power, thermal, verification and compliance plan, open decisions | v0.2, Dec 20 |
+| [S0 System specification](S0-system-specification.md) | The whole system on one page: architecture, interfaces, functions, capacity, power, thermal, verification and compliance plan, open decisions | v0.3, Dec 20 |
 | [Design readiness review](https://claude.ai/artifact/YPgfkzJou6o6vhMXaFR5ye) (claude.ai doc) | Critical path, missing vendor data, analyses, tests, tools, order of work | Dec 20 |
 | [System block diagram](../diagrams/system-block-diagram.svg) | Card-level block diagram; regenerate with `docs/diagrams/system_block_diagram.py` | Dec 19 |
 | [P0.1 Requirements baseline](P0.1-requirements-baseline.md) | Approved product requirements and bandwidth math | Approved Dec 11 |
 | [P0.3 Board feasibility and FPGA choice](P0.3-board-feasibility-and-fpga-choice.md) | Why 4x Agilex 5 behind a switch | Dec 11 |
+| [M1 CXL memory positioning](M1-cxl-memory-positioning.md) | Market for CXL memory expanders; Moonlight as the tier behind them; five joint-use modes; Host Memory Buffer in CXL memory; Moonlight-M | v0.1, Dec 20 |
 | [P2 Performance model](P2-performance-model.md) | Read, write and IOPS per stage, with binding limits | v0.1, Dec 14 |
-| [Preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD) (claude.ai doc) | Moonlight datasheet, all values marked as targets or estimates | Rev 0.1, Dec 19 |
+| [Preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD) (claude.ai doc) | Moonlight datasheet, all values marked as targets or estimates | Rev 0.3, Dec 20 |
 | [Product brief](https://claude.ai/artifact/DCA7uqZYbxisvpZT5Cnyzb) (claude.ai design; source in docs/marketing/brief) | One-page marketing brief, Letter | Dec 19 |
 
 ## Block specs
@@ -29,6 +30,7 @@ Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the o
 | [S8 Clocks, reset, management](S8-clocks-reset-management.md) | Clock tree, configuration, MCU, debug | v0.1 |
 | [S9 Mechanical and thermal](S9-mechanical-thermal.md) | Envelope, airflow, heatsinks, cooling sweep, rev C cooling and NAND package model | v0.3, Dec 20 |
 | [S11 Feature control and workloads](S11-feature-control-and-workloads.md) | Build x SKU x host feature gating; workload catalogue | v0.1, built |
+| [S14 NAND die vs package](S14-nand-die-vs-package-roadmap.md) | Vendor packages, known-good die, wafers, stacked flash (HBF); roadmap and SoC NAND requirements | v0.1, Dec 20 |
 
 ## Board
 
