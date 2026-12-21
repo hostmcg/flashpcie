@@ -37,7 +37,20 @@ PARAMS = dict(
     top_frac=0.85,          # share of the slot airflow over the top side (heatsink side)
     ch_h=30e-3,             # m, top channel height (dual slot minus board)
     r_tim=0.08,             # K/W, heatsink TIM on a 32-35 mm lid/die
+    # NAND package model (Dec 20). "board": T = board under it + P x 1 K/W (rev A/B, pessimistic: ignores the
+    # case-to-backplate path). "node": each package is its own node, joined to the board through its balls
+    # (r_jb) and to the backplate through its top case and the gap pad (r_jc + pad). The 70 C limit is a CASE
+    # limit, so the reported T is the case: node minus P x r_jc share. r_jb / r_jc are generic 14x18 BGA
+    # values until the NAND datasheet arrives (SC5); thermal sweep checks 4-10 and 1-4 K/W.
+    nand_model="node",      # default since Dec 20 (rev C); "board" reproduces the rev A/B numbers
+    r_jb_nand=6.0,          # K/W, junction to board through the balls (JEDEC theta-JB class value)
+    r_jc_nand=2.0,          # K/W, junction to top case
 )
+# Rev C cooling (Dec 20): the mechanical stack that holds NAND case <= 70 C up to 45 C inlet (S9 section 8)
+REVC = dict(kt_plate=0.58,          # 1.5 mm copper backplate (390 W/mK)
+            g_pad=6.0 / 0.5e-3)     # 0.5 mm, 6 W/mK NAND gap pads
+REVC_H_PLATE = 100.0                # ribbed backplate outer face in the ducted bottom channel
+REVC_TOP_FRAC = 0.70                # bottom duct takes 30 % of the slot airflow
 RHO_CP = 1.16 * 1005.0      # J/m3K air at ~40 C
 CFM = 4.719e-4              # m3/s
 LIMITS = {"fpga": 100.0, "switch": 105.0, "nand": 70.0, "dram": 85.0, "vrm": 105.0}
@@ -85,7 +98,10 @@ def solve(placement, inlet=35.0, cfm=18.0, mix=1e-3, params=PARAMS, package="bas
     hs_items = [it for it in items if it["kind"] == "fpga" or it["ref"] == "U1"]
     nJ = len(hs_items)
     iJ, iH = 4 * N, 4 * N + nJ
-    n = 4 * N + 2 * nJ
+    iNd = 4 * N + 2 * nJ                       # NAND nodes (node mode)
+    nand_items = [it for it in items if it["kind"] == "nand"]
+    node_mode = p.get("nand_model") == "node"
+    n = iNd + (len(nand_items) if node_mode else 0)
     rows, cols, vals = [], [], []
     rhs = np.zeros(n)
 
@@ -103,10 +119,11 @@ def solve(placement, inlet=35.0, cfm=18.0, mix=1e-3, params=PARAMS, package="bas
     # masks
     pad = np.zeros((nx, ny), bool)
     fins = np.zeros((nx, ny), bool)
-    for it in items:
-        if it["kind"] == "nand":
-            for i, j in cells(it["x"], it["y"], it["w"], it["h"]):
-                pad[i, j] = True
+    for it in nand_items:
+        if node_mode:
+            break
+        for i, j in cells(it["x"], it["y"], it["w"], it["h"]):
+            pad[i, j] = True
     hs_cells = []
     for it in hs_items:
         hx, hy, hw, hh = it.get("heatsink") or [it["x"] + it["w"] / 2 - 19, it["y"] + it["h"] / 2 - 19, 38, 38]
@@ -142,9 +159,21 @@ def solve(placement, inlet=35.0, cfm=18.0, mix=1e-3, params=PARAMS, package="bas
                 else:
                     rhs[base + k] += mcp * inlet
     # heat sources
+    for m, it in enumerate(nand_items if node_mode else []):
+        Nd = iNd + m
+        rhs[Nd] += it.get("power_w", 0.0)
+        c = cells(it["x"], it["y"], it["w"], it["h"])
+        g_pad_pkg = p["g_pad"] * it["w"] * it["h"] * 1e-6           # W/K through the pad over the package
+        side_plate = it["side"] == "bottom"
+        for i, j in c:
+            G(Nd, iB + idx(i, j), (1.0 / p["r_jb_nand"]) / len(c))
+            # top case: to the backplate through the pad (bottom side) or to top air (top side, no heatsink)
+            g_case = 1.0 / (p["r_jc_nand"] + 1.0 / g_pad_pkg) if side_plate else \
+                1.0 / (p["r_jc_nand"] + 1.0 / (p["h_top"] * it["w"] * it["h"] * 1e-6))
+            G(Nd, (iP if side_plate else iA) + idx(i, j), g_case / len(c))
     for it in items:
         pw = it.get("power_w", 0.0)
-        if pw <= 0 or it in hs_items:
+        if pw <= 0 or it in hs_items or (node_mode and it["kind"] == "nand"):
             continue
         c = cells(it["x"], it["y"], it["w"], it["h"])
         for i, j in c:
@@ -173,8 +202,19 @@ def solve(placement, inlet=35.0, cfm=18.0, mix=1e-3, params=PARAMS, package="bas
         hc = hs_cells[m]
         t_in = float(np.mean([TA[j, min(i + 1, nx - 1)] for i, j in hc if i == max(ii for ii, _ in hc)]))
         res["parts"][it["ref"]] = dict(kind=kind, Tj=float(T[iJ + m]), T_air_in=t_in, limit=LIMITS[kind])
+    TP = T[iP:iP + N].reshape(ny, nx)
+    for m, it in enumerate(nand_items if node_mode else []):
+        c = cells(it["x"], it["y"], it["w"], it["h"])
+        tj = float(T[iNd + m])
+        tcase_side = float(np.mean([TP[j, i] for i, j in c])) if it["side"] == "bottom" else \
+            float(np.mean([TA[j, i] for i, j in c]))
+        g_pad_pkg = p["g_pad"] * it["w"] * it["h"] * 1e-6
+        r_out = 1.0 / g_pad_pkg if it["side"] == "bottom" else 1.0 / (p["h_top"] * it["w"] * it["h"] * 1e-6)
+        # case sits on the path junction -> r_jc -> case -> r_out -> plate/air
+        t_case = tcase_side + (tj - tcase_side) * r_out / (p["r_jc_nand"] + r_out)
+        res["parts"][it["ref"]] = dict(kind="nand", T=t_case, Tj=tj, limit=LIMITS["nand"])
     for it in items:
-        if it["kind"] in ("nand", "dram", "vrm"):
+        if it["kind"] in ("dram", "vrm") or (it["kind"] == "nand" and not node_mode):
             c = cells(it["x"], it["y"], it["w"], it["h"])
             tb = float(np.mean([TB[j, i] for i, j in c]))
             r_add = {"nand": 1.0, "dram": 5.0, "vrm": 8.0}[it["kind"]]
@@ -239,9 +279,22 @@ if __name__ == "__main__":
     ap.add_argument("--package", default="base", choices=["base", "full"])
     ap.add_argument("--h-plate", type=float, default=None)
     ap.add_argument("--top-frac", type=float, default=None)
+    ap.add_argument("--nand-model", default=None, choices=["board", "node"])
+    ap.add_argument("--cooling", default=None, choices=["revC"],
+                    help="revC: full package + bottom duct (30 %% of the air under the card), 1.5 mm copper "
+                         "ribbed backplate (h 100), 0.5 mm 6 W/mK NAND pads")
     a = ap.parse_args()
-    res, TB, TA, grid = solve(a.placement, a.inlet, a.cfm, a.mix, package=a.package, h_plate=a.h_plate,
+    prm = dict(PARAMS)
+    if a.nand_model:
+        prm["nand_model"] = a.nand_model
+    if a.cooling == "revC":
+        a.package = "full"
+        prm.update(REVC)
+        a.h_plate = a.h_plate or REVC_H_PLATE
+        a.top_frac = a.top_frac or REVC_TOP_FRAC
+    res, TB, TA, grid = solve(a.placement, a.inlet, a.cfm, a.mix, params=prm, package=a.package, h_plate=a.h_plate,
                               top_frac=a.top_frac)
+    res["cooling"], res["nand_model"] = a.cooling, prm["nand_model"]
     res["top_frac"] = a.top_frac or PARAMS["top_frac"]
     res["package"], res["h_plate"] = a.package, a.h_plate or PARAMS["h_plate"]
     res["margins"] = margins(res)

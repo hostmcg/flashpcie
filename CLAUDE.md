@@ -26,6 +26,8 @@ Mike wants status updates, honest numbers, no optimistic projections.
 - No encryption. Max random-read IOPS. PLP if needed. Second x16 if needed (2x MCIO 8i).
 - 72-lane switch. 16-die NAND packages. No QSFP28.
 - Dev-kit allocation deferred.
+- Dec 20: product name is **Moonlight**.
+- Dec 20: rev C cooling (bottom duct 30 %, 1.5 mm Cu ribbed backplate, 0.5 mm 6 W/mK NAND pads) + NAND thermal node model; NAND case <= 70 C to 45 C inlet at 22 CFM (S9 s8).
 - Dec 19: DDR5 x32+ECC per FPGA (3 x16 parts, 32 Gb), keep 12 NAND channels (E-Series limit; S5 v0.2).
 - Dec 19: stay on PEX89072 until Microchip/Astera give clear data (S13 addendum).
 - Dec 19 (optimization, reversible): PLP bank 22 -> 28 caps (CPLP3 x6, CPLP4 x2); EOL hold-up 34.5 ms = 1.38x.

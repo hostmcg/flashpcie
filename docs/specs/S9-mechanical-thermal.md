@@ -1,6 +1,6 @@
 # S9 Mechanical and thermal (prototype)
 
-Status: DRAFT v0.2, Dec 19, 2026 (section 7 added: cooling-option sweep). v0.1 Dec 11.
+Status: DRAFT v0.3, Dec 20, 2026 (section 8: rev C cooling and the NAND package model). v0.2 Dec 19 (section 7). v0.1 Dec 11.
 
 ## 1. Mechanical envelope
 
@@ -72,3 +72,58 @@ Findings:
 - **No passive option meets 70 °C at 45 °C inlet,** even at 30 CFM (71.2 °C). An 85 °C-rated NAND part is the way to cover 45 °C inlets. NAND throttling is the fallback.
 - The baffle takes air from the top side, so the switch and VRMs warm by about 0.5 °C. They keep 9-10 °C and ~4-5 °C margin at 45 °C.
 - The model is a 2.5-D network, not CFD. Its trends are reliable; absolute numbers need the K4 CFD run and bring-up thermocouples (section 5).
+
+## 8. Rev C cooling: NAND within 70 °C to 45 °C inlet (Dec 20, 2026)
+
+**Result:** with the rev C stack, the hottest NAND case is 58.7 °C at 35 °C inlet and 18 CFM, and 66.7 °C at 45 °C inlet and 22 CFM. That is inside the 70 °C limit of a standard-temperature NAND part, so the 85 °C part is no longer needed. It stays an option for more margin.
+
+**What changed in the model.** Section 7 set each NAND at the board temperature under it plus 1.4 K. That ignores the real path: a bottom-side BGA sends heat through its top case and the gap pad into the backplate, and the 70 °C limit is a case limit.
+
+- The model now gives each package its own node, joined to the board through its balls (θJB 6 K/W) and to the backplate through its case (θJC 2 K/W) and the pad.
+- Run `python3 sim/thermal/thermal.py <placement> --nand-model board` to reproduce the earlier numbers.
+- θJB and θJC are generic 14 x 18 mm BGA values until the NAND datasheet arrives (SC5). Across 4-10 and 1-4 K/W, the NAND case at 45 °C and 22 CFM stays at 65.4-67.6 °C (`results/revC_nand_sensitivity.json`).
+
+**What sets NAND temperature.** At 45 °C inlet on the rev B package, the hottest NAND sat 31.5 °C above inlet:
+
+| Source | Contribution |
+| --- | --- |
+| NAND's own heat | ~9.5 °C |
+| FPGAs, through the board | ~9.5 °C |
+| Regulators | ~4.6 °C |
+| Switch | ~4.1 °C |
+
+The card's 152 W also warms 18 CFM of air by about 15 °C on its way to the bracket. So slice 0 (downstream) runs about 7 °C hotter than slice 3.
+
+**Placement reorganization tested (no change adopted):**
+
+| Layout option | Effect on hottest NAND, 45 °C |
+| --- | --- |
+| NAND rows moved down 14-16 mm, away from the DDR5/FPGA zone | -1 °C in the old model; +0.4 to +0.7 °C in the node model |
+| NAND spread across the full slice width (21 mm pitch) | 0.0 °C |
+
+With the node model, NAND heat leaves mainly through the backplate, so package position under each slice barely matters. Rev B placement stays: it also keeps the NAND channels shortest.
+
+**Rev C stack (`--cooling revC`):**
+
+1. Bottom-side duct (sheet-metal baffle) that carries 30 % of the slot airflow under the card (rev B: 15 %).
+2. 1.5 mm copper backplate (was 1 mm aluminium), ribbed on its outer face (h ~100 W/m²K in the duct).
+3. NAND gap pads: 0.5 mm, 6 W/mK (was 1 mm, 3 W/mK).
+4. Airflow requirement: 18 CFM up to 40 °C inlet, 22 CFM at 45 °C.
+
+| Inlet, airflow | NAND case | Switch Tj | FPGA Tj | DDR5 | Regulator |
+| --- | --- | --- | --- | --- | --- |
+| 35 °C, 18 CFM | 58.7 (+11.3) | 85.2 (+19.8) | 70.0 (+30.0) | 68.7 (+16.3) | 91.5 (+13.5) |
+| 40 °C, 18 CFM | 63.7 (+6.3) | 90.2 (+14.8) | 75.0 (+25.0) | 73.7 (+11.3) | 96.5 (+8.5) |
+| 45 °C, 18 CFM | 68.7 (+1.3) | 95.2 (+9.8) | 80.0 (+20.0) | 78.7 (+6.3) | 101.5 (+3.5) |
+| 45 °C, 22 CFM | 66.7 (+3.3) | 92.5 (+12.5) | 77.4 (+22.6) | 76.3 (+8.7) | 98.8 (+6.2) |
+
+°C, margin to limit in brackets.
+
+**Trade-off and watch item:**
+- Sending more air under the card warms the switch regulators VR40/VR42. They have the smallest margin at 45 °C inlet: 6.2 °C at 22 CFM.
+- If CFD shows less, a third stacked switch phase (1.0 W per phase instead of 1.5 W) is the fix.
+
+**To confirm:**
+- ribbed backplate h and the 30 % duct split, by CFD (K4);
+- the bottom-side clearance for the duct and ribs against the CEM secondary-side height limit (K1);
+- θJB and θJC from the NAND datasheet.

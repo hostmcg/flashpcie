@@ -49,8 +49,8 @@ def wire(pts, color, width=2.0, dash=None, label=None, lx=None, ly=None, anchor=
 
 
 # ------------------------------------------------------------------ title
-out.append(f'<text x="30" y="40" font-size="22" font-weight="700" fill="{INK}">x16 NVMe flash card with near-flash '
-           f'compute: system block diagram</text>')
+out.append(f'<text x="30" y="40" font-size="22" font-weight="700" fill="{INK}">Moonlight: x16 NVMe flash card with near-flash '
+           f'compute, system block diagram</text>')
 out.append(f'<text x="30" y="62" font-size="13" fill="{MUTED}">FPGA prototype, PCBA rev B (Dec 19, 2026). 4 identical '
            f'slices behind a Gen5 switch; 384 TLC dies, 48 TB usable. Production replaces the switch and FPGAs with one '
            f'SoC (stage 3).</text>')

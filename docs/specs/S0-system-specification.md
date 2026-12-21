@@ -1,8 +1,8 @@
-# S0 System specification: x16 NVMe flash card with near-flash compute
+# S0 System specification: Moonlight, x16 NVMe flash card with near-flash compute
 
-Status: v0.1, Dec 19, 2026. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
+Status: v0.2, Dec 20, 2026 (product named Moonlight; rev C cooling, NAND thermal model refined). v0.1 Dec 19. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
 
-Diagram: `docs/diagrams/system-block-diagram.svg` ([page](https://claude.ai/artifact/KLbotdAkGxTUcYrsxPg1NR)). Datasheet: [NF-6416 preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD). Verification: V1 (regenerate with `python3 docs/diagrams/system_block_diagram.py`).
+Diagram: `docs/diagrams/system-block-diagram.svg` ([page](https://claude.ai/artifact/KLbotdAkGxTUcYrsxPg1NR)). Datasheet: [Moonlight preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD). Verification: V1 (regenerate with `python3 docs/diagrams/system_block_diagram.py`).
 
 ## 1. What the system is
 
@@ -95,14 +95,12 @@ All performance numbers are model outputs (`sim/perf/perf_model.py`), with NAND 
 | --- | --- | --- |
 | Form factor | CEM full-height, full-length, 312 x 111.15 mm, dual-slot passive | S9 |
 | PCB | 14 layers, 1.58 mm; JLCPCB FR-4 for the prototype, low-loss laminate for production | S13 |
-| Airflow | Server airflow from the card tail to the bracket; 18 CFM (~380 LFM) baseline | S9 |
-| Cooling package | Per-slice heatsink over FPGA + VRMs + DDR5, switch heatsink over its VRMs, finned backplate with pads to the NAND | S13 |
-| Junction / case at 35 °C inlet, 18 CFM | FPGA 70.4, switch 84.8, DDR5 70.5, VRM 91.4, NAND 71.3 °C | S13 |
+| Airflow | Card tail to bracket; 18 CFM (~380 LFM) up to 40 °C inlet, 22 CFM at 45 °C | S9 |
+| Cooling package (rev C) | Per-slice heatsink over FPGA + VRMs + DDR5; switch heatsink over its VRMs; bottom duct with 30 % of the air; 1.5 mm Cu ribbed backplate; 0.5 mm 6 W/mK NAND pads | S9 s8 |
+| Junction / case at 35 °C inlet, 18 CFM | FPGA 70.0, switch 85.2, DDR5 68.7, VRM 91.5, NAND case 58.7 °C | S9 s8 |
+| Same at 45 °C inlet, 22 CFM | FPGA 77.4, switch 92.5, DDR5 76.3, VRM 98.8, NAND case 66.7 °C | S9 s8 |
 
-**NAND case temperature is the binding thermal limit.**
-- The Dec 19 cooling sweep (S9 section 7) shows that a bottom air baffle, a 2 mm backplate, thinner pads and taller backplate fins together bring NAND to 66.5 °C at 35 °C inlet.
-- At 45 °C inlet it is still 76.5 °C. So a 70 °C-rated NAND part cannot meet a 45 °C inlet passively, even at 30 CFM.
-- An 85 °C-rated NAND part is the recommendation (decision pending).
+**NAND is within its 70 °C case limit across 0-45 °C inlet.** This holds with the rev C cooling stack and the refined NAND package model (S9 section 8). A standard-temperature NAND part works; an 85 °C part is optional margin. The switch regulators now have the smallest margin at 45 °C inlet: 6.2 °C at 22 CFM.
 
 ## 8. Firmware and software
 
@@ -128,7 +126,7 @@ All performance numbers are model outputs (`sim/perf/perf_model.py`), with NAND 
 
 ## 10. Open decisions (waiting on Mike)
 
-1. **NAND temperature grade:** an 85 °C part is recommended (section 7).
+1. **NAND temperature grade:** rev C makes a 70 °C part workable to 45 °C inlet (section 7); 85 °C is optional margin.
 2. **PLP:** the Dec 19 change adds 6 caps (28 in total), which gives 1.38x at end of life without shedding flush power. The alternative is the 90 W flush cap in firmware. Keep both, or revert the caps.
 3. Approval of the split 12 V domains (S12).
 4. FP8 format, scale and on-media layout (S6).

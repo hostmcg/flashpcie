@@ -11,7 +11,7 @@ Updated Dec 19, 2026. Start with S0; it points to the owner of every detail.
 | [P0.1 Requirements baseline](P0.1-requirements-baseline.md) | Approved product requirements and bandwidth math | Approved Dec 11 |
 | [P0.3 Board feasibility and FPGA choice](P0.3-board-feasibility-and-fpga-choice.md) | Why 4x Agilex 5 behind a switch | Dec 11 |
 | [P2 Performance model](P2-performance-model.md) | Read, write and IOPS per stage, with binding limits | v0.1, Dec 14 |
-| [Preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD) (claude.ai doc) | NF-6416 datasheet, all values marked as targets or estimates | Rev 0.1, Dec 19 |
+| [Preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD) (claude.ai doc) | Moonlight datasheet, all values marked as targets or estimates | Rev 0.1, Dec 19 |
 | [Product brief](https://claude.ai/artifact/DCA7uqZYbxisvpZT5Cnyzb) (claude.ai design; source in docs/marketing/brief) | One-page marketing brief, Letter | Dec 19 |
 
 ## Block specs

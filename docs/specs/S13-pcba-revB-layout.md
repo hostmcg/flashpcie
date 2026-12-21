@@ -220,3 +220,12 @@ NAND temperature is still the binding limit; that decision is unchanged.
 **Results after the change:** placement 120 items, 0 overlaps; IR drop 27 rail instances pass; SPICE 8 rails pass; DRC unchanged (0 clearance, short or hole errors); schematic 540 parts, KiCad netlist MATCH (2177 pins); BOM 135 lines, 1951 placements.
 
 **Cooling options:** see S9 section 7. A bottom-air baffle, a 2 mm backplate, 0.5 mm 6 W/mK NAND pads and taller backplate fins bring NAND to 66.5 °C at 35 °C inlet. Nothing passive meets 70 °C at 45 °C inlet.
+
+## Addendum 3, Dec 20: product name and rev C cooling
+
+- **Product name:** Moonlight.
+- **Thermal:** rev C cooling and the refined NAND package model (S9 section 8) keep NAND case at or below 70 °C up to 45 °C inlet (22 CFM). The placement is unchanged: moving or spreading the NAND rows was tested and gained nothing.
+- **Mechanical work this creates:**
+    - bottom duct;
+    - copper ribbed backplate with standoffs on the existing mounting holes;
+    - 0.5 mm pads.

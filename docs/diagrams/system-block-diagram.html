@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flash card system block diagram</title>
-<meta name="claude:search" content="System block diagram of an x16 PCIe NVMe flash card prototype with near-flash compute: host link, PCIe switch, four FPGA slices with NAND and DDR5, board management, clocks, power and power-loss protection. A single engineering diagram on a white page with a short key-numbers strip.">
+<title>Moonlight system block diagram</title>
+<meta name="claude:search" content="System block diagram of the Moonlight x16 PCIe NVMe flash card prototype with near-flash compute: host link, PCIe switch, four FPGA slices with NAND and DDR5, board management, clocks, power and power-loss protection. A single engineering diagram on a white page with a short key-numbers strip.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#101418,#e8eaee);--muted:light-dark(#4b5563,#a3a9b3);--line:light-dark(#e5e7eb,#2a2f37)}
@@ -23,11 +23,11 @@ p.lead{color:var(--muted);margin:0 0 14px;max-width:70ch}
 .src{color:var(--muted);font-size:13px}
 </style>
 <h1>Four FPGA slices behind one Gen5 switch, 48 TB in a single x16 slot</h1>
-<p class="lead">System block diagram of the prototype (PCBA rev B, Dec 19, 2026). Each slice is a full NVMe controller with its own NAND, DDR5, firmware and near-flash vector engine. Production folds the switch and the four FPGAs into one SoC.</p>
-<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1090" role="img" aria-label="System block diagram of the x16 NVMe flash card prototype" font-family="Inter, Helvetica, Arial, sans-serif">
+<p class="lead">Moonlight system block diagram of the prototype (PCBA rev B, Dec 2026). Each slice is a full NVMe controller with its own NAND, DDR5, firmware and near-flash vector engine. Production folds the switch and the four FPGAs into one SoC.</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1090" role="img" aria-label="System block diagram of the Moonlight x16 NVMe flash card prototype" font-family="Inter, Helvetica, Arial, sans-serif">
 <defs><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d4ed8"/></marker><marker id="sp" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#1d4ed8"/></marker><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="sw" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#b45309"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/></marker><marker id="sg" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#6b7280"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111827"/></marker><marker id="sm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#111827"/></marker></defs>
 <rect width="1700" height="1090" fill="#ffffff"/>
-<text x="30" y="40" font-size="22" font-weight="700" fill="#111827">x16 NVMe flash card with near-flash compute: system block diagram</text>
+<text x="30" y="40" font-size="22" font-weight="700" fill="#111827">Moonlight: x16 NVMe flash card with near-flash compute, system block diagram</text>
 <text x="30" y="62" font-size="13" fill="#4b5563">FPGA prototype, PCBA rev B (Dec 19, 2026). 4 identical slices behind a Gen5 switch; 384 TLC dies, 48 TB usable. Production replaces the switch and FPGAs with one SoC (stage 3).</text>
 <rect x="30" y="90" width="200" height="820" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.4"/>
 <text x="42" y="112" font-size="14" font-weight="700" fill="#111827">Host server</text>
