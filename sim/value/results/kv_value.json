@@ -1,0 +1,567 @@
+{
+ "inputs": {
+  "models": {
+   "Llama-3.1-8B": {
+    "params": 8000000000.0,
+    "layers": 32,
+    "kv_bytes_bf16": 131072,
+    "d_attn": 4096
+   },
+   "Llama-3.1-70B": {
+    "params": 70600000000.0,
+    "layers": 80,
+    "kv_bytes_bf16": 327680,
+    "d_attn": 8192
+   },
+   "DeepSeek-V3 (MLA, 37B active)": {
+    "params": 37000000000.0,
+    "layers": 61,
+    "kv_bytes_bf16": 70272,
+    "d_attn": 20480
+   }
+  },
+  "gpus": {
+   "H100 SXM": 1979000000000000.0,
+   "B200": 4500000000000000.0,
+   "Rubin (prelim.)": 1.75e+16
+  },
+  "gpus_per_node": 8,
+  "mfu": {
+   "low": 0.35,
+   "typ": 0.5,
+   "high": 0.6
+  },
+  "kv_fp8": true,
+  "tiers": [
+   [
+    "1 Gen5 NVMe SSD",
+    14,
+    30.72
+   ],
+   [
+    "CPU DRAM over 8 GPU links (2 TB)",
+    400,
+    2
+   ],
+   [
+    "2 CXL DRAM cards",
+    72,
+    4
+   ],
+   [
+    "Moonlight stage 0",
+    30,
+    48
+   ],
+   [
+    "Moonlight stage 1 (Gen5)",
+    56,
+    48
+   ],
+   [
+    "Moonlight stage 3 (Gen6)",
+    114,
+    48
+   ],
+   [
+    "2 x Moonlight stage 3",
+    228,
+    96
+   ]
+  ],
+  "contexts": [
+   4096,
+   32768,
+   131072
+  ]
+ },
+ "breakeven": [
+  {
+   "model": "Llama-3.1-8B",
+   "gpu": "H100 SXM",
+   "ctx": 4096,
+   "kv_gb": 0.268435456,
+   "recompute_ms": 8.834518255571501,
+   "breakeven": [
+    36.46181239105517,
+    30.384843659212635,
+    21.269390561448844
+   ]
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "gpu": "H100 SXM",
+   "ctx": 32768,
+   "kv_gb": 2.147483648,
+   "recompute_ms": 101.78915825046185,
+   "breakeven": [
+    25.3168453486873,
+    21.09737112390608,
+    14.768159786734255
+   ]
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "gpu": "H100 SXM",
+   "ctx": 131072,
+   "kv_gb": 8.589934592,
+   "recompute_ms": 833.8493718254796,
+   "breakeven": [
+    12.361850783473873,
+    10.301542319561559,
+    7.211079623693092
+   ]
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "gpu": "B200",
+   "ctx": 4096,
+   "kv_gb": 0.268435456,
+   "recompute_ms": 3.8852248061724444,
+   "breakeven": [
+    82.9096289842083,
+    69.09135748684025,
+    48.36395024078818
+   ]
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "gpu": "B200",
+   "ctx": 32768,
+   "kv_gb": 2.147483648,
+   "recompute_ms": 44.764609817258666,
+   "breakeven": [
+    57.567359307272774,
+    47.97279942272731,
+    33.580959595909114
+   ]
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "gpu": "B200",
+   "ctx": 131072,
+   "kv_gb": 8.589934592,
+   "recompute_ms": 366.70842374280534,
+   "breakeven": [
+    28.109312039228108,
+    23.424426699356754,
+    16.39709868954973
+   ]
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "gpu": "Rubin (prelim.)",
+   "ctx": 4096,
+   "kv_gb": 0.268435456,
+   "recompute_ms": 0.9990578073014856,
+   "breakeven": [
+    322.42633493858784,
+    268.6886124488232,
+    188.08202871417623
+   ]
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "gpu": "Rubin (prelim.)",
+   "ctx": 32768,
+   "kv_gb": 2.147483648,
+   "recompute_ms": 11.510899667295085,
+   "breakeven": [
+    223.87306397272746,
+    186.56088664393954,
+    130.59262065075768
+   ]
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "gpu": "Rubin (prelim.)",
+   "ctx": 131072,
+   "kv_gb": 8.589934592,
+   "recompute_ms": 94.29645181957852,
+   "breakeven": [
+    109.31399126366486,
+    91.09499271972071,
+    63.7664949038045
+   ]
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "gpu": "H100 SXM",
+   "ctx": 4096,
+   "kv_gb": 0.67108864,
+   "recompute_ms": 75.83949375385549,
+   "breakeven": [
+    10.618562020122402,
+    8.848801683435335,
+    6.194161178404735
+   ]
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "gpu": "H100 SXM",
+   "ctx": 32768,
+   "kv_gb": 5.36870912,
+   "recompute_ms": 762.2810110602932,
+   "breakeven": [
+    8.451543263604176,
+    7.042952719670146,
+    4.930066903769103
+   ]
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "gpu": "H100 SXM",
+   "ctx": 131072,
+   "kv_gb": 21.47483648,
+   "recompute_ms": 5182.587738359332,
+   "breakeven": [
+    4.9723815740277315,
+    4.143651311689776,
+    2.9005559181828433
+   ]
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "gpu": "B200",
+   "ctx": 4096,
+   "kv_gb": 0.67108864,
+   "recompute_ms": 33.35252403086223,
+   "breakeven": [
+    24.145290091233356,
+    20.121075076027793,
+    14.084752553219456
+   ]
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "gpu": "B200",
+   "ctx": 32768,
+   "kv_gb": 5.36870912,
+   "recompute_ms": 335.23424908629335,
+   "breakeven": [
+    19.217758810620914,
+    16.014799008850762,
+    11.210359306195533
+   ]
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "gpu": "B200",
+   "ctx": 131072,
+   "kv_gb": 21.47483648,
+   "recompute_ms": 2279.186918714027,
+   "breakeven": [
+    11.306577606429908,
+    9.422148005358258,
+    6.595503603750781
+   ]
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "gpu": "Rubin (prelim.)",
+   "ctx": 4096,
+   "kv_gb": 0.67108864,
+   "recompute_ms": 8.576363322221715,
+   "breakeven": [
+    93.89835035479639,
+    78.24862529566364,
+    54.774037706964556
+   ]
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "gpu": "Rubin (prelim.)",
+   "ctx": 32768,
+   "kv_gb": 5.36870912,
+   "recompute_ms": 86.20309262218971,
+   "breakeven": [
+    74.73572870797021,
+    62.279773923308525,
+    43.59584174631596
+   ]
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "gpu": "Rubin (prelim.)",
+   "ctx": 131072,
+   "kv_gb": 21.47483648,
+   "recompute_ms": 586.0766362407497,
+   "breakeven": [
+    43.9700240250052,
+    36.64168668750434,
+    25.649180681253036
+   ]
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "gpu": "H100 SXM",
+   "ctx": 4096,
+   "kv_gb": 0.143917056,
+   "recompute_ms": 43.585507934431526,
+   "breakeven": [
+    3.962336918496037,
+    3.301947432080031,
+    2.311363202456022
+   ]
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "gpu": "H100 SXM",
+   "ctx": 32768,
+   "kv_gb": 1.151336448,
+   "recompute_ms": 645.2299610628398,
+   "breakeven": [
+    2.141257878546411,
+    1.7843815654553428,
+    1.24906709581874
+   ]
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "gpu": "H100 SXM",
+   "ctx": 131072,
+   "kv_gb": 4.605345792,
+   "recompute_ms": 6647.835011164103,
+   "breakeven": [
+    0.8313104854616824,
+    0.6927587378847355,
+    0.4849311165193148
+   ]
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "gpu": "B200",
+   "ctx": 4096,
+   "kv_gb": 0.143917056,
+   "recompute_ms": 19.16793782272,
+   "breakeven": [
+    9.009861613558448,
+    7.508218011298706,
+    5.255752607909094
+   ]
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "gpu": "B200",
+   "ctx": 32768,
+   "kv_gb": 1.151336448,
+   "recompute_ms": 283.7577984318578,
+   "breakeven": [
+    4.868954246315741,
+    4.0574618719297835,
+    2.8402233103508485
+   ]
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "gpu": "B200",
+   "ctx": 131072,
+   "kv_gb": 4.605345792,
+   "recompute_ms": 2923.570108243058,
+   "breakeven": [
+    1.890296707719844,
+    1.5752472564332032,
+    1.1026730795032424
+   ]
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "gpu": "Rubin (prelim.)",
+   "ctx": 4096,
+   "kv_gb": 0.143917056,
+   "recompute_ms": 4.928898297270857,
+   "breakeven": [
+    35.03835071939396,
+    29.198625599494964,
+    20.439037919646477
+   ]
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "gpu": "Rubin (prelim.)",
+   "ctx": 32768,
+   "kv_gb": 1.151336448,
+   "recompute_ms": 72.96629102533487,
+   "breakeven": [
+    18.934822069005662,
+    15.779018390838049,
+    11.045312873586633
+   ]
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "gpu": "Rubin (prelim.)",
+   "ctx": 131072,
+   "kv_gb": 4.605345792,
+   "recompute_ms": 751.775170691072,
+   "breakeven": [
+    7.351153863354949,
+    6.125961552795791,
+    4.288173086957054
+   ]
+  }
+ ],
+ "sessions": [
+  {
+   "model": "Llama-3.1-8B",
+   "ctx": 4096,
+   "per_moonlight": 178813.93432617188,
+   "per_2tb_dram": 7450.580596923828
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "ctx": 32768,
+   "per_moonlight": 22351.741790771484,
+   "per_2tb_dram": 931.3225746154785
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "ctx": 131072,
+   "per_moonlight": 5587.935447692871,
+   "per_2tb_dram": 232.83064365386963
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "ctx": 4096,
+   "per_moonlight": 71525.57373046875,
+   "per_2tb_dram": 2980.2322387695312
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "ctx": 32768,
+   "per_moonlight": 8940.696716308594,
+   "per_2tb_dram": 372.5290298461914
+  },
+  {
+   "model": "Llama-3.1-70B",
+   "ctx": 131072,
+   "per_moonlight": 2235.1741790771484,
+   "per_2tb_dram": 93.13225746154785
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "ctx": 4096,
+   "per_moonlight": 333525.44398907106,
+   "per_2tb_dram": 13896.893499544627
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "ctx": 32768,
+   "per_moonlight": 41690.68049863388,
+   "per_2tb_dram": 1737.1116874430784
+  },
+  {
+   "model": "DeepSeek-V3 (MLA, 37B active)",
+   "ctx": 131072,
+   "per_moonlight": 10422.67012465847,
+   "per_2tb_dram": 434.2779218607696
+  }
+ ],
+ "replaced": [
+  {
+   "gpu": "H100 SXM",
+   "tier": "1 Gen5 NVMe SSD",
+   "nodes": 1.9878026386432543
+  },
+  {
+   "gpu": "H100 SXM",
+   "tier": "CPU DRAM over 8 GPU links (2 TB)",
+   "nodes": 56.79436110409298
+  },
+  {
+   "gpu": "H100 SXM",
+   "tier": "2 CXL DRAM cards",
+   "nodes": 10.222984998736736
+  },
+  {
+   "gpu": "H100 SXM",
+   "tier": "Moonlight stage 0",
+   "nodes": 4.259577082806973
+  },
+  {
+   "gpu": "H100 SXM",
+   "tier": "Moonlight stage 1 (Gen5)",
+   "nodes": 7.951210554573017
+  },
+  {
+   "gpu": "H100 SXM",
+   "tier": "Moonlight stage 3 (Gen6)",
+   "nodes": 16.1863929146665
+  },
+  {
+   "gpu": "H100 SXM",
+   "tier": "2 x Moonlight stage 3",
+   "nodes": 32.372785829333
+  },
+  {
+   "gpu": "B200",
+   "tier": "1 Gen5 NVMe SSD",
+   "nodes": 0.8741914270833334
+  },
+  {
+   "gpu": "B200",
+   "tier": "CPU DRAM over 8 GPU links (2 TB)",
+   "nodes": 24.97689791666667
+  },
+  {
+   "gpu": "B200",
+   "tier": "2 CXL DRAM cards",
+   "nodes": 4.495841625
+  },
+  {
+   "gpu": "B200",
+   "tier": "Moonlight stage 0",
+   "nodes": 1.87326734375
+  },
+  {
+   "gpu": "B200",
+   "tier": "Moonlight stage 1 (Gen5)",
+   "nodes": 3.4967657083333337
+  },
+  {
+   "gpu": "B200",
+   "tier": "Moonlight stage 3 (Gen6)",
+   "nodes": 7.11841590625
+  },
+  {
+   "gpu": "B200",
+   "tier": "2 x Moonlight stage 3",
+   "nodes": 14.2368318125
+  },
+  {
+   "gpu": "Rubin (prelim.)",
+   "tier": "1 Gen5 NVMe SSD",
+   "nodes": 0.22479208125
+  },
+  {
+   "gpu": "Rubin (prelim.)",
+   "tier": "CPU DRAM over 8 GPU links (2 TB)",
+   "nodes": 6.422630892857143
+  },
+  {
+   "gpu": "Rubin (prelim.)",
+   "tier": "2 CXL DRAM cards",
+   "nodes": 1.1560735607142856
+  },
+  {
+   "gpu": "Rubin (prelim.)",
+   "tier": "Moonlight stage 0",
+   "nodes": 0.4816973169642857
+  },
+  {
+   "gpu": "Rubin (prelim.)",
+   "tier": "Moonlight stage 1 (Gen5)",
+   "nodes": 0.899168325
+  },
+  {
+   "gpu": "Rubin (prelim.)",
+   "tier": "Moonlight stage 3 (Gen6)",
+   "nodes": 1.8304498044642856
+  },
+  {
+   "gpu": "Rubin (prelim.)",
+   "tier": "2 x Moonlight stage 3",
+   "nodes": 3.6608996089285712
+  }
+ ]
+}

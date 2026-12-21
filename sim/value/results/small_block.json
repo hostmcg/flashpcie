@@ -1,0 +1,626 @@
+[
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "4 KiB",
+  "case": "low",
+  "miops": 9.728,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 9.728,
+   "NAND channels": 23.27272727272727,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "4 KiB",
+  "case": "typ",
+  "miops": 23.27272727272727,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 26.530909090909088,
+   "NAND channels": 23.27272727272727,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "4 KiB",
+  "case": "high",
+  "miops": 23.27272727272727,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 54.719999999999985,
+   "NAND channels": 23.27272727272727,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "2 KiB",
+  "case": "low",
+  "miops": 9.728,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 9.728,
+   "NAND channels": 36.57142857142857,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "2 KiB",
+  "case": "typ",
+  "miops": 26.530909090909088,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 26.530909090909088,
+   "NAND channels": 36.57142857142857,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "2 KiB",
+  "case": "high",
+  "miops": 36.57142857142857,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 54.719999999999985,
+   "NAND channels": 36.57142857142857,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "1 KiB",
+  "case": "low",
+  "miops": 9.728,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 9.728,
+   "NAND channels": 51.199999999999996,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "1 KiB",
+  "case": "typ",
+  "miops": 26.530909090909088,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 26.530909090909088,
+   "NAND channels": 51.199999999999996,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "1 KiB",
+  "case": "high",
+  "miops": 51.199999999999996,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 54.719999999999985,
+   "NAND channels": 51.199999999999996,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "512 B",
+  "case": "low",
+  "miops": 9.728,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 9.728,
+   "NAND channels": 64.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "512 B",
+  "case": "typ",
+  "miops": 26.530909090909088,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 26.530909090909088,
+   "NAND channels": 64.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "512 B",
+  "case": "high",
+  "miops": 54.719999999999985,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 54.719999999999985,
+   "NAND channels": 64.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "4 KiB",
+  "case": "low",
+  "miops": 9.728,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 9.728,
+   "NAND channels": 33.88235294117647,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "4 KiB",
+  "case": "typ",
+  "miops": 26.530909090909088,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 26.530909090909088,
+   "NAND channels": 33.88235294117647,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "4 KiB",
+  "case": "high",
+  "miops": 33.88235294117647,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 54.719999999999985,
+   "NAND channels": 33.88235294117647,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "2 KiB",
+  "case": "low",
+  "miops": 9.728,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 9.728,
+   "NAND channels": 52.36363636363637,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "2 KiB",
+  "case": "typ",
+  "miops": 26.530909090909088,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 26.530909090909088,
+   "NAND channels": 52.36363636363637,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "2 KiB",
+  "case": "high",
+  "miops": 52.36363636363637,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 54.719999999999985,
+   "NAND channels": 52.36363636363637,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "1 KiB",
+  "case": "low",
+  "miops": 9.728,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 9.728,
+   "NAND channels": 72.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "1 KiB",
+  "case": "typ",
+  "miops": 26.530909090909088,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 26.530909090909088,
+   "NAND channels": 72.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "1 KiB",
+  "case": "high",
+  "miops": 54.719999999999985,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 54.719999999999985,
+   "NAND channels": 72.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "512 B",
+  "case": "low",
+  "miops": 9.728,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 9.728,
+   "NAND channels": 88.61538461538461,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "512 B",
+  "case": "typ",
+  "miops": 26.530909090909088,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 26.530909090909088,
+   "NAND channels": 88.61538461538461,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "TLC",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "512 B",
+  "case": "high",
+  "miops": 54.719999999999985,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 54.719999999999985,
+   "NAND channels": 88.61538461538461,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "4 KiB",
+  "case": "low",
+  "miops": 23.27272727272727,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 48.63999999999999,
+   "NAND channels": 23.27272727272727,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "4 KiB",
+  "case": "typ",
+  "miops": 23.27272727272727,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 72.95999999999998,
+   "NAND channels": 23.27272727272727,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "4 KiB",
+  "case": "high",
+  "miops": 23.27272727272727,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 182.39999999999998,
+   "NAND channels": 23.27272727272727,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "2 KiB",
+  "case": "low",
+  "miops": 36.57142857142857,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 48.63999999999999,
+   "NAND channels": 36.57142857142857,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "2 KiB",
+  "case": "typ",
+  "miops": 36.57142857142857,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 72.95999999999998,
+   "NAND channels": 36.57142857142857,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "2 KiB",
+  "case": "high",
+  "miops": 36.57142857142857,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 182.39999999999998,
+   "NAND channels": 36.57142857142857,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "1 KiB",
+  "case": "low",
+  "miops": 48.63999999999999,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 48.63999999999999,
+   "NAND channels": 51.199999999999996,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "1 KiB",
+  "case": "typ",
+  "miops": 51.199999999999996,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 72.95999999999998,
+   "NAND channels": 51.199999999999996,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "1 KiB",
+  "case": "high",
+  "miops": 51.199999999999996,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 182.39999999999998,
+   "NAND channels": 51.199999999999996,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "512 B",
+  "case": "low",
+  "miops": 48.63999999999999,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 48.63999999999999,
+   "NAND channels": 64.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "512 B",
+  "case": "typ",
+  "miops": 64.0,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 72.95999999999998,
+   "NAND channels": 64.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "stage 3 typ (3,200 MT/s, 0.54 us)",
+  "codeword": "512 B",
+  "case": "high",
+  "miops": 64.0,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 182.39999999999998,
+   "NAND channels": 64.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "4 KiB",
+  "case": "low",
+  "miops": 33.88235294117647,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 48.63999999999999,
+   "NAND channels": 33.88235294117647,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "4 KiB",
+  "case": "typ",
+  "miops": 33.88235294117647,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 72.95999999999998,
+   "NAND channels": 33.88235294117647,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "4 KiB",
+  "case": "high",
+  "miops": 33.88235294117647,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 182.39999999999998,
+   "NAND channels": 33.88235294117647,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "2 KiB",
+  "case": "low",
+  "miops": 48.63999999999999,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 48.63999999999999,
+   "NAND channels": 52.36363636363637,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "2 KiB",
+  "case": "typ",
+  "miops": 52.36363636363637,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 72.95999999999998,
+   "NAND channels": 52.36363636363637,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "2 KiB",
+  "case": "high",
+  "miops": 52.36363636363637,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 182.39999999999998,
+   "NAND channels": 52.36363636363637,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "1 KiB",
+  "case": "low",
+  "miops": 48.63999999999999,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 48.63999999999999,
+   "NAND channels": 72.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "1 KiB",
+  "case": "typ",
+  "miops": 72.0,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 72.95999999999998,
+   "NAND channels": 72.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "1 KiB",
+  "case": "high",
+  "miops": 72.0,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 182.39999999999998,
+   "NAND channels": 72.0,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "512 B",
+  "case": "low",
+  "miops": 48.63999999999999,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 48.63999999999999,
+   "NAND channels": 88.61538461538461,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "512 B",
+  "case": "typ",
+  "miops": 72.95999999999998,
+  "bound": "NAND array",
+  "all": {
+   "NAND array": 72.95999999999998,
+   "NAND channels": 88.61538461538461,
+   "host link": 189.16666666666666
+  }
+ },
+ {
+  "media": "SLC partition",
+  "nand_if": "SoC target (4,800 MT/s, 0.40 us)",
+  "codeword": "512 B",
+  "case": "high",
+  "miops": 88.61538461538461,
+  "bound": "NAND channels",
+  "all": {
+   "NAND array": 182.39999999999998,
+   "NAND channels": 88.61538461538461,
+   "host link": 189.16666666666666
+  }
+ }
+]

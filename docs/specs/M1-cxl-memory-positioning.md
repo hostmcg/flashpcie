@@ -1,6 +1,6 @@
 # M1 Moonlight and CXL memory expanders: market, positioning and joint use
 
-Status: v0.1, Dec 20, 2026. Owner of: market positioning against CXL memory expanders, joint-use modes, and the CXL/HMB roadmap items in S0 section 12. Prices and market sizes are as of the sources' dates; all Moonlight numbers are model outputs (P2), not measurements.
+Status: v0.2, Dec 20, 2026 (section 9: restore-vs-recompute value model; section 10: value proposition by audience). v0.1 Dec 20. Owner of: market positioning against CXL memory expanders, joint-use modes, and the CXL/HMB roadmap items in S0 section 12. Prices and market sizes are as of the sources' dates; all Moonlight numbers are model outputs (P2), not measurements.
 
 **Bottom line.** CXL memory expanders ("DDR accelerators") put 0.25–4 TB of DRAM behind an x16 slot at about 170–250 ns. Moonlight puts 48 TB of flash behind the same slot at tens of microseconds. That is 12–190 times the capacity per slot, at roughly 1/25–1/90 of the media cost per GB. Moonlight should be sold as the capacity tier behind CXL memory, not as a replacement for it. Together they take one inference server from a few TB of byte-addressable memory to about 100 TB of KV-cache and model capacity inside the node.
 
@@ -97,6 +97,53 @@ That is 17x the node's byte-addressable memory, using two more slots. With 80 TB
 3. Firmware plan: J2 demo (stage 1), HMB support J4 (stage 2).
 4. Add a CXL node to the lab test plan: one CXL AIC in the bring-up server.
 5. Decide on Moonlight-M for the SoC (section 6).
+
+## 9. Value model: when restoring KV beats recomputing it
+
+Model: `sim/value/kv_value.py` (results `sim/value/results/kv_value.json`). For each model, GPU generation and context length it computes the restore bandwidth per 8-GPU node at which restoring a session's KV-cache takes as long as recomputing it (prefill). Above that, restore wins. Inputs: FP8 KV-cache; prefill MFU 0.35–0.60 (0.50 typical); dense FP8 peak per GPU of 1.98 PF (H100), 4.5 PF (B200) and 17.5 PF (Rubin, NVIDIA preliminary).
+
+**Break-even restore bandwidth per node, GB/s (typical MFU):**
+
+| Model, context | H100 | B200 | Rubin |
+| --- | --- | --- | --- |
+| Llama-3.1-8B, 32K | 21 | 48 | 187 |
+| Llama-3.1-70B, 4K | 9 | 20 | 78 |
+| Llama-3.1-70B, 32K | 7 | 16 | 62 |
+| Llama-3.1-70B, 128K | 4 | 9 | 37 |
+| DeepSeek-V3 (MLA), 32K | 2 | 4 | 16 |
+
+**Findings:**
+
+1. **Needed bandwidth grows with GPU compute.** Each GPU generation recomputes faster, so the tier must restore faster to stay ahead. One Gen5 SSD (about 14 GB/s) is below break-even for Llama-70B at 32K already on B200 and about 4x short on Rubin. This matches the finding that SSD restore can lose to recompute ([Tutti](https://arxiv.org/pdf/2605.03375)).
+2. **Moonlight stays ahead through Rubin for large dense models.** Gen6 Moonlight (114 GB/s) covers every Llama-70B case and DeepSeek-V3. Small models on Rubin need 2 cards (228 GB/s) or more.
+3. **Short contexts and small models need the most bandwidth;** long contexts need less, because attention makes recompute grow faster than the KV bytes.
+4. **Compressed-KV models (MLA) need little bandwidth but benefit most from capacity:** one Moonlight holds about 41,700 DeepSeek-V3 sessions of 32K tokens against about 1,700 in 2 TB of host DRAM. For Llama-70B at 32K it is about 8,900 against 370.
+
+**Prefill capacity one tier stands in for** (Llama-70B, 32K, every restore a cache hit): how many nodes' worth of prefill compute the tier replaces by restoring instead.
+
+| Tier | GB/s | H100 node | B200 node | Rubin node |
+| --- | --- | --- | --- | --- |
+| 1 Gen5 SSD | 14 | 2.0 | 0.9 | 0.2 |
+| 2 CXL DRAM cards | 72 | 10.2 | 4.5 | 1.2 |
+| Moonlight stage 1 (Gen5) | 56 | 8.0 | 3.5 | 0.9 |
+| Moonlight stage 3 (Gen6) | 114 | 16.2 | 7.1 | 1.8 |
+| 2 x Moonlight stage 3 | 228 | 32.4 | 14.2 | 3.7 |
+
+This is an upper bound: real value scales with the cache-hit rate of the workload. It is the number to measure first on hardware (S15 section 4).
+
+## 10. Value proposition by audience
+
+**Line:** "Moonlight turns one PCIe slot into 48 TB of GPU-ready context memory. Plug it into the GPU server you have, point Dynamo at it, and serve more users per GPU."
+
+| Audience | What they get | Proof to show |
+| --- | --- | --- |
+| Inference operators | More concurrent long-context sessions per GPU; KV reused instead of recomputed; no storage network | Section 9; measured Dynamo throughput with and without Moonlight |
+| Server makers | A differentiated HGX/MGX SKU with in-server context memory | Qualified configuration, stock driver, GDS |
+| NVIDIA | More output per installed GPU; a G3 tier and Storage-Next device for servers without CMX | NIXL plug-in (S15), small-block mode (S16) |
+| NAND vendors | 48–64 TB of their NAND per card; design partner for 2 Tb dies and SLC modes | S14 |
+| CXL memory vendors | A capacity tier behind their DRAM | Sections 4–5 |
+
+Sell throughput and cost per token, not latency: on latency, DRAM and CXL win.
 
 ## Sources
 

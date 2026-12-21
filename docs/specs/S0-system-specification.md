@@ -1,6 +1,6 @@
 # S0 System specification: Moonlight, x16 NVMe flash card with near-flash compute
 
-Status: v0.3, Dec 20, 2026 (section 12 roadmap: CXL memory joint use, Host Memory Buffer, NAND die and stacked-flash options; M1, S14). v0.2 Dec 20 (product named Moonlight; rev C cooling, NAND thermal model refined). v0.1 Dec 19. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
+Status: v0.4, Dec 20, 2026 (R11-R13: NVIDIA integration and small-block mode; S15, S16; value model in M1 s9). v0.3 Dec 20 (section 12 roadmap: CXL memory joint use, Host Memory Buffer, NAND die and stacked-flash options; M1, S14). v0.2 Dec 20 (product named Moonlight; rev C cooling, NAND thermal model refined). v0.1 Dec 19. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
 
 Diagram: `docs/diagrams/system-block-diagram.svg` ([page](https://claude.ai/artifact/KLbotdAkGxTUcYrsxPg1NR)). Datasheet: [Moonlight preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD). Verification: V1 (regenerate with `python3 docs/diagrams/system_block_diagram.py`).
 
@@ -137,6 +137,8 @@ All performance numbers are model outputs (`sim/perf/perf_model.py`), with NAND 
 7. Switch alternatives (Microchip PM50068, Astera PF5/PF60641L): staying on the PEX89072 until those vendors provide data.
 8. **CXL memory mode (Moonlight-M) in the production SoC**, or NVMe-only with CXL partners (M1 section 6). Recommendation: NVMe-only first, PCIe 6 controller option kept open for CXL.
 9. **NAND form for production:** vendor packages (recommended) or custom packages from known-good die or wafers at volume (S14).
+10. **Production controller channel count:** 48 channels (today's layout) or 64 channels and 512 dies, which small-block mode needs to pass 100 M reads/s (S16). Needs a board study: 32 NAND packages against 24.
+11. **Single controller at stage 2** instead of stage 3 (R11): moves NVMe aggregation into the Versal design.
 
 ## 11. Document map
 
@@ -158,3 +160,8 @@ Moonlight is positioned as the capacity tier behind CXL memory expanders, not as
 | R8 Custom NAND packages | 3+ (volume) | Known-good die or wafers packaged by an OSAT, if volume earns supply | S14 section 4 |
 | R9 Stacked flash in the SoC package | 4 (about 2028) | HBF-class stacks (up to 512 GB, 0.4–3.0 TB/s) on UCIe as a hot read tier; reserve a UCIe port | S14 section 5 |
 | R10 CXL memory mode | Decision | Moonlight-M: flash as CXL.mem behind a DRAM cache | M1 section 6 |
+| R11 Single-controller NVMe view | 2 (moved up from 3) | One NVMe controller for the whole card, so GDS's P2PDMA path works without RAID0 | S15 section 1 |
+| R12 Moonlight NIXL plug-in | 0–1 | NIXL backend `MOONLIGHT` striping over the 4 slices with cuFile batch I/O; `MOONLIGHT_FP8` transform backend; upstream to ai-dynamo/nixl | S15 |
+| R13 Small-block GPU-initiated mode | 3 (demo at 0) | SLC hot partition, 512 B / 1 KiB codewords, GPU-resident queues; ~73-89 M 512 B reads/s at 48 channels, ~118 M at 64 | S16 |
+
+**Value model (M1 section 9):** the restore bandwidth a GPU node needs to beat recompute grows with GPU compute. For Llama-70B at 32K: 7 GB/s on H100, 16 on B200, 62 on Rubin. One Gen5 SSD (14 GB/s) is already short on B200; Gen6 Moonlight (114 GB/s) stays ahead through Rubin.
