@@ -83,6 +83,9 @@ That is 17x the node's byte-addressable memory, using two more slots. With 80 TB
 
 ## 7. Competition and risks
 
+Superseded in part by M2 (Dec 20): single 245–256 TB SSDs, Gen6 SSDs at 28 GB/s, Kioxia GP and WEKA/Pliops KV tiers change the comparison.
+
+
 | Threat | What it is | Effect on Moonlight | Response |
 | --- | --- | --- | --- |
 | HBF (SanDisk, SK hynix) | Stacked NAND next to the accelerator over UCIe; up to 512 GB per stack, 0.4–3.0 TB/s ([OCP spec v0.7](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/)); devices sample 2027 | Takes the model-weight tier inside new accelerators | Moonlight serves installed GPUs and capacity beyond 512 GB per stack; consider HBF in the SoC (S14) |

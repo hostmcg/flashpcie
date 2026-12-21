@@ -1,6 +1,6 @@
 # S0 System specification: Moonlight, x16 NVMe flash card with near-flash compute
 
-Status: v0.4, Dec 20, 2026 (R11-R13: NVIDIA integration and small-block mode; S15, S16; value model in M1 s9). v0.3 Dec 20 (section 12 roadmap: CXL memory joint use, Host Memory Buffer, NAND die and stacked-flash options; M1, S14). v0.2 Dec 20 (product named Moonlight; rev C cooling, NAND thermal model refined). v0.1 Dec 19. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
+Status: v0.5, Dec 20, 2026 (competitive re-evaluation M2: strategy decision 12 pending). v0.4 Dec 20 (R11-R13: NVIDIA integration and small-block mode; S15, S16; value model in M1 s9). v0.3 Dec 20 (section 12 roadmap: CXL memory joint use, Host Memory Buffer, NAND die and stacked-flash options; M1, S14). v0.2 Dec 20 (product named Moonlight; rev C cooling, NAND thermal model refined). v0.1 Dec 19. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
 
 Diagram: `docs/diagrams/system-block-diagram.svg` ([page](https://claude.ai/artifact/KLbotdAkGxTUcYrsxPg1NR)). Datasheet: [Moonlight preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD). Verification: V1 (regenerate with `python3 docs/diagrams/system_block_diagram.py`).
 
@@ -139,6 +139,7 @@ All performance numbers are model outputs (`sim/perf/perf_model.py`), with NAND 
 9. **NAND form for production:** vendor packages (recommended) or custom packages from known-good die or wafers at volume (S14).
 10. **Production controller channel count:** 48 channels (today's layout) or 64 channels and 512 dies, which small-block mode needs to pass 100 M reads/s (S16). Needs a board study: 32 NAND packages against 24.
 11. **Single controller at stage 2** instead of stage 3 (R11): moves NVMe aggregation into the Versal design.
+12. **Strategy after the Dec 2026 competitive re-evaluation (M2):** A) raw-NAND card as specified; B) in-node KV-cache engine card on commodity Gen6/QLC/XL-Flash drives, raw NAND as a later cost-down SKU (recommended); C) partner or license. Single 245–256 TB SSDs and 4x Gen6 SSDs (112 GB/s) now match Moonlight's capacity and bandwidth claims.
 
 ## 11. Document map
 

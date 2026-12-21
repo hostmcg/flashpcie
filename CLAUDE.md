@@ -30,6 +30,7 @@ Mike wants status updates, honest numbers, no optimistic projections.
 - Dec 20: rev C cooling (bottom duct 30 %, 1.5 mm Cu ribbed backplate, 0.5 mm 6 W/mK NAND pads) + NAND thermal node model; NAND case <= 70 C to 45 C inlet at 22 CFM (S9 s8).
 - Dec 20: positioning = capacity tier behind CXL memory expanders, not a DRAM replacement (M1). Roadmap items R1-R10 in S0 s12 (HMB in CXL memory, DMA into CXL memory, SoC NAND PHY 4.8 GT/s + Toggle 6.0 SCA, HBF-class stacks on UCIe ~2028). NAND stays in vendor packages through the first SoC (S14).
 - Dec 20: NVIDIA adoption = NIXL backend `MOONLIGHT` (S15; GDS P2PDMA does not support RAID0, so stripe in the plug-in) + small-block SCADA mode (S16). Value model `sim/value/kv_value.py`: break-even restore GB/s per node grows with GPU FLOPs (70B@32K: H100 7, B200 16, Rubin 62). `sim/perf/small_block.py`: TLC ~27 M 512 B IOPS, SLC partition 73-89 M, 64 ch/512 dies ~118 M.
+- Dec 20: competitive re-eval (M2): 245-256 TB QLC SSDs ship; 4x Gen6 SSDs = 112 GB/s; Kioxia GP2 18 M 512 B IOPS; WEKA AMG, Pliops, CMX sell KV tiers. Recommended strategy B = in-node KV engine on commodity drives, raw NAND as SKU 2 (S0 decision 12, pending Mike).
 - Dec 19: DDR5 x32+ECC per FPGA (3 x16 parts, 32 Gb), keep 12 NAND channels (E-Series limit; S5 v0.2).
 - Dec 19: stay on PEX89072 until Microchip/Astera give clear data (S13 addendum).
 - Dec 19 (optimization, reversible): PLP bank 22 -> 28 caps (CPLP3 x6, CPLP4 x2); EOL hold-up 34.5 ms = 1.38x.

@@ -1,6 +1,6 @@
 # S16 Small-block, GPU-initiated read mode (NVIDIA Storage-Next / SCADA)
 
-Status: v0.1, Dec 20, 2026. Owner of: Moonlight's 512-byte random-read mode and the controller requirements it sets. Model: `sim/perf/small_block.py` (results in `sim/value/results/small_block.json`). NAND timings are placeholders until the datasheet (SC5).
+Status: v0.1, Dec 20, 2026. **Note (M2):** Kioxia GP2 (XL-Flash, 18 M 512 B IOPS per Gen6 x4 drive) already matches this mode's modelled rate on 16 lanes; under strategy B, support GP-class drives first and keep this analysis for the raw-NAND SKU. Owner of: Moonlight's 512-byte random-read mode and the controller requirements it sets. Model: `sim/perf/small_block.py` (results in `sim/value/results/small_block.json`). NAND timings are placeholders until the datasheet (SC5).
 
 **Bottom line.** With TLC media, Moonlight's small-block rate is capped by NAND read time at about 27 M reads/s (10–55 M across cases), whatever the codeword size. An SLC-mode hot partition with 512 B–1 KiB ECC codewords lifts the 48-channel design to about 72–89 M on the target interface. Reaching NVIDIA's 100 M-per-drive goal needs a 64-channel, 512-die controller with 6-plane NAND: modelled at about 118 M.
 
