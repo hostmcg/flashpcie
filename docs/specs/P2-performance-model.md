@@ -87,3 +87,14 @@ Where a stage's binding limit changes between the low and high cases, the "bound
 - PCIe credit limits through the switch.
 - Program/erase suspend for read latency.
 - GC load. Sequential and KV-cache writes have write amplification ~1.0. Sustained random writes divide the write column by the measured write amplification (~1.9 at 45% spare, ~3.9-4.5 at 10%; S4, fw/gc).
+
+## Dec 22 update: 64-channel production chip
+
+Mike chose 64 NAND channels x 8 dies (512 dies, 64 TB) for stage 3. `sim/perf/perf_model.py` now has both rows:
+
+| Stage 3 | NAND MT/s (low / typ / high) | Seq read GB/s | Seq write GB/s | 4K read MIOPS |
+| --- | --- | --- | --- | --- |
+| 48 channels (before) | 2,400 / 3,200 / 3,600 | 96 / **114** / 115 | 13 / **23** / 46 | 9.7 / **25.3** / 27.5 |
+| **64 channels** | 1,800 / 2,400 / 3,200 | 100 / **114** / 115 | 18 / **31** / 61 | 13.0 / **27.3** / 28.1 |
+
+Same read rate with the NAND interface 25 % slower; writes and random reads rise with the extra dies. At equal throughput each NAND package carries about a quarter less of the I/O and array power (32 packages instead of 24). That is an estimate until the production board is laid out and run through the thermal model.

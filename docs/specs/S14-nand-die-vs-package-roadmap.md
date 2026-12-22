@@ -1,6 +1,6 @@
 # S14 NAND die vs NAND package: options and roadmap
 
-Status: v0.1, Dec 20, 2026. Owner of: how Moonlight buys and integrates NAND (vendor packages, known-good die, wafers, stacked flash) per stage. Inputs: S3 (channel controller), S5 (mapping table), S9 (thermal), P2 (performance model). No vendor data yet; NAND datasheets wait on the NDA (SC5).
+Status: v0.1, Dec 20, 2026. Owner of: how Moonlight buys and integrates NAND (vendor packages, known-good die, wafers, stacked flash) per stage. Inputs: S3 (channel controller), S5 (mapping table), S9 (thermal), P2 (performance model). No vendor data yet; NAND datasheets wait on the NDA (SC5). **Decided Dec 22 (Mike): standard NAND packages from available partners (option A); the production chip has 64 channels.**
 
 **Recommendation.** Stay on vendor 16-die packages through stage 2 and into the first production SoC. Buying bare die or wafers only pays at SSD-maker volume, and it moves test, burn-in and qualification onto us. What the die roadmap does change now are four requirements: the SoC's NAND interface (4.8 GT/s, Toggle DDR 6.0 with SCA as well as ONFI), the chip-enable count per channel, mapping-table headroom for denser dies, and a reserved UCIe port for stacked flash (HBF class) from about 2028.
 

@@ -1,6 +1,6 @@
 # S15 NVIDIA software integration: GDS, NIXL plug-in, Dynamo and LMCache
 
-Status: v0.1, Dec 20, 2026. Owner of: how Moonlight plugs into NVIDIA's inference storage stack. Inputs: S2 (NVMe front end), S6 (KV gather, MXFP8), M1 (positioning). NIXL details are from the public repository (ai-dynamo/nixl, main branch, Dec 20, 2026): `docs/BackendGuide.md`, `src/api/cpp/backend/backend_engine.h`, `src/api/cpp/nixl_types.h`, and the `cuda_gds`, `posix`, `nvcomp`, `gusli` and `infinia` plug-ins.
+Status: v0.1, Dec 20, 2026. Owner of: how Moonlight plugs into NVIDIA's inference storage stack. Inputs: S2 (NVMe front end), S6 (KV gather, MXFP8), M1 (positioning). NIXL details are from the public repository (ai-dynamo/nixl, main branch, Dec 20, 2026): `docs/BackendGuide.md`, `src/api/cpp/backend/backend_engine.h`, `src/api/cpp/nixl_types.h`, and the `cuda_gds`, `posix`, `nvcomp`, `gusli` and `infinia` plug-ins. **Dec 22: single-controller view confirmed for stage 2 (phase P3 now lands on the Versal board).**
 
 **Goal.** A Dynamo or LMCache user adds Moonlight with one line of configuration and gets the card's full bandwidth into GPU memory, with no RAID layer and no Moonlight-specific application code.
 

@@ -72,8 +72,8 @@ RP3V3_MGMT_bga1 P3V3_MGMT_bga1_a P3V3_MGMT_bga1_b 0.003
 LP3V3_MGMT_bga1 P3V3_MGMT_bga1_b 0 5e-11
 XP3V3_MGMT bus_plp P3V3_MGMT_vr P3V3_MGMT_ball pg_aux P3V3_MGMT_pg BUCK params: vset=3.3 tss=0.001 kp=16.789 ki=1.0549e+06 tau=5.305e-07 ilim=4.0 isink=0.0 eta=0.85 vinon=4.2 tinit=0.0003 dmax=0.98
 Rld_mgmt P3V3_MGMT_ball 0 4.125
-Cbank bank bank_a 0.01316
-Rbank bank_a bank_b 0.0007143
+Cbank bank bank_a 0.0094
+Rbank bank_a bank_b 0.001
 Lbank bank_b 0 2n
 Rbleed bank 0 100k
 Bchg_in bus_plp 0 I = V(chg_i)*V(bank)/(0.88*max(V(bus_plp),1))

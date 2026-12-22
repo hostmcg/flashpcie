@@ -362,7 +362,7 @@ def main(out):
     (out / "startup.cir").write_text(text)
     meta["startup"] = m
     for case, args in {"A_s7_35V": (35.0, 1.0, 1.0, 120.0), "B_derated_30V": (30.0, 1.0, 1.0, 120.0),
-                       "C_30V_end_of_life": (30.0, 0.8, 2.0, 120.0), "D_30V_EOL_90W": (30.0, 0.8, 2.0, 90.0)}.items():
+                       "C_30V_end_of_life": (30.0, 0.8, 2.0, 120.0), "D_30V_EOL_90W": (30.0, 0.8, 2.0, T.PLP["flush_cap"])}.items():
         text, m = plp_deck(case, *args)
         (out / f"plp_{case}.cir").write_text(text)
         meta["plp"][case] = m

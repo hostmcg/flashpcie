@@ -67,8 +67,8 @@ Z("P0V8_SW", "L7", [R(18, 41, 25.5, 56.5), R(36.5, 41, 57.5, 56.5), R(18, 62.5, 
 Z("P1V8_SW", "L7", [R(26, 24, 36, 56.5), R(19, 57, 54.5, 62)])
 Z("P3V3_MGMT", "L9", [R(15.5, 9, 55, 29.5)])
 Z("P12V_SLOT", "L9", [R(15.5, 30, 55, 56), R(15.5, 56, 21, 103), R(15.5, 92, 57.5, 103)])
-# PLP bank interconnect on the top layer under the caps (slices 0-3 lower lane; CPLP4 in slice 3 since Dec 19)
-Z("PLP_BANK", "F.Cu", [R(X0 + 3, 68, X0 + 3 * SW + 15.5, 90)])
+# PLP bank interconnect on the top layer under the caps (slices 0-1) and over to U29 in slice 2 (Dec 22: 20 caps)
+Z("PLP_BANK", "F.Cu", [R(X0 + 3, 68, X0 + 2 * SW + 23, 90)])
 # ground: full planes
 for lay in GND_LAYERS:
     Z("GND", lay, [R(0.5, 0.5, L - 0.5, W - 0.5)], kind="gnd")

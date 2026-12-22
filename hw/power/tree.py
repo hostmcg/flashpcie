@@ -178,9 +178,10 @@ SEQ = dict(stagger=2e-3, group_delay=0.2e-3, start_after_bus=41e-3)   # UCD90320
 
 # ------------------------------------------------------------------------------------------- PLP
 PLP = dict(
-    n_caps=28, c_each=470e-6, esr_each=0.020, v_rated=35.0,      # 28 caps in placement (CPLP1-4); 22 before Dec 19
+    n_caps=20, c_each=470e-6, esr_each=0.020, v_rated=35.0,      # 20 caps (CPLP1-2), Dec 22; 28 on Dec 19, 22 before
     v_charge_s7=35.0, v_charge_derated=30.0,                    # S7 as written / 86 % of rating
-    flush_power=120.0, flush_window=25e-3,                      # S7 section 5
+    flush_power=120.0, flush_window=25e-3,                      # S7 section 5: uncapped flush demand
+    flush_cap=90.0,                                             # Dec 22: MCU/firmware caps flush power at 90 W (required with 20 caps)
     backup_vset=10.2, backup_eta=0.95, backup_ilim=16.0, backup_dmax=0.94,   # LM5146 at 400 kHz: 90-94 % max duty
     charge_input_ilim=1.0, charge_eta=0.88, charge_imax=2.0,    # LTC3643: 50 mV / 50 mOhm = 1 A input limit
     hold_end_v=9.0,                                             # bus below this = VRMs no longer guaranteed

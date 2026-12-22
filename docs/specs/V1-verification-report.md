@@ -145,3 +145,7 @@ python3 mutation_test.py                      # 18 mutants in /tmp/mut, mutation
 for t in nand_seq lun_sched nvme_ctrl slice_top vec_filter vec_fp8 vec_kvgather; do
   verilator --lint-only -Wall ../../rtl/*/*.sv --top-module $t; done
 ```
+
+## Dec 22 addendum: CXL.mem back end
+
+New top `cxl_mem_ctrl` (S17) with 6 cocotb tests, all passing: cache hits and misses, 1,500 random reads and writes over 3 seeds against a byte-level golden model with eviction and write-back, out-of-range and disabled accesses, flash fill failures, flush, and write-back failures. Three planted bugs were each caught. The suite is now 55 tests (`run_all.sh`).

@@ -74,6 +74,6 @@ lvin_in0#branch                              0
 ven#branch                                   0
 vin#branch                           -0.939668
 
- Reference value :  3.52984e-04
+ Reference value :  3.65044e-04
 No. of Data Rows : 35132
 ngspice-42 done

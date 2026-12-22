@@ -1,6 +1,6 @@
 # S7 Power tree and budget
 
-Status: DRAFT v0.1, Dec 11, 2026; Dec 19 updates: DRAM row (12 parts), PLP bank now 28 x 470 µF (S13 addendum). Estimates until vendor tools/datasheets confirm: Quartus Power and Thermal Calculator (free) for the FPGAs; vendor data for NAND, DRAM and switch.
+Status: DRAFT v0.1, Dec 11, 2026; Dec 19 updates: DRAM row (12 parts), PLP bank now 28 x 470 µF (S13 addendum). Estimates until vendor tools/datasheets confirm: Quartus Power and Thermal Calculator (free) for the FPGAs; vendor data for NAND, DRAM and switch. Dec 22: PLP bank 20 caps + 90 W flush cap (see end).
 
 ## 1. Power budget
 
@@ -75,3 +75,16 @@ Common:
 2. NAND vendor VCC (2.5 vs 3.3 V) and current profile, after the NDA (SC5).
 3. Production power target vs 250 W: decide whether the vector engine gets its own power cap.
 4. PLP confirmed in scope for the prototype (open decision in P0.1).
+
+## Dec 22 update: bank reduced to 20 caps (Mike's decision)
+
+The bank is 20 x 470 µF (CPLP1 and CPLP2, 10 each; CPLP3 and CPLP4 removed) and the MCU/firmware caps flush power at 90 W after power fail. SPICE (`sim/spice/plp_sweep.py`, then the full deck set):
+
+| Caps | 90 W flush, 30 V EOL | 120 W flush, 30 V EOL |
+| --- | --- | --- |
+| 16 | 26.6 ms (1.06x) | 19.9 ms (0.80x) |
+| 18 | 29.8 ms (1.19x) | 22.4 ms (0.89x) |
+| **20** | **33.0 ms (1.32x, pass)** | 24.8 ms (0.99x, fail) |
+| 22 | 36.3 ms (1.45x) | 27.2 ms (1.09x) |
+
+20 is the smallest bank that passes the 1.2x rule. The flush cap is therefore required, not optional: firmware must hold the four slices to about 22 W each during the flush. Other cases: 35 V 43.0 ms, 30 V derated 30.9 ms; recharge to 95 % of 30 V in 0.37 s; stored energy at EOL 3.4 J. IR drop, the 8 rails and the thermal results are unchanged (the caps are not heat sources).

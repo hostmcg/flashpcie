@@ -50,8 +50,13 @@ STAGES = [
          fpga_link=2 * GEN4_X4, host=GEN5_X16, ecc_per_fpga=16.2 * GB),
     dict(name="2", what="rev B: Versal Premium Gen 2, Gen6 switch", mts={"low": 1600, "typ": 2000, "high": 2400},
          fpga_link=32 * GB, host=GEN6_X16, ecc_per_fpga=28 * GB),
-    dict(name="3", what="SoC, single controller", mts={"low": 2400, "typ": 3200, "high": 3600},
+    dict(name="3 (48 ch)", what="SoC, single controller, 48 channels (before Dec 22)", mts={"low": 2400, "typ": 3200, "high": 3600},
          fpga_link=None, host=GEN6_X16, ecc_per_fpga=None, ecc_total=240 * GB),
+    # Dec 22 decision: production chip with 64 channels x 8 dies (512 dies, 64 TB usable at 1 Tb dies).
+    # Same host link; the NAND interface can run slower for the same throughput, and the NAND power
+    # spreads over 32 packages instead of 24.
+    dict(name="3", what="SoC, single controller, 64 channels, 512 dies", mts={"low": 1800, "typ": 2400, "high": 3200},
+         fpga_link=None, host=GEN6_X16, ecc_per_fpga=None, ecc_total=240 * GB, channels=64, dies=512),
 ]
 
 
@@ -62,20 +67,21 @@ def channel_bps(mts):
 
 
 def evaluate(st, case):
-    ch = FPGAS * CH_PER_FPGA
+    ch = st.get("channels", FPGAS * CH_PER_FPGA)
+    dies = st.get("dies", DIES)
     bus = ch * channel_bps(st["mts"][case])
     host = st["host"][case]
     links = FPGAS * st["fpga_link"] if st["fpga_link"] else float("inf")
     ecc = FPGAS * st["ecc_per_fpga"] if st.get("ecc_per_fpga") else st.get("ecc_total", float("inf"))
-    array_rd = DIES * PLANES * PAGE / T_R[case]
-    array_wr = DIES * DIE_PROG_BPS[case]
+    array_rd = dies * PLANES * PAGE / T_R[case]
+    array_wr = dies * DIE_PROG_BPS[case]
     rd = {"host link": host, "FPGA links": links, "NAND bus": bus, "NAND array": array_rd, "LDPC": ecc}
     wr = {"host link": host, "FPGA links": links, "NAND bus": bus, "NAND program": array_wr}
     # 4 KiB random read: array slots, channel ops (4 KiB xfer + overhead), link
     x4k = 4 * KIB / (st["mts"][case] * 1e6) + RAND_OVERHEAD_S
     iops = {"host link": host / (4 * KIB), "FPGA links": links / (4 * KIB),
             "NAND bus": ch * SCHED_BUS_UTIL / x4k,
-            "NAND array": DIES / T_R[case] * max(SERIAL_EFF, PLANES_RAND[case] * AMPI_EFF)}
+            "NAND array": dies / T_R[case] * max(SERIAL_EFF, PLANES_RAND[case] * AMPI_EFF)}
     pick = lambda d: min(d.items(), key=lambda kv: kv[1])
     return pick(rd), pick(wr), pick(iops), rd, wr
 

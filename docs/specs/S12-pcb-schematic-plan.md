@@ -229,3 +229,18 @@ The slot is swept from 10.8 to 13.2 V (the CEM ±8 % window; the sweep runs 11.0
 - No package or die capacitance, so Z above about 20 MHz is pessimistic.
 - FPGA currents are S7 estimates until the Quartus PTC numbers exist. The switch numbers are estimates (NDA). NAND VCC is 2.5 V by assumption.
 - The hot-swap power limit and fault timer are not modelled; the timer trip is computed (22 nF × 1.7 V / 90 µA = 0.42 ms).
+
+## Dec 22 update: bank reduced to 20 caps (Mike's decision)
+
+The bank is 20 x 470 µF (CPLP1 and CPLP2, 10 each; CPLP3 and CPLP4 removed) and the MCU/firmware caps flush power at 90 W after power fail. SPICE (`sim/spice/plp_sweep.py`, then the full deck set):
+
+| Caps | 90 W flush, 30 V EOL | 120 W flush, 30 V EOL |
+| --- | --- | --- |
+| 16 | 26.6 ms (1.06x) | 19.9 ms (0.80x) |
+| 18 | 29.8 ms (1.19x) | 22.4 ms (0.89x) |
+| **20** | **33.0 ms (1.32x, pass)** | 24.8 ms (0.99x, fail) |
+| 22 | 36.3 ms (1.45x) | 27.2 ms (1.09x) |
+
+20 is the smallest bank that passes the 1.2x rule. The flush cap is therefore required, not optional: firmware must hold the four slices to about 22 W each during the flush. Other cases: 35 V 43.0 ms, 30 V derated 30.9 ms; recharge to 95 % of 30 V in 0.37 s; stored energy at EOL 3.4 J. IR drop, the 8 rails and the thermal results are unchanged (the caps are not heat sources).
+
+**Dec 22: split 12 V domains approved by Mike.** Slot 12 V feeds the switch domain only; aux 12 V feeds the slices and PLP (SPICE: 2.4–2.8 A from the slot over ±8 %).

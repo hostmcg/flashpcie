@@ -6,7 +6,7 @@ Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the o
 
 | Doc | What it is | Status |
 | --- | --- | --- |
-| [S0 System specification](S0-system-specification.md) | The whole system on one page: architecture, interfaces, functions, capacity, power, thermal, verification and compliance plan, open decisions | v0.5, Dec 20 |
+| [S0 System specification](S0-system-specification.md) | The whole system on one page: architecture, interfaces, functions, capacity, power, thermal, verification and compliance plan, open decisions | v0.6, Dec 22 |
 | [Design readiness review](https://claude.ai/artifact/YPgfkzJou6o6vhMXaFR5ye) (claude.ai doc) | Critical path, missing vendor data, analyses, tests, tools, order of work | Dec 20 |
 | [System block diagram](../diagrams/system-block-diagram.svg) | Card-level block diagram; regenerate with `docs/diagrams/system_block_diagram.py` | Dec 19 |
 | [P0.1 Requirements baseline](P0.1-requirements-baseline.md) | Approved product requirements and bandwidth math | Approved Dec 11 |
@@ -34,6 +34,7 @@ Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the o
 | [S14 NAND die vs package](S14-nand-die-vs-package-roadmap.md) | Vendor packages, known-good die, wafers, stacked flash (HBF); roadmap and SoC NAND requirements | v0.1, Dec 20 |
 | [S15 NVIDIA integration and NIXL plug-in](S15-nvidia-integration-nixl-plugin.md) | GDS recipe, Moonlight NIXL backend (striping without RAID0, FP8 transform), Dynamo/LMCache, upstreaming | v0.1, Dec 20 |
 | [S16 Small-block GPU-initiated mode](S16-small-block-gpu-initiated-mode.md) | 512 B reads for NVIDIA SCADA / Storage-Next; SLC partition, codewords, 64-channel option | v0.1, Dec 20 |
+| [S17 CXL.mem memory mode](S17-cxl-mem-mode.md) | Moonlight-M back end: HDM decode, DRAM page cache over flash, write-back, flush; RTL `rtl/cxl/cxl_mem_ctrl.sv`, 6 tests | v0.1, Dec 22 |
 
 ## Board
 
@@ -47,4 +48,4 @@ Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the o
 
 | Doc | What it is | Status |
 | --- | --- | --- |
-| [V1 Verification report](V1-verification-report.md) ([doc](https://claude.ai/artifact/Kup3VeDr3fFzEjiyhWSkg4)) | 49 tests, coverage, 18 mutants, gaps, what is not verified | v1.0, Dec 19 |
+| [V1 Verification report](V1-verification-report.md) ([doc](https://claude.ai/artifact/Kup3VeDr3fFzEjiyhWSkg4)) | 55 tests (6 CXL added Dec 22), coverage, mutants, gaps, what is not verified | v1.0, Dec 19 + Dec 22 addendum |

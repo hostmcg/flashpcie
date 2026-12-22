@@ -1,6 +1,6 @@
 # S0 System specification: Moonlight, x16 NVMe flash card with near-flash compute
 
-Status: v0.5, Dec 20, 2026 (competitive re-evaluation M2: strategy decision 12 pending). v0.4 Dec 20 (R11-R13: NVIDIA integration and small-block mode; S15, S16; value model in M1 s9). v0.3 Dec 20 (section 12 roadmap: CXL memory joint use, Host Memory Buffer, NAND die and stacked-flash options; M1, S14). v0.2 Dec 20 (product named Moonlight; rev C cooling, NAND thermal model refined). v0.1 Dec 19. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
+Status: v0.6, Dec 22, 2026 (Mike's decisions: PLP 20 caps + 90 W flush cap, split 12 V approved, single controller at stage 2, 64-channel production chip, vendor NAND packages, CXL.mem back end in RTL (S17); repo hostmcg/flashpcie). v0.5 Dec 20 (competitive re-evaluation M2: strategy decision 12 pending). v0.4 Dec 20 (R11-R13: NVIDIA integration and small-block mode; S15, S16; value model in M1 s9). v0.3 Dec 20 (section 12 roadmap: CXL memory joint use, Host Memory Buffer, NAND die and stacked-flash options; M1, S14). v0.2 Dec 20 (product named Moonlight; rev C cooling, NAND thermal model refined). v0.1 Dec 19. Top-level document. It states what the system is and points to the spec that owns each detail. Where a number here and a block spec disagree, the block spec wins and this page is out of date.
 
 Diagram: `docs/diagrams/system-block-diagram.svg` ([page](https://claude.ai/artifact/KLbotdAkGxTUcYrsxPg1NR)). Datasheet: [Moonlight preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD). Verification: V1 (regenerate with `python3 docs/diagrams/system_block_diagram.py`).
 
@@ -15,7 +15,7 @@ Development runs in four stages on two boards (P2):
 | 0 | This board: 4x Agilex 5 behind a Gen5 switch, Gen4 x4 per FPGA | Gen5 x16 | 30 GB/s | 7.2 M IOPS |
 | 1 | Same board, 2x Gen4 x4 per FPGA | Gen5 x16 | 56 GB/s | 13.3 M IOPS |
 | 2 | Rev B board: Versal Premium Gen 2, Gen6 switch | Gen6 x16 | 82 GB/s | 17.8 M IOPS |
-| 3 | Production SoC, single controller | Gen6 x16 | 114 GB/s | 25.3 M IOPS |
+| 3 | Production SoC, single controller, 64 NAND channels (512 dies, 64 TB) | Gen6 x16 | 114 GB/s | 27.3 M IOPS |
 
 All performance numbers are model outputs (`sim/perf/perf_model.py`), with NAND timing placeholders until the NAND datasheet arrives (SC5). Nothing has been measured on hardware yet.
 
@@ -70,7 +70,7 @@ All performance numbers are model outputs (`sim/perf/perf_model.py`), with NAND 
 | Write amplification (measured in the FTL model) | 1.00 sequential / KV log; 3.9-4.5 random at 10% OP | S4 |
 | ECC | LDPC: hard-decision v0, soft-decision or licensed IP v1 (make/buy C1) | S3 |
 | DRAM protection | DDR5 side-band ECC on the x32 interface | S5 |
-| Power-loss protection | 28 x 470 µF polymer bank at 30 V; hold-up 34.5 ms at end of life against a 25 ms flush window (1.38x) | S7, S12, S13 |
+| Power-loss protection | 20 x 470 µF polymer bank at 30 V (Dec 22, down from 28) with flush power capped at 90 W by the MCU/firmware; hold-up 33.0 ms at end of life against a 25 ms flush window (1.32x). Without the cap: 24.8 ms (0.99x), so the cap is required | S7, S12, S13 |
 | Encryption | None (decided Dec 11) | P0.1 |
 
 **Proposed reliability targets (not yet approved):**
@@ -124,22 +124,30 @@ All performance numbers are model outputs (`sim/perf/perf_model.py`), with NAND 
   
   None of these has been started. They belong to the MVP plan.
 
-## 10. Open decisions (waiting on Mike)
+## 10. Decisions and open items
 
-1. **NAND temperature grade:** rev C makes a 70 °C part workable to 45 °C inlet (section 7); 85 °C is optional margin.
-2. **PLP:** the Dec 19 change adds 6 caps (28 in total), which gives 1.38x at end of life without shedding flush power. The alternative is the 90 W flush cap in firmware. Keep both, or revert the caps.
-3. Approval of the split 12 V domains (S12).
-4. FP8 format, scale and on-media layout (S6).
-5. GitHub repository access.
-6. Vendor data:
-   - PEX89072 and NAND ball maps (NDA);
-   - the B32A ball-coordinates file (`altera-pbc-b32a-a5e.xlsx`).
-7. Switch alternatives (Microchip PM50068, Astera PF5/PF60641L): staying on the PEX89072 until those vendors provide data.
-8. **CXL memory mode (Moonlight-M) in the production SoC**, or NVMe-only with CXL partners (M1 section 6). Recommendation: NVMe-only first, PCIe 6 controller option kept open for CXL.
-9. **NAND form for production:** vendor packages (recommended) or custom packages from known-good die or wafers at volume (S14).
-10. **Production controller channel count:** 48 channels (today's layout) or 64 channels and 512 dies, which small-block mode needs to pass 100 M reads/s (S16). Needs a board study: 32 NAND packages against 24.
-11. **Single controller at stage 2** instead of stage 3 (R11): moves NVMe aggregation into the Versal design.
-12. **Strategy after the Dec 2026 competitive re-evaluation (M2):** A) raw-NAND card as specified; B) in-node KV-cache engine card on commodity Gen6/QLC/XL-Flash drives, raw NAND as a later cost-down SKU (recommended); C) partner or license. Single 245–256 TB SSDs and 4x Gen6 SSDs (112 GB/s) now match Moonlight's capacity and bandwidth claims.
+**Decided by Mike on Dec 22:**
+
+| Item | Decision | Effect |
+| --- | --- | --- |
+| PLP bank | Reduce caps: 20 x 470 µF plus a 90 W firmware flush cap | CPLP3/CPLP4 removed; SPICE 33.0 ms EOL (1.32x); BOM updated |
+| 12 V domains | Split domains approved (slot feeds the switch domain, aux feeds slices and PLP) | S12 as designed |
+| NVMe view | Single controller moves to stage 2 (Versal rev B) | R11; GDS P2PDMA works without RAID0 from stage 2 |
+| Production chip | 64 NAND channels, 512 dies, 64 TB at 1 Tb dies | Same 114 GB/s read with the NAND interface at 2,400 MT/s instead of 3,200; write 31 GB/s; NAND power spread over 32 packages instead of 24 |
+| NAND form | Standard vendor packages from available partners | S14 option A; custom packaging dropped from the plan |
+| CXL.mem mode | Support it in the FPGA code where the hardware allows | S17: back end in RTL, tested in simulation; runs on CXL-capable FPGAs (stage 2) |
+| Repository | github.com/hostmcg/flashpcie | Push pending GitHub access for Claude |
+
+**Still open:**
+
+1. **Strategy after the competitive re-evaluation (M2):** A) raw-NAND card as specified; B) in-node KV-cache engine on commodity drives, raw NAND as a later SKU (recommended); C) partner or license.
+2. **NAND temperature grade:** a 70 °C part is workable to 45 °C inlet (section 7); 85 °C is optional margin.
+3. FP8 format, scale and on-media layout (S6).
+4. Vendor data: PEX89072 and NAND ball maps (NDA); the B32A ball-coordinates file.
+5. Switch alternatives (Microchip, Astera): staying on the PEX89072 until those vendors provide data.
+6. **CXL in the production chip (R10):** the FPGA back end exists now (S17); whether the SoC carries a CXL controller is decided with the SoC partition (C1).
+7. Build VM (P0.2): recommendation in the Dec 22 notes; Mike to choose.
+8. Board study for the production card: 32 NAND packages against 24 (S13, S9).
 
 ## 11. Document map
 
@@ -156,11 +164,11 @@ Moonlight is positioned as the capacity tier behind CXL memory expanders, not as
 | R3 FP8 on eviction | 1 | KV evicted from CXL DRAM stored as MXFP8, widened on the way back | M1 J3, S6 |
 | R4 Host Memory Buffer | 2 | L2P table (4 KiB mode, or capacity beyond 96 TB) kept in host memory placed on the CXL node; on-card DDR5 keeps a mapping cache and 16 KiB mode | M1 section 5, S5 |
 | R5 Filter into a CXL accelerator | Partner demo | Filter output written into a Marvell Structera A's DRAM | M1 J5 |
-| R6 SoC NAND interface | 3 | 4.8 GT/s or faster; Toggle DDR 6.0 with SCA and ONFI NV-LPDDR4; at least 8 CE per channel (16 for 32-die packages) | S14 section 5 |
-| R7 Denser NAND | 3 | 96 TB with 2 Tb dies or 32-die packages; DDR5 or HMB sized for the mapping table | S14 sections 3, 6 |
-| R8 Custom NAND packages | 3+ (volume) | Known-good die or wafers packaged by an OSAT, if volume earns supply | S14 section 4 |
+| R6 SoC NAND interface | 3 | 64 channels x 8 dies (decided Dec 22); 4.8 GT/s capable, run at ~2.4 GT/s for 114 GB/s; Toggle DDR 6.0 with SCA and ONFI NV-LPDDR4; at least 8 CE per channel | S14 section 5, P2 |
+| R7 Denser NAND | 3 | 128 TB with 2 Tb dies on the 64-channel chip; DDR5 or HMB sized for the mapping table | S14 sections 3, 6 |
+| R8 Custom NAND packages | Dropped (Dec 22) | Mike chose standard vendor packages from available partners | S14 section 4 |
 | R9 Stacked flash in the SoC package | 4 (about 2028) | HBF-class stacks (up to 512 GB, 0.4–3.0 TB/s) on UCIe as a hot read tier; reserve a UCIe port | S14 section 5 |
-| R10 CXL memory mode | Decision | Moonlight-M: flash as CXL.mem behind a DRAM cache | M1 section 6 |
+| R10 CXL memory mode | 2 (FPGA with CXL IP); SoC decision at C1 | Moonlight-M: flash as CXL.mem behind a DRAM page cache. Back end in RTL and tested (Dec 22) | S17, M1 section 6 |
 | R11 Single-controller NVMe view | 2 (moved up from 3) | One NVMe controller for the whole card, so GDS's P2PDMA path works without RAID0 | S15 section 1 |
 | R12 Moonlight NIXL plug-in | 0–1 | NIXL backend `MOONLIGHT` striping over the 4 slices with cuFile batch I/O; `MOONLIGHT_FP8` transform backend; upstream to ai-dynamo/nixl | S15 |
 | R13 Small-block GPU-initiated mode | 3 (demo at 0) | SLC hot partition, 512 B / 1 KiB codewords, GPU-resident queues; ~73-89 M 512 B reads/s at 48 channels, ~118 M at 64 | S16 |

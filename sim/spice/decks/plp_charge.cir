@@ -4,8 +4,8 @@
 .options method=gear reltol=1e-4 abstol=1e-8 vntol=1e-6 chgtol=1e-13 itl1=500 itl4=200
 Vbus bus 0 DC 12
 Vpg pg_aux 0 DC 1
-Cbank bank bank_a 0.01316
-Rbank bank_a bank_b 0.0007143
+Cbank bank bank_a 0.0094
+Rbank bank_a bank_b 0.001
 Lbank bank_b 0 2n
 Rbleed bank 0 100k
 Bchg_i chg_i 0 V = min(1.0*0.88*12/max(V(bank),1), 2.0)*0.5*(1-tanh((V(bank)-35.0)/0.02))
