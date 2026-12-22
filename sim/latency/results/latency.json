@@ -1,0 +1,146 @@
+{
+ "L2: GPU-initiated 4 KiB, TLC, idle": {
+  "total_us": 54.082754772393535,
+  "parts_us": {
+   "GPU writes SQE + doorbell": 1.0,
+   "PCIe to card (2 hops)": 0.5,
+   "NVMe fetch + parse": 1.5,
+   "FTL lookup": 0.3,
+   "NAND queue + tR + transfer + ECC": 49.24666666666666,
+   "DMA 4 KiB to HBM (2 hops)": 0.5360881057268723,
+   "completion (polled)": 1.0
+  }
+ },
+ "L2: GPU-initiated 4 KiB, TLC, NAND 70 % busy": {
+  "total_us": 106.58275477239351,
+  "parts_us": {
+   "GPU writes SQE + doorbell": 1.0,
+   "PCIe to card (2 hops)": 0.5,
+   "NVMe fetch + parse": 1.5,
+   "FTL lookup": 0.3,
+   "NAND queue + tR + transfer + ECC": 101.74666666666664,
+   "DMA 4 KiB to HBM (2 hops)": 0.5360881057268723,
+   "completion (polled)": 1.0
+  }
+ },
+ "L2: GPU-initiated 4 KiB, SLC partition, idle": {
+  "total_us": 29.08275477239354,
+  "parts_us": {
+   "GPU writes SQE + doorbell": 1.0,
+   "PCIe to card (2 hops)": 0.5,
+   "NVMe fetch + parse": 1.5,
+   "FTL lookup": 0.3,
+   "NAND queue + tR + transfer + ECC": 24.246666666666666,
+   "DMA 4 KiB to HBM (2 hops)": 0.5360881057268723,
+   "completion (polled)": 1.0
+  }
+ },
+ "L2: GPU-initiated 4 KiB, XL-Flash class media, idle": {
+  "total_us": 13.08275477239354,
+  "parts_us": {
+   "GPU writes SQE + doorbell": 1.0,
+   "PCIe to card (2 hops)": 0.5,
+   "NVMe fetch + parse": 1.5,
+   "FTL lookup": 0.3,
+   "NAND queue + tR + transfer + ECC": 8.246666666666668,
+   "DMA 4 KiB to HBM (2 hops)": 0.5360881057268723,
+   "completion (polled)": 1.0
+  }
+ },
+ "L2: 4 KiB, TLC, soft-decode retry (worn NAND)": {
+  "total_us": 189.08275477239354,
+  "parts_us": {
+   "GPU writes SQE + doorbell": 1.0,
+   "PCIe to card (2 hops)": 0.5,
+   "NVMe fetch + parse": 1.5,
+   "FTL lookup": 0.3,
+   "NAND queue + tR + transfer + ECC": 184.24666666666667,
+   "DMA 4 KiB to HBM (2 hops)": 0.5360881057268723,
+   "completion (polled)": 1.0
+  }
+ },
+ "L1: cuFile 2 MiB KV block, stage 1 (Gen5 card), idle": {
+  "total_us": 100.74914285714286,
+  "parts_us": {
+   "cuFile + driver submit": 10.0,
+   "PCIe to card + NVMe fetch": 2.0,
+   "FTL lookups (pipelined)": 0.3,
+   "NAND: queue + tR wave(s)": 45.0,
+   "data over card link (link-bound)": 37.44914285714286,
+   "completion interrupt": 6.0
+  }
+ },
+ "L1: cuFile 2 MiB KV block, stage 3 (Gen6 card), idle": {
+  "total_us": 81.7771101321586,
+  "parts_us": {
+   "cuFile + driver submit": 10.0,
+   "PCIe to card + NVMe fetch": 2.0,
+   "FTL lookups (pipelined)": 0.3,
+   "NAND: queue + tR wave(s)": 45.0,
+   "data over card link (link-bound)": 18.47711013215859,
+   "completion interrupt": 6.0
+  }
+ },
+ "L3: GB300 GPU <- Moonlight node over RDMA, 2 MiB block": {
+  "total_us": 77.97152,
+  "parts_us": {
+   "request: GPU/NIXL -> NIC -> switch -> node NIC": 3.0,
+   "target software (node)": 6.0,
+   "NAND: queue + tR wave(s)": 45.0,
+   "data: card link / GPU network port (slower of the two, pipelined)": 20.971519999999998,
+   "response one-way + GPUDirect RDMA write": 3.0
+  }
+ },
+ "L2 4 KiB TLC range_us": [
+  39.902754772393536,
+  54.082754772393535,
+  80.08275477239354
+ ],
+ "L1 2 MiB stage 1 range_us": [
+  80.77914285714286,
+  100.74914285714286,
+  134.21914285714286
+ ],
+ "L3 remote 2 MiB range_us": [
+  61.971520000000005,
+  77.97152,
+  107.97152
+ ],
+ "reference": [
+  [
+   "HBM3e (B300)",
+   "~0.5 us",
+   "~8,000",
+   "288 GB per GPU",
+   "on package"
+  ],
+  [
+   "Grace LPDDR5X via NVLink-C2C (GB300)",
+   "<~1 us (not published)",
+   "~190 (480 GB Grace DRAM peaks at 384 GB/s, shared by 2 GPUs)",
+   "480 GB per Grace",
+   "the G2 tier on GB300"
+  ],
+  [
+   "Host DDR5 via PCIe (HGX)",
+   "~1-2 us",
+   "~50 (Gen5 x16) / ~100 (Gen6 x16)",
+   "1-4 TB per server",
+   "the G2 tier on HGX"
+  ],
+  [
+   "CXL DRAM (HGX host)",
+   "~0.25 us load + PCIe hop",
+   "36-64 per card",
+   "0.25-2 TB per card",
+   "host-attached"
+  ],
+  [
+   "Local Gen6 SSD (GDS)",
+   "~60-90 us",
+   "~28 per drive",
+   "up to ~30 TB",
+   "commodity"
+  ]
+ ]
+}
