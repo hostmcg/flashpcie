@@ -1,6 +1,6 @@
 # Document map
 
-Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the owner of every detail.
+Updated Dec 26, 2026. Product name: Moonlight. Start with S0; it points to the owner of every detail.
 
 ## System and product
 
@@ -13,6 +13,9 @@ Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the o
 | [P0.3 Board feasibility and FPGA choice](P0.3-board-feasibility-and-fpga-choice.md) | Why 4x Agilex 5 behind a switch | Dec 11 |
 | [M1 CXL memory positioning](M1-cxl-memory-positioning.md) | Market for CXL memory expanders; Moonlight as the tier behind them; five joint-use modes; Host Memory Buffer in CXL memory; Moonlight-M; restore-vs-recompute value model; value proposition | v0.2, Dec 20 |
 | [M2 Competitive re-evaluation](M2-competitive-reevaluation.md) | Dec 2026 landscape (245 TB SSDs, Gen6 SSDs, Kioxia GP, WEKA, Pliops, CMX, Phison); head-to-head; strategy options A/B/C | v0.1, Dec 20 |
+| [M3 GB300 side-by-side and pitch](M3-gb300-side-by-side-and-pitch.md) | Slot audit, latency, Moonlight node beside GB300 racks, pitch summary, multi-card agent addendum | v0.1, Dec 22 + Dec 23 addendum |
+| [M4 Value and moat](M4-value-and-moat.md) | Performance, energy and cost of a flash KV tier; Moonlight against commodity SSDs; moat test | v0.1, Dec 24 |
+| [M5 Hybrid strategy and moat](M5-hybrid-strategy-and-execution-moat.md) | Options A + B combined; moat against Pliops and NVIDIA; section 6a checks it against the S20 tests | Proposal v0.1, Dec 26 |
 | [P2 Performance model](P2-performance-model.md) | Read, write and IOPS per stage, with binding limits | v0.1, Dec 14 |
 | [Preliminary datasheet](https://claude.ai/artifact/SRPsgi9yBLABgY1XPcGgrD) (claude.ai doc) | Moonlight datasheet, all values marked as targets or estimates | Rev 0.3, Dec 20 |
 | [Product brief](https://claude.ai/artifact/DCA7uqZYbxisvpZT5Cnyzb) (claude.ai design; source in docs/marketing/brief) | One-page marketing brief, Letter | Dec 19 |
@@ -35,7 +38,10 @@ Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the o
 | [S15 NVIDIA integration and NIXL plug-in](S15-nvidia-integration-nixl-plugin.md) | GDS recipe, Moonlight NIXL backend (striping without RAID0, FP8 transform), Dynamo/LMCache, upstreaming | v0.1, Dec 20 |
 | [S16 Small-block GPU-initiated mode](S16-small-block-gpu-initiated-mode.md) | 512 B reads for NVIDIA SCADA / Storage-Next; SLC partition, codewords, 64-channel option | v0.1, Dec 20 |
 | [S17 CXL.mem memory mode](S17-cxl-mem-mode.md) | Moonlight-M back end: HDM decode, DRAM page cache over flash, write-back, flush; RTL `rtl/cxl/cxl_mem_ctrl.sv`, 6 tests | v0.1, Dec 22 |
-| [S21 KV-native flash layout and capacity](S21-kv-native-flash-layout-and-capacity.md) | Chunk-mapped cache layout (no GC copies, WA 1.0, table 76x smaller), card optimizations in priority order, capacity plan; firmware `fw/kvlog`, 8 tests | v0.1, Dec 26 |
+| [S18 Card-to-card fabric](S18-card-fabric.md) | Link choice beyond PCIe (scale-up Ethernet proposed), 64-card rack concept and drawings | Proposal v0.1, Dec 24 |
+| [S19 Llama 4 at maximum users](S19-llama4-max-users.md) | KV data flow, users per rack, what breaks first, proposed card changes | Analysis v0.1, Dec 24 |
+| [S20 Trace tests and plan](S20-trace-tests-and-plan.md) | Cache tests on real public traces, corrections to S18/S19/M4, moat candidate, gated plan | Proposal v0.1, Dec 25 |
+| [S21 KV-native flash layout and capacity](S21-kv-native-flash-layout-and-capacity.md) | Chunk-mapped cache layout (no GC copies, WA 1.0, table 76x smaller in test), card optimizations in priority order, capacity plan; firmware `fw/kvlog`, 8 tests | v0.1, Dec 26 |
 
 ## Board
 
@@ -49,4 +55,4 @@ Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the o
 
 | Doc | What it is | Status |
 | --- | --- | --- |
-| [V1 Verification report](V1-verification-report.md) ([doc](https://claude.ai/artifact/Kup3VeDr3fFzEjiyhWSkg4)) | 55 tests (6 CXL added Dec 22), coverage, mutants, gaps, what is not verified | v1.0, Dec 19 + Dec 22 addendum |
+| [V1 Verification report](V1-verification-report.md) ([doc](https://claude.ai/artifact/Kup3VeDr3fFzEjiyhWSkg4)) | 55 tests (6 CXL added Dec 22), coverage, mutants, gaps, what is not verified; plus fw/kvlog host tests (8, Dec 26) | v1.0, Dec 19 + Dec 22 addendum |
