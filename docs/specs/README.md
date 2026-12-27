@@ -42,6 +42,7 @@ Updated Dec 26, 2026. Product name: Moonlight. Start with S0; it points to the o
 | [S19 Llama 4 at maximum users](S19-llama4-max-users.md) | KV data flow, users per rack, what breaks first, proposed card changes | Analysis v0.1, Dec 24 |
 | [S20 Trace tests and plan](S20-trace-tests-and-plan.md) | Cache tests on real public traces, corrections to S18/S19/M4, moat candidate, gated plan | Proposal v0.1, Dec 25 |
 | [S21 KV-native flash layout and capacity](S21-kv-native-flash-layout-and-capacity.md) | Chunk-mapped cache layout (no GC copies, WA 1.0, table 76x smaller in test), card optimizations in priority order, capacity plan; firmware `fw/kvlog`, 8 tests | v0.1, Dec 26 |
+| [S22 Single-FPGA alternatives, Option C](S22-single-fpga-alternatives-option-c.md) | Why 4 FPGAs; single-FPGA alternatives A-E; Option C in detail: KV engine on the Agilex 7 I-Series dev kit with 4 Gen5 drives (data path, RTL reuse, BOM ~$15-25k, plan to S20 Gate 2) | Proposal v0.1, Dec 26 |
 
 ## Board
 
