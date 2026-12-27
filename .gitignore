@@ -16,3 +16,5 @@ hw/kicad/renders/*.svg
 sim/cocotb/coverage*.dat
 sim/cocotb/slice_runs/*.dat
 sim/cocotb/slice_runs/*.log
+fw/kvlog/tests/test_kvlog
+fw/kvlog/tools/kv_point

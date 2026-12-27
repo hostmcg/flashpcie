@@ -35,6 +35,7 @@ Updated Dec 20, 2026. Product name: Moonlight. Start with S0; it points to the o
 | [S15 NVIDIA integration and NIXL plug-in](S15-nvidia-integration-nixl-plugin.md) | GDS recipe, Moonlight NIXL backend (striping without RAID0, FP8 transform), Dynamo/LMCache, upstreaming | v0.1, Dec 20 |
 | [S16 Small-block GPU-initiated mode](S16-small-block-gpu-initiated-mode.md) | 512 B reads for NVIDIA SCADA / Storage-Next; SLC partition, codewords, 64-channel option | v0.1, Dec 20 |
 | [S17 CXL.mem memory mode](S17-cxl-mem-mode.md) | Moonlight-M back end: HDM decode, DRAM page cache over flash, write-back, flush; RTL `rtl/cxl/cxl_mem_ctrl.sv`, 6 tests | v0.1, Dec 22 |
+| [S21 KV-native flash layout and capacity](S21-kv-native-flash-layout-and-capacity.md) | Chunk-mapped cache layout (no GC copies, WA 1.0, table 76x smaller), card optimizations in priority order, capacity plan; firmware `fw/kvlog`, 8 tests | v0.1, Dec 26 |
 
 ## Board
 

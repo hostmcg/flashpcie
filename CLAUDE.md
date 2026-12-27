@@ -65,6 +65,7 @@ Every feature is gated three ways: build (`FEAT_PRESENT`), SKU (`feat_allow`) an
   - `vec_fp8`: F4, MXFP8 E4M3 quantize/dequantize.
   - `vec_kvgather`: F3, block-table gather/scatter.
 - `fw/ftl`: C99 FTL (`make test`); `tools/wa_point` gives the write-amplification prediction.
+- `fw/kvlog`: KV-native cache layout (S21): chunk map, FIFO eviction without copies, lifetime streams, admission; `make test` (8 tests); `tools/kv_point` compares with the page-mapped FTL.
 - `fw/gc`: slice GC firmware (`slice_gc.c`) that drives slice_top's GC ports; `make test` runs the host test; the RTL test calls it via ctypes.
 - `sim/cocotb`: tests; `nand_model.py` is a behavioural ONFI NAND, SDR and DDR.
 - `hw/kicad`: `placement.py` → `placement.json` → `make_board.py` → `flash-card.kicad_pcb`; SVGs; KiCad 7 Python.
